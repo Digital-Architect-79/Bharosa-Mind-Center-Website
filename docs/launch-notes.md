@@ -1,5 +1,8 @@
 # Website: launch notes and items waiting on the client
 
+> **Current checklist (14 Nov 2026): [website-pending-2026-11-14.md](website-pending-2026-11-14.md).** This file is the
+> history and detail behind it; some statuses below are older.
+
 Status: 2026-11-12. The website is built and live as a hidden preview at https://dporqtu61k0k7.cloudfront.net
 (noindex). The domain is attached on AWS and waits for the Hostinger DNS change (A9, D-052).
 
