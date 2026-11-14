@@ -1,0 +1,27 @@
+---
+/**
+ * Figma Web/FAQItem (31:91), Closed/Open. Native <details>/<summary>: no JS, works with find-in-page.
+ * The answer goes in the default slot (plain text or rendered Markdown).
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  question: string;
+  /** Start expanded (Figma State=Open). */
+  open?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const { question, open = false, id, class: className } = Astro.props;
+---
+<details id={id} open={open} class:list={['group border-b border-line py-6', className]}>
+  <summary class="flex cursor-pointer list-none items-center gap-6 [&::-webkit-details-marker]:hidden">
+    <h3 class="flex-1 text-h4 text-ink">{question}</h3>
+    <Icon name="plus" size={24} class="text-ink group-open:hidden" />
+    <Icon name="minus" size={24} class="hidden text-ink group-open:block" />
+  </summary>
+  <div class="pt-3 text-body text-ink-2 [&_a]:underline [&_p+p]:mt-3">
+    <slot />
+  </div>
+</details>

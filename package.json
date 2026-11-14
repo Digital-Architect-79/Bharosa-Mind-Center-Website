@@ -1,0 +1,47 @@
+{
+  "name": "bharosa-mind-center-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-seo.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "lint": "astro check",
+    "check:placeholders": "node scripts/check-placeholders.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "shots": "node scripts/shots.mjs",
+    "check": "astro check && node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/sitemap": "3.7.4",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/poppins": "5.3.0",
+    "@lucide/astro": "1.72.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.4",
+    "sharp": "0.35.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "8.5.32",
+      "sharp": "0.35.5"
+    },
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+---
+/**
+ * W-11 Kothapet long-stay · /kothapet/ (Figma 72:2106). No mobile frame: sections reflow like the home page.
+ * Beds, visiting schedule and daily routine are open decisions (CLAUDE.md §20) and stay visible placeholders.
+ * Figma uses the Bharosa hospital line (+91 95050 58886) for this centre; it has no number of its own yet.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/network/PageHero.astro';
+import Heading from '@/components/network/Heading.astro';
+import Rows from '@/components/network/Rows.astro';
+import PhotoGrid from '@/components/network/PhotoGrid.astro';
+import CtaBand from '@/components/network/CtaBand.astro';
+import { hospitalLine } from '@/components/network/contact';
+import Button from '@/components/ui/Button.astro';
+import Network from '@/components/home/Network.astro';
+import { routes, site } from '@/lib/site';
+
+// Who it is for (72:2150).
+const whoFor = [
+  { label: 'Long-term', title: 'Recovery from severe or long-standing illness', text: 'Such as schizophrenia or bipolar disorder that needs steady support' },
+  { label: 'After hospital', title: 'A step down after an inpatient stay', text: 'Before returning home' },
+  { label: 'Addiction', title: 'Extended recovery from addiction', text: 'With structure and relapse prevention' },
+];
+
+// A day at Kothapet (72:2170).
+const day = [
+  { label: 'Morning', title: 'Wake-up, medicines and breakfast' },
+  { label: 'Late morning', title: 'Individual or group therapy' },
+  { label: 'Afternoon', title: 'Rest, activities and life-skills sessions' },
+  { label: 'Evening', title: 'Family calls or visits, dinner and quiet time' },
+];
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Long-stay care, Kothapet', href: routes.kothapet },
+];
+---
+<BaseLayout actionPhone={site.lbNagarEmergency}
+  title="Long-stay psychiatric care, Kothapet"
+  description="Bharosa Kothapet Residence: long-stay residential psychiatric and addiction recovery in Hyderabad, with daily structure, therapy and regular family time."
+  breadcrumb={crumbs}
+>
+  <PageHero
+    breadcrumb={crumbs}
+    eyebrow="Long-stay care  ·  Kothapet, Hyderabad"
+    title="Recovery that takes months, in a place that feels like home"
+    lead="For people who need more than a short admission: a calm residence with daily structure, therapy, and regular time with family."
+    facts={[
+      { value: '[N] beds', label: 'confirm' },
+      { value: 'Weeks to months', label: 'typical stay' },
+      { value: 'Family visits', label: '[schedule — confirm]' },
+    ]}
+    photoCaption="Photo · Kothapet residence"
+  >
+    <Button href={hospitalLine.whatsappHref} variant="accent">Talk to our team</Button>
+    <Button href={hospitalLine.telHref} variant="ghost-inverse">Call {hospitalLine.display}</Button>
+  </PageHero>
+
+  <section class="section-y bg-linen" aria-labelledby="who-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="who-title" eyebrow="Who it is for" title="When a short stay is not enough" />
+      <Rows rows={whoFor} />
+    </div>
+  </section>
+
+  <section class="section-y bg-page" aria-labelledby="day-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading
+        id="day-title"
+        eyebrow="A day at Kothapet"
+        title="Structure, care and time to rest"
+        lead="The daily routine below is an example. The team adjusts it to each person. [Confirm schedule]"
+      />
+      <Rows rows={day} />
+    </div>
+  </section>
+
+  <section class="section-y bg-linen" aria-labelledby="spaces-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="spaces-title" eyebrow="Spaces" title="Rooms and shared spaces" />
+      <PhotoGrid
+        cols={4}
+        label="Photos of the Kothapet residence"
+        captions={['Photo · Room', 'Photo · Dining', 'Photo · Common area', 'Photo · Garden or terrace']}
+      />
+    </div>
+  </section>
+
+  <Network current="kothapet" title="Four centres, one team" lead="" size="h1" background="linen" />
+
+  <CtaBand
+    title="Talk to us about long-stay care"
+    text="We will explain costs, room options and what a typical stay looks like."
+    href={routes.book}
+    label="Request a call back"
+  />
+</BaseLayout>

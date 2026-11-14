@@ -1,0 +1,34 @@
+---
+/** W-13 Intro (82:2294): breadcrumb, H1, lead and the department jump links (scroll sideways on mobile). */
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import { catalogue } from './catalogue';
+
+interface Props { breadcrumb: { name: string; href: string }[] }
+const { breadcrumb } = Astro.props;
+---
+<section class="bg-linen pt-6 pb-10 lg:py-16" aria-labelledby="services-title">
+  <div class="container-page flex flex-col items-start gap-4">
+    <Breadcrumb items={breadcrumb} separator="slash" />
+    <Eyebrow>All services</Eyebrow>
+    <h1 id="services-title" class="text-h1 text-ink lg:max-w-[820px]">The complete care of Bharosa, in Banjara Hills</h1>
+    <p class="text-body-l text-ink-2 lg:max-w-[760px]">
+      Every department of Bharosa Neuro Psychiatry Hospitals, offered at the Mind Center in a private, unhurried setting. Inpatient and emergency care continue at our LB Nagar hospital.
+    </p>
+    <nav aria-label="Departments" class="mt-2 w-full overflow-x-auto rounded-lg border border-line [scrollbar-width:thin]">
+      <ul class="flex min-w-max lg:min-w-0">
+        {catalogue.map((g, i) => (
+          <li class:list={['flex-1', i > 0 && 'border-l border-line']}>
+            <a
+              href={`#${g.id}`}
+              class:list={[
+                'block px-5 py-3 text-center text-small font-semibold whitespace-nowrap transition-colors lg:px-2',
+                i === 0 ? 'bg-blueberry text-inverse' : 'text-ink hover:bg-subtle',
+              ]}
+            >{g.jumpLabel}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>

@@ -1,0 +1,111 @@
+---
+/**
+ * W-01 Concern finder (32:117) — "What brings you here today?" Up to 3 chips (Web/ConcernChip).
+ * Island: a small vanilla script (no framework). Without JS the form still submits to the services page.
+ * Nothing is sent anywhere: the choice stays in the browser and only changes which links are shown.
+ */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/lib/site';
+
+const concerns = [
+  { id: 'low-mood', label: 'Low mood', services: ['depression', 'bipolar'] },
+  { id: 'worry', label: 'Worry or panic', services: ['anxiety'] },
+  { id: 'intrusive', label: 'Intrusive thoughts or rituals', services: ['ocd'] },
+  { id: 'sleep', label: 'Trouble sleeping', services: ['sleep'] },
+  { id: 'memory', label: 'Memory changes', services: ['memory-clinic'] },
+  { id: 'child', label: 'A child or teenager', services: ['child-and-adolescent'] },
+  { id: 'substance', label: 'Alcohol or substance use', services: ['alcohol-and-drugs'] },
+  { id: 'stress', label: 'Stress at work or home', services: ['stress-and-burnout', 'anxiety'] },
+  { id: 'other', label: 'Something else', services: [] },
+];
+const MAX = 3;
+---
+<section class="section-y bg-linen" aria-labelledby="concern-title">
+  <div class="container-page flex flex-col items-center gap-6 lg:gap-10">
+    <SectionHeader
+      id="concern-title"
+      align="center"
+      eyebrow="Not sure where to start?"
+      title="What brings you here today?"
+      lead="Choose up to three. We will suggest the right specialist and the type of first appointment."
+    />
+    <form action={routes.services} method="get" class="flex w-full flex-col items-center gap-6 lg:gap-10" data-concern-finder data-max={MAX}>
+      <fieldset class="w-full max-w-[920px]">
+        <legend class="sr-only">Concerns (choose up to {MAX})</legend>
+        <div class="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4">
+          {concerns.map((c) => (
+            <label class="group relative flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-line-strong bg-surface px-3 py-3 text-center text-small font-semibold text-ink transition-colors has-[:checked]:border-blueberry has-[:checked]:bg-blueberry has-[:checked]:text-inverse has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-info md:px-5">
+              <input type="checkbox" name="concern" value={c.id} data-services={c.services.join(',')} class="peer sr-only" />
+              <Icon name="check" size={16} class="hidden peer-checked:block" />
+              <span>{c.label}</span>
+            </label>
+          ))}
+        </div>
+        <p class="mt-3 hidden text-center text-small text-ink-2" data-limit-note role="status">You can choose up to three.</p>
+      </fieldset>
+      <Button type="submit" class="w-full md:w-auto">Show my options</Button>
+      <div class="hidden w-full max-w-[920px] rounded-xl border border-line bg-surface p-6 lg:p-8" data-results tabindex="-1" aria-live="polite">
+        <h3 class="text-h3 text-ink">Where to start</h3>
+        <p class="mt-2 text-body text-ink-2" data-results-lead>
+          Start with a consultation with a psychiatrist. They will listen first, then suggest therapy, medicines or both.
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2" data-results-list></ul>
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <Button href={routes.book}>Book a first consultation</Button>
+          <Button href={routes.contact} variant="secondary">Ask us a question first</Button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  const SERVICE_LABELS: Record<string, string> = {
+    depression: 'Depression',
+    bipolar: 'Bipolar disorder',
+    anxiety: 'Anxiety and panic',
+    ocd: 'OCD',
+    sleep: 'Sleep problems',
+    'memory-clinic': 'Memory and ageing',
+    'child-and-adolescent': 'Child and teen',
+    'alcohol-and-drugs': 'Alcohol and drugs',
+    'stress-and-burnout': 'Stress and burnout',
+  };
+
+  document.querySelectorAll<HTMLFormElement>('[data-concern-finder]').forEach((form) => {
+    const max = Number(form.dataset.max ?? 3);
+    const boxes = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="concern"]'));
+    const note = form.querySelector<HTMLElement>('[data-limit-note]');
+    const results = form.querySelector<HTMLElement>('[data-results]');
+    const list = form.querySelector<HTMLUListElement>('[data-results-list]');
+    const base = form.getAttribute('action') ?? '/';
+
+    const sync = () => {
+      const checked = boxes.filter((b) => b.checked).length;
+      boxes.forEach((b) => { b.disabled = !b.checked && checked >= max; });
+      note?.classList.toggle('hidden', checked < max);
+    };
+    boxes.forEach((b) => b.addEventListener('change', sync));
+
+    form.addEventListener('submit', (e) => {
+      if (!results || !list) return;
+      e.preventDefault();
+      const slugs = new Set(boxes.filter((b) => b.checked).flatMap((b) => (b.dataset.services ?? '').split(',').filter(Boolean)));
+      list.replaceChildren(
+        ...Array.from(slugs).map((slug) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `${base}${slug}/`;
+          a.className = 'inline-flex items-center rounded-pill border border-line-strong px-4 py-2 text-small font-semibold text-ink hover:border-ink';
+          a.textContent = SERVICE_LABELS[slug] ?? slug;
+          li.append(a);
+          return li;
+        }),
+      );
+      results.classList.remove('hidden');
+      results.focus();
+    });
+  });
+</script>

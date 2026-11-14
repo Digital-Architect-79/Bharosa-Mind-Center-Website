@@ -1,0 +1,55 @@
+---
+/**
+ * W-07 Article header (37:1327) + Hero image (37:1347).
+ * Byline shows the author only when one is set (missing facts render as nothing), the medical reviewer,
+ * the last-reviewed date and reading time (CLAUDE.md §10).
+ */
+import { Image } from 'astro:assets';
+import Breadcrumb from './Breadcrumb.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/lib/site';
+import { categoryHref, formatDate, isoDate, isReviewed, reviewerLine, type Post, type Reviewer } from './posts';
+
+interface Props { post: Post; reviewer?: Reviewer }
+const { post, reviewer } = Astro.props;
+const d = post.data;
+const byline = [d.author && `Written by ${d.author}`, reviewerLine(reviewer, post)].filter(Boolean).join(' · ');
+---
+<header class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-14">
+  <div class="container-page">
+    <div class="mx-auto flex max-w-[760px] flex-col items-start gap-4 lg:gap-5">
+      <Breadcrumb
+        items={[
+          { label: 'Home', href: routes.home },
+          { label: 'Blog', href: routes.blog },
+          { label: d.category, href: categoryHref(d.category) },
+        ]}
+      />
+      <h1 class="text-h1 text-ink">{d.title}</h1>
+      <p class="text-body-l text-ink-2">{d.lead ?? d.excerpt}</p>
+      <div class="flex items-center gap-4">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-linen-deep text-ink-2" aria-hidden="true">
+          <Icon name="user" size={20} />
+        </span>
+        <div class="flex flex-col gap-0.5 text-small">
+          {byline && <p class="font-semibold text-ink">{byline}</p>}
+          <p class="text-ink-2">
+            {isReviewed(post) && <>Last reviewed <time datetime={isoDate(d.reviewedOn)}>{formatDate(d.reviewedOn)}</time> · </>}{d.readingMinutes} min read
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="bg-surface">
+  <div class="container-page">
+    {d.cover ? (
+      <Image src={d.cover} alt={d.coverAlt ?? ''} width={2000} height={960} class="mx-auto aspect-[1000/480] w-full max-w-[1000px] rounded-xl object-cover" />
+    ) : (
+      <div class="mx-auto flex aspect-[1000/480] w-full max-w-[1000px] items-center justify-center rounded-xl bg-linen-deep" aria-hidden="true" data-placeholder="image">
+        <Icon name="image" size={32} class="text-ink-2" />
+      </div>
+    )}
+  </div>
+</div>

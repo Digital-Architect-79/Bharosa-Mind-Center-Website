@@ -1,0 +1,31 @@
+---
+/** W-05 Journey (Figma 71:1573): education and career timeline from `journey`. Renders nothing when empty. */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  doctor: CollectionEntry<'doctors'>;
+}
+
+const { journey } = Astro.props.doctor.data;
+---
+{journey.length > 0 && (
+  <section class="section-y bg-linen" aria-labelledby="journey-title">
+    <div class="container-page flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,360fr)_minmax(0,760fr)] lg:gap-20">
+      <div class="flex flex-col items-start gap-4">
+        <p class="text-eyebrow text-ink-2">Education and career</p>
+        <h2 id="journey-title" class="text-h2 text-ink">Training and milestones</h2>
+      </div>
+      <ol class="flex flex-col">
+        {journey.map((j) => (
+          <li class="flex flex-col gap-1 border-t border-line-strong py-5 md:grid md:grid-cols-[160px_minmax(0,1fr)] md:gap-10 lg:py-[22px]">
+            <p class="text-h3 text-ink">{j.when}</p>
+            <div class="flex flex-col gap-0.5 md:pt-0.5">
+              <p class="text-body font-semibold text-ink">{j.title}</p>
+              {j.text && <p class="text-small text-ink-2">{j.text}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

@@ -1,0 +1,19 @@
+---
+/**
+ * Figma Web/ImagePlaceholder — a slot for a REAL, consented branch photograph.
+ * Never fill with stock or generated images (CLAUDE.md §10). Stays visible until replaced.
+ */
+import Icon from './Icon.astro';
+interface Props { caption: string; class?: string; rounded?: 'none' | 'xl' | '2xl' | 'lg' }
+const { caption, class: className, rounded = 'xl' } = Astro.props;
+const radius = { none: '', lg: 'rounded-lg', xl: 'rounded-xl', '2xl': 'rounded-2xl' }[rounded];
+---
+<div
+  class:list={['flex flex-col items-center justify-center gap-2 overflow-hidden bg-linen-deep p-6 text-center', radius, className]}
+  role="img"
+  aria-label={caption}
+  data-placeholder="image"
+>
+  <Icon name="image" size={32} class="text-ink-2" />
+  <p class="text-small text-ink-2">{caption}</p>
+</div>

@@ -1,0 +1,50 @@
+---
+/** W-06 Blog · /blog/ (Figma 37:1151): Intro 37:1173, Featured 37:1198, Grid 37:1212. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogIntro from '@/components/blog/BlogIntro.astro';
+import FeaturedPost from '@/components/blog/FeaturedPost.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes, site } from '@/lib/site';
+import { categoriesOf, getPublishedPosts } from '@/components/blog/posts';
+
+const posts = await getPublishedPosts();
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p !== featured);
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const jsonLd = [
+  breadcrumbJsonLd(siteUrl, [
+    { name: 'Home', href: routes.home },
+    { name: 'Blog', href: routes.blog },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: `${site.name} blog`,
+    url: new URL(routes.blog, siteUrl).href,
+    publisher: { '@type': 'MedicalOrganization', name: site.legalEntity },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.data.title,
+      url: new URL(routes.post(p.id), siteUrl).href,
+      datePublished: p.data.publishedOn.toISOString().slice(0, 10),
+    })),
+  },
+];
+---
+<BaseLayout
+  title="Mental health guides from our psychiatrists"
+  description="Plain-language articles on depression, anxiety, sleep and family mental health, each written or reviewed by a doctor at Bharosa Mind Center, Banjara Hills."
+  jsonLd={jsonLd}
+>
+  <BlogIntro title="Guides from our psychiatrists" categories={categoriesOf(posts)} />
+  {featured && <FeaturedPost post={featured} />}
+  {rest.length > 0 && (
+    <section class="bg-surface pt-12 pb-16 lg:pt-16 lg:pb-24" aria-label="All articles">
+      <div class="container-page">
+        <PostGrid posts={rest} />
+      </div>
+    </section>
+  )}
+</BaseLayout>

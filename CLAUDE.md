@@ -1,0 +1,106 @@
+# Bharosa Mind Center website: rules
+
+This file is for anyone changing this repo, people and AI coding assistants alike (Claude Code reads it as
+CLAUDE.md). Read it before changing anything. If a request conflicts with a rule here, stop and ask the owner.
+
+The repo is the public marketing site for Bharosa Mind Center, Banjara Hills, Hyderabad
+(https://www.bharosamindcenter.com). It is static Astro: no server code, no database and no secrets. Staff
+software, booking and the patient portal live elsewhere and are not part of this repo.
+
+Code comments sometimes cite `CLAUDE.md §n` or `D-nnn`. Those point to the platform's own rulebook and
+decisions log, which the owner holds. The rules that apply here are all in this file.
+
+## Stack (do not swap)
+
+- Astro 7, static output, `trailingSlash: 'always'`, Tailwind 4. Node 22 and pnpm 10.
+- **Content** lives in Markdown content collections in `src/content/`: `services`, `doctors`, `posts`, `branches`
+  and `faqs`. Their schemas are in `src/content.config.ts`. Do not add a CMS, database or backend.
+- **Fonts:** Poppins (headings) and Inter (body), self-hosted through `@fontsource`. The logo is shipped as
+  image files from `src/assets/brand/`.
+- **Colours:** Bharosa Yellow `#FFC933`, Linen `#FFFAF0`, Blue Berry `#172A3F`. Use only the tokens in
+  `src/styles/global.css`, which come from Figma page "10 Web · Foundations". Do not invent new ones.
+- **Design source:** Figma file `KRsPNEqaoBxmYBPx343tti`.
+  - "10 Web · Foundations": tokens, components and the "Read me · Website handoff" frame.
+  - "11 Web · Desktop": frames W-01 to W-13.
+  - "13 Web · Mobile": frames M-01 to M-06.
+  - Do not use the images on page "15 Art direction".
+
+## Code map
+
+| Where | What |
+|---|---|
+| `src/lib/site.ts` | Contacts, address, hours, routes, placeholders. Build every link with `routes.*`. |
+| `src/styles/global.css` | Figma tokens and type utilities (`text-h2`, `container-page`, `section-y` …) |
+| `src/components/ui/` | Shared `Web/*` components from Figma |
+| `src/components/<page>/` | Page sections |
+| `src/pages/` | Routes: `/`, `/services/`, `/services/[slug]/`, `/doctors/`, `/doctors/[slug]/`, `/blog/`, `/blog/[slug]/`, `/contact/`, `/about/`, `/lb-nagar/`, `/kothapet/`, `/achampet/`, legal pages |
+| `src/assets/` | Photos, logos and graphics, processed by Astro at build time |
+| `public/` | Files served as they are: favicons, `robots.txt`. Keep it small. |
+| `scripts/` | `check-seo.mjs` (runs after every build), `check-placeholders.mjs`, `site-paths.mjs`, `deploy-web.sh` (CI only) |
+| `docs/launch-notes.md` | Facts still waiting on the client, plus design changes in progress |
+| `docs/seo/` | Hand-over for the SEO team |
+
+## Hard rules
+
+1. **No third-party scripts, trackers, pixels, chat widgets, embeds or iframes.** This rules out Google Analytics,
+   Tag Manager, Meta pixel, Hotjar, map and YouTube embeds, and font or icon CDNs.
+   - The CDN's Content Security Policy blocks them anyway: `script-src 'self'; style-src 'self';
+     img-src 'self' data:; font-src 'self'`, and frames are blocked.
+   - Everything must be bundled from this repo.
+   - Maps are plain links (`site.mapsUrl`).
+   - The site counts its own visits without cookies (`SiteCounts.astro`). Do not add any other analytics.
+2. **No inline `<script>` or `<style>`, and no `style="…"` attributes.** The CSP refuses them, so they work in
+   `pnpm dev` and then break on the live site. Use Tailwind classes, `global.css` or a bundled script.
+3. **Images: real, consented photos only.**
+   - No AI-generated or stock images of the facility, staff, doctors or patients.
+   - No images from Figma page 15.
+   - A missing photo stays as the visible placeholder (`ImagePlaceholder.astro`) until the owner sends the real one.
+   - Neutral graphics and icons are fine: SVG illustrations and Lucide icons through `Icon.astro`.
+4. **Medical advertising rules (NMC):**
+   - No "best", "top", "leading", "No. 1", "world-class" or similar claims.
+   - No testimonials, ratings, reviews or star widgets.
+   - No outcome promises ("cure", "guaranteed").
+   - Doctor pages list facts only: degrees, registration, languages and availability.
+5. **The crisis line (Tele-MANAS 14416) stays visible on every page** (`CrisisBanner.astro`). Do not remove or hide it.
+6. **Medical text** (services, FAQs, articles) is approved by Dr. A. Uday Kiran.
+   - Do not change its meaning, even when rewording.
+   - Articles need `medicallyReviewedBy` and `reviewedOn`.
+   - If medical copy has to change, say so in the PR so the owner can get it re-approved.
+7. **Facts in `[square brackets]` are open decisions.**
+   - Leave them visible; never replace them with made-up values.
+   - A doctor field that is missing renders as nothing.
+   - The release check (`scripts/check-placeholders.mjs`) lists them.
+8. **Copy:** plain English, short labels and no superlatives. Use the brand names "Bharosa Mind Center" and "A unit of
+   Bharosa Neuro Psychiatry Hospitals", and the one logo lockup.
+9. **No vendor, agency or developer names anywhere** on the site: no "Designed by …", no credits, no comments
+   naming a company.
+10. **No secrets.** Every `PUBLIC_` value ends up in the HTML. This repo needs no keys, and none may be added.
+11. **Links:** use `routes.*` from `src/lib/site.ts`, never hand-typed paths.
+    - When you add a new page, also add its SEO title and description.
+    - `test/page-counts.test.mjs` will tell you if the visit counter needs the owner to add the new path.
+
+## Performance budget (release gate)
+
+- Lighthouse mobile ≥ 95 in all four categories.
+- LCP under 2.0 s on 4G.
+- Under 50 KB of JavaScript per page (gzipped).
+- No layout shift from images: always use Astro's `<Image>` with width and height.
+- Animation libraries count against the JavaScript budget. Prefer CSS.
+
+## Photos and graphics: how to add them
+
+1. Put the file in `src/assets/` (for example `src/assets/facility/reception.jpg` or
+   `src/assets/doctors/<slug>.jpg`). Source photos should be JPG, at most about 2500 px on the long side and
+   under 4 MB. Keep full-resolution shoots in the shared drive, not in git.
+2. Use it through Astro: `import { Image } from 'astro:assets'`, or the `image()` fields in content collections
+   (`photo`, `cover`). Astro makes the resized WebP/AVIF files at build time. Never link straight to a file
+   in `public/` for photos.
+3. Every photo needs meaningful `alt` text (the schemas require `coverAlt` and `photoAlt`).
+4. Only use photos the owner has supplied and confirmed as consented.
+
+## Workflow
+
+- Branch from `main` (`feat/…`, `fix/…`), open a pull request, and name the Figma frame it implements.
+- Every PR runs `astro check`, the tests, the build (with the SEO check) and the dependency audit. It must pass.
+- The owner reviews and merges. **Merging to `main` publishes the live site** within a few minutes.
+- Before you open a PR: `pnpm check && pnpm build`.

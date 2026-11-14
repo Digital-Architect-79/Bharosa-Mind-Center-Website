@@ -1,0 +1,48 @@
+---
+/**
+ * Phase 1 stand-in for Figma Web/BookingWidget (31:298). Same card, header and info rows,
+ * but live day/slot picking is Phase 2 (CLAUDE.md §10), so it offers the request form,
+ * WhatsApp and a phone call instead (docs/decisions.md D-007). No client JS.
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { bookingMode, routes, site } from '@/lib/site';
+
+interface Props {
+  title?: string;
+  /** Defaults to "Psychiatry consultation · <fee from site.ts>". */
+  subtitle?: string;
+  class?: string;
+}
+
+// No length here: first consultations take about 45 minutes and follow-ups less, so one number would be wrong.
+const { title = 'Book a consultation', subtitle = 'Psychiatry consultation · fee shown when you book', class: className } = Astro.props;
+const rows = [
+  { icon: 'calendar', text: site.hours.short },
+  { icon: 'map-pin', text: `${site.address.street}, ${site.address.area}` },
+] as const;
+// Live booking (D-051): Book goes to the booking site, which confirms at once and shows each doctor's fee.
+const live = bookingMode === 'live';
+---
+<aside
+  class:list={['flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 shadow-card lg:p-7', className]}
+  aria-labelledby="booking-card-title"
+>
+  <div class="flex flex-col gap-1">
+    <h2 id="booking-card-title" class="text-h3 text-ink">{title}</h2>
+    <p class="text-small text-ink-2">{subtitle}</p>
+  </div>
+  <ul class="flex flex-col gap-2.5 border-y border-line py-4">
+    {rows.map((r) => (
+      <li class="flex items-center gap-2.5 text-small font-semibold text-ink"><Icon name={r.icon} size={18} class="text-ink-2" />{r.text}</li>
+    ))}
+  </ul>
+  <div class="flex flex-col gap-2.5">
+    <Button href={routes.book} block>{live ? 'Book appointment' : 'Request an appointment'}</Button>
+    <Button href={site.whatsapp.href} variant="secondary" block icon="chat">Chat on WhatsApp</Button>
+    <Button href={`tel:${site.phone.tel}`} variant="secondary" block icon="phone">Call {site.phone.display}</Button>
+  </div>
+  <p class="flex items-start gap-2 text-small text-ink-2">
+    <Icon name="info" size={16} class="mt-[3px]" />{live ? 'You get your booking reference straight away.' : 'The front desk confirms your time by phone or WhatsApp.'}
+  </p>
+</aside>

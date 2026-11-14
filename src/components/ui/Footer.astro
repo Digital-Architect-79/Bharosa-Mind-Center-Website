@@ -1,0 +1,70 @@
+---
+/** Figma Web/Footer · Desktop / Mobile. Columns: brand + descriptor, Care, Help, Visit (NAP), Our network. */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { footerCare, footerDescriptor, footerHelp, legalNav, network, site } from '@/lib/site';
+const year = new Date().getFullYear();
+const linkCls = 'text-small text-inverse-2 hover:text-inverse';
+const headCls = 'text-eyebrow text-yellow';
+---
+<footer class="bg-blueberry pt-12 pb-[115px] text-inverse-2 nav:pb-10 lg:pt-20">
+  <div class="container-page flex flex-col gap-12">
+    <div class="flex flex-col gap-10 xl:flex-row xl:gap-16">
+      <div class="flex flex-col gap-3 xl:w-[280px] xl:shrink-0">
+        <Logo tone="onDark" size="footer" class="w-[187px]" />
+        <p class="text-small font-semibold text-yellow">{site.legalLine}</p>
+        <p class="text-small">{footerDescriptor}</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-10 xl:flex-1">
+        <nav aria-labelledby="f-care" class="flex flex-col gap-3">
+          <h2 id="f-care" class={headCls}>Care</h2>
+          <ul class="flex flex-col gap-3">{footerCare.map((l) => <li><a class={linkCls} href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+        <nav aria-labelledby="f-help" class="flex flex-col gap-3">
+          <h2 id="f-help" class={headCls}>Help</h2>
+          <ul class="flex flex-col gap-3">{footerHelp.map((l) => <li><a class={linkCls} href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+        <div class="flex flex-col gap-3">
+          <h2 class={headCls}>Visit</h2>
+          <address class="flex flex-col gap-3 not-italic">
+            <span class="text-small font-semibold text-inverse">{site.name}</span>
+            <a class={linkCls} href={site.mapsUrl} rel="noopener" target="_blank">{site.address.street}, {site.address.area}</a>
+            <span class="text-small">{site.address.city} {site.address.postalCode}</span>
+            <span class="text-small">{site.hours.short}</span>
+            <a class={linkCls} href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
+            <a class={linkCls} href={`mailto:${site.email}`}>{site.email}</a>
+          </address>
+        </div>
+        <nav aria-labelledby="f-network" class="flex flex-col gap-3">
+          <h2 id="f-network" class={headCls}>Our network</h2>
+          <ul class="flex flex-col gap-3">{network.map((l) => <li><a class={linkCls} href={l.href}>{l.label}</a></li>)}</ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 rounded-lg bg-raised px-5 py-5 lg:flex-row lg:items-center lg:py-4">
+      <Icon name="life-buoy" size={20} class="hidden text-yellow lg:block" />
+      <p class="text-small font-semibold text-yellow lg:hidden">Need urgent help?</p>
+      <p class="text-small">
+        <span class="hidden lg:inline">Need urgent help? </span>Call {site.crisisLine.name} on <a class="font-semibold text-inverse" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a> (free, 24×7), or go to the nearest emergency department. Bharosa LB Nagar has 24×7 emergency care: <a class="font-semibold text-inverse" href={`tel:${site.lbNagarEmergency.tel}`}>{site.lbNagarEmergency.display}</a>.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-4 border-t border-raised pt-6 text-small">
+      <nav aria-label="Policies">
+        <ul class="flex flex-wrap gap-x-5 gap-y-2">
+          {legalNav.map((l) => <li><a class="text-inverse hover:text-yellow" href={l.href}>{l.label}</a></li>)}
+          <li><a class="hover:text-inverse" href="/sitemap-index.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-6">
+        <p>© {year} {site.legalEntity}. {site.name} is {site.legalLine.charAt(0).toLowerCase()}{site.legalLine.slice(1)}.</p>
+        <p class="font-semibold text-inverse">
+          {site.social.map((s, i) => (
+            <>{i > 0 && ' · '}{s.href ? <a href={s.href} rel="noopener" target="_blank" class="hover:text-yellow">{s.label}</a> : <span>{s.label}</span>}</>
+          ))}
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,104 @@
+---
+/** Figma Web/Header · Desktop (84px, sticky) + Web/Header · Mobile (64px) + M-06 Menu open. */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { mainNav, routes, site } from '@/lib/site';
+
+interface Props { current?: string }
+const { current = Astro.url.pathname } = Astro.props;
+// Highlight only the most specific matching nav item (Day care lives under /services/).
+const activeHref = mainNav
+  .map((item): string => item.href)
+  .filter((href) => !href.includes('#') && href !== routes.home && current.startsWith(href))
+  .sort((a, b) => b.length - a.length)[0];
+const isCurrent = (href: string) => href === activeHref;
+---
+<header class="site-header sticky top-0 z-40 border-b border-line bg-linen">
+  <div class="container-page flex h-16 items-center justify-between gap-6 nav:h-[84px]">
+    <a href={routes.home} class="shrink-0" aria-label={`${site.name} home`}>
+      <Logo eager size="header" class="w-[116px] nav:w-[187px]" />
+    </a>
+
+    <nav aria-label="Main" class="hidden nav:block">
+      <ul class="flex items-center gap-8 text-small font-semibold text-ink">
+        {mainNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="relative py-2 hover:text-ink-2 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-yellow"
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3 nav:gap-5">
+      <a href={`tel:${site.phone.tel}`} class="hidden items-center gap-2 text-small font-semibold text-ink xl:flex">
+        <Icon name="phone" size={18} />{site.phone.display}
+      </a>
+      <Button href={routes.book} size="md" class="nav:hidden">Book</Button>
+      <Button href={routes.book} size="md" class="hidden nav:inline-flex">Book appointment</Button>
+      <button
+        type="button"
+        class="-mr-2 inline-flex size-10 items-center justify-center rounded-md text-ink nav:hidden"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-controls="site-menu"
+        aria-expanded="false"
+        data-menu-open
+      ><Icon name="menu" size={24} /></button>
+    </div>
+  </div>
+</header>
+
+<dialog id="site-menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-linen p-0 text-ink backdrop:bg-transparent nav:hidden" aria-label="Menu">
+  <div class="flex h-16 items-center justify-between px-5">
+    <a href={routes.home} aria-label={`${site.name} home`}><Logo size="mobile" class="w-[116px]" /></a>
+    <button type="button" class="-mr-2 inline-flex size-10 items-center justify-center rounded-md" aria-label="Close menu" data-menu-close>
+      <Icon name="x" size={24} />
+    </button>
+  </div>
+  <nav aria-label="Main" class="px-5 py-2">
+    <ul>
+      {mainNav.map((item) => (
+        <li>
+          <a href={item.href} class="flex items-center justify-between border-b border-line py-[18px] text-h3 text-ink" data-menu-close>
+            {'mobileLabel' in item ? item.mobileLabel : item.label}
+            <Icon name="chevron-right" size={20} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="flex flex-col gap-2.5 px-5 py-6">
+    <Button href={routes.book} block>Book an appointment</Button>
+    <Button href={`tel:${site.phone.tel}`} variant="secondary" block>Call {site.phone.display}</Button>
+    <Button href={site.whatsapp.href} variant="secondary" block>Chat on WhatsApp</Button>
+  </div>
+  {site.patientPortalUrl && (
+    <a href={site.patientPortalUrl} class="flex items-center gap-2.5 px-5 text-body font-semibold text-ink-2">
+      <Icon name="user" size={18} />Patient sign in
+    </a>
+  )}
+</dialog>
+
+<script>
+  const menu = document.getElementById('site-menu') as HTMLDialogElement | null;
+  const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  if (menu && opener) {
+    opener.addEventListener('click', () => {
+      menu.showModal();
+      opener.setAttribute('aria-expanded', 'true');
+    });
+    menu.querySelectorAll('[data-menu-close]').forEach((el) => el.addEventListener('click', () => menu.close()));
+    menu.addEventListener('close', () => {
+      opener.setAttribute('aria-expanded', 'false');
+      opener.focus();
+    });
+    matchMedia('(min-width: 1120px)').addEventListener('change', (e) => {
+      if (e.matches) menu.close();
+    });
+  }
+</script>

@@ -1,0 +1,16 @@
+---
+/** W-04 Doctors · /doctors/ (Figma 36:789). No dedicated mobile frame: single column at 390. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DoctorDirectory from '@/components/doctors/DoctorDirectory.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes } from '@/lib/site';
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+---
+<BaseLayout
+  title="Psychiatrists and psychologists in Banjara Hills"
+  description="Doctors at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad: qualifications, registration, languages and consulting hours."
+  jsonLd={[breadcrumbJsonLd(siteUrl, [{ name: 'Home', href: routes.home }, { name: 'Doctors', href: routes.doctors }])]}
+>
+  <DoctorDirectory />
+</BaseLayout>

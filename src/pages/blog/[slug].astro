@@ -1,0 +1,102 @@
+---
+/**
+ * W-07 Article · /blog/[slug]/ (Figma 37:1305):
+ * Article header 37:1327, Hero image 37:1347, Body 37:1354, Related 37:1394.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleHeader from '@/components/blog/ArticleHeader.astro';
+import ArticleBody from '@/components/blog/ArticleBody.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes, site } from '@/lib/site';
+import { getPublishedPosts, getReviewer, isoDate, isReviewed, type Post } from '@/components/blog/posts';
+import { linkLabels } from '@/lib/faq-hub';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => {
+    // Keep reading: same category first, then the same condition, then newest.
+    const score = (p: Post) =>
+      (p.data.category === post.data.category ? 2 : 0) +
+      (post.data.relatedService && p.data.relatedService?.id === post.data.relatedService.id ? 1 : 0);
+    const related = posts
+      .filter((p) => p.id !== post.id)
+      .map((p, i) => ({ p, s: score(p), i }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .slice(0, 3)
+      .map((x) => x.p);
+    return { params: { slug: post.id }, props: { post, related } };
+  });
+}) satisfies GetStaticPaths;
+
+interface Props { post: Post; related: Post[] }
+const { post, related } = Astro.props;
+const { Content } = await render(post);
+const reviewer = await getReviewer(post);
+const reviewed = isReviewed(post);
+const d = post.data;
+
+// Primary service + 2–4 related resources (SEO plan §4). Every href must be a real page or FAQ anchor.
+const label = await linkLabels();
+const service = d.relatedService ? await getEntry(d.relatedService) : undefined;
+const primaryHref = service ? (service.id === 'day-care' ? routes.dayCare : routes.service(service.id)) : undefined;
+const primary = service && primaryHref ? { href: primaryHref, label: service.data.h1 } : undefined;
+for (const r of d.related) label(r.href); // fails the build on a link to a page that does not exist
+const resources = d.related;
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const url = new URL(routes.post(post.id), siteUrl).href;
+const publisher = { '@type': 'MedicalOrganization', name: site.legalEntity, url: new URL(routes.home, siteUrl).href };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: d.title,
+    description: d.excerpt,
+    inLanguage: 'en-IN',
+    ...(reviewed && { lastReviewed: isoDate(d.reviewedOn) }),
+    ...(reviewed && reviewer && {
+      reviewedBy: { '@type': 'Physician', name: reviewer.name, url: new URL(reviewer.href, siteUrl).href },
+    }),
+    audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
+    mainEntity: {
+      '@type': 'Article',
+      headline: d.title,
+      description: d.excerpt,
+      datePublished: isoDate(d.publishedOn),
+      dateModified: isoDate(reviewed ? d.reviewedOn : d.publishedOn),
+      articleSection: d.category,
+      timeRequired: `PT${d.readingMinutes}M`,
+      author: d.author ? { '@type': 'Person', name: d.author } : publisher,
+      publisher,
+      mainEntityOfPage: url,
+    },
+  },
+  breadcrumbJsonLd(siteUrl, [
+    { name: 'Home', href: routes.home },
+    { name: 'Blog', href: routes.blog },
+    { name: d.title, href: routes.post(post.id) },
+  ]),
+];
+---
+<BaseLayout title={d.title} description={d.excerpt} jsonLd={jsonLd}>
+  <article>
+    <ArticleHeader post={post} reviewer={reviewer} />
+    <ArticleBody keyPoints={d.keyPoints} references={d.references} primary={primary} related={resources}>
+      <Content />
+    </ArticleBody>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section-y bg-linen" aria-labelledby="related-title">
+      <div class="container-page flex flex-col gap-6 lg:gap-8">
+        <h2 id="related-title" class="text-h2 text-ink">Keep reading</h2>
+        <PostGrid posts={related} />
+      </div>
+    </section>
+  )}
+</BaseLayout>

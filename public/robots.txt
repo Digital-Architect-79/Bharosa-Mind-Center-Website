@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.bharosamindcenter.com/sitemap-index.xml

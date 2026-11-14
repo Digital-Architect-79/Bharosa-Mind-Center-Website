@@ -1,0 +1,30 @@
+---
+/** Figma Breadcrumb (36:825, 36:1133): Home › … › current page. The last item is the current page. */
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  items: { name: string; href: string }[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class={className}>
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-small">
+    {items.map((it, i) => {
+      const last = i === items.length - 1;
+      return (
+        <li class="flex items-center gap-2">
+          {last ? (
+            <span aria-current="page" class="font-semibold text-ink">{it.name}</span>
+          ) : (
+            <>
+              <a href={it.href} class="text-ink-2 hover:text-ink hover:underline hover:underline-offset-2">{it.name}</a>
+              <Icon name="chevron-right" size={14} class="text-ink-2" />
+            </>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

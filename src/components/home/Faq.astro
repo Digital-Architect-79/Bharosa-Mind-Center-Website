@@ -1,0 +1,37 @@
+---
+/** W-01 FAQ (33:378) / M-01 FAQ (40:330). Questions come from the `faqs` collection (topic "first-visit"). */
+import { getCollection } from 'astro:content';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import FAQItem from '@/components/ui/FAQItem.astro';
+import FaqAnswer from '@/components/ui/FaqAnswer.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes, site } from '@/lib/site';
+
+const faqs = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="section-y bg-linen max-lg:pt-0" aria-labelledby="faq-title">
+  <div class="container-page flex flex-col gap-2 lg:flex-row lg:items-start lg:gap-20">
+    <div class="flex flex-col items-start gap-6 lg:w-[360px] lg:shrink-0">
+      <SectionHeader
+        id="faq-title"
+        eyebrow="FAQ"
+        title="Questions people ask before their first visit"
+        lead="Can't find your answer? Send us a WhatsApp message and the front desk will reply."
+      />
+      <div class="flex flex-wrap gap-3 max-lg:hidden">
+        <Button href={site.whatsapp.href} variant="secondary">Chat on WhatsApp</Button>
+        <Button href={routes.faqs} variant="secondary">All 100 questions</Button>
+      </div>
+    </div>
+    <div class="flex-1">
+      {faqs.map((entry, i) => (
+        <FAQItem id={`faq-${entry.id}`} question={entry.data.q} open={i === 0}>
+          <FaqAnswer entry={entry} />
+        </FAQItem>
+      ))}
+      <p class="pt-6 text-body text-ink-2 lg:hidden">
+        More answers in our <a href={routes.faqs} class="font-semibold text-ink underline underline-offset-2">mental health FAQs</a>.
+      </p>
+    </div>
+  </div>
+</section>

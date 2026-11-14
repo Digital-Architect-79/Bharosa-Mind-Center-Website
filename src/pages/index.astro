@@ -1,0 +1,49 @@
+---
+/** W-01 Home · / (Figma 32:5) — M-01 on mobile (40:5). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import TrustStrip from '@/components/home/TrustStrip.astro';
+import Experience from '@/components/home/Experience.astro';
+import ConcernFinder from '@/components/home/ConcernFinder.astro';
+import Services from '@/components/home/Services.astro';
+import DayCareBand from '@/components/home/DayCareBand.astro';
+import FirstVisit from '@/components/home/FirstVisit.astro';
+import Founder from '@/components/home/Founder.astro';
+import Doctors from '@/components/home/Doctors.astro';
+import Network from '@/components/home/Network.astro';
+import PrivacyFamily from '@/components/home/PrivacyFamily.astro';
+import Faq from '@/components/home/Faq.astro';
+import Visit from '@/components/home/Visit.astro';
+import Blog from '@/components/home/Blog.astro';
+import Crisis from '@/components/home/Crisis.astro';
+import ClosingCta from '@/components/home/ClosingCta.astro';
+import { getCollection } from 'astro:content';
+import { faqPageJsonLd } from '@/lib/faq-hub';
+
+// FAQPage JSON-LD for medically approved answers only (D-045, D-046).
+const faqs = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
+const faqJsonLd = faqPageJsonLd(faqs);
+---
+<BaseLayout
+  title="Psychiatrist in Banjara Hills, Hyderabad · Bharosa Mind Center"
+  jsonLd={faqJsonLd}
+  description="Private outpatient psychiatry, psychology and psychiatric day care on Road No. 14, Banjara Hills, Hyderabad. A unit of Bharosa Neuro Psychiatry Hospitals."
+>
+  <Hero />
+  <TrustStrip />
+  <Experience />
+  <ConcernFinder />
+  <Services />
+  <DayCareBand />
+  <FirstVisit />
+  <Founder />
+  <Doctors />
+  {/* Doctors, Network and Privacy share one white background: one gap between them, not two (D-044, C3). */}
+  <Network class="pt-0" />
+  <PrivacyFamily class="lg:pt-0" />
+  <Faq />
+  <Visit />
+  <Blog />
+  <Crisis />
+  <ClosingCta />
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+/**
+ * Links from a service page to its questions in the FAQ hub (SEO plan §4, D-046): questions mapped to this page
+ * (FAQ tracker column F) first, then questions that list it as a related page. Links only, not the answers, so
+ * the hub stays the one place each answer lives.
+ * `inline` sits inside an existing FAQ block (depression, day care); `section` is a block of its own.
+ */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { getHubFaqs, hubCategories, type HubCategoryId } from '@/lib/faq-hub';
+import { routes } from '@/lib/site';
+
+interface Props {
+  /** This page's path, e.g. "/services/depression/". */
+  href: string;
+  /** Hub category to point to when no question is mapped to this page. */
+  fallbackCategory: HubCategoryId;
+  /** Noun for the heading: "Questions people ask about …". */
+  noun: string;
+  variant?: 'inline' | 'section';
+  max?: number;
+}
+
+const { href, fallbackCategory, noun, variant = 'section', max = 6 } = Astro.props;
+const all = await getHubFaqs();
+const mapped = all.filter((f) => f.service === href);
+const mentioned = all.filter((f) => f.service !== href && f.also.includes(href));
+const questions = [...mapped, ...mentioned].slice(0, max);
+// Category with most of this page's questions; the "more" link opens that section of the hub.
+const counts = new Map<HubCategoryId, number>();
+for (const f of [...mapped, ...mentioned]) counts.set(f.category, (counts.get(f.category) ?? 0) + 1);
+const category = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0] ?? fallbackCategory;
+const categoryTitle = hubCategories.find((c) => c.id === category)?.short.toLowerCase() ?? '';
+const rowCls = 'group flex items-center justify-between gap-4 border-b border-line py-4 text-body font-semibold text-ink hover:text-ink-2';
+---
+{variant === 'inline' ? (
+  <div class="flex flex-col gap-2 pt-8" aria-labelledby="hub-questions-title">
+    <h3 id="hub-questions-title" class="text-h4 text-ink">More questions in our mental health FAQs</h3>
+    {questions.length > 0 && (
+      <ul>
+        {questions.map((f) => (
+          <li><a href={routes.faq(f.anchor)} class={rowCls}><span>{f.question}</span><Icon name="arrow-right" size={18} class="shrink-0 transition-transform group-hover:translate-x-0.5" /></a></li>
+        ))}
+      </ul>
+    )}
+    <p class="pt-2 text-body text-ink-2">
+      See all answers about <a href={routes.faq(category)} class="font-semibold text-ink underline underline-offset-2">{categoryTitle}</a>, or browse the <a href={routes.faqs} class="font-semibold text-ink underline underline-offset-2">full list of 100 questions</a>.
+    </p>
+  </div>
+) : (
+  <section class="section-y bg-linen" aria-labelledby="hub-questions-title">
+    <div class="container-page flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-20">
+      <div class="flex flex-col items-start gap-6 lg:w-[360px] lg:shrink-0">
+        <SectionHeader
+          id="hub-questions-title"
+          eyebrow="FAQ"
+          title={`Questions people ask about ${noun}`}
+          lead="Short, plain answers in our mental health FAQs. Ask the front desk anything else."
+        />
+        <Button href={routes.faq(category)} variant="secondary" class="max-lg:hidden">More on {categoryTitle}</Button>
+      </div>
+      <div class="flex flex-1 flex-col gap-6">
+        {questions.length > 0 && (
+          <ul class="border-t border-line">
+            {questions.map((f) => (
+              <li><a href={routes.faq(f.anchor)} class={rowCls}><span>{f.question}</span><Icon name="arrow-right" size={18} class="shrink-0 transition-transform group-hover:translate-x-0.5" /></a></li>
+            ))}
+          </ul>
+        )}
+        <p class="text-body text-ink-2">
+          {questions.length === 0 && <>Common questions about {noun} are answered under </>}
+          {questions.length === 0
+            ? <a href={routes.faq(category)} class="font-semibold text-ink underline underline-offset-2">{categoryTitle}</a>
+            : <>Browse the <a href={routes.faqs} class="font-semibold text-ink underline underline-offset-2">full list of 100 questions</a>, grouped by topic.</>}
+          {questions.length === 0 && <> in our <a href={routes.faqs} class="font-semibold text-ink underline underline-offset-2">mental health FAQs</a>.</>}
+        </p>
+      </div>
+    </div>
+  </section>
+)}

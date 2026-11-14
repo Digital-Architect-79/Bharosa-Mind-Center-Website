@@ -1,0 +1,73 @@
+---
+/**
+ * W-01 Founder (62:1581) / M-01 Founder (64:545).
+ * Mobile order: copy → recognition → quote → actions. Desktop: copy + actions left; recognition, quote and
+ * "Featured on" right, so both columns end at about the same height (D-044, C5).
+ * The awards and "Featured on" list wait on the NMC compliance check (docs/website-launch-notes.md A8).
+ */
+import { getEntry } from 'astro:content';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import RecognitionCard from '@/components/ui/RecognitionCard.astro';
+import { routes } from '@/lib/site';
+
+const founder = await getEntry('doctors', 'dr-a-uday-kiran');
+if (!founder) throw new Error('Missing doctors/dr-a-uday-kiran.md');
+
+const credentials = [
+  'MBBS, Kamineni Medical College · MD (Psychiatry), Osmania Medical College',
+  'Founder & CEO, Bharosa Neuro Psychiatry Hospitals (since 2018)',
+  'Author of Peace of Mind Formula and 100 Stories of Healing',
+  ...(founder.data.registration ? [founder.data.registration] : []),
+];
+
+const recognitions: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'award', title: 'APJ Abdul Kalam Award', text: 'Excellence in Mental Health & Psychiatry' },
+  { icon: 'award', title: 'Vaidya Sree Award 2026', text: '16th edition, presented by the Mother Foundation' },
+  { icon: 'file-text', title: '100 Stories of Healing', text: 'Recovery stories in English, Hindi, Telugu and Urdu. Presented to the Governor of Telangana, May 2026' },
+  { icon: 'shield-check', title: 'ICMR–NIE certified', text: 'Basic Course in Biomedical Research, as required by the NMC' },
+];
+---
+<section class="section-y bg-blueberry" aria-labelledby="founder-title">
+  <div class="container-page flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,560fr)_minmax(0,576fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8">
+    <div class="flex flex-col items-start gap-5">
+      <p class="flex items-center gap-2 text-eyebrow text-yellow">
+        <span class="h-0.5 w-5 shrink-0 bg-yellow" aria-hidden="true"></span>Our founder
+      </p>
+      <h2 id="founder-title" class="text-h2 text-inverse lg:text-h1">Founded by {founder.data.name}</h2>
+      <p class="text-body-l text-inverse-2">
+        Dr. Uday Kiran started Bharosa in LB Nagar in 2018 with one aim: ethical, evidence-based psychiatric and de-addiction care that every family can reach. Bharosa now cares for people across four centres in Telangana.
+      </p>
+      <ul class="flex flex-col gap-2.5">
+        {credentials.map((c) => (
+          <li class="flex items-start gap-2.5 text-small text-inverse lg:text-body">
+            <Icon name="check" size={18} class="mt-0.5 text-yellow lg:mt-1" />{c}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex flex-col gap-4 pt-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:gap-5 lg:self-start lg:pt-0">
+      <p id="recognition-title" class="text-eyebrow text-yellow">Recognition</p>
+      <ul class="grid gap-3 md:grid-cols-2" aria-labelledby="recognition-title">
+        {recognitions.map((r) => (
+          <li><RecognitionCard icon={r.icon} title={r.title} text={r.text} compactOnPhone class="h-full" /></li>
+        ))}
+      </ul>
+      <figure class="mt-2 flex flex-col gap-2 border-l-3 border-yellow py-2 pl-5 lg:mt-3 lg:pl-6">
+        <blockquote class="text-h3 text-inverse">
+          <p>“Mental health care is not a privilege, it is a basic human necessity.”</p>
+        </blockquote>
+        <figcaption class="text-small font-semibold text-inverse-2">{founder.data.name}</figcaption>
+      </figure>
+      <p class="text-small text-inverse-2">Featured on Suman TV · Prime9 · Signature Studios · Vaartha · Udyama Bharat</p>
+    </div>
+
+    <div class="flex flex-col items-start gap-5 lg:col-start-1 lg:row-start-2 lg:flex-row lg:items-center lg:gap-4 lg:self-start">
+      <Button href={routes.book} variant="accent" class="w-full lg:w-auto">Book with Dr. Uday Kiran</Button>
+      <a href={routes.about} class="inline-flex items-center gap-1.5 text-body font-semibold text-inverse hover:underline hover:underline-offset-2">
+        About Bharosa<Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </div>
+</section>

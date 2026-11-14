@@ -1,0 +1,59 @@
+---
+/**
+ * W-05 Recognition & books (Figma 71:1607). Verifiable facts only: awards with their source, books by title.
+ * Each column renders only when it has data; the section is left out when both are empty.
+ * Book covers stay a visible placeholder until the real cover image is supplied.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+
+interface Props {
+  doctor: CollectionEntry<'doctors'>;
+}
+
+const { recognition, featuredIn, books } = Astro.props.doctor.data;
+const hasRecognition = recognition.length > 0 || Boolean(featuredIn);
+const hasBooks = books.length > 0;
+---
+{(hasRecognition || hasBooks) && (
+  <section class="section-y bg-page" aria-label="Recognition and books">
+    <div class="container-page flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,520fr)_minmax(0,560fr)] lg:gap-20">
+      {hasRecognition && (
+        <div class="flex flex-col gap-4">
+          <h2 id="recognition-title" class="text-eyebrow text-ink-2">Recognition</h2>
+          {recognition.length > 0 && (
+            <ul class="flex flex-col" aria-labelledby="recognition-title">
+              {recognition.map((r) => (
+                <li class="flex flex-col gap-1 border-t border-line-strong py-5">
+                  <h3 class="text-h3 text-ink">{r.title}</h3>
+                  <p class="text-small text-ink-2">{r.text}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+          {featuredIn && <p class="text-small text-ink-2">{featuredIn}</p>}
+        </div>
+      )}
+
+      {hasBooks && (
+        <div class="flex flex-col gap-4">
+          <h2 id="books-title" class="text-eyebrow text-ink-2">Books</h2>
+          <ul class="grid grid-cols-2 gap-4 lg:gap-6" aria-labelledby="books-title">
+            {books.map((b) => (
+              <li class="flex flex-col gap-3">
+                {b.cover ? (
+                  <Image src={b.cover} alt={b.coverAlt ?? `Cover of ${b.title}`} width={536} height={680} class="aspect-[268/340] w-full rounded-lg object-cover" />
+                ) : (
+                  <ImagePlaceholder caption="Book cover · real image" rounded="lg" class="aspect-[268/340] w-full" />
+                )}
+                <h3 class="text-h3 text-ink">{b.title}</h3>
+                <p class="text-small text-ink-2">{b.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+)}

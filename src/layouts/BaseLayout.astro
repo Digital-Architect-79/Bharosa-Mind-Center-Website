@@ -1,0 +1,69 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/ui/Header.astro';
+import Footer from '@/components/ui/Footer.astro';
+import MobileActionBar from '@/components/ui/MobileActionBar.astro';
+import SiteCounts from '@/components/ui/SiteCounts.astro';
+import { breadcrumbJsonLd, clinicJsonLd } from '@/lib/seo';
+import { site } from '@/lib/site';
+
+interface Props {
+  /** Page title without the brand suffix. */
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects for this page. The clinic object is always included. */
+  jsonLd?: object[];
+  /** Hide the sticky mobile Call · WhatsApp · Book bar (e.g. on the contact form page). */
+  hideActionBar?: boolean;
+  /** Phone for the mobile Call / WhatsApp bar (network pages use the LB Nagar 24×7 line). */
+  actionPhone?: { tel: string; display: string };
+  noindex?: boolean;
+  ogImage?: string;
+  /** Breadcrumb trail for BreadcrumbList JSON-LD (Home first, this page last), for pages that do not add their own. */
+  breadcrumb?: { name: string; href: string }[];
+}
+
+const { title, description, jsonLd = [], hideActionBar = false, actionPhone, noindex = false, ogImage, breadcrumb } = Astro.props;
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
+// The page's own path for the counts (D-048), whatever URL served it (e.g. the 404 page for any missing URL).
+const countPath = Astro.url.pathname;
+const structured = [clinicJsonLd(siteUrl), ...(breadcrumb ? [breadcrumbJsonLd(siteUrl, breadcrumb)] : []), ...jsonLd];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#fffaf0" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, siteUrl).href} />}
+
+    {structured.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
+  </head>
+  <body class="min-h-dvh" data-page={countPath}>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-2">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {!hideActionBar && <MobileActionBar phone={actionPhone} />}
+    <SiteCounts />
+  </body>
+</html>

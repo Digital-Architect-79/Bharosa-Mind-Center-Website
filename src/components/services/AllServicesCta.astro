@@ -1,0 +1,14 @@
+---
+/** W-13 Closing CTA (82:2563): full-width yellow band. */
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/lib/site';
+---
+<section class="bg-yellow py-12 lg:py-16" aria-labelledby="services-cta-title">
+  <div class="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+    <div class="flex flex-col gap-2 text-ink lg:max-w-[720px]">
+      <h2 id="services-cta-title" class="text-h2">Not sure where to start?</h2>
+      <p class="text-body-l">Book a first consultation. Your psychiatrist will guide you to the right care.</p>
+    </div>
+    <Button href={routes.book} class="w-full shrink-0 lg:w-auto">Book a consultation</Button>
+  </div>
+</section>

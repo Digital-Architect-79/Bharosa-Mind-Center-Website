@@ -1,0 +1,49 @@
+---
+/**
+ * W-01 Privacy and family (33:338) / M-01 Privacy (40:312).
+ * Mobile shows the privacy card only, with three of the five points (as in M-01).
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/lib/site';
+
+interface Props { class?: string }
+const { class: className } = Astro.props;
+
+const points = [
+  { text: 'Consultations happen in private rooms', mobile: false },
+  { text: 'Only your care team can open your records', mobile: true },
+  { text: 'We never confirm to anyone that you are our patient', mobile: true },
+  { text: 'Messages and reminders never mention a diagnosis or medicine', mobile: true },
+  { text: 'Your records are stored in India', mobile: false },
+];
+---
+<section class:list={['section-y bg-linen lg:bg-surface', className]} aria-labelledby="privacy-title">
+  <div class="container-page grid gap-6 lg:grid-cols-2">
+    <div class="flex flex-col items-start gap-3.5 rounded-2xl bg-linen-deep p-7 lg:gap-5 lg:p-10">
+      <span class="flex items-center justify-center text-ink lg:size-[52px] lg:rounded-pill lg:bg-surface">
+        <Icon name="lock" size={24} />
+      </span>
+      <h2 id="privacy-title" class="text-h3 text-ink">Your privacy, by design</h2>
+      <ul class="flex flex-col gap-3.5 lg:gap-3">
+        {points.map((p) => (
+          <li class:list={['flex items-start gap-2.5 text-body text-ink', !p.mobile && 'max-lg:hidden']}>
+            <Icon name="check" size={18} class="mt-1 text-success" />{p.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flex flex-col items-start gap-5 rounded-2xl bg-linen-deep p-10 max-lg:hidden" aria-labelledby="family-title" role="group">
+      <span class="flex size-[52px] items-center justify-center rounded-pill bg-yellow-soft text-ink">
+        <Icon name="users" size={24} />
+      </span>
+      <h2 id="family-title" class="text-h3 text-ink">Support for families</h2>
+      <p class="text-body-l text-ink-2">
+        Caring for someone is hard. With the patient's consent, we involve family in planning, explain each medicine, and hold family sessions so everyone knows how to help at home.
+      </p>
+      <a href={routes.post('talking-to-someone-you-love-about-a-psychiatrist')} class="inline-flex items-center gap-1.5 text-body font-semibold text-ink hover:underline hover:underline-offset-2">
+        How families can help<Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </div>
+</section>

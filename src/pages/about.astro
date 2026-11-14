@@ -1,0 +1,153 @@
+---
+/** W-09 About Bharosa · /about/ (Figma 72:1569). No mobile frame: sections reflow like the home page. */
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/network/PageHero.astro';
+import Heading from '@/components/network/Heading.astro';
+import Rows from '@/components/network/Rows.astro';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Network from '@/components/home/Network.astro';
+import { routes, site } from '@/lib/site';
+import { socialProfiles } from '@/lib/seo';
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const doctors = await getCollection('doctors');
+const branches = (await getCollection('branches')).sort((a, b) => a.data.order - b.data.order);
+
+// Our story (72:1607). Unconfirmed year stays a visible placeholder.
+const story = [
+  { label: '2018', title: 'Bharosa Neuro Psychiatry Hospital opens', text: 'Karmanghat, LB Nagar' },
+  { label: '[Year — confirm]', title: 'Long-stay care opens in Kothapet' },
+  { label: 'May 2026', title: '100 Stories of Healing presented to the Governor of Telangana', text: 'Recovery stories in four languages' },
+  { label: 'Oct 2026', title: 'Bharosa Eternal Home announced', text: 'Achampet' },
+  { label: '2026', title: `${site.name} opens`, text: `${site.address.street}, ${site.address.area}` },
+];
+
+// What we stand for (72:1637).
+const principles = [
+  { title: 'Ethical and evidence-based', text: 'Treatment follows current clinical guidelines. We explain every medicine and every option.' },
+  { title: 'Within reach for families', text: 'Fair fees, clear estimates, and care close to where people live.' },
+  { title: 'Families are part of care', text: 'With the patient’s consent, families join planning and learn how to help at home.' },
+];
+
+// Leadership (72:1652). A person links to their profile when they are in the doctors collection.
+const leaders = [
+  { name: 'Dr. A. Uday Kiran', role: 'Founder & CEO' },
+  { name: 'Alisha Baniya', role: 'Vice President' },
+  { name: 'M. Abhilash Reddy', role: 'Operations Manager' },
+  { name: 'Dr. Anusha', role: 'Duty Medical Officer [confirm title]' },
+].map((p) => {
+  const doc = doctors.find((d) => d.data.listed && d.data.name === p.name);
+  return { ...p, href: doc ? routes.doctor(doc.id) : undefined, photo: doc?.data.photo, photoAlt: doc?.data.photoAlt };
+});
+
+// In the media (72:1772).
+const outlets = ['Suman TV', 'Prime9', 'Signature Studios', 'Vaartha', 'Udyama Bharat'];
+
+const founder = doctors.find((d) => d.data.isFounder);
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': new URL(`${routes.about}#organization`, siteUrl).href,
+  name: site.legalEntity,
+  url: new URL(routes.about, siteUrl).href,
+  foundingDate: '2018',
+  ...(founder ? { founder: { '@type': 'Person', name: founder.data.name } } : {}),
+  areaServed: { '@type': 'State', name: 'Telangana' },
+  subOrganization: branches.map((b) => ({
+    '@type': b.id === 'lb-nagar' ? 'Hospital' : b.id === 'banjara-hills' ? 'MedicalClinic' : 'MedicalOrganization',
+    name: b.id === 'banjara-hills' ? `${site.name} · ${site.branch}` : `Bharosa ${b.data.name}`,
+    url: new URL(b.data.href, siteUrl).href,
+  })),
+  ...(socialProfiles().length ? { sameAs: socialProfiles() } : {}),
+};
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'About Bharosa', href: routes.about },
+];
+---
+<BaseLayout
+  title="About Bharosa Neuro Psychiatry Hospitals"
+  description="Bharosa Neuro Psychiatry Hospitals has cared for people with mental illness and addiction in Telangana since 2018. Four centres, founded and led by Dr. A. Uday Kiran."
+  jsonLd={[orgJsonLd]}
+  breadcrumb={crumbs}
+>
+  <PageHero
+    breadcrumb={crumbs}
+    eyebrow="About Bharosa"
+    title="Bharosa means trust."
+    lead="Since 2018, Bharosa Neuro Psychiatry Hospitals has cared for people living with mental illness and addiction across Telangana. Four centres, one team, founded and led by Dr. A. Uday Kiran."
+    facts={[
+      { value: '2018', label: 'Founded in LB Nagar' },
+      { value: '4', label: 'centres in Telangana' },
+      { value: 'NABH', label: 'accredited hospital' },
+    ]}
+    photoCaption="Photo · Bharosa"
+    photoTall
+  />
+
+  <section class="section-y bg-linen" aria-labelledby="story-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading
+        id="story-title"
+        eyebrow="Our story"
+        title="From one hospital in LB Nagar to four centres"
+        lead="Dr. Uday Kiran founded Bharosa after years in psychiatry and addiction care, to give families in Hyderabad ethical, evidence-based treatment close to home."
+      />
+      <Rows rows={story} ordered />
+    </div>
+  </section>
+
+  <section class="section-y bg-page" aria-labelledby="values-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <figure class="flex max-w-[760px] flex-col items-start gap-3 lg:gap-3.5">
+        <h2 id="values-title" class="text-eyebrow text-ink-2">What we stand for</h2>
+        <blockquote class="text-h1 text-ink">
+          <p>“Mental health care is not a privilege, it is a basic human necessity.”</p>
+        </blockquote>
+        <figcaption class="max-w-[680px] text-body-l text-ink-2">Dr. A. Uday Kiran, Founder</figcaption>
+      </figure>
+      <ul class="grid gap-8 md:grid-cols-3 md:gap-10">
+        {principles.map((p) => (
+          <li class="flex flex-col gap-2.5 border-t border-blueberry pt-6">
+            <h3 class="text-h3 text-ink">{p.title}</h3>
+            <p class="text-body text-ink-2">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-y bg-linen" aria-labelledby="leadership-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="leadership-title" eyebrow="Leadership" title="The people who run Bharosa" />
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
+        {leaders.map((p) => (
+          <li class="flex flex-col gap-3">
+            {p.photo ? (
+              <Image src={p.photo} alt={p.photoAlt ?? `Portrait of ${p.name}`} width={564} height={680} class="aspect-[282/340] w-full rounded-xl object-cover object-[50%_15%]" />
+            ) : (
+              <ImagePlaceholder caption={`Photo · ${p.name}`} class="aspect-[282/340] w-full" />
+            )}
+            <h3 class="text-h3 text-ink">
+              {p.href ? <a href={p.href} class="hover:underline hover:underline-offset-2">{p.name}</a> : p.name}
+            </h3>
+            <p class="text-small text-ink-2">{p.role}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Network current={null} title="Four centres, one team" lead="" size="h1" background="linen" />
+
+  <section class="section-y bg-page" aria-labelledby="media-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="media-title" eyebrow="In the media" title="Bharosa in the news" />
+      <ul class="flex flex-wrap gap-x-10 gap-y-3 lg:gap-x-14">
+        {outlets.map((o) => <li class="text-h3 text-ink-2">{o}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

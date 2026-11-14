@@ -1,0 +1,26 @@
+---
+/**
+ * Ruled rows: a short H3 label on the left (200 px), a strong line and an optional detail on the right.
+ * Used for the About timeline (72:1607), LB Nagar services (72:1887), Kothapet who/day (72:2150, 72:2170)
+ * and Achampet facts (72:2378). On mobile the label sits above the text.
+ */
+interface Props {
+  rows: { label: string; title: string; text?: string }[];
+  /** Use an ordered list (e.g. a timeline). */
+  ordered?: boolean;
+  class?: string;
+}
+const { rows, ordered = false, class: className } = Astro.props;
+const List = ordered ? 'ol' : 'ul';
+---
+<List class:list={['flex w-full flex-col', className]}>
+  {rows.map((r) => (
+    <li class="flex flex-col gap-1 border-t border-line-strong py-5 md:flex-row md:items-start md:gap-10 md:py-[22px]">
+      <p class="text-h3 text-ink md:w-[200px] md:shrink-0">{r.label}</p>
+      <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+        <p class="text-body font-semibold text-ink">{r.title}</p>
+        {r.text && <p class="text-small text-ink-2">{r.text}</p>}
+      </div>
+    </li>
+  ))}
+</List>

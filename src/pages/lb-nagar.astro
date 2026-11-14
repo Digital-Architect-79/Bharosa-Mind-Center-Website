@@ -1,0 +1,170 @@
+---
+/**
+ * W-10 LB Nagar hospital · /lb-nagar/ (Figma 72:1825). No mobile frame: sections reflow like the home page.
+ * This is the inpatient hospital, so rooms and admission content belong here (unlike Banjara Hills).
+ * NABH: the page shows only what Figma shows; the certificate number stays a [confirm] placeholder (CLAUDE.md §20).
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/network/PageHero.astro';
+import Heading from '@/components/network/Heading.astro';
+import Rows from '@/components/network/Rows.astro';
+import PhotoGrid from '@/components/network/PhotoGrid.astro';
+import CtaBand from '@/components/network/CtaBand.astro';
+import { hospitalLine } from '@/components/network/contact';
+import Button from '@/components/ui/Button.astro';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Network from '@/components/home/Network.astro';
+import { routes, site } from '@/lib/site';
+
+const branch = await getEntry('branches', 'lb-nagar');
+if (!branch) throw new Error('Missing branches/lb-nagar.md');
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+
+// What we treat here (72:1887).
+const services = [
+  { label: 'Inpatient', title: 'Inpatient psychiatric care', text: 'Assessment, treatment and daily review by the psychiatry team' },
+  { label: '24×7', title: 'Psychiatric emergency', text: `Walk in or call ${hospitalLine.display}, any time` },
+  { label: 'Recovery', title: 'De-addiction', text: 'Detox and recovery for alcohol and other substances' },
+  { label: 'ECT', title: 'Electroconvulsive therapy', text: 'With a dedicated anaesthetist, when clinically indicated' },
+  { label: '10 am–4 pm', title: 'Daycare Schizophrenia Program', text: 'Structured day programme, Monday to Saturday' },
+];
+
+// Doctors at LB Nagar (72:1917). Facts as shown in Figma; unconfirmed roles stay visible placeholders.
+const team = [
+  { name: 'Dr. B. Nikitha Reddy', role: 'Chief Psychiatrist · MBBS, MD (Psychiatry), IMH Visakhapatnam' },
+  { name: 'Dr. Priyanka', role: '[Role — confirm]' },
+  { name: 'Dr. Madhu Vamsi Ganduri', role: '[Role — confirm]' },
+  { name: 'Dr. Raj Kumar', role: '[Role — confirm]' },
+  { name: 'Dr. Rajesh Kumar R', role: 'Anaesthetist, ECT' },
+];
+
+const visit = [
+  { label: 'Address', value: branch.data.address ?? '[Address — confirm]' },
+  { label: 'Outpatient hours', value: branch.data.hours ?? '[Hours — confirm]' },
+  { label: 'Emergency', value: 'Open 24×7' },
+  { label: 'Phone and WhatsApp', value: hospitalLine.display, href: hospitalLine.telHref },
+];
+
+const hospitalJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Hospital',
+  '@id': new URL(`${routes.lbNagar}#hospital`, siteUrl).href,
+  name: 'Bharosa Neuro Psychiatry Hospital',
+  url: new URL(routes.lbNagar, siteUrl).href,
+  telephone: site.lbNagarEmergency.tel,
+  medicalSpecialty: 'Psychiatric',
+  foundingDate: '2018',
+  parentOrganization: { '@type': 'Organization', name: site.legalEntity, url: new URL(routes.about, siteUrl).href },
+  ...(branch.data.address
+    ? {
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: branch.data.address.replace(/,?\s*Hyderabad\s*\d*$/, ''),
+          addressLocality: 'Hyderabad',
+          addressRegion: 'Telangana',
+          ...(branch.data.postalCode ? { postalCode: branch.data.postalCode } : {}),
+          addressCountry: 'IN',
+        },
+      }
+    : {}),
+};
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Hospital, LB Nagar', href: routes.lbNagar },
+];
+---
+<BaseLayout actionPhone={site.lbNagarEmergency}
+  title="Bharosa Neuro Psychiatry Hospital, LB Nagar"
+  description={`NABH-accredited psychiatric hospital in Karmanghat, LB Nagar, Hyderabad: inpatient care, 24×7 psychiatric emergency, de-addiction and ECT. Call ${hospitalLine.display}.`}
+  jsonLd={[hospitalJsonLd]}
+  breadcrumb={crumbs}
+>
+  <PageHero
+    breadcrumb={crumbs}
+    eyebrow="NABH-accredited  ·  Karmanghat, LB Nagar"
+    title="Bharosa Neuro Psychiatry Hospital"
+    lead="Our flagship hospital, run around comfort, privacy and family, with a psychiatric emergency team on call day and night."
+    facts={[
+      { value: '24×7', label: 'psychiatric emergency' },
+      { value: 'NABH', label: 'accredited [cert no. — confirm]' },
+      { value: 'Since 2018', label: 'in LB Nagar' },
+    ]}
+    photoCaption="Photo · LB Nagar hospital, exterior or lounge"
+  >
+    <Button href={hospitalLine.telHref} variant="accent">Call {hospitalLine.display}</Button>
+    <Button href={hospitalLine.whatsappHref} variant="ghost-inverse">WhatsApp us</Button>
+  </PageHero>
+
+  <section class="section-y bg-linen" aria-labelledby="hospitality-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading
+        id="hospitality-title"
+        eyebrow="Hospitality-led care"
+        title="A stay that feels looked after"
+        lead="Every part of a stay, from the room to the meals to visiting hours, is planned so patients and families feel at ease."
+      />
+      <PhotoGrid
+        label="Photos of the LB Nagar hospital"
+        captions={[
+          'Photo · Private room',
+          'Photo · Dining',
+          'Photo · Lounge and common area',
+          'Photo · Nurse station',
+          'Photo · Activity room',
+          'Photo · Family visiting area',
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section-y bg-page" aria-labelledby="services-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="services-title" eyebrow="What we treat here" title="Inpatient and emergency psychiatry" />
+      <Rows rows={services} />
+    </div>
+  </section>
+
+  <section class="section-y bg-linen" aria-labelledby="team-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="team-title" eyebrow="Our team" title="Doctors at LB Nagar" />
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+        {team.map((d) => (
+          <li class="flex flex-col gap-2.5">
+            <ImagePlaceholder caption="Photo · Portrait" class="aspect-[220/260] w-full" />
+            <h3 class="text-body font-semibold text-ink">{d.name}</h3>
+            <p class="text-small text-ink-2">{d.role}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-y bg-page" aria-labelledby="visit-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="visit-title" eyebrow="Visit" title="Find us in LB Nagar" />
+      <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,620fr)_minmax(0,516fr)] lg:items-start lg:gap-16">
+        <ImagePlaceholder caption="Photo · Map · Karmanghat, LB Nagar" class="h-[220px] w-full lg:h-[360px]" />
+        <dl class="flex flex-col gap-5">
+          {visit.map((v) => (
+            <div class="flex flex-col gap-1 border-t border-line-strong pt-4">
+              <dt class="text-eyebrow text-ink-2">{v.label}</dt>
+              <dd class="text-body-l text-ink">
+                {v.href ? <a href={v.href} class="hover:underline hover:underline-offset-2">{v.value}</a> : v.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Network current="lb-nagar" title="Four centres, one team" lead="" size="h1" background="linen" />
+
+  <CtaBand
+    title="Need help today?"
+    text="Our emergency team at LB Nagar is available day and night."
+    href={hospitalLine.telHref}
+    label={`Call ${hospitalLine.display}`}
+  />
+</BaseLayout>

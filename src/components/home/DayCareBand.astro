@@ -1,0 +1,35 @@
+---
+/** W-01 Day care band (32:267) / M-01 Day care (40:178). */
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import { routes } from '@/lib/site';
+const points = [
+  'Daily review by a psychiatrist',
+  'Individual and group therapy',
+  'Activity, routine and skills sessions',
+  'A weekly meeting with your family',
+];
+---
+<section class="bg-surface pb-12 lg:pb-24" aria-labelledby="daycare-title">
+  <div class="container-page">
+    <div class="flex flex-col gap-10 rounded-xl bg-blueberry p-7 lg:flex-row lg:items-center lg:gap-16 lg:rounded-2xl lg:p-16">
+      <div class="flex flex-1 flex-col gap-4 lg:gap-5">
+        <p class="flex items-center gap-2 text-eyebrow text-yellow">
+          <Icon name="sun" size={18} />Psychiatric day care
+        </p>
+        <h2 id="daycare-title" class="text-h2 text-inverse lg:max-w-[520px]">Structured support by day, home by evening</h2>
+        <p class="text-body-l text-inverse-2 lg:max-w-[520px]">
+          For people who need more than a weekly appointment but not a hospital stay. A daily programme with your psychiatrist and therapists, while you sleep at home.
+        </p>
+        <ul class="hidden flex-col gap-3 lg:flex">
+          {points.map((p) => (
+            <li class="flex items-center gap-2.5 text-body text-inverse"><Icon name="check" size={18} class="text-yellow" />{p}</li>
+          ))}
+        </ul>
+        <Button href={routes.dayCare} variant="accent" class="mt-1 w-full lg:w-auto lg:self-start">Explore day care</Button>
+      </div>
+      <ImagePlaceholder caption="Photo: day care room (real branch photo)" class="hidden h-[440px] w-[480px] shrink-0 lg:flex" />
+    </div>
+  </div>
+</section>

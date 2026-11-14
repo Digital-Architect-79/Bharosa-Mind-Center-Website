@@ -1,0 +1,71 @@
+---
+/**
+ * W-02 Service page · /services/<slug>/ (Figma 34:482) — M-02 on mobile (42:318).
+ * One page per `services` entry. Day care has its own static page (W-03), so it is excluded here.
+ * Every page links to its questions in the FAQ hub, a doctor profile or the doctors page, and contact (D-046).
+ */
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FAQItem from '@/components/ui/FAQItem.astro';
+import ServiceHero from '@/components/services/ServiceHero.astro';
+import ServiceContent from '@/components/services/ServiceContent.astro';
+import FaqSection from '@/components/services/FaqSection.astro';
+import RelatedQuestions from '@/components/services/RelatedQuestions.astro';
+import ServiceCta from '@/components/services/ServiceCta.astro';
+import { faqJsonLd } from '@/components/services/faq';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import type { HubCategoryId } from '@/lib/faq-hub';
+import { routes, site } from '@/lib/site';
+
+export const getStaticPaths = (async () => {
+  const services = await getCollection('services', (s) => s.id !== 'day-care');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}) satisfies GetStaticPaths;
+
+interface Props { service: CollectionEntry<'services'> }
+
+const { service } = Astro.props;
+const d = service.data;
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Services', href: routes.services },
+  { name: d.title, href: routes.service(service.id) },
+];
+const noun = d.title.length <= 4 ? d.title : d.title.toLowerCase();
+const faqTitle = d.faqTitle ?? `Questions about ${noun}`;
+// FAQ hub section to point to when no hub question is mapped to this page.
+const hubCategory: Record<CollectionEntry<'services'>['data']['department'], HubCategoryId> = {
+  psychiatry: 'psychiatric-conditions',
+  'de-addiction': 'de-addiction',
+  psychology: 'counselling-and-therapy',
+  'child-and-teen': 'child-and-adolescent',
+  'sexual-health': 'counselling-and-therapy',
+  'advanced-care': 'psychiatric-conditions',
+  'day-care': 'psychiatric-conditions',
+};
+const href = routes.service(service.id);
+// FAQPage JSON-LD only once the page is medically reviewed (D-045).
+const structuredFaqs = d.reviewedOn ? faqJsonLd(d.faqs) : [];
+---
+<BaseLayout
+  title={d.seoTitle ?? `${d.h1} · ${site.name}`}
+  description={d.seoDescription}
+  jsonLd={[breadcrumbJsonLd(siteUrl, crumbs), ...structuredFaqs]}
+>
+  <ServiceHero service={service} breadcrumb={crumbs} />
+  <ServiceContent service={service} />
+  {d.faqs.length > 0 ? (
+    <FaqSection title={faqTitle} lead="Common questions about this service. Ask anything else on WhatsApp.">
+      {d.faqs.map((f, i) => (
+        <FAQItem id={`faq-${i + 1}`} question={f.q} open={i === 0}>{f.a}</FAQItem>
+      ))}
+      <RelatedQuestions href={href} noun={noun} fallbackCategory={hubCategory[d.department]} variant="inline" />
+    </FaqSection>
+  ) : (
+    <RelatedQuestions href={href} noun={noun} fallbackCategory={hubCategory[d.department]} />
+  )}
+  <ServiceCta />
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+/**
+ * Section heading used on the network pages (W-09..W-12): eyebrow, Web/H1 title, optional lead.
+ * These frames set the section title in Web/H1 (44) rather than the home page's H2, and the
+ * eyebrow has no yellow rule, so this is not the shared SectionHeader.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  id: string;
+  class?: string;
+}
+const { eyebrow, title, lead, id, class: className } = Astro.props;
+---
+<div class:list={['flex max-w-[760px] flex-col items-start gap-3 lg:gap-3.5', className]}>
+  <p class="text-eyebrow text-ink-2">{eyebrow}</p>
+  <h2 id={id} class="text-h1 text-ink lg:text-wrap">{title}</h2>
+  {lead && <p class="max-w-[680px] text-body-l text-ink-2">{lead}</p>}
+  <slot />
+</div>

@@ -1,0 +1,98 @@
+---
+/**
+ * W-08 Contact · /contact/ (Figma 38:1366): Intro 38:1388, Ways to reach us 38:1396, Map and form 38:1434.
+ * No map embed (no third-party frames: CSP + privacy): a location card with Google Maps links instead (D-044, C4).
+ * The request form has id="request": the site-wide Book link (routes.book) lands here in `request` booking mode
+ * (D-007); with PUBLIC_BOOKING_MODE=live it goes to the booking pages and this page links to them too.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/blog/Breadcrumb.astro';
+import WaysToReach from '@/components/contact/WaysToReach.astro';
+import RequestForm from '@/components/contact/RequestForm.astro';
+import LocationCard from '@/components/ui/LocationCard.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { bookingMode, routes, site } from '@/lib/site';
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const jsonLd = [
+  breadcrumbJsonLd(siteUrl, [
+    { name: 'Home', href: routes.home },
+    { name: 'Contact', href: routes.contact },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    url: new URL(routes.contact, siteUrl).href,
+    name: `Contact ${site.name}, ${site.branch}`,
+    about: { '@id': new URL(`${routes.home}#clinic`, siteUrl).href },
+  },
+];
+
+// "Before your first visit" (fills the column under the location card). Facts already on the site only:
+// first-visit section, FAQs (referral, family member, first consultation) and the day care "what to bring" answer.
+const beforeVisit = [
+  'No referral is needed. Call, WhatsApp or send the form, and the front desk confirms your time.',
+  'Bring earlier prescriptions, test reports and your current medicines in their strips.',
+  'Allow about 45 minutes for a first consultation. Registration at the front desk takes a few minutes.',
+  'A family member or friend is welcome. Patients under 18 come with a parent or guardian.',
+];
+---
+<BaseLayout
+  title={`Contact and directions · ${site.name}, ${site.branch}`}
+  description={`Address, directions and hours for ${site.name}, ${site.address.street}, ${site.address.area}, Hyderabad. Call or WhatsApp ${site.phone.display}, or request a call back.`}
+  jsonLd={jsonLd}
+  hideActionBar
+>
+  <section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="contact-title">
+    <div class="container-page flex flex-col items-start gap-4">
+      <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: 'Contact' }]} />
+      <h1 id="contact-title" class="text-h1 text-ink">Contact and visit</h1>
+      <p class="max-w-[720px] text-body-l text-ink-2">
+        Talk to the front desk by phone or WhatsApp, or visit us on {site.address.street}. Most messages are answered within the hour during opening times.
+      </p>
+    </div>
+  </section>
+
+  <WaysToReach />
+
+  <section class="section-y bg-surface" aria-labelledby="visit-title">
+    <div class="container-page grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_464px] lg:gap-12">
+      <div class="flex flex-col gap-6">
+        <h2 id="visit-title" class="sr-only">Find us</h2>
+        <LocationCard title={`${site.name}, ${site.branch}`} />
+        <section class="flex flex-col gap-5 rounded-2xl border border-line p-6 md:p-8" aria-labelledby="before-title">
+          <h3 id="before-title" class="text-h3 text-ink">Before your first visit</h3>
+          <ul class="flex flex-col gap-3.5">
+            {beforeVisit.map((item) => (
+              <li class="flex items-start gap-3 text-body text-ink">
+                <Icon name="check" size={20} class="mt-[3px] text-success" strokeWidth={2.25} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="text-body text-ink-2">
+            Read <a href={routes.service('psychiatry-consultation')} class="font-semibold text-ink underline underline-offset-2">what happens in a psychiatry consultation</a>, or browse <a href={routes.faq('appointments')} class="font-semibold text-ink underline underline-offset-2">questions about appointments</a>.
+          </p>
+          <p class="flex items-start gap-3 rounded-lg bg-danger-soft p-4 text-small text-ink">
+            <Icon name="life-buoy" size={20} class="mt-0.5 text-danger" />
+            <span>Do not wait for an appointment in an emergency. Call 112, or {site.crisisLine.name} on <a href={`tel:${site.crisisLine.tel}`} class="font-semibold underline underline-offset-2">{site.crisisLine.display}</a>. Bharosa LB Nagar is open 24×7 on <a href={`tel:${site.lbNagarEmergency.tel}`} class="font-semibold underline underline-offset-2">{site.lbNagarEmergency.display}</a>.</span>
+          </p>
+        </section>
+        {bookingMode === 'live' && (
+          <p class="text-body text-ink-2">
+            Prefer to choose a time yourself? <a href={routes.book} class="font-semibold text-ink underline underline-offset-2">Book online</a>.
+          </p>
+        )}
+      </div>
+
+      <RequestForm
+        id="request"
+        source="contact"
+        variant="full"
+        headingLevel="h2"
+        class="rounded-2xl border border-line bg-surface p-6 shadow-card lg:p-8"
+      />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,9 @@
+---
+name: "Bharosa Mind Center"
+area: "Road No. 14, Banjara Hills"
+kind: "Outpatient and day care"
+summary: "Outpatient psychiatry, therapy and day care in a private, unhurried setting."
+href: "/"
+phone: "+91 93918 51459"
+order: 1
+---

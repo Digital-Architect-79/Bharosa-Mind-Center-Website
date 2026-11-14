@@ -1,0 +1,24 @@
+---
+/** W-13 All services · /services/ (Figma 82:2272). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AllServicesIntro from '@/components/services/AllServicesIntro.astro';
+import DepartmentList from '@/components/services/DepartmentList.astro';
+import AllServicesCta from '@/components/services/AllServicesCta.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes } from '@/lib/site';
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Services', href: routes.services },
+];
+---
+<BaseLayout
+  title="Psychiatry, therapy and de-addiction services in Banjara Hills"
+  description="All services at Bharosa Mind Center, Banjara Hills: psychiatry, de-addiction, psychology and therapy, child and adolescent care, sexual and marital health, and psychiatric day care."
+  jsonLd={[breadcrumbJsonLd(siteUrl, crumbs)]}
+>
+  <AllServicesIntro breadcrumb={crumbs} />
+  <DepartmentList />
+  <AllServicesCta />
+</BaseLayout>

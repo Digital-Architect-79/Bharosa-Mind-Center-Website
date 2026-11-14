@@ -1,0 +1,163 @@
+---
+/**
+ * /privacy/ — privacy notice under the Digital Personal Data Protection Act 2023 and the DPDP Rules 2025, with the
+ * confidentiality duties of the Mental Healthcare Act 2017. Text approved by the owner on 2026-11-13 (D-050).
+ * No vendor is named (CLAUDE.md §21). The footer links #grievance-officer.
+ */
+import LegalPage, { type LegalSection } from '@/components/contact/LegalPage.astro';
+import { fullAddress, routes, site } from '@/lib/site';
+
+const g = site.grievanceOfficer;
+const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+
+const sections: LegalSection[] = [
+  {
+    id: 'who-we-are',
+    title: 'Who we are',
+    blocks: [
+      `${site.name}, ${site.address.street}, ${site.address.area}, Hyderabad, is ${site.legalLine.charAt(0).toLowerCase()}${site.legalLine.slice(1)} (“Bharosa”, “we”, “us”). For the personal data described here, Bharosa is the Data Fiduciary under the Digital Personal Data Protection Act, 2023 (DPDP Act).`,
+      'This notice explains what personal data we collect through this website and when you book or visit, why we collect it, how we protect it, and the rights you have. It is written in plain English; if anything is unclear, ask our Grievance Officer (section 10).',
+    ],
+  },
+  {
+    id: 'what-we-collect',
+    title: 'What we collect',
+    blocks: [
+      'We collect only what we need for the purpose you came for.',
+      {
+        list: [
+          '<strong>Call-back requests:</strong> your name, mobile number and the best time to call. We do not ask for health details in this form, and we ask you not to include any.',
+          '<strong>Online bookings:</strong> the name, age and sex of the person who will be seen, whether you are booking for yourself or a family member, your mobile number, and the appointment you choose (type, doctor, date and time).',
+          '<strong>Mobile number verification:</strong> to confirm a booking, we send a one-time password (OTP) to your mobile number on WhatsApp. We store only a scrambled (hashed) form of the code, and it expires in a few minutes.',
+          '<strong>Payments:</strong> the amount, status and reference number of your payment. Card, UPI and bank details are entered with a licensed payment gateway and never reach us.',
+          '<strong>Technical data:</strong> our servers keep short security logs (such as IP address, browser type and time of request) to protect the service. This website uses no advertising or analytics trackers and sets no cookies. It counts page views and taps on its call, WhatsApp, booking, directions and email links as daily totals for each page, together with the name of the website a visit came from (for example a search engine). These counts are not linked to you and hold no personal data. If your browser sends a Do Not Track or Global Privacy Control signal, nothing is counted.',
+          '<strong>Video and phone consultations:</strong> the contact details needed to connect you with the doctor, and the clinical record the doctor makes, just as for a visit at the clinic.',
+          '<strong>At the clinic:</strong> when you register for care we collect the details needed to treat you (for example contact details, photo for your record, and your clinical record). These are explained again, with a consent form, at registration.',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'why-we-use-it',
+    title: 'Why we use it',
+    blocks: [
+      {
+        list: [
+          'to call you back and answer your request;',
+          'to book, confirm, change or cancel your appointment and send you reminders;',
+          'to verify that the mobile number belongs to you;',
+          'to take payments and make refunds;',
+          'to provide your care at the clinic and keep the medical records the law requires;',
+          'to keep our systems secure and prevent misuse; and',
+          'to meet our legal duties, for example under tax, accounting and medical record laws.',
+        ],
+      },
+      'We do not sell your personal data. We do not use it for advertising, and we do not send marketing messages. Messages we send about appointments contain only the time, place and booking reference: never a diagnosis, a medicine or a doctor’s speciality.',
+    ],
+  },
+  {
+    id: 'consent',
+    title: 'Your consent, and withdrawing it',
+    blocks: [
+      'We process your personal data with your consent, which you give by ticking the consent box when you send a call-back request, make a booking or register at the clinic. Each consent request tells you what will be collected and why. In some cases the law allows us to process data without consent, for example to respond to a medical emergency or to comply with a legal duty (section 7 of the DPDP Act).',
+      `You can withdraw your consent at any time, as easily as you gave it: tell the front desk, or write to the Grievance Officer (section 10). After you withdraw, we stop processing the data for that purpose within a reasonable time. Withdrawal does not affect what was done before it, and we may still have to keep records that the law requires (section 6). If you withdraw consent we need to provide a service, such as an appointment, we may not be able to provide that service.`,
+    ],
+  },
+  {
+    id: 'sharing',
+    title: 'Who can see it, and who we share it with',
+    blocks: [
+      'Inside Bharosa, people see only what they need for their role: for example, the front desk and pharmacy cannot open consultation notes. Every view of a clinical record is logged.',
+      'We share personal data only with:',
+      {
+        list: [
+          'service providers that work for us under contract and only on our instructions (Data Processors): our secure hosting in India, the messaging service that delivers OTPs and appointment messages on WhatsApp, and the payment gateway;',
+          'other Bharosa centres, only when you are referred there for your care and with your agreement; and',
+          'government authorities, courts or regulators, only when the law requires it.',
+        ],
+      },
+      'Under the Mental Healthcare Act, 2017, you have the right to confidentiality of your mental health condition, treatment and physical health care. We do not confirm to anyone that you are our patient, and we disclose information about your care only in the limited situations that Act allows.',
+    ],
+  },
+  {
+    id: 'storage',
+    title: 'Where it is stored and for how long',
+    blocks: [
+      'Your personal data is stored on secure servers located in India. It is encrypted when it moves across the internet and when it is stored, and access is limited to authorised staff and logged.',
+      'We keep personal data only as long as we need it for the purpose it was collected for, or as long as the law requires:',
+      {
+        list: [
+          '<strong>Call-back requests:</strong> deleted 90 days after the request is closed, unless you go on to book.',
+          '<strong>Unconfirmed bookings and expired OTPs:</strong> removed automatically once they expire.',
+          '<strong>Booking and payment records:</strong> for the period that tax and accounting laws require.',
+          '<strong>Medical records:</strong> for at least the period that medical regulations and the Mental Healthcare Act require.',
+          '<strong>Security logs:</strong> for at least one year, as the DPDP Rules, 2025 require.',
+        ],
+      },
+      'When the retention period ends, we delete the data or remove anything that identifies you.',
+    ],
+  },
+  {
+    id: 'your-rights',
+    title: 'Your rights',
+    blocks: [
+      'Under the DPDP Act you have the right to:',
+      {
+        list: [
+          '<strong>access</strong> a summary of the personal data we hold about you, what we do with it, and who we have shared it with;',
+          '<strong>correct, complete or update</strong> personal data that is wrong or incomplete;',
+          '<strong>erase</strong> personal data we no longer need, unless the law requires us to keep it (medical records, for example, cannot be erased before the legal period ends; a correction is added instead);',
+          '<strong>withdraw consent</strong> (section 4);',
+          '<strong>have a grievance resolved</strong> by our Grievance Officer (section 10); and',
+          '<strong>nominate</strong> another person to exercise these rights for you if you die or become unable to do so.',
+        ],
+      },
+      'To use any of these rights, contact the front desk or the Grievance Officer. We will check your identity before acting, so that no one else can see or change your data. We reply as soon as we can, and within the time the DPDP Rules, 2025 allow (currently 90 days).',
+      'The DPDP Act also asks you to give true information, not to impersonate anyone, and not to file false complaints.',
+    ],
+  },
+  {
+    id: 'children',
+    title: 'Children',
+    blocks: [
+      'For anyone under 18, we process personal data only with the verifiable consent of a parent or lawful guardian. A booking or call-back request for a child must be made by a parent or guardian, who also gives consent at registration. We do not track children’s behaviour or show them advertising.',
+    ],
+  },
+  {
+    id: 'security',
+    title: 'How we protect it',
+    blocks: [
+      'We use technical and organisational safeguards, including encryption, access controls by role, records that cannot be changed after signing, audit logs, and regular backups. If a personal data breach affects you, we will tell you and the Data Protection Board of India, as the law requires.',
+    ],
+  },
+  {
+    id: 'grievance-officer',
+    title: 'Grievance Officer',
+    blocks: [
+      'For questions, requests about your rights, or complaints about how we handle personal data, contact our Grievance Officer:',
+      {
+        list: [
+          `<strong>Name:</strong> ${g.name}, ${g.designation}`,
+          `<strong>Email:</strong> ${link(`mailto:${g.email}`, g.email)}`,
+          `<strong>Phone:</strong> ${link(`tel:${g.phone.replace(/\s/g, '')}`, g.phone)}`,
+          `<strong>Address:</strong> ${site.name}, ${fullAddress()}`,
+        ],
+      },
+      'If you are not satisfied with our reply, you may complain to the Data Protection Board of India once you have used our grievance process.',
+    ],
+  },
+  {
+    id: 'changes',
+    title: 'Changes to this notice',
+    blocks: [
+      `We may update this notice when our services or the law change. The date at the top shows when it last changed. If a change affects how we use data you have already given us, we will tell you before it takes effect. See also our ${link(routes.terms, 'Terms of use')} and ${link(routes.refundCancellation, 'Refund and cancellation policy')}.`,
+    ],
+  },
+];
+---
+<LegalPage
+  title="Privacy notice"
+  description="How Bharosa Mind Center collects, uses and protects your personal data under the DPDP Act 2023, your rights, and how to contact the Grievance Officer."
+  intro="How we collect, use and protect your personal data, and the rights you have over it."
+  sections={sections}
+/>

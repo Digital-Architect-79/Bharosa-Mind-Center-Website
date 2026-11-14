@@ -1,0 +1,118 @@
+---
+/** Figma icon/<name> → Lucide. Rendered to inline SVG at build time (no client JS). */
+import IPhone from '@lucide/astro/icons/phone';
+import IChat from '@lucide/astro/icons/message-circle';
+import ICalendar from '@lucide/astro/icons/calendar';
+import IMapPin from '@lucide/astro/icons/map-pin';
+import IClock from '@lucide/astro/icons/clock';
+import ILock from '@lucide/astro/icons/lock';
+import IShieldCheck from '@lucide/astro/icons/shield-check';
+import ICheck from '@lucide/astro/icons/check';
+import IArrowRight from '@lucide/astro/icons/arrow-right';
+import IArrowLeft from '@lucide/astro/icons/arrow-left';
+import IChevronDown from '@lucide/astro/icons/chevron-down';
+import IChevronRight from '@lucide/astro/icons/chevron-right';
+import IPlus from '@lucide/astro/icons/plus';
+import IMinus from '@lucide/astro/icons/minus';
+import IX from '@lucide/astro/icons/x';
+import IMenu from '@lucide/astro/icons/menu';
+import IUser from '@lucide/astro/icons/user';
+import IUsers from '@lucide/astro/icons/users';
+import ISun from '@lucide/astro/icons/sun';
+import IMoon from '@lucide/astro/icons/moon';
+import ICloudRain from '@lucide/astro/icons/cloud-rain';
+import IActivity from '@lucide/astro/icons/activity';
+import IRepeat from '@lucide/astro/icons/repeat';
+import ISmile from '@lucide/astro/icons/face-slightly-smiling';
+import ILightbulb from '@lucide/astro/icons/lightbulb';
+import ILeaf from '@lucide/astro/icons/leaf';
+import IHeart from '@lucide/astro/icons/heart';
+import ILifeBuoy from '@lucide/astro/icons/life-buoy';
+import IGlobe from '@lucide/astro/icons/globe';
+import IAward from '@lucide/astro/icons/award';
+import IImage from '@lucide/astro/icons/image';
+import IParking from '@lucide/astro/icons/square-letter-p';
+import INavigation from '@lucide/astro/icons/navigation';
+import ISearch from '@lucide/astro/icons/search';
+import IFileText from '@lucide/astro/icons/file-text';
+import IDownload from '@lucide/astro/icons/download';
+import ICreditCard from '@lucide/astro/icons/credit-card';
+import IInfo from '@lucide/astro/icons/info';
+import IBell from '@lucide/astro/icons/bell';
+import IMail from '@lucide/astro/icons/mail';
+import IPill from '@lucide/astro/icons/pill';
+import IHome from '@lucide/astro/icons/house';
+import IVideo from '@lucide/astro/icons/video';
+import ISparkle from '@lucide/astro/icons/sparkle';
+
+const icons = {
+  'phone': IPhone,
+  'chat': IChat,
+  'calendar': ICalendar,
+  'map-pin': IMapPin,
+  'clock': IClock,
+  'lock': ILock,
+  'shield-check': IShieldCheck,
+  'check': ICheck,
+  'arrow-right': IArrowRight,
+  'arrow-left': IArrowLeft,
+  'chevron-down': IChevronDown,
+  'chevron-right': IChevronRight,
+  'plus': IPlus,
+  'minus': IMinus,
+  'x': IX,
+  'menu': IMenu,
+  'user': IUser,
+  'users': IUsers,
+  'sun': ISun,
+  'moon': IMoon,
+  'cloud-rain': ICloudRain,
+  'activity': IActivity,
+  'repeat': IRepeat,
+  'smile': ISmile,
+  'lightbulb': ILightbulb,
+  'leaf': ILeaf,
+  'heart': IHeart,
+  'life-buoy': ILifeBuoy,
+  'globe': IGlobe,
+  'award': IAward,
+  'image': IImage,
+  'parking': IParking,
+  'navigation': INavigation,
+  'search': ISearch,
+  'file-text': IFileText,
+  'download': IDownload,
+  'credit-card': ICreditCard,
+  'info': IInfo,
+  'bell': IBell,
+  'mail': IMail,
+  'pill': IPill,
+  'home': IHome,
+  'video': IVideo,
+  'sparkle': ISparkle,
+} as const;
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  strokeWidth?: number;
+  /** Decorative by default. Pass a label only when the icon is the sole content of a control. */
+  label?: string;
+}
+
+const { name, size = 24, class: className, strokeWidth = 1.75, label } = Astro.props;
+const Cmp = icons[name];
+---
+<Cmp
+  width={size}
+  height={size}
+  stroke-width={strokeWidth}
+  class:list={['shrink-0', className]}
+  aria-hidden={label ? undefined : 'true'}
+  aria-label={label}
+  role={label ? 'img' : undefined}
+  focusable="false"
+/>

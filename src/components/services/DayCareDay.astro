@@ -1,0 +1,43 @@
+---
+/** W-03 A typical day (35:737): example timetable beside a photo slot. */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+
+const day: { time: string; icon: IconName; title: string; text: string }[] = [
+  { time: '9:30 am', icon: 'activity', title: 'Check-in and mood review', text: 'With the nurse and your psychiatrist' },
+  { time: '10:00 am', icon: 'users', title: 'Group therapy', text: 'CBT-based skills for mood and anxiety' },
+  { time: '11:30 am', icon: 'sun', title: 'Activity session', text: 'Routine, movement, art or occupational therapy' },
+  { time: '1:00 pm', icon: 'home', title: 'Lunch', text: 'Together, at the centre' },
+  { time: '2:00 pm', icon: 'heart', title: 'Individual session', text: 'One to one with your psychologist' },
+  { time: '3:30 pm', icon: 'pill', title: 'Medicines and psychoeducation', text: 'Understanding your condition and treatment' },
+  { time: '4:30 pm', icon: 'home', title: 'Home', text: 'With a plan for the evening' },
+];
+---
+<section class="section-y bg-surface" aria-labelledby="day-title">
+  <div class="container-page flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
+    <div class="flex flex-col gap-6 lg:w-[480px] lg:shrink-0">
+      <SectionHeader
+        id="day-title"
+        eyebrow="A typical day"
+        title="Structure that helps you get back on your feet"
+        lead="Times are an example. Your plan is built with you and reviewed every week."
+      />
+      <ImagePlaceholder caption="Photo: group room at Banjara Hills (real branch photo)" class="hidden h-[300px] w-full lg:flex" />
+    </div>
+    <ol class="flex flex-col lg:flex-1">
+      {day.map((s) => (
+        <li class="flex items-center gap-4 border-b border-line py-4 lg:gap-6 lg:py-5">
+          <p class="w-[72px] shrink-0 text-small font-semibold text-ink lg:w-[100px] lg:text-body lg:font-semibold">{s.time}</p>
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-yellow-soft text-ink" aria-hidden="true">
+            <Icon name={s.icon} size={20} />
+          </span>
+          <div class="flex min-w-0 flex-col gap-0.5">
+            <h3 class="text-h4 text-ink">{s.title}</h3>
+            <p class="text-small text-ink-2">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

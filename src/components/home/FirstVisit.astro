@@ -1,0 +1,32 @@
+---
+/** W-01 First visit (32:302) / M-01 First visit (40:189). Anchor target for nav "Your first visit". */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import StepCard from '@/components/ui/StepCard.astro';
+const steps = [
+  { title: 'Book online or call', body: 'Pick a time that suits you. A family member is welcome to come with you.' },
+  { title: 'Get your Bharosa card', body: 'We register you once at the front desk. Every later visit starts with a tap of your card.' },
+  { title: 'Talk, unhurried', body: 'Your psychiatrist listens, asks about your history and explains what they think is going on.' },
+  { title: 'Leave with a plan', body: 'A written plan, your prescription and your next review date, printed or on your phone.' },
+];
+---
+<section id="first-visit" class="section-y scroll-mt-20 bg-linen nav:scroll-mt-24" aria-labelledby="first-visit-title">
+  <div class="container-page flex flex-col gap-6 lg:gap-12">
+    <SectionHeader
+      id="first-visit-title"
+      eyebrow="Your first visit"
+      title="What to expect, step by step"
+      lead="Most first consultations take about 45 minutes. Bring any earlier prescriptions or reports you have."
+    />
+    <ol class="grid md:grid-cols-2 md:gap-6 lg:grid-cols-4 lg:gap-10">
+      {steps.map((s, i) => (
+        <StepCard
+          number={i + 1}
+          title={s.title}
+          body={s.body}
+          compactOnPhone
+          class="border-line max-md:border-b max-md:py-4 max-md:first:pt-0 max-md:last:border-b-0 max-md:last:pb-0 md:rounded-xl md:border md:bg-surface md:p-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
+        />
+      ))}
+    </ol>
+  </div>
+</section>

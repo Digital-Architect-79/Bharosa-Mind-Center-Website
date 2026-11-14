@@ -1,0 +1,26 @@
+---
+/** W-03 Hero (35:672): blueberry band, breadcrumb, display headline, one accent action, photo slot. */
+import Button from '@/components/ui/Button.astro';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import { routes } from '@/lib/site';
+
+interface Props { breadcrumb: { name: string; href: string }[] }
+const { breadcrumb } = Astro.props;
+---
+<section class="bg-blueberry pt-6 pb-12 lg:pt-16 lg:pb-20" aria-labelledby="daycare-title">
+  <div class="container-page flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
+    <div class="flex flex-col items-start gap-4 lg:w-[600px] lg:shrink-0 lg:gap-5">
+      <Breadcrumb items={breadcrumb} tone="inverse" />
+      <p class="flex items-center gap-2 text-eyebrow text-yellow">
+        <span class="h-0.5 w-5 shrink-0 bg-yellow" aria-hidden="true"></span>Psychiatric day care
+      </p>
+      <h1 id="daycare-title" class="text-display text-inverse">More support than a weekly visit. Home every evening.</h1>
+      <p class="text-body-l text-inverse-2 lg:max-w-[560px]">
+        A structured weekday programme at Banjara Hills for people going through a harder phase, or stepping down after a hospital stay.
+      </p>
+      <Button href={routes.bookType('day_care_assessment')} variant="accent" class="w-full sm:w-auto">Book an assessment</Button>
+    </div>
+    <ImagePlaceholder caption="Photo: day care room at Banjara Hills (real branch photo)" class="h-[260px] w-full lg:h-[460px] lg:flex-1" />
+  </div>
+</section>

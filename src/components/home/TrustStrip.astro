@@ -1,0 +1,31 @@
+---
+/**
+ * W-01 Trust strip (76:2289) — Web/TrustItem. Adds when and where (hours, address) so the first screen
+ * answers both (D-044, C6). Values come from `site.ts`. Each item has one or two parts; on desktop the
+ * parts sit on separate lines so they wrap at a natural point.
+ */
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import { site } from '@/lib/site';
+
+const items: { icon: IconName; parts: string[]; sep?: string }[] = [
+  { icon: 'shield-check', parts: ['A unit of', 'Bharosa Neuro Psychiatry Hospitals'] },
+  { icon: 'users', parts: ['Led by Dr. A. Uday Kiran,', 'MD (Psychiatry)'] },
+  { icon: 'lock', parts: ['Private rooms and', 'confidential records'] },
+  { icon: 'clock', parts: site.hours.short.split(' · '), sep: ' · ' },
+  { icon: 'map-pin', parts: [site.address.street, site.address.area], sep: ', ' },
+];
+---
+<section class="border-y border-line bg-surface py-6 lg:py-7" aria-label="About this clinic">
+  <ul class="container-page grid gap-3 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:gap-6">
+    {items.map((it) => (
+      <li class="flex items-center gap-3">
+        <span class="flex size-9 shrink-0 items-center justify-center rounded-pill border border-line bg-surface text-ink lg:size-10">
+          <Icon name={it.icon} size={18} />
+        </span>
+        <span class="text-small font-semibold text-ink">
+          {it.parts.map((p, i) => <>{i > 0 && (it.sep ? <span class="lg:hidden">{it.sep}</span> : ' ')}<span class="lg:block">{p}</span></>)}
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

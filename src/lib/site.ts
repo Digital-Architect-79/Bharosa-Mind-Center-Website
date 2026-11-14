@@ -1,0 +1,188 @@
+/**
+ * Single source for facts shown across the website.
+ * Values in [square brackets] are open decisions (CLAUDE.md §20). They render as-is so they
+ * stay visible until replaced; `pnpm check:placeholders` fails a production build that still has any.
+ */
+
+/** Mind Center pages sit at the site root (decision D-020). Kept as a constant so a prefix can return later. */
+export const BRANCH_BASE = '';
+
+export const site = {
+  name: 'Bharosa Mind Center',
+  branch: 'Banjara Hills',
+  legalLine: 'A unit of Bharosa Neuro Psychiatry Hospitals',
+  legalEntity: 'Bharosa Neuro Psychiatry Hospitals',
+  phone: { display: '+91 93918 51459', tel: '+919391851459' },
+  whatsapp: { display: '+91 93918 51459', href: 'https://wa.me/919391851459' },
+  email: 'hello@bharosamindcenter.com',
+  lbNagarEmergency: { display: '+91 95050 58886', tel: '+919505058886' },
+  crisisLine: { name: 'Tele-MANAS', display: '14416', tel: '14416' },
+  address: {
+    building: '82-120/120/31',
+    locality: 'GS Nagar, Nandi Nagar',
+    street: 'Road No. 14',
+    area: 'Banjara Hills',
+    city: 'Hyderabad',
+    region: 'Telangana',
+    postalCode: '500034',
+    country: 'IN',
+    /** Exact pin, from the owner's site photo (2026-11-13). */
+    geo: { lat: 17.419961, lng: 78.433759 },
+  },
+  hours: {
+    short: 'Open 24 hours · every day',
+    long: 'Open 24 hours, every day',
+    days: 'every day, 24 hours',
+    /** schema.org openingHours; update together with `long`. */
+    schema: ['Mo-Su 00:00-23:59'],
+  },
+  parking: 'Parking is available at the centre.',
+  /**
+   * Fees are not printed on the website (owner, 2026-11-13): online booking shows the fee before payment, and the
+   * front desk tells callers and walk-ins. The amounts live in the database settings (booking.appointment_types).
+   */
+  fees: {
+    howToKnow: 'The fee is shown before you pay when you book online, and the front desk can tell you by phone or WhatsApp.',
+  },
+  /** Service-model facts confirmed by the owner (2026-11-13). FAQ hub answers use them through tokens. */
+  serviceFacts: {
+    online: 'consultations are available in person, by video and by phone',
+    insurance: 'many health insurance policies are accepted; the front desk can check yours before your visit',
+    referral: 'your psychiatrist refers you directly, and the Bharosa team arranges the admission or stay with you and your family',
+  },
+  /** Plain links only: no map embed or map script on the site (CLAUDE.md §4 rule 12). Update both with the exact pin. */
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=17.419961%2C78.433759',
+  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=17.419961%2C78.433759',
+  patientPortalUrl: null as string | null, // Phase 3
+  /** The network's own profiles, as linked from bharosahospitals.com (owner, 2026-11-13; D-051). */
+  social: [
+    { label: 'Instagram', href: 'https://www.instagram.com/bharosa_hospitals/' as string | null },
+    { label: 'Facebook', href: 'https://www.facebook.com/p/Bharosa-NEURO-Psychiatry-Hospitals-61573830419066/' as string | null },
+    { label: 'YouTube', href: 'https://www.youtube.com/@BharosaNeuroPsychiatryHospital' as string | null },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/bharosa-neuo-psychiatry-hospitals/' as string | null },
+  ],
+  /** DPDP grievance officer (CLAUDE.md §13), named by the owner on 2026-11-13 (D-050). */
+  grievanceOfficer: {
+    name: 'Arjun Raj',
+    designation: 'Grievance Officer',
+    email: 'grievance@bharosamindcenter.com',
+    phone: '+91 93918 51459',
+  },
+} as const;
+
+/**
+ * Refund and cancellation terms for online bookings (/refund-cancellation/). One source for the numbers the
+ * page and the terms show. Text awaits Bharosa's legal review (docs/website-launch-notes.md A5).
+ */
+export const refundPolicy = {
+  /** Cancel at least this many hours before the appointment for a full refund. */
+  cancelNoticeHours: 24,
+  /** Usual time for a refund to reach the original payment method. */
+  refundWorkingDays: '5–7',
+} as const;
+
+/** When the legal pages were last changed (shown as "Last updated"). */
+export const legalUpdatedOn = new Date('2026-11-13');
+
+/**
+ * Build-time booking switch (CLAUDE.md §10), `PUBLIC_BOOKING_MODE`:
+ * - `request` (default, Phase 1): every Book link goes to the call-back request form on the contact page.
+ * - `live` (Phase 2): Book links go to the booking pages in apps/patient (`${PUBLIC_BOOKING_API_URL}/book`).
+ * The call-back form itself is unchanged in both modes. No JavaScript is added either way.
+ */
+export const bookingMode: 'request' | 'live' = import.meta.env.PUBLIC_BOOKING_MODE === 'live' ? 'live' : 'request';
+const bookingOrigin = ((import.meta.env.PUBLIC_BOOKING_API_URL as string | undefined) ?? '').replace(/\/$/, '');
+const requestForm = `${BRANCH_BASE}/contact/#request`;
+const liveBooking = bookingMode === 'live' && bookingOrigin !== '';
+
+/** Online booking for one appointment type (keys from the `booking.appointment_types` setting). */
+const bookType = (type: 'new_consultation' | 'follow_up' | 'day_care_assessment') =>
+  liveBooking ? `${bookingOrigin}/book?type=${type}` : requestForm;
+
+export const routes = {
+  home: `${BRANCH_BASE}/`,
+  services: `${BRANCH_BASE}/services/`,
+  service: (slug: string) => `${BRANCH_BASE}/services/${slug}/`,
+  dayCare: `${BRANCH_BASE}/services/day-care/`,
+  doctors: `${BRANCH_BASE}/doctors/`,
+  doctor: (slug: string) => `${BRANCH_BASE}/doctors/${slug}/`,
+  firstVisit: `${BRANCH_BASE}/#first-visit`,
+  /** FAQ hub (D-046). `faq(anchor)` links one question or a category section. */
+  faqs: `${BRANCH_BASE}/mental-health-faqs/`,
+  faq: (anchor: string) => `${BRANCH_BASE}/mental-health-faqs/#${anchor}`,
+  blog: `${BRANCH_BASE}/blog/`,
+  post: (slug: string) => `${BRANCH_BASE}/blog/${slug}/`,
+  contact: `${BRANCH_BASE}/contact/`,
+  /** `request` mode: the request form on the contact page. `live` mode: the booking pages (BK-01). */
+  book: liveBooking ? `${bookingOrigin}/book` : requestForm,
+  bookType,
+  /** Always the call-back request form, whatever the booking mode. */
+  requestCallback: requestForm,
+  about: '/about/',
+  lbNagar: '/lb-nagar/',
+  kothapet: '/kothapet/',
+  achampet: '/achampet/',
+  privacy: '/privacy/',
+  terms: '/terms/',
+  refundCancellation: '/refund-cancellation/',
+  grievance: '/privacy/#grievance-officer',
+} as const;
+
+/** Policy links shown in every footer (also what payment-gateway site checks look for). */
+export const legalNav = [
+  { label: 'Privacy notice', href: routes.privacy },
+  { label: 'Terms of use', href: routes.terms },
+  { label: 'Refund & cancellation', href: routes.refundCancellation },
+  { label: 'Contact', href: routes.contact },
+  { label: 'Grievance officer', href: routes.grievance },
+] as const;
+
+export const mainNav = [
+  { label: 'Services', href: routes.services },
+  { label: 'Day care', mobileLabel: 'Psychiatric day care', href: routes.dayCare },
+  { label: 'Doctors', href: routes.doctors },
+  { label: 'Your first visit', href: routes.firstVisit },
+  { label: 'FAQs', mobileLabel: 'Mental health FAQs', href: routes.faqs },
+  { label: 'Blog', href: routes.blog },
+  { label: 'Contact', mobileLabel: 'Contact and visit', href: routes.contact },
+] as const;
+
+export const footerCare = [
+  { label: 'Psychiatry consultation', href: routes.service('psychiatry-consultation') },
+  { label: 'Depression', href: routes.service('depression') },
+  { label: 'Anxiety and panic', href: routes.service('anxiety') },
+  { label: 'Stress and burnout', href: routes.service('stress-and-burnout') },
+  { label: 'Sleep problems', href: routes.service('sleep') },
+  { label: 'Counselling and therapy', href: routes.service('counselling-and-therapy') },
+  { label: 'Child and adolescent', href: routes.service('child-and-adolescent') },
+  { label: 'Psychiatric day care', href: routes.dayCare },
+  { label: 'All services', href: routes.services },
+] as const;
+
+/** Footer "Help" column: reading and planning a visit. */
+export const footerHelp = [
+  { label: 'Your first visit', href: routes.firstVisit },
+  { label: 'Mental health FAQs', href: routes.faqs },
+  { label: 'Second opinion', href: routes.service('second-opinion') },
+  { label: 'Our doctors', href: routes.doctors },
+  { label: 'Guides and articles', href: routes.blog },
+  { label: 'About Bharosa', href: routes.about },
+] as const;
+
+/**
+ * Footer descriptor (SEO plan §8): brand, location and only the services actually offered, in one line.
+ * Not a keyword list.
+ */
+export const footerDescriptor = `${site.name}, ${site.branch}, ${site.address.city} – psychiatry, counselling and mental health support.`;
+
+export const network = [
+  { label: 'Mind Center · Banjara Hills', href: routes.home },
+  { label: 'Hospital · LB Nagar (NABH)', href: routes.lbNagar },
+  { label: 'Long-stay care · Kothapet', href: routes.kothapet },
+  { label: 'Eternal Home · Achampet', href: routes.achampet },
+] as const;
+
+export const fullAddress = () => {
+  const a = site.address;
+  return `${a.building}, ${a.street}, ${a.locality}, ${a.area}, ${a.city} ${a.postalCode}`;
+};

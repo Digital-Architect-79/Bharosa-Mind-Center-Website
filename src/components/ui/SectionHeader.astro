@@ -1,0 +1,25 @@
+---
+/** Figma Web/SectionHeader: eyebrow + H2 + optional lead. align="left|center". */
+import Eyebrow from './Eyebrow.astro';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  as?: 'h1' | 'h2';
+  /** Visual size, independent of the heading level (some section titles use the H1 style). */
+  size?: 'h1' | 'h2';
+  id?: string;
+  tone?: 'default' | 'inverse';
+  class?: string;
+}
+const { eyebrow, title, lead, align = 'left', as: H = 'h2', size, id, tone = 'default', class: className } = Astro.props;
+const visual = size ?? H;
+const center = align === 'center';
+---
+<div class:list={['flex max-w-[720px] flex-col gap-3', center ? 'mx-auto items-center text-center' : 'items-start', className]}>
+  {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
+  <H id={id} class:list={[visual === 'h1' ? 'text-h1' : 'text-h2', tone === 'inverse' ? 'text-inverse' : 'text-ink']}>{title}</H>
+  {lead && <p class:list={['text-body-l', tone === 'inverse' ? 'text-inverse-2' : 'text-ink-2']}>{lead}</p>}
+  <slot />
+</div>

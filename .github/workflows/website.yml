@@ -1,0 +1,72 @@
+name: website
+
+# Every pull request is built and checked. A merge to main publishes the site (S3 + CloudFront, Mumbai).
+# main is protected: changes reach it only through a pull request the owner approves.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: false
+
+# Not secrets: public IDs of the website's bucket and CDN. There are no AWS keys anywhere; the publish step gets
+# short-lived credentials from GitHub OIDC, and AWS accepts them only for pushes to main of this repository.
+env:
+  PUBLIC_SITE_URL: https://www.bharosamindcenter.com
+  PUBLIC_BOOKING_API_URL: https://book.bharosamindcenter.com
+  PUBLIC_BOOKING_MODE: request
+  # Before launch the site is a hidden preview and placeholders are allowed. At launch the owner sets this to '0',
+  # so a build with any [placeholder] text left fails instead of publishing.
+  ALLOW_PLACEHOLDERS: '1'
+  WEBSITE_DEPLOY_ROLE_ARN: arn:aws:iam::650343983118:role/bharosa-mc-ci-website-deploy-prod
+  WEBSITE_BUCKET: bharosa-mc-website-prod
+  WEBSITE_DISTRIBUTION_ID: E11EKZ5EC3HKN9
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --prod --audit-level high
+      - run: pnpm exec astro check
+      - run: pnpm test
+      - run: pnpm build
+      - name: Placeholder check
+        run: node scripts/check-placeholders.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # No `environment:` here: it would change the OIDC subject that AWS checks (repo:…:ref:refs/heads/main).
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: dist
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.WEBSITE_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+      - run: bash scripts/deploy-web.sh

@@ -1,0 +1,24 @@
+---
+/**
+ * Figma Web/StepCard: yellow number disc, H4 title, small body.
+ * `compactOnPhone`: below md the disc sits beside the text as one short row (D-044, C1).
+ */
+interface Props { number: number | string; title: string; body: string; compactOnPhone?: boolean; class?: string }
+const { number, title, body, compactOnPhone = false, class: className } = Astro.props;
+---
+<li
+  class:list={[
+    compactOnPhone ? 'grid grid-cols-[36px_minmax(0,1fr)] gap-x-3 gap-y-1 md:flex md:flex-col md:gap-3' : 'flex flex-col gap-3',
+    className,
+  ]}
+>
+  <span
+    class:list={[
+      'flex items-center justify-center rounded-pill bg-yellow text-ink',
+      compactOnPhone ? 'row-span-2 size-9 text-body font-semibold md:size-11 md:text-h4' : 'size-11 text-h4',
+    ]}
+    aria-hidden="true"
+  >{number}</span>
+  <h3 class:list={['text-h4 text-ink', compactOnPhone && 'max-md:self-center']}><span class="sr-only">Step {number}: </span>{title}</h3>
+  <p class:list={['text-small text-ink-2', compactOnPhone && 'max-md:col-start-2']}>{body}</p>
+</li>

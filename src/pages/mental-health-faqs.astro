@@ -1,0 +1,121 @@
+---
+/**
+ * FAQ hub · /mental-health-faqs/ (D-046, SEO plan §9 and Appendix A). Not in Figma: built from the existing
+ * W-02 FAQ pieces (FAQItem, SectionHeader, chips, crisis banner).
+ * 100 questions in 8 categories, in the SEO kit's FAQ tracker order and with its anchor ids, so the tracker and
+ * the site match. Every answer links to its mapped page. Answers are general information and are published only
+ * after a clinician approves them: the release check blocks `medicalReview: pending` (D-045), the reviewer line
+ * shows only once approved, and FAQPage JSON-LD carries approved answers only.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/blog/Breadcrumb.astro';
+import CrisisBanner from '@/components/ui/CrisisBanner.astro';
+import FAQItem from '@/components/ui/FAQItem.astro';
+import FaqAnswer from '@/components/ui/FaqAnswer.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ServiceCta from '@/components/services/ServiceCta.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { faqPageJsonLd, getHubFaqs, hubCategories, linkLabels } from '@/lib/faq-hub';
+import { routes, site } from '@/lib/site';
+
+const faqs = await getHubFaqs();
+const label = await linkLabels();
+const groups = hubCategories.map((c) => ({ ...c, items: faqs.filter((f) => f.category === c.id) }));
+const byEntry = new Map(faqs.map((f) => [f.entry.id, f.question]));
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Mental health FAQs', href: routes.faqs },
+];
+const jsonLd = [
+  breadcrumbJsonLd(siteUrl, crumbs),
+  ...faqPageJsonLd(faqs.map((f) => f.entry), (e) => byEntry.get(e.id) ?? e.data.q),
+];
+const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-strong bg-surface px-3 py-2.5 text-small font-semibold leading-5 text-ink transition-colors hover:border-ink sm:w-auto sm:rounded-pill sm:px-4';
+---
+<BaseLayout
+  title="Mental health FAQs: 100 questions answered"
+  description="100 plain answers on appointments, depression, anxiety, sleep, children, therapy, de-addiction, privacy and fees at Bharosa Mind Center, Banjara Hills."
+  jsonLd={jsonLd}
+>
+  <section class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-12" aria-labelledby="faq-hub-title">
+    <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
+      <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: 'Mental health FAQs' }]} />
+      <h1 id="faq-hub-title" class="scroll-mt-28 text-h1 text-ink">Mental health questions and answers</h1>
+      <p class="max-w-[760px] text-body-l text-ink-2">
+        Short answers to {faqs.length} questions people ask {site.name} in {site.branch}, Hyderabad: booking and first visits,
+        common concerns, children and teens, therapy, de-addiction, privacy and fees. They are general information,
+        not a diagnosis. Each answer links to the page with more detail.
+      </p>
+      <nav aria-label="FAQ topics" class="w-full lg:hidden">
+        <ul class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
+          {groups.map((g) => (
+            <li class="flex"><a href={`#${g.id}`} class={chip}>{g.short}<span class="ml-auto text-ink-2 sm:ml-0">{g.items.length}</span></a></li>
+          ))}
+        </ul>
+      </nav>
+      <CrisisBanner class="mt-2 w-full" />
+    </div>
+  </section>
+
+  <div class="section-y bg-surface">
+    <div class="container-page grid gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16">
+      <nav aria-labelledby="faq-topics-title" class="hidden lg:block">
+        <div class="sticky top-28 flex flex-col gap-3">
+          <h2 id="faq-topics-title" class="text-eyebrow text-ink-2">Topics</h2>
+          <ol class="flex flex-col">
+            {groups.map((g) => (
+              <li>
+                <a href={`#${g.id}`} class="flex items-baseline justify-between gap-3 border-b border-line py-3 text-small font-semibold text-ink hover:text-ink-2">
+                  <span>{g.short}</span><span class="font-normal text-ink-2">{g.items.length}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p class="pt-3 text-small text-ink-2">
+            Can't find your question? <a href={site.whatsapp.href} class="font-semibold text-ink underline underline-offset-2">WhatsApp the front desk</a> or call <a href={`tel:${site.phone.tel}`} class="font-semibold text-ink underline underline-offset-2">{site.phone.display}</a>.
+          </p>
+        </div>
+      </nav>
+
+      <div class="flex min-w-0 flex-col gap-14 lg:gap-16">
+        {groups.map((g, gi) => (
+          <section id={g.id} class="flex scroll-mt-24 flex-col gap-2 nav:scroll-mt-28" aria-labelledby={`${g.id}-title`}>
+            <h2 id={`${g.id}-title`} class="text-h2 text-ink">{g.title}</h2>
+            <p class="text-body-l text-ink-2">{g.intro}</p>
+            <div class="border-t border-line lg:mt-2">
+              {g.items.map((f, i) => (
+                <FAQItem id={f.anchor} question={f.question} open={gi === 0 && i === 0} class="scroll-mt-24 nav:scroll-mt-28">
+                  <FaqAnswer entry={f.entry} />
+                  <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-small">
+                    <span class="text-ink-2">Read more:</span>
+                    {[f.service, ...f.also].map((href, k) => (
+                      <>{k > 0 && <span aria-hidden="true" class="text-muted">·</span>}<a href={href} class="font-semibold text-ink">{label(href)}</a></>
+                    ))}
+                  </p>
+                </FAQItem>
+              ))}
+            </div>
+            <a href="#faq-hub-title" class="inline-flex items-center gap-1.5 self-start pt-3 text-small font-semibold text-ink-2 hover:text-ink">
+              <Icon name="arrow-left" size={16} class="rotate-90" />Back to top
+            </a>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <ServiceCta padTop />
+</BaseLayout>
+
+<script>
+  // Open the answer a link points to (/mental-health-faqs/#<question>): <details> stay closed on fragment navigation.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id ? document.getElementById(id) : null;
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  };
+  openTarget();
+  addEventListener('hashchange', openTarget);
+</script>

@@ -1,0 +1,25 @@
+---
+/**
+ * Figma Web/Logo (Brand/MindCenterLogo, Horizontal). OnDark on blueberry backgrounds.
+ * Rebuilt with a transparent background from the Figma logo sprite + un-matted MIND CENTER text (scripted).
+ * Replace with the official vector file once supplied (docs/decisions.md D-008).
+ */
+import { Image } from 'astro:assets';
+import onLight from '@/assets/brand/logo-onlight.png';
+import onDark from '@/assets/brand/logo-ondark.png';
+interface Props { tone?: 'onLight' | 'onDark'; size?: 'header' | 'mobile' | 'footer'; class?: string; eager?: boolean }
+const { tone = 'onLight', size = 'header', class: className, eager = false } = Astro.props;
+// CSS sizes from Figma Web/Logo: 187×53 (header, footer); 116×33 (mobile bar). Source art is 567×160, transparent.
+const dims = size === 'mobile' ? { w: 116, h: 33 } : { w: 187, h: 53 };
+---
+<Image
+  src={tone === 'onDark' ? onDark : onLight}
+  alt="Bharosa Mind Center"
+  width={dims.w}
+  height={dims.h}
+  densities={[1, 2, 3]}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding="async"
+  class:list={['block h-auto', className]}
+/>

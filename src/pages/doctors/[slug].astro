@@ -1,0 +1,72 @@
+---
+/**
+ * W-05 Doctor profile · /doctors/[slug]/ (Figma 36:1073, Dr. A. Uday Kiran).
+ * One page per Banjara Hills entry in the `doctors` collection. Each section renders only when its data exists,
+ * so placeholder doctors show just the profile block. Facts only (NMC 2026): no ratings, reviews or claims.
+ */
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import { listedDoctors } from '@/lib/doctors';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProfileHero from '@/components/doctors/ProfileHero.astro';
+import ProfileAbout from '@/components/doctors/ProfileAbout.astro';
+import ProfileJourney from '@/components/doctors/ProfileJourney.astro';
+import ProfileRecognition from '@/components/doctors/ProfileRecognition.astro';
+import ProfileQuote from '@/components/doctors/ProfileQuote.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes, site } from '@/lib/site';
+
+export const getStaticPaths = (async () => {
+  // Listed (confirmed) doctors only: unconfirmed entries get no page (D-044).
+  const doctors = await listedDoctors();
+  return doctors.map((doctor) => ({ params: { slug: doctor.id }, props: { doctor } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  doctor: CollectionEntry<'doctors'>;
+}
+
+const { doctor } = Astro.props;
+const d = doctor.data;
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const unconfirmed = (s: string) => s.includes('[');
+const isPlaceholder = unconfirmed(d.name);
+const displayName = isPlaceholder ? d.role : d.name;
+const url = new URL(routes.doctor(doctor.id), siteUrl).href;
+
+// Physician JSON-LD: confirmed facts only; nothing for placeholder doctors or non-physicians.
+const isPhysician = d.degrees.some((g) => /^(MBBS|MD|DNB|DPM)\b/.test(g));
+const languages = d.languages.filter((l) => !unconfirmed(l));
+const physicianJsonLd =
+  !isPlaceholder && isPhysician
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': ['Physician', 'Person'],
+        '@id': `${url}#doctor`,
+        name: d.name,
+        url,
+        jobTitle: d.role,
+        medicalSpecialty: 'Psychiatric',
+        worksFor: { '@id': new URL(`${routes.home}#clinic`, siteUrl).href },
+        ...(languages.length ? { knowsLanguage: languages } : {}),
+        ...(d.registration && !unconfirmed(d.registration) ? { identifier: d.registration } : {}),
+      }]
+    : [];
+
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Doctors', href: routes.doctors },
+  { name: displayName, href: routes.doctor(doctor.id) },
+];
+const title = isPlaceholder ? `${d.role} in Banjara Hills` : `${d.name}, ${d.role} in Banjara Hills`;
+const description = `${displayName}, ${d.role} at ${site.name}, Banjara Hills, Hyderabad. ${d.degrees.join(', ')}.${
+  languages.length ? ` Languages: ${languages.join(', ')}.` : ''
+}`;
+---
+<BaseLayout title={title} description={description} jsonLd={[...physicianJsonLd, breadcrumbJsonLd(siteUrl, crumbs)]} noindex={isPlaceholder}>
+  <ProfileHero doctor={doctor} />
+  <ProfileAbout doctor={doctor} />
+  <ProfileJourney doctor={doctor} />
+  <ProfileRecognition doctor={doctor} />
+  <ProfileQuote doctor={doctor} />
+</BaseLayout>

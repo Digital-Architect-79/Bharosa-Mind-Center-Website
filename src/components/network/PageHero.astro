@@ -1,0 +1,55 @@
+---
+/**
+ * Network page hero (W-09 72:1592, W-10 72:1849, W-11 72:2130, W-12 76:2322).
+ * Blueberry band: yellow eyebrow, display H1, lead, optional actions (default slot), fact strip, photo slot.
+ * No mobile frame in Figma: copy stacks above the photo, like the home hero.
+ */
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Breadcrumb from '@/components/services/Breadcrumb.astro';
+
+interface Props {
+  /** Home › … › this page. The page passes the same trail to BaseLayout for the BreadcrumbList JSON-LD. */
+  breadcrumb?: { name: string; href: string }[];
+  eyebrow: string;
+  title: string;
+  lead: string;
+  /** Short facts under the actions, e.g. { value: '2018', label: 'Founded in LB Nagar' }. */
+  facts?: { value: string; label: string }[];
+  /** Caption for the real-photo slot (Figma layer name). */
+  photoCaption: string;
+  /** Desktop photo height in Figma: 600 (About) or 560 (branch pages). */
+  photoTall?: boolean;
+}
+
+const { breadcrumb, eyebrow, title, lead, facts = [], photoCaption, photoTall = false } = Astro.props;
+---
+<section class="section-y bg-blueberry" aria-labelledby="hero-title">
+  <div class="container-page flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,580px)_minmax(0,480px)] lg:items-center lg:gap-x-20">
+    <div class="flex flex-col items-start gap-5 lg:gap-6">
+      {breadcrumb && <Breadcrumb items={breadcrumb} tone="inverse" />}
+      <p class="text-eyebrow whitespace-pre-wrap text-yellow">{eyebrow}</p>
+      <h1 id="hero-title" class="text-display text-inverse lg:text-wrap">{title}</h1>
+      <p class="text-body-l text-inverse lg:max-w-[540px]">{lead}</p>
+      {Astro.slots.has('default') && (
+        <div class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
+          <slot />
+        </div>
+      )}
+      {facts.length > 0 && (
+        <ul class="flex w-full flex-wrap gap-x-8 gap-y-5 border-t border-inverse-2/25 pt-6 text-inverse md:gap-x-14">
+          {facts.map((f) => (
+            <li class="flex flex-col gap-0.5">
+              <span class="text-h3">{f.value}</span>
+              <span class="max-w-[150px] text-small">{f.label}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <ImagePlaceholder
+      caption={photoCaption}
+      rounded="2xl"
+      class:list={['h-[260px] w-full', photoTall ? 'lg:h-[600px]' : 'lg:h-[560px]']}
+    />
+  </div>
+</section>

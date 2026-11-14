@@ -1,0 +1,31 @@
+---
+/** W-01 Hero (76:2267) / M-01 Hero (77:639). */
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import { routes, site } from '@/lib/site';
+---
+<section class="bg-linen pt-8 pb-10 lg:pt-16 lg:pb-20" aria-labelledby="hero-title">
+  <div class="container-page flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
+    <div class="flex flex-col gap-5 lg:w-[600px] lg:shrink-0">
+      <Eyebrow>{site.name} · {site.branch}</Eyebrow>
+      <h1 id="hero-title" class="text-display text-ink">Private psychiatric care in Banjara Hills</h1>
+      <p class="text-body-l text-ink-2 lg:max-w-[560px]">
+        Every service of Bharosa Neuro Psychiatry Hospitals, from psychiatry and therapy to de-addiction and day care, in an unhurried, discreet setting.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:gap-4">
+        <Button href={routes.book}>Book an appointment</Button>
+        <Button href={site.whatsapp.href} variant="secondary">Chat on WhatsApp</Button>
+      </div>
+      <p class="flex items-center gap-2 text-small text-ink-2">
+        <Icon name="phone" size={18} />
+        <span>Or call <a href={`tel:${site.phone.tel}`} class="font-semibold text-ink lg:font-normal lg:text-ink-2">{site.phone.display}</a> · {site.hours.days}</span>
+      </p>
+    </div>
+    <ImagePlaceholder
+      caption="Photo: consultation room at Banjara Hills (real branch photo)"
+      class="h-[260px] w-full lg:h-[460px] lg:flex-1"
+    />
+  </div>
+</section>

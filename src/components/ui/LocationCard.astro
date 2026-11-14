@@ -1,0 +1,51 @@
+---
+/**
+ * Location card (D-044, design change C4): address, landmark, hours and parking, with plain links to
+ * Google Maps. Replaces the map slot. No map embed, map script or map image: a live embed would load a
+ * third-party script (CLAUDE.md §4 rule 12), and we do not draw a map of our own.
+ */
+import Icon, { type IconName } from './Icon.astro';
+import Button from './Button.astro';
+import { site } from '@/lib/site';
+
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+  title?: string;
+  class?: string;
+}
+const { headingLevel: H = 'h3', title = 'Find us', class: className } = Astro.props;
+const a = site.address;
+
+const rows: { icon: IconName; label: string; lines: string[] }[] = [
+  { icon: 'navigation', label: 'Area', lines: [`${a.locality}, ${a.area}`] },
+  { icon: 'clock', label: 'Hours', lines: [site.hours.long] },
+  { icon: 'parking', label: 'Parking', lines: [site.parking] },
+];
+---
+<div class:list={['flex flex-col gap-6 rounded-2xl bg-linen-deep p-6 md:p-8 lg:gap-8 lg:p-10', className]}>
+  <div class="flex items-start gap-4">
+    <span class="flex size-12 shrink-0 items-center justify-center rounded-pill bg-yellow text-ink lg:size-14">
+      <Icon name="map-pin" size={24} />
+    </span>
+    <div class="flex min-w-0 flex-col gap-1">
+      <H class="text-small font-semibold text-ink-2">{title}</H>
+      <address class="text-h3 not-italic text-ink">
+        {a.building}, {a.street}<br />{a.locality}, {a.area}<br />{a.city} {a.postalCode}
+      </address>
+    </div>
+  </div>
+
+  <dl class="flex flex-col gap-4 border-t border-line-strong/60 pt-6 lg:pt-8">
+    {rows.map((r) => (
+      <div class="flex items-start gap-3">
+        <dt class="mt-0.5 text-ink"><Icon name={r.icon} size={20} /><span class="sr-only">{r.label}</span></dt>
+        <dd class="text-body text-ink">{r.lines.join(' ')}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <Button href={site.directionsUrl} icon="navigation" aria-label="Get directions in Google Maps (opens in a new tab)">Get directions</Button>
+    <Button href={site.mapsUrl} variant="secondary" aria-label="Open our location in Google Maps (opens in a new tab)">Open in Google Maps</Button>
+  </div>
+</div>

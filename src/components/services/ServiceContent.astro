@@ -1,0 +1,141 @@
+---
+/**
+ * W-02 Content (34:600) / M-02 Content (42:407): signs, how we treat, typical plan, related chips,
+ * plus the sidebar (doctors who treat it, "Not sure this is the right page?").
+ * Every block is optional: an empty list renders nothing, never filler.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { getEntries } from 'astro:content';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes, site } from '@/lib/site';
+
+interface Props { service: CollectionEntry<'services'> }
+
+const { service } = Astro.props;
+const d = service.data;
+const related = d.related.length ? await getEntries(d.related) : [];
+// Listed (confirmed) doctors only (D-044).
+const doctors = (d.doctors.length ? await getEntries(d.doctors) : []).filter((doc) => doc.data.listed);
+const noun = d.title.length <= 4 ? d.title : d.title.toLowerCase(); // keep acronyms like "OCD"
+const hasArticle = d.signs.length > 0 || d.treatments.length > 0 || d.plan.length > 0 || related.length > 0;
+const h2 = 'text-h2 text-ink';
+---
+<section class="bg-surface py-12 lg:py-20" aria-label={`About ${noun}`}>
+  <div class:list={['container-page flex flex-col gap-10 lg:flex-row lg:items-start', hasArticle ? 'lg:gap-16' : 'lg:gap-6']}>
+    {hasArticle && (
+      <div class="flex min-w-0 flex-col gap-10 lg:flex-1 lg:gap-12">
+        {d.signs.length > 0 && (
+          <section class="flex flex-col gap-4" aria-labelledby="signs-title">
+            <h2 id="signs-title" class={h2}>{d.signsTitle ?? 'Signs to watch for'}</h2>
+            {d.signsLead && <p class="text-body-l text-ink-2">{d.signsLead}</p>}
+            <ul class="flex flex-col gap-2.5 md:block md:columns-2 md:gap-x-6">
+              {d.signs.map((s) => (
+                <li class="flex items-start gap-2.5 text-body text-ink md:mb-3 md:break-inside-avoid"><Icon name="check" size={18} class="mt-1 text-yellow" strokeWidth={2.25} />{s}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {d.treatments.length > 0 && (
+          <section class="flex flex-col gap-4 lg:gap-5" aria-labelledby="treat-title">
+            <h2 id="treat-title" class={h2}>{d.treatmentsTitle ?? `How we treat ${noun}`}</h2>
+            {d.treatmentsLead && <p class="text-body-l text-ink-2">{d.treatmentsLead}</p>}
+            <ul class="grid gap-4 md:grid-cols-3">
+              {d.treatments.map((t) => (
+                <li class="flex items-center gap-3.5 rounded-xl bg-linen p-4 md:flex-col md:items-start md:gap-3 md:p-6">
+                  <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-surface text-ink md:size-11">
+                    <Icon name={t.icon as IconName} size={20} />
+                  </span>
+                  <div class="flex flex-col gap-0.5 md:gap-3">
+                    <h3 class="text-h4 text-ink">{t.title}</h3>
+                    <p class="text-small text-ink-2">{t.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {d.plan.length > 0 && (
+          <section class="flex flex-col gap-5" aria-labelledby="plan-title">
+            <h2 id="plan-title" class={h2}>{d.planTitle ?? 'What a typical plan looks like'}</h2>
+            <ol>
+              {d.plan.map((p, i) => {
+                const last = i === d.plan.length - 1;
+                return (
+                  <li class="flex gap-5">
+                    <div class="flex w-4 shrink-0 flex-col items-center pt-[3px]" aria-hidden="true">
+                      <span class:list={['size-3.5 shrink-0 rounded-pill border-2 border-ink', i === 0 ? 'bg-yellow' : 'bg-surface']}></span>
+                      {!last && <span class="w-0.5 flex-1 bg-line-strong"></span>}
+                    </div>
+                    <div class="flex min-w-0 flex-col gap-1 pb-6">
+                      <p class="text-eyebrow text-ink-2">{p.when}</p>
+                      <h3 class="text-h4 text-ink">{p.title}</h3>
+                      <p class="text-body text-ink-2">{p.text}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section class="flex flex-col gap-4" aria-labelledby="related-title">
+            <h2 id="related-title" class="text-h4 text-ink">Often goes with</h2>
+            <ul class="flex flex-wrap gap-3">
+              {related.map((r) => (
+                <li>
+                  <a
+                    href={r.id === 'day-care' ? routes.dayCare : routes.service(r.id)}
+                    class="inline-flex items-center rounded-pill border border-line-strong bg-surface px-5 py-3 text-small font-semibold text-ink transition-colors hover:border-ink"
+                  >{r.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    )}
+
+    <div class:list={['flex flex-col gap-6', hasArticle ? 'lg:w-[400px] lg:shrink-0' : 'lg:flex-row lg:items-stretch [&>*]:lg:max-w-[400px] [&>*]:lg:flex-1']}>
+      {doctors.length === 0 && (
+        <section class="flex flex-col gap-3 rounded-xl bg-linen p-6" aria-labelledby="doctors-title">
+          <h2 id="doctors-title" class="text-h4 text-ink">Who you will see</h2>
+          <p class="text-small text-ink-2">Your first appointment is with a psychiatrist or psychologist at Banjara Hills. Their qualifications, registration and languages are on their profiles.</p>
+          <a href={routes.doctors} class="inline-flex items-center gap-1.5 text-small font-semibold text-ink underline underline-offset-2">Meet our doctors<Icon name="arrow-right" size={16} /></a>
+        </section>
+      )}
+      {doctors.length > 0 && (
+        <section class="flex flex-col gap-4 rounded-xl bg-linen p-6" aria-labelledby="doctors-title">
+          <h2 id="doctors-title" class="text-h4 text-ink">{d.doctorsTitle ?? `Doctors who treat ${noun}`}</h2>
+          <ul class="flex flex-col gap-4">
+            {doctors.map((doc) => (
+              <li class="flex items-center gap-3">
+                <span class="flex size-12 shrink-0 items-center justify-center rounded-pill bg-linen-deep text-ink-2" aria-hidden="true">
+                  <Icon name="users" size={20} />
+                </span>
+                <div class="flex min-w-0 flex-col gap-0.5">
+                  <a href={routes.doctor(doc.id)} class="text-body font-semibold text-ink hover:underline hover:underline-offset-2">{doc.data.name}</a>
+                  <p class="text-small text-ink-2">{doc.data.role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-6" aria-labelledby="talk-title">
+        <h2 id="talk-title" class="text-h4 text-ink">Not sure this is the right page?</h2>
+        <p class="text-small text-ink-2">Tell the front desk what is going on and they will book the right person for you.</p>
+        <div class="flex gap-2">
+          <Button href={`tel:${site.phone.tel}`} variant="secondary" size="md" class="flex-1">Call</Button>
+          <Button href={site.whatsapp.href} variant="secondary" size="md" class="flex-1">WhatsApp</Button>
+        </div>
+        <p class="text-small text-ink-2">
+          Or <a href={routes.contact} class="font-semibold text-ink underline underline-offset-2">find us and get directions</a> to {site.address.area}.
+        </p>
+      </section>
+    </div>
+  </div>
+</section>

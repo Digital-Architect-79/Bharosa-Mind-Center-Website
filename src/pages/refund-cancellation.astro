@@ -1,0 +1,111 @@
+---
+/**
+ * /refund-cancellation/ — refund and cancellation policy for appointments (needed for payment-gateway website
+ * checks, with the delivery statement). The notice period comes from `refundPolicy` in site.ts.
+ * Text approved by the owner on 2026-11-13 (D-050).
+ */
+import LegalPage, { type LegalSection } from '@/components/contact/LegalPage.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import { refundPolicy, routes, site } from '@/lib/site';
+
+const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+const h = refundPolicy.cancelNoticeHours;
+const days = refundPolicy.refundWorkingDays;
+const phone = link(`tel:${site.phone.tel}`, site.phone.display);
+const whatsapp = link(site.whatsapp.href, 'WhatsApp');
+
+const summary: { icon: IconName; title: string; text: string }[] = [
+  { icon: 'calendar', title: `${h} hours or more before`, text: 'Cancel and get a full refund, or move to another time at no cost.' },
+  { icon: 'clock', title: `Less than ${h} hours, or missed`, text: 'No automatic refund. Contact the clinic and we will look at your case.' },
+  { icon: 'shield-check', title: 'If we cancel', text: 'A full refund or a free new time: your choice.' },
+];
+
+const sections: LegalSection[] = [
+  {
+    id: 'scope',
+    title: 'What this policy covers',
+    blocks: [
+      `This policy applies to consultations and other appointments at ${site.name}, ${site.address.street}, ${site.address.area}, Hyderabad, ${site.legalLine.charAt(0).toLowerCase()}${site.legalLine.slice(1)}. It explains what happens to your payment if you cancel, reschedule or miss an appointment, or if we have to cancel.`,
+    ],
+  },
+  {
+    id: 'paying',
+    title: 'Paying for an online booking',
+    blocks: [
+      'An appointment booked online is paid in full online at the time of booking, through a licensed payment gateway. The booking is confirmed when the payment is received, and you get a confirmation with a booking reference.',
+    ],
+  },
+  {
+    id: 'cancelling',
+    title: 'Cancelling an appointment',
+    blocks: [
+      `<strong>At least ${h} hours before your appointment:</strong> you get a full refund of the amount you paid. Nothing is deducted.`,
+      `<strong>Less than ${h} hours before, or if you do not come:</strong> there is no automatic refund, because the doctor’s time was kept for you. If something serious stopped you, such as illness or an emergency, contact the clinic and we will look at your case.`,
+      `To cancel, use the link in your booking confirmation, or call or ${whatsapp} the front desk on ${phone} (${site.hours.short}). The ${h} hours are counted from when we receive your cancellation to the start time of the appointment.`,
+    ],
+  },
+  {
+    id: 'rescheduling',
+    title: 'Rescheduling',
+    blocks: [
+      'If you move your appointment to another time, your payment moves with it: there is nothing extra to pay for the same type of appointment. If the new appointment has a different fee, you pay or are refunded the difference.',
+      `Please reschedule at least ${h} hours before your appointment where you can. Later changes depend on the doctor’s availability.`,
+    ],
+  },
+  {
+    id: 'if-we-cancel',
+    title: 'If we cancel, or the doctor is unavailable',
+    blocks: [
+      'If we cancel your appointment, or your doctor becomes unavailable, we will tell you as early as we can. You can choose a full refund or a new appointment at no extra cost.',
+    ],
+  },
+  {
+    id: 'how-refunds-are-paid',
+    title: 'How refunds are paid',
+    blocks: [
+      `Refunds go back to the original payment method (the same card, UPI account or bank account you paid with). It usually reaches you within ${days} working days, depending on your bank. Online payments are not refunded in cash.`,
+    ],
+  },
+  {
+    id: 'paid-at-clinic',
+    title: 'Fees paid at the clinic',
+    blocks: [
+      'Consultation fees paid at the clinic follow the clinic’s refund process. Ask at the front desk: each refund needs a reason and the branch administrator’s approval, and you get a refund receipt. Refunds of payments made at the clinic are paid by the same method where possible.',
+    ],
+  },
+  {
+    id: 'delivery',
+    title: 'Delivery and shipping',
+    blocks: [
+      `Services are delivered in person at the clinic, or by video or phone; nothing is shipped. An in-person appointment takes place at ${site.name}, ${site.address.street}, ${site.address.area}, Hyderabad, at the date and time in your booking confirmation.`,
+    ],
+  },
+  {
+    id: 'questions',
+    title: 'Questions and complaints',
+    blocks: [
+      `Call or ${whatsapp} the front desk on ${phone}, write to ${link(`mailto:${site.email}`, site.email)}, or see our ${link(routes.contact, 'Contact page')}. If you are not satisfied with the answer, you can write to our Grievance Officer (see the ${link(routes.grievance, 'Privacy notice')}). These rules are part of our ${link(routes.terms, 'Terms of use')}.`,
+    ],
+  },
+];
+---
+<LegalPage
+  title="Refund and cancellation policy"
+  description={`Cancel at least ${h} hours before your appointment at Bharosa Mind Center for a full refund. How rescheduling, missed appointments and refunds work.`}
+  intro="What happens to your payment if you cancel, reschedule or miss an appointment, or if we have to cancel."
+  sections={sections}
+>
+  <ul slot="summary" class="mt-2 grid w-full gap-3 md:grid-cols-3 md:gap-4" aria-label="Summary">
+    {summary.map((s) => (
+      <li class="flex items-start gap-3 rounded-xl border border-line bg-surface p-5">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-yellow-soft text-ink">
+          <Icon name={s.icon} size={20} />
+        </span>
+        <div class="flex flex-col gap-1">
+          <h2 class="text-h4 text-ink">{s.title}</h2>
+          <p class="text-small text-ink-2">{s.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</LegalPage>

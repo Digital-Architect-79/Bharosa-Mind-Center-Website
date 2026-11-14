@@ -1,0 +1,89 @@
+---
+/**
+ * W-12 Bharosa Eternal Home, Achampet · /achampet/ (Figma 72:2344). No mobile frame: sections reflow like the home page.
+ * Property details are open decisions (CLAUDE.md §20) and stay visible [confirm] placeholders.
+ * Figma uses the Bharosa hospital line (+91 95050 58886) for this centre; it has no number of its own yet.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/network/PageHero.astro';
+import Heading from '@/components/network/Heading.astro';
+import Rows from '@/components/network/Rows.astro';
+import PhotoGrid from '@/components/network/PhotoGrid.astro';
+import CtaBand from '@/components/network/CtaBand.astro';
+import { hospitalLine } from '@/components/network/contact';
+import Button from '@/components/ui/Button.astro';
+import Network from '@/components/home/Network.astro';
+import { routes, site } from '@/lib/site';
+
+// Why Achampet (72:2378).
+const facts = [
+  { label: 'Rooms', title: 'Private rooms [types — confirm]' },
+  { label: 'Outdoors', title: 'Gardens and walking paths [confirm]' },
+  { label: 'Wellbeing', title: 'Yoga, mindfulness and recreation [confirm]' },
+  { label: 'Care', title: 'Psychiatrist-led treatment with nursing on site [confirm]' },
+  { label: 'Family', title: 'Family stays or visiting arrangements [confirm]' },
+];
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Eternal Home, Achampet', href: routes.achampet },
+];
+---
+<BaseLayout actionPhone={site.lbNagarEmergency}
+  title="Bharosa Eternal Home, Achampet"
+  description="Bharosa Eternal Home in Achampet: residential psychiatric recovery in a natural setting, away from the city. Part of Bharosa Neuro Psychiatry Hospitals."
+  breadcrumb={crumbs}
+>
+  <PageHero
+    breadcrumb={crumbs}
+    eyebrow="Bharosa Eternal Home  ·  Achampet"
+    title="Recovery, with room to breathe."
+    lead="Premium residential care in a natural setting, away from the noise of the city. [Distance from Hyderabad — confirm]"
+    photoCaption="Photo · Eternal Home grounds"
+  >
+    <Button href={routes.book} variant="accent">Plan a visit</Button>
+    <Button href={hospitalLine.telHref} variant="ghost-inverse">Call {hospitalLine.display}</Button>
+  </PageHero>
+
+  <section class="section-y bg-linen" aria-labelledby="why-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading
+        id="why-title"
+        eyebrow="Why Achampet"
+        title="Quiet days help people heal"
+        lead="Time outdoors, a slower pace and fewer triggers support recovery. Days balance treatment, rest and gentle activity in the open air."
+      />
+      <Rows rows={facts} />
+    </div>
+  </section>
+
+  <section class="section-y bg-page" aria-labelledby="property-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading
+        id="property-title"
+        eyebrow="The property"
+        title="A first look at Eternal Home"
+        lead="Real photos of the property go here."
+      />
+      <PhotoGrid
+        label="Photos of Bharosa Eternal Home"
+        captions={[
+          'Photo · Arrival and grounds',
+          'Photo · Private suite',
+          'Photo · Dining',
+          'Photo · Garden',
+          'Photo · Yoga deck or activity space',
+          'Photo · Evening view',
+        ]}
+      />
+    </div>
+  </section>
+
+  <Network current="achampet" title="Part of the Bharosa network" lead="Care at Eternal Home is planned and reviewed by the same Bharosa psychiatry team." size="h1" background="linen" />
+
+  <CtaBand
+    title="Visit Eternal Home"
+    text="See the rooms and grounds, and meet the team, before you decide."
+    href={routes.book}
+    label="Plan a visit"
+  />
+</BaseLayout>

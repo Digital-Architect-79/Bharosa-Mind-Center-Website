@@ -1,0 +1,282 @@
+---
+/**
+ * Phase 1 "Request a call back" form (CLAUDE.md §10, D-007). Shared by W-08 Contact (38:1464, variant "full")
+ * and the W-01 closing CTA (33:530, variant "compact").
+ *
+ * Without JS it is a normal form POST (application/x-www-form-urlencoded) to apps/patient /api/booking-requests.
+ * With JS a small processed script validates inline (Web/Field error state), sends JSON with fetch
+ * (credentials: 'omit'), disables the button while sending and shows success / error in place.
+ * Field values are never logged. No health details are asked for (DPDP: collect only what is needed).
+ *
+ * Fields (form and JSON use the same names):
+ *   kind "callback" · source "contact" | "home" · name · phone · best_time (full variant only, optional)
+ *   consent ("yes" in the form post, `true` in JSON) · website (honeypot, must be empty)
+ */
+import Field from './Field.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes, site } from '@/lib/site';
+
+interface Props {
+  /** Unique per page. The contact page uses "request" (the site-wide Book link targets #request). */
+  id: string;
+  source: 'contact' | 'home';
+  variant?: 'full' | 'compact';
+  headingLevel?: 'h2' | 'h3';
+  class?: string;
+}
+const { id, source, variant = 'full', headingLevel: H = 'h2', class: className } = Astro.props;
+const full = variant === 'full';
+
+const api = (import.meta.env.PUBLIC_BOOKING_API_URL as string | undefined)?.replace(/\/$/, '') ?? '';
+const action = `${api}/api/booking-requests`;
+const titleId = `${id}-title`;
+---
+<form
+  id={id}
+  method="post"
+  action={action}
+  class:list={['relative flex scroll-mt-28 flex-col', className]}
+  aria-labelledby={titleId}
+  data-request-form
+>
+  <div class="flex flex-col gap-4" data-fields>
+    <div class="flex flex-col gap-2 lg:gap-4">
+      <H id={titleId} class:list={[full ? 'text-h3' : 'text-h4', 'text-ink']}>Request a call back</H>
+      {full && <p class="text-small text-ink-2">Leave your number and the front desk will call you within one working day.</p>}
+    </div>
+
+    <input type="hidden" name="kind" value="callback" />
+    <input type="hidden" name="source" value={source} />
+
+    <Field
+      id={`${id}-name`}
+      name="name"
+      label="Your name"
+      hint="Only your first name is fine"
+      error="Please enter your name."
+      required
+      maxlength={80}
+      autocomplete="given-name"
+    />
+    <Field
+      id={`${id}-phone`}
+      name="phone"
+      type="tel"
+      label="Mobile number"
+      hint={`We call from ${site.phone.display}`}
+      error="Please enter a 10-digit mobile number."
+      required
+      inputmode="tel"
+      autocomplete="tel"
+      pattern="[0-9+ \(\)\-]{10,16}"
+      maxlength={16}
+    />
+    {full && (
+      <Field
+        id={`${id}-best-time`}
+        name="best_time"
+        label="Best time to call"
+        error="Please keep this under 60 characters."
+        maxlength={60}
+        autocomplete="off"
+      />
+    )}
+
+    <div class="group flex flex-col gap-1.5" data-field>
+      <label class="flex cursor-pointer items-start gap-3 text-small text-ink">
+        <span class="relative flex size-[22px] shrink-0">
+          <input
+            id={`${id}-consent`}
+            type="checkbox"
+            name="consent"
+            value="yes"
+            required
+            class="peer size-[22px] cursor-pointer appearance-none rounded-sm border border-line-strong bg-surface checked:border-blueberry checked:bg-blueberry group-data-invalid:border-2 group-data-invalid:border-danger"
+          />
+          <Icon name="check" size={16} strokeWidth={2.25} class="pointer-events-none absolute inset-0 m-auto hidden text-inverse peer-checked:block" />
+        </span>
+        <span>
+          I agree to the <a href={routes.privacy} class="font-semibold underline underline-offset-2">privacy notice</a>. Please don't include details of your health here.
+        </span>
+      </label>
+      <p id={`${id}-consent-error`} class="hidden pl-[34px] text-small text-danger group-data-invalid:block" data-error>
+        Please tick the box to agree to the privacy notice.
+      </p>
+    </div>
+
+    <!-- Honeypot: people never see or fill this; bots often do. -->
+    <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+      <label for={`${id}-website`}>Website</label>
+      <input id={`${id}-website`} type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <Button type="submit" block data-submit><span data-label>Call me back</span></Button>
+
+    <div id={`${id}-error`} class="hidden scroll-mt-28 items-start gap-3 rounded-md bg-danger-soft p-4 text-small text-ink" role="alert" data-error-box>
+      <Icon name="info" size={20} class="text-danger" />
+      <p>
+        Sorry, we could not send your request. Please try again, or call us on
+        <a href={`tel:${site.phone.tel}`} class="font-semibold underline underline-offset-2">{site.phone.display}</a>.
+      </p>
+    </div>
+
+    <p class="text-small text-ink-2">We only use your number to arrange an appointment.</p>
+  </div>
+
+  <div id={`${id}-sent`} class="hidden scroll-mt-28 flex-col items-start gap-3" tabindex="-1" role="status" data-success>
+    <span class="flex size-11 items-center justify-center rounded-pill bg-yellow-soft text-ink">
+      <Icon name="check" size={22} />
+    </span>
+    <p class:list={[full ? 'text-h3' : 'text-h4', 'text-ink']}>Thank you. We have your request.</p>
+    <p class="text-small text-ink-2">The front desk will call you within one working day, from {site.phone.display}.</p>
+  </div>
+
+  {full && (
+    <div class="mt-4 flex items-start gap-3 rounded-md bg-danger-soft p-4">
+      <Icon name="life-buoy" size={20} class="mt-px text-danger" />
+      <p class="text-small text-ink">
+        This form is not for emergencies. In crisis, call {site.crisisLine.name} <a href={`tel:${site.crisisLine.tel}`} class="font-semibold underline underline-offset-2">{site.crisisLine.display}</a> or go to the nearest emergency department.
+      </p>
+    </div>
+  )}
+</form>
+
+<style>
+  /*
+   * No-JS result (D-019, D-022). apps/patient answers the plain form post with a 303 back to this page:
+   * `?sent=1#<id>-sent` or `?error=1#<id>-error`. A static page cannot read the query without JS, so the
+   * fragment targets the matching panel and CSS shows it. With JS the script below handles both states.
+   */
+  [data-success]:target {
+    display: flex;
+  }
+  [data-error-box]:target {
+    display: flex;
+  }
+  form:has(> [data-success]:target) [data-fields] {
+    display: none;
+  }
+</style>
+
+<script>
+  // Progressive enhancement for [data-request-form]. Never logs or stores field values.
+  type Payload = {
+    kind: string;
+    source: string;
+    name: string;
+    phone: string;
+    best_time: string | null;
+    consent: boolean;
+    website: string;
+  };
+
+  const text = (fd: FormData, key: string) => {
+    const v = fd.get(key);
+    return typeof v === 'string' ? v.trim() : '';
+  };
+
+  document.querySelectorAll<HTMLFormElement>('form[data-request-form]').forEach((form) => {
+    form.noValidate = true; // we show the Figma error state instead of the browser bubbles
+    const fieldsBox = form.querySelector<HTMLElement>('[data-fields]');
+    const success = form.querySelector<HTMLElement>('[data-success]');
+    const errorBox = form.querySelector<HTMLElement>('[data-error-box]');
+    const button = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const label = button?.querySelector<HTMLElement>('[data-label]');
+    const idle = label?.textContent ?? '';
+    const inputs = Array.from(form.querySelectorAll<HTMLInputElement>('[data-field] input'));
+
+    const isValid = (input: HTMLInputElement) => {
+      if (!input.checkValidity()) return false;
+      if (input.type === 'tel') return input.value.replace(/\D/g, '').length >= 10;
+      if (input.type === 'text' && input.required) return input.value.trim().length > 0;
+      return true;
+    };
+
+    const show = (input: HTMLInputElement, invalid: boolean) => {
+      const wrap = input.closest<HTMLElement>('[data-field]');
+      if (!wrap) return;
+      wrap.toggleAttribute('data-invalid', invalid);
+      if (invalid) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      const err = wrap.querySelector<HTMLElement>('[data-error]');
+      const hint = wrap.querySelector<HTMLElement>('[data-hint]');
+      const describedBy = invalid ? err?.id : hint?.id;
+      if (describedBy) input.setAttribute('aria-describedby', describedBy);
+      else input.removeAttribute('aria-describedby');
+    };
+
+    inputs.forEach((input) => {
+      const recheck = () => {
+        if (input.closest('[data-field]')?.hasAttribute('data-invalid')) show(input, !isValid(input));
+      };
+      input.addEventListener('input', recheck);
+      input.addEventListener('change', recheck);
+    });
+
+    const setBusy = (busy: boolean) => {
+      if (!button || !label) return;
+      button.disabled = busy;
+      button.setAttribute('aria-busy', String(busy));
+      label.textContent = busy ? 'Sending…' : idle;
+    };
+
+    const done = () => {
+      fieldsBox?.classList.add('hidden');
+      success?.classList.remove('hidden');
+      success?.classList.add('flex');
+      success?.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox?.classList.add('hidden');
+      errorBox?.classList.remove('flex');
+
+      const invalid = inputs.filter((i) => i.name !== 'website' && !isValid(i));
+      inputs.forEach((i) => i.name !== 'website' && show(i, invalid.includes(i)));
+      if (invalid.length > 0) {
+        invalid[0]?.focus();
+        return;
+      }
+
+      const fd = new FormData(form);
+      // Honeypot filled: behave as if sent, send nothing.
+      if (text(fd, 'website')) {
+        done();
+        return;
+      }
+
+      const payload: Payload = {
+        kind: text(fd, 'kind') || 'callback',
+        source: text(fd, 'source'),
+        name: text(fd, 'name'),
+        phone: text(fd, 'phone'),
+        best_time: text(fd, 'best_time') || null,
+        consent: fd.get('consent') === 'yes',
+        website: '',
+      };
+
+      setBusy(true);
+      try {
+        const res = await fetch(form.getAttribute('action') ?? '', {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          cache: 'no-store',
+          referrerPolicy: 'strict-origin',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        form.reset();
+        done();
+      } catch {
+        errorBox?.classList.remove('hidden');
+        errorBox?.classList.add('flex');
+      } finally {
+        setBusy(false);
+      }
+    });
+  });
+</script>

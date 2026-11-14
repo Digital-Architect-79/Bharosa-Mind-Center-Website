@@ -1,0 +1,104 @@
+---
+/**
+ * Layout for the policy pages (/privacy/, /terms/, /refund-cancellation/). Not in Figma.
+ * Each section is a list of blocks: a paragraph (string, may hold simple inline links written by us),
+ * a bullet list, or a highlighted note. The text awaits Bharosa's legal review
+ * (docs/website-launch-notes.md A5); the page itself never says "draft".
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/blog/Breadcrumb.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { legalNav, legalUpdatedOn, routes, site } from '@/lib/site';
+
+export type LegalBlock = string | { list: string[] } | { note: string; tone?: 'info' | 'danger' };
+export interface LegalSection { id: string; title: string; blocks: LegalBlock[] }
+
+interface Props {
+  title: string;
+  description: string;
+  /** One or two plain sentences under the title. */
+  intro?: string;
+  sections: LegalSection[];
+}
+const { title, description, intro, sections } = Astro.props;
+const updated = legalUpdatedOn.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const path = Astro.url.pathname;
+const others = legalNav.filter((l) => l.href !== path && !l.href.includes('#'));
+---
+<BaseLayout title={title} description={description} breadcrumb={[{ name: 'Home', href: routes.home }, { name: title, href: path }]}>
+  <section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="legal-title">
+    <div class="container-page flex flex-col items-start gap-4">
+      <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: title }]} />
+      <h1 id="legal-title" class="text-h1 text-ink">{title}</h1>
+      {intro && <p class="max-w-[720px] text-body-l text-ink-2">{intro}</p>}
+      <p class="text-small text-ink-2">{site.name} · {site.legalLine} · Last updated {updated}</p>
+      <slot name="summary" />
+    </div>
+  </section>
+  <div class="section-y bg-surface">
+    <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,760px)_minmax(0,1fr)] lg:gap-16">
+      <div class="flex min-w-0 flex-col gap-10">
+        <nav aria-label="On this page" class="rounded-xl bg-linen p-6">
+          <p class="text-small font-semibold text-ink">On this page</p>
+          <ol class="mt-2 grid list-decimal gap-x-8 gap-y-1 pl-5 text-small text-ink-2 sm:grid-cols-2">
+            {sections.map((s) => (
+              <li><a href={`#${s.id}`} class="hover:text-ink hover:underline hover:underline-offset-2">{s.title}</a></li>
+            ))}
+          </ol>
+        </nav>
+        {sections.map((s, i) => (
+          <section id={s.id} class="legal-section flex scroll-mt-28 flex-col gap-3" aria-labelledby={`${s.id}-title`}>
+            <h2 id={`${s.id}-title`} class="text-h3 text-ink">{i + 1}. {s.title}</h2>
+            {s.blocks.map((b) =>
+              typeof b === 'string' ? (
+                <p class="text-body text-ink-2" set:html={b} />
+              ) : 'list' in b ? (
+                <ul class="flex list-disc flex-col gap-1.5 pl-5 text-body text-ink-2 marker:text-muted">
+                  {b.list.map((item) => <li set:html={item} />)}
+                </ul>
+              ) : (
+                <p
+                  class:list={[
+                    'flex items-start gap-3 rounded-lg p-4 text-body text-ink',
+                    b.tone === 'danger' ? 'bg-danger-soft' : 'bg-yellow-soft',
+                  ]}
+                >
+                  <Icon name={b.tone === 'danger' ? 'life-buoy' : 'info'} size={20} class:list={['mt-0.5', b.tone === 'danger' ? 'text-danger' : 'text-ink']} />
+                  <span set:html={b.note} />
+                </p>
+              ),
+            )}
+          </section>
+        ))}
+      </div>
+
+      <aside class="flex flex-col gap-4 self-start lg:sticky lg:top-28" aria-labelledby="legal-related">
+        <div class="flex flex-col gap-3 rounded-xl border border-line p-6">
+          <h2 id="legal-related" class="text-h4 text-ink">Other policies</h2>
+          <ul class="flex flex-col gap-2">
+            {others.map((l) => (
+              <li>
+                <a href={l.href} class="inline-flex items-center gap-1.5 text-body font-semibold text-ink hover:underline hover:underline-offset-2">
+                  {l.label}<Icon name="arrow-right" size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="flex flex-col gap-2 rounded-xl bg-linen p-6">
+          <h2 class="text-h4 text-ink">Questions?</h2>
+          <p class="text-small text-ink-2">Call or WhatsApp the front desk on <a class="font-semibold text-ink" href={`tel:${site.phone.tel}`}>{site.phone.display}</a> ({site.hours.short}) or write to <a class="font-semibold text-ink wrap-anywhere" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .legal-section :global(a) {
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

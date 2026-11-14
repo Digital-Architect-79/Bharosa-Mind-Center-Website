@@ -1,0 +1,36 @@
+---
+/** W-08 Ways to reach us (38:1396): four cards — Call, WhatsApp, Email, Visit. 1 → 2 → 4 columns. */
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/lib/site';
+
+const cards: { icon: IconName; title: string; value: string; note: string; cta: string; href: string; ctaLabel?: string }[] = [
+  { icon: 'phone', title: 'Call', value: site.phone.display, note: site.hours.short, cta: 'Call now', href: `tel:${site.phone.tel}` },
+  { icon: 'chat', title: 'WhatsApp', value: site.whatsapp.display, note: 'Book, reschedule or ask a question', cta: 'Open WhatsApp', href: site.whatsapp.href },
+  { icon: 'mail', title: 'Email', value: site.email, note: 'For records and non-urgent queries', cta: 'Send email', href: `mailto:${site.email}` },
+  {
+    icon: 'navigation',
+    title: 'Visit',
+    value: `${site.address.street}, ${site.address.area}`,
+    note: 'Walk in for registration',
+    cta: 'Get directions',
+    href: site.mapsUrl,
+  },
+];
+---
+<section class="bg-linen pb-12 lg:pb-16" aria-labelledby="reach-title">
+  <h2 id="reach-title" class="sr-only">Ways to reach us</h2>
+  <ul class="container-page grid gap-4 md:grid-cols-2 lg:gap-6 xl:grid-cols-4">
+    {cards.map((c) => (
+      <li class="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-6 lg:p-7">
+        <span class="flex size-[52px] items-center justify-center rounded-pill bg-yellow-soft text-ink">
+          <Icon name={c.icon} size={24} />
+        </span>
+        <h3 class="text-h4 text-ink">{c.title}</h3>
+        <p class="text-body font-semibold wrap-anywhere text-ink xl:-mr-5">{c.value}</p>
+        <p class="text-small text-ink-2 xl:-mr-5">{c.note}</p>
+        <Button href={c.href} variant="secondary" size="md" block class="mt-auto">{c.cta}</Button>
+      </li>
+    ))}
+  </ul>
+</section>

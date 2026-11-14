@@ -1,0 +1,49 @@
+---
+/**
+ * W-03 Day care · /services/day-care/ (Figma 35:650). No mobile frame: sections stack.
+ * Static route, so [slug].astro skips the `day-care` services entry. SEO copy comes from that entry.
+ */
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FAQItem from '@/components/ui/FAQItem.astro';
+import FaqAnswer from '@/components/ui/FaqAnswer.astro';
+import RelatedQuestions from '@/components/services/RelatedQuestions.astro';
+import DayCareHero from '@/components/services/DayCareHero.astro';
+import DayCareFit from '@/components/services/DayCareFit.astro';
+import DayCareDay from '@/components/services/DayCareDay.astro';
+import DayCareJoin from '@/components/services/DayCareJoin.astro';
+import FaqSection from '@/components/services/FaqSection.astro';
+import DayCareCta from '@/components/services/DayCareCta.astro';
+import { faqPageJsonLd } from '@/lib/faq-hub';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes, site } from '@/lib/site';
+
+const entry = await getEntry('services', 'day-care');
+if (!entry) throw new Error('services/day-care.md is missing');
+
+const faqs = (await getCollection('faqs', (f) => f.data.topic === 'day-care')).sort((a, b) => a.data.order - b.data.order);
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Services', href: routes.services },
+  { name: entry.data.title, href: routes.dayCare },
+];
+---
+<BaseLayout
+  title={entry.data.seoTitle ?? `${entry.data.h1} · ${site.name}`}
+  description={entry.data.seoDescription}
+  jsonLd={[breadcrumbJsonLd(siteUrl, crumbs), ...faqPageJsonLd(faqs)]}
+>
+  <DayCareHero breadcrumb={crumbs} />
+  <DayCareFit />
+  <DayCareDay />
+  <DayCareJoin />
+  <FaqSection title="Questions about day care" lead="Fees and insurance depend on your plan; the front desk will explain before you start." tone="surface">
+    {faqs.map((f, i) => (
+      <FAQItem id={`faq-${f.id}`} question={f.data.q} open={i === 0}><FaqAnswer entry={f} /></FAQItem>
+    ))}
+    <RelatedQuestions href={routes.dayCare} noun="day care" fallbackCategory="psychiatric-conditions" variant="inline" />
+  </FaqSection>
+  <DayCareCta />
+</BaseLayout>

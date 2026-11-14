@@ -1,0 +1,54 @@
+---
+/**
+ * W-13 Departments (82:2316). One section per department, with the `id` the home page links to.
+ * Items link to their `services` page; items with no page yet stay plain text.
+ * The build fails if a service page is missing from the list, so no page is left unreachable.
+ */
+import { getCollection } from 'astro:content';
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/lib/site';
+import { catalogue } from './catalogue';
+
+const services = await getCollection('services');
+const known = new Set(services.map((s) => s.id));
+const linked = new Set(catalogue.flatMap((g) => g.items.map((it) => it.slug).filter(Boolean)));
+for (const it of catalogue.flatMap((g) => g.items)) {
+  if (it.slug && !known.has(it.slug)) throw new Error(`W-13 catalogue: no services entry "${it.slug}" for "${it.label}"`);
+}
+const missing = services.filter((s) => !linked.has(s.id)).map((s) => s.id);
+if (missing.length) throw new Error(`W-13 catalogue: services not listed on /services/: ${missing.join(', ')}`);
+
+const href = (slug: string) => (slug === 'day-care' ? routes.dayCare : routes.service(slug));
+const row = 'flex items-center justify-between gap-2 border-t border-line py-3.5 text-body font-semibold text-ink';
+---
+<div class="bg-surface pt-4 pb-12 lg:pt-8 lg:pb-24">
+  <div class="container-page">
+    {catalogue.map((g, i) => (
+      <section
+        id={g.id}
+        class:list={['flex scroll-mt-20 flex-col gap-6 py-10 lg:scroll-mt-24 lg:flex-row lg:items-start lg:gap-12 lg:py-12', i > 0 && 'border-t border-line']}
+        aria-labelledby={`dept-${g.id}`}
+      >
+        <div class="flex flex-col gap-2.5 lg:w-[340px] lg:shrink-0">
+          <p class="text-small font-semibold text-muted" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <h2 id={`dept-${g.id}`} class="text-h3 text-ink">{g.title}</h2>
+          <p class="text-body text-ink-2">{g.about}</p>
+        </div>
+        <ul class="grid min-w-0 flex-1 gap-x-6 md:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((it) => (
+            <li>
+              {it.slug ? (
+                <a href={href(it.slug)} class:list={[row, 'group hover:text-ink-2']}>
+                  <span>{it.label}</span>
+                  <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-0.5" />
+                </a>
+              ) : (
+                <span class={row}>{it.label}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>

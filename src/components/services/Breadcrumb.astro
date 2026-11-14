@@ -1,0 +1,36 @@
+---
+/**
+ * Breadcrumb from W-02 (34:522), W-03 (35:674) and W-13 (82:2295). The last item is the current page.
+ * Pair with breadcrumbJsonLd() from lib/seo for the BreadcrumbList.
+ */
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  items: { name: string; href: string }[];
+  tone?: 'default' | 'inverse';
+  separator?: 'chevron' | 'slash';
+  class?: string;
+}
+
+const { items, tone = 'default', separator = 'chevron', class: className } = Astro.props;
+const inverse = tone === 'inverse';
+---
+<nav aria-label="Breadcrumb" class={className}>
+  <ol class:list={['flex flex-wrap items-center gap-2 text-small', inverse ? 'text-inverse-2' : 'text-ink-2']}>
+    {items.map((it, i) => {
+      const last = i === items.length - 1;
+      return (
+        <li class="flex items-center gap-2">
+          {i > 0 && (separator === 'chevron'
+            ? <Icon name="chevron-right" size={14} />
+            : <span aria-hidden="true">/</span>)}
+          {last ? (
+            <span aria-current="page" class:list={[separator === 'chevron' && 'font-semibold', !inverse && separator === 'chevron' && 'text-ink']}>{it.name}</span>
+          ) : (
+            <a href={it.href} class:list={['hover:underline hover:underline-offset-2', inverse ? 'hover:text-inverse' : 'hover:text-ink']}>{it.name}</a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

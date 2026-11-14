@@ -1,0 +1,38 @@
+---
+/**
+ * W-06 Featured (37:1198). Image left (620×420), copy right. Mobile: image on top.
+ * The cover is a real, consented photo or the placeholder slot (never stock or generated).
+ */
+import { Image } from 'astro:assets';
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/lib/site';
+import { formatDate, getReviewer, isoDate, isReviewed, metaLine, reviewerLine, type Post } from './posts';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const reviewer = await getReviewer(post);
+const href = routes.post(post.id);
+---
+<section class="bg-linen pb-12 lg:pb-16" aria-labelledby="featured-title">
+  <div class="container-page grid items-center gap-6 lg:grid-cols-[minmax(0,620fr)_minmax(0,560fr)] lg:gap-12">
+    {post.data.cover ? (
+      <Image src={post.data.cover} alt={post.data.coverAlt ?? ''} width={1240} height={840} class="aspect-[620/420] w-full rounded-xl object-cover" />
+    ) : (
+      <div class="flex aspect-[620/420] w-full items-center justify-center rounded-xl bg-linen-deep" aria-hidden="true" data-placeholder="image">
+        <Icon name="image" size={32} class="text-ink-2" />
+      </div>
+    )}
+    <div class="flex flex-col items-start gap-4">
+      <p class="text-eyebrow text-ink-2">Featured · {metaLine(post)}</p>
+      <h2 id="featured-title" class="text-h1 text-ink">
+        <a href={href} class="hover:underline hover:decoration-2 hover:underline-offset-4">{post.data.title}</a>
+      </h2>
+      <p class="text-body-l text-ink-2">{post.data.excerpt}</p>
+      <p class="text-small text-ink-2">
+        {reviewerLine(reviewer, post)}{isReviewed(post) && <> · <time datetime={isoDate(post.data.reviewedOn)}>{formatDate(post.data.reviewedOn)}</time></>}
+      </p>
+      <Button href={href} class="w-full sm:w-auto" aria-label={`Read the article: ${post.data.title}`}>Read the article</Button>
+    </div>
+  </div>
+</section>

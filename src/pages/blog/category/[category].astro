@@ -1,0 +1,48 @@
+---
+/**
+ * W-06 category filter (chips in Intro 37:1174) · /blog/category/<slug>/.
+ * Static pages instead of a client-side filter (D-003: no JS needed). Same Intro + Grid as W-06, no Featured block.
+ * `noindex` and left out of the sitemap (astro.config.mjs, D-047): with one to three articles each they are thin
+ * lists that repeat /blog/. They stay as navigation for readers; crawlers reach every article from /blog/.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogIntro from '@/components/blog/BlogIntro.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes } from '@/lib/site';
+import { categoriesOf, categoryHref, categorySlug, getPublishedPosts, type Post } from '@/components/blog/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return categoriesOf(posts).map((category) => ({
+    params: { category: categorySlug(category) },
+    props: { category, categories: categoriesOf(posts), posts: posts.filter((p) => p.data.category === category) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props { category: string; categories: string[]; posts: Post[] }
+const { category, categories, posts } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const jsonLd = [
+  breadcrumbJsonLd(siteUrl, [
+    { name: 'Home', href: routes.home },
+    { name: 'Blog', href: routes.blog },
+    { name: category, href: categoryHref(category) },
+  ]),
+];
+---
+<BaseLayout
+  title={`${category} · Guides from our psychiatrists`}
+  description={`Plain-language articles about ${category.toLowerCase()}, each written or reviewed by a doctor at Bharosa Mind Center, Banjara Hills.`}
+  jsonLd={jsonLd}
+  noindex
+>
+  <BlogIntro title={`${category}: guides from our psychiatrists`} categories={categories} current={category} />
+  <section class="bg-surface pt-12 pb-16 lg:pt-16 lg:pb-24" aria-label={`${category} articles`}>
+    <div class="container-page">
+      <PostGrid posts={posts} />
+    </div>
+  </section>
+</BaseLayout>

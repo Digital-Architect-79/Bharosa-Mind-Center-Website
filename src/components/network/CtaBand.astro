@@ -1,0 +1,24 @@
+---
+/**
+ * Closing CTA band on the branch pages (W-10 72:2056, W-11 72:2294, W-12 72:2512).
+ * Full-width yellow band: H1-sized heading + body on the left, one primary button on the right.
+ */
+import Button from '@/components/ui/Button.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  href: string;
+  label: string;
+}
+const { title, text, href, label } = Astro.props;
+---
+<section class="bg-yellow py-12 lg:py-18" aria-labelledby="cta-title">
+  <div class="container-page flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+    <div class="flex max-w-[720px] flex-col gap-2.5">
+      <h2 id="cta-title" class="text-h1 text-ink">{title}</h2>
+      <p class="text-body-l text-ink">{text}</p>
+    </div>
+    <Button href={href} class="w-full shrink-0 md:w-auto">{label}</Button>
+  </div>
+</section>

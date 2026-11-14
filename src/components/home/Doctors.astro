@@ -1,0 +1,56 @@
+---
+/**
+ * W-01 Doctors (33:212) / M-01 Doctors (40:216, horizontal scroll). Cards come from the `doctors` collection.
+ * Only listed (confirmed) doctors are shown. While there is one, it gets a single wide card (D-044, C2).
+ */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import DoctorCard from '@/components/ui/DoctorCard.astro';
+import DoctorFeature from '@/components/ui/DoctorFeature.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/lib/site';
+import { listedDoctors } from '@/lib/doctors';
+
+interface Props { class?: string }
+const { class: className } = Astro.props;
+const doctors = await listedDoctors();
+const single = doctors.length === 1 ? doctors[0] : undefined;
+---
+<section class:list={['section-y bg-surface', className]} aria-labelledby="doctors-title">
+  <div class="container-page flex flex-col gap-6 lg:gap-12">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeader
+        id="doctors-title"
+        eyebrow="Our team"
+        title="Meet the doctors at Banjara Hills"
+        lead="Dr. A. Uday Kiran consults at Banjara Hills. More psychiatrists and psychologists will join as the centre opens."
+      />
+      {!single && <Button href={routes.doctors} variant="secondary" class="max-lg:hidden">All doctors</Button>}
+    </div>
+
+    {single ? (
+      <DoctorFeature doctor={single} tone="linen" />
+    ) : (
+      <ul
+        class="relative mx-[calc(var(--gutter)*-1)] flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+        aria-label="Doctors at Banjara Hills"
+      >
+        {doctors.map((d) => (
+          <li class="w-[282px] shrink-0 snap-start lg:w-auto">
+            <DoctorCard
+              class="h-full"
+              name={d.data.name}
+              role={`${d.data.isFounder ? 'Founder · ' : ''}${d.data.role}, ${d.data.degrees.join(', ')}`}
+              languages={d.data.languages.length ? d.data.languages.join(', ') : undefined}
+              experience={d.data.experienceYears ? `${d.data.experienceYears} years in practice` : undefined}
+              photo={d.data.photo}
+              photoAlt={d.data.photoAlt}
+              photoCaption={`Portrait: ${d.data.name}`}
+              profileHref={routes.doctor(d.id)}
+              bookHref={d.data.bookable ? routes.book : undefined}
+            />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

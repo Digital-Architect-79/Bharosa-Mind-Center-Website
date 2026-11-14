@@ -1,0 +1,34 @@
+---
+/** Figma Web/BranchCard (60:139). One card per Bharosa centre. Facts only — no superlatives (NMC 2026). */
+import Icon from './Icon.astro';
+import ImagePlaceholder from './ImagePlaceholder.astro';
+
+interface Props {
+  name: string;
+  /** Location line, e.g. "Road No. 14, Banjara Hills". */
+  location: string;
+  summary: string;
+  href: string;
+  /** Link text, e.g. "Visit LB Nagar" or "Book here". */
+  linkLabel: string;
+  /** Small pill above the name, e.g. "You are here", "NABH-accredited". */
+  tag?: string;
+  /** Placeholder caption until a real photo of the centre is available. */
+  imageCaption: string;
+  class?: string;
+}
+
+const { name, location, summary, href, linkLabel, tag, imageCaption, class: className } = Astro.props;
+---
+<article class:list={['flex flex-col overflow-hidden rounded-xl border border-line bg-surface', className]}>
+  <ImagePlaceholder caption={imageCaption} class="h-[180px] w-full shrink-0" />
+  <div class="flex flex-1 flex-col items-start gap-2 px-5 pt-5 pb-6">
+    {tag && <span class="rounded-pill bg-yellow-soft px-2.5 py-1 text-caption font-semibold text-ink">{tag}</span>}
+    <h3 class="w-full truncate text-h4 text-ink">{name}</h3>
+    <p class="flex items-center gap-1.5 text-small text-ink-2"><Icon name="map-pin" size={14} />{location}</p>
+    <p class="min-h-[66px] text-small text-ink">{summary}</p>
+    <a href={href} class="mt-auto inline-flex items-center gap-1.5 pt-2 text-small font-semibold text-ink hover:underline hover:underline-offset-2">
+      {linkLabel}<Icon name="arrow-right" size={16} />
+    </a>
+  </div>
+</article>

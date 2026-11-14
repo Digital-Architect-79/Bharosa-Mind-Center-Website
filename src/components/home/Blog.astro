@@ -1,0 +1,43 @@
+---
+/** W-01 Blog (33:471). Not in M-01; on mobile the cards stack. Cards come from the `posts` collection. */
+import { getCollection } from 'astro:content';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import BlogCard from '@/components/ui/BlogCard.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/lib/site';
+import { getReviewer, metaLine, reviewerLine } from '@/components/blog/posts';
+
+const posts = (await getCollection('posts', (p) => p.data.featured && !p.data.draft))
+  .sort((a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime() || a.id.localeCompare(b.id))
+  .slice(0, 3);
+
+const cards = await Promise.all(posts.map(async (p) => ({ post: p, reviewer: reviewerLine(await getReviewer(p), p) })));
+---
+<section class="section-y bg-linen" aria-labelledby="blog-title">
+  <div class="container-page flex flex-col gap-6 lg:gap-12">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeader
+        id="blog-title"
+        eyebrow="From our psychiatrists"
+        title="Read before you visit"
+        lead="Plain-language guides, each reviewed by one of our doctors."
+      />
+      <Button href={routes.blog} variant="secondary" class="max-lg:hidden">All articles</Button>
+    </div>
+    <ul class="grid gap-10 md:grid-cols-3 md:gap-6">
+      {cards.map(({ post, reviewer }) => (
+        <li>
+          <BlogCard
+            title={post.data.title}
+            href={routes.post(post.id)}
+            meta={metaLine(post)}
+            reviewer={reviewer}
+            cover={post.data.cover}
+            coverAlt={post.data.coverAlt}
+          />
+        </li>
+      ))}
+    </ul>
+    <Button href={routes.blog} variant="secondary" block class="lg:hidden">All articles</Button>
+  </div>
+</section>

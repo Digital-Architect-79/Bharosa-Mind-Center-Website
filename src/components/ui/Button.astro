@@ -1,0 +1,50 @@
+---
+/** Figma "Button": Primary = main action (blueberry), Secondary = outline, Accent = the one highlighted action per screen (yellow). */
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+type Props = {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'accent' | 'ghost-inverse';
+  size?: 'md' | 'lg';
+  icon?: IconName;
+  iconAfter?: IconName;
+  block?: boolean;
+  class?: string;
+  type?: 'button' | 'submit';
+} & Omit<HTMLAttributes<'a'>, 'class'>;
+
+const { href, variant = 'primary', size = 'lg', icon, iconAfter, block = false, class: className, type = 'button', ...rest } = Astro.props;
+
+// If the caller sets the display (e.g. "hidden lg:inline-flex"), don't add our own `inline-flex`:
+// two unprefixed display utilities conflict and the later one in the CSS wins.
+const callerSetsDisplay = /(^|\s)(hidden|flex|inline-flex|block|inline-block|grid)(\s|$)/.test(className ?? '');
+const classes = [
+  !callerSetsDisplay && 'inline-flex',
+  'items-center justify-center gap-2 rounded-md text-sm font-semibold leading-5 whitespace-nowrap transition-colors duration-150 select-none',
+  'disabled:opacity-50 disabled:pointer-events-none',
+  size === 'lg' ? 'px-6 py-3.5' : 'px-4 py-2.5',
+  {
+    primary: 'bg-blueberry text-inverse border border-blueberry hover:bg-raised',
+    secondary: 'bg-surface text-ink border border-line-strong hover:border-ink',
+    accent: 'bg-yellow text-ink border border-yellow hover:brightness-95',
+    'ghost-inverse': 'bg-transparent text-inverse border border-inverse-2/40 hover:border-inverse',
+  }[variant],
+  block && 'w-full',
+  className,
+];
+const external = href?.startsWith('http');
+---
+{href ? (
+  <a href={href} class:list={classes} {...(external ? { rel: 'noopener', target: '_blank' } : {})} {...rest}>
+    {icon && <Icon name={icon} size={18} />}
+    <slot />
+    {iconAfter && <Icon name={iconAfter} size={18} />}
+  </a>
+) : (
+  <button type={type} class:list={classes} {...(rest as HTMLAttributes<'button'>)}>
+    {icon && <Icon name={icon} size={18} />}
+    <slot />
+    {iconAfter && <Icon name={iconAfter} size={18} />}
+  </button>
+)}

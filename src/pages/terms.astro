@@ -1,0 +1,123 @@
+---
+/**
+ * /terms/ — terms of use for the website, call-back requests and online booking. Indian law (IT Act 2000,
+ * Consumer Protection Act 2019), courts at Hyderabad. Text approved by the owner on 2026-11-13 (D-050).
+ */
+import LegalPage, { type LegalSection } from '@/components/contact/LegalPage.astro';
+import { refundPolicy, routes, site } from '@/lib/site';
+
+const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+const tel = (t: { tel: string; display: string }) => link(`tel:${t.tel}`, t.display);
+const h = refundPolicy.cancelNoticeHours;
+
+const sections: LegalSection[] = [
+  {
+    id: 'about-these-terms',
+    title: 'About these terms',
+    blocks: [
+      `This website is run by ${site.legalEntity} for ${site.name}, ${site.address.street}, ${site.address.area}, Hyderabad (“Bharosa”, “we”, “us”). By using it, sending a call-back request or booking an appointment, you agree to these terms. If you do not agree, please do not use the website.`,
+      'These terms are an electronic record under the Information Technology Act, 2000 and do not need a signature.',
+    ],
+  },
+  {
+    id: 'emergencies',
+    title: 'Not for emergencies',
+    blocks: [
+      {
+        tone: 'danger',
+        note: `If you are in crisis, thinking about harming yourself, or someone is in danger, do not wait for a reply from this website. Call ${site.crisisLine.name} on ${tel(site.crisisLine)} (free, 24×7) or go to the nearest emergency department now. Bharosa LB Nagar has 24×7 emergency care: ${tel(site.lbNagarEmergency)}.`,
+      },
+      'The front desk answers call-back requests, email and WhatsApp messages as soon as it can, but these are not an emergency service and must not be used in an emergency.',
+    ],
+  },
+  {
+    id: 'medical-information',
+    title: 'No medical advice on this website',
+    blocks: [
+      'The information on this website is general and for education only. It is reviewed by our doctors, but it is not medical advice, a diagnosis or a treatment plan for you, and it does not replace a consultation.',
+      'Using the website, or sending a request, does not create a doctor–patient relationship. That begins at your consultation. Do not start, stop or change any medicine because of something you read here; talk to your doctor first.',
+    ],
+  },
+  {
+    id: 'appointments',
+    title: 'Call-back requests and bookings',
+    blocks: [
+      {
+        list: [
+          'A call-back request is not a booking. The front desk calls you to agree a time; the appointment is confirmed only when they confirm it.',
+          'When online booking is available, a booking is confirmed only after your mobile number is verified and, where payment is due at booking, the payment is received. You will get a confirmation with a booking reference.',
+          'Please give true and complete details. If you book for a family member, you confirm that you are allowed to share their details with us; for anyone under 18 you must be their parent or lawful guardian.',
+          'Please arrive on time. If you are late, we may have to shorten or move your appointment so that other patients are not kept waiting.',
+          'Doctors’ timings can change. If we have to change or cancel your appointment, we will tell you as early as we can, and you can choose a new time or a full refund.',
+          `Cancellations, rescheduling and refunds follow our ${link(routes.refundCancellation, 'Refund and cancellation policy')}. In short: cancel at least ${h} hours before your appointment for a full refund.`,
+        ],
+      },
+    ],
+  },
+  {
+    id: 'payments',
+    title: 'Fees and payments',
+    blocks: [
+      'Fees are shown in Indian rupees and include any applicable taxes. The fee you pay is the one shown when you book; if fees change later, the change does not affect a booking you have already paid for.',
+      'Online payments are processed by a licensed payment gateway using its secure pages. We never see or store your card, UPI or bank details. Fees paid at the clinic can be paid in cash, by card or by UPI, and you get a receipt for every payment.',
+      `Refunds are made as described in our ${link(routes.refundCancellation, 'Refund and cancellation policy')}.`,
+    ],
+  },
+  {
+    id: 'acceptable-use',
+    title: 'Using the website fairly',
+    blocks: [
+      'Please do not misuse the website: do not send false requests or other people’s details without their permission, try to get into systems or data you are not allowed to see, interfere with the website’s security or performance, or copy its content in bulk by automated means.',
+    ],
+  },
+  {
+    id: 'intellectual-property',
+    title: 'Content and trademarks',
+    blocks: [
+      `The text, design, logo and the names “Bharosa” and “${site.name}” belong to ${site.legalEntity}. You may view and print pages for your own personal, non-commercial use. Any other copying or reuse needs our written permission.`,
+    ],
+  },
+  {
+    id: 'other-sites',
+    title: 'Links to other websites',
+    blocks: [
+      'Some links open services run by others, such as maps, WhatsApp or the payment gateway. Their own terms and privacy policies apply there, and we are not responsible for their content.',
+    ],
+  },
+  {
+    id: 'liability',
+    title: 'Limits of our responsibility',
+    blocks: [
+      'We work to keep the website accurate and available, but we cannot promise it will always be error-free or uninterrupted. As far as the law allows, we are not responsible for loss caused by relying on general information on this website instead of seeing a doctor, or by the website being unavailable.',
+      'Nothing in these terms limits any right you have under the Consumer Protection Act, 2019 or any other law that cannot be limited by agreement.',
+    ],
+  },
+  {
+    id: 'privacy',
+    title: 'Your privacy',
+    blocks: [
+      `How we handle personal data is explained in our ${link(routes.privacy, 'Privacy notice')}, including your rights and how to reach our Grievance Officer.`,
+    ],
+  },
+  {
+    id: 'governing-law',
+    title: 'Governing law',
+    blocks: [
+      'These terms are governed by the laws of India. The courts at Hyderabad, Telangana have exclusive jurisdiction over any dispute about them or about this website.',
+    ],
+  },
+  {
+    id: 'changes',
+    title: 'Changes to these terms',
+    blocks: [
+      `We may update these terms from time to time. The date at the top shows when they last changed, and the version on this page applies to each visit. Questions? See our ${link(routes.contact, 'Contact page')}.`,
+    ],
+  },
+];
+---
+<LegalPage
+  title="Terms of use"
+  description="Terms for using the Bharosa Mind Center website, call-back requests and online booking: emergencies, medical information, payments and governing law."
+  intro="The terms for using this website, sending a call-back request and booking an appointment."
+  sections={sections}
+/>

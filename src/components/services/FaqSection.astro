@@ -1,0 +1,24 @@
+---
+/**
+ * Centred FAQ block from W-02 FAQ (34:738) / M-02 FAQ (42:454) and W-03 FAQ (35:842).
+ * Put <FAQItem> elements in the default slot. Mobile (M-02) shows the title left-aligned without eyebrow/lead.
+ */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+
+interface Props {
+  title: string;
+  lead?: string;
+  id?: string;
+  tone?: 'linen' | 'surface';
+}
+
+const { title, lead, id = 'faq-title', tone = 'linen' } = Astro.props;
+---
+<section class:list={['section-y', tone === 'linen' ? 'bg-linen' : 'bg-surface']} aria-labelledby={id}>
+  <div class="container-page flex flex-col gap-2 lg:items-center lg:gap-8">
+    <SectionHeader id={id} eyebrow="FAQ" title={title} lead={lead} align="center" class="max-lg:mx-0 max-lg:items-start max-lg:text-left" />
+    <div class="w-full lg:max-w-[760px]">
+      <slot />
+    </div>
+  </div>
+</section>

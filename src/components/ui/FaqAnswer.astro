@@ -1,0 +1,13 @@
+---
+/**
+ * One FAQ answer: the entry's Markdown with fact tokens ({phone}, {fee} …) filled from site.ts (lib/faq-hub.ts).
+ * Use inside <FAQItem>. Shows "Medically reviewed by … on …" only once the answer is approved (D-045, D-046).
+ */
+import { answerHtml, reviewedLine, type Faq } from '@/lib/faq-hub';
+
+interface Props { entry: Faq }
+const { entry } = Astro.props;
+const reviewed = await reviewedLine(entry);
+---
+<Fragment set:html={answerHtml(entry)} />
+{reviewed && <p class="text-small text-muted">{reviewed}</p>}

@@ -1,0 +1,25 @@
+---
+/** W-03 How to join (35:814): four Web/StepCards. */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import StepCard from '@/components/ui/StepCard.astro';
+
+const steps = [
+  { title: 'Assessment', body: 'A consultation with a psychiatrist to see whether day care is right for you.' },
+  { title: 'Your plan', body: 'We agree goals, days per week (usually 3 to 5) and how long — often 2 to 6 weeks.' },
+  { title: 'Start', body: 'Begin the programme. Family can join a weekly meeting.' },
+  { title: 'Step down', body: 'Move back to regular appointments with a plan to stay well.' },
+];
+---
+<section class="section-y bg-linen" aria-labelledby="join-title">
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <SectionHeader
+      id="join-title"
+      eyebrow="Getting started"
+      title="How to join day care"
+      lead="Start with a consultation. If day care fits, you can usually begin the same week."
+    />
+    <ol class="grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+      {steps.map((s, i) => <StepCard number={i + 1} title={s.title} body={s.body} />)}
+    </ol>
+  </div>
+</section>

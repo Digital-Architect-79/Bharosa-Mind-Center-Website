@@ -1,0 +1,26 @@
+---
+/**
+ * W-06 Grid (37:1212) and W-07 Related cards (37:1395): Web/BlogCard rows of three on desktop.
+ */
+import BlogCard from '@/components/ui/BlogCard.astro';
+import { routes } from '@/lib/site';
+import { getReviewer, metaLine, reviewerLine, type Post } from './posts';
+
+interface Props { posts: Post[]; class?: string }
+const { posts, class: className } = Astro.props;
+const cards = await Promise.all(posts.map(async (p) => ({ post: p, reviewer: reviewerLine(await getReviewer(p), p) })));
+---
+<ul class:list={['grid gap-10 md:grid-cols-2 md:gap-x-6 md:gap-y-12 lg:grid-cols-3', className]}>
+  {cards.map(({ post, reviewer }) => (
+    <li>
+      <BlogCard
+        title={post.data.title}
+        href={routes.post(post.id)}
+        meta={metaLine(post)}
+        reviewer={reviewer}
+        cover={post.data.cover}
+        coverAlt={post.data.coverAlt}
+      />
+    </li>
+  ))}
+</ul>

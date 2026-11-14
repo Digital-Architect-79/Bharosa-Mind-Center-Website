@@ -1,0 +1,30 @@
+---
+/**
+ * W-01 Closing CTA (33:530). Not in M-01; on mobile the form stacks under the copy.
+ * Phase 1: the call-back request is the shared RequestForm (components/contact), posting to apps/patient /api/booking-requests.
+ */
+import Button from '@/components/ui/Button.astro';
+import RequestForm from '@/components/contact/RequestForm.astro';
+import { routes } from '@/lib/site';
+---
+<section class="bg-linen pb-12 lg:pb-24" aria-labelledby="cta-title">
+  <div class="container-page">
+    <div class="flex flex-col gap-8 rounded-xl bg-yellow p-7 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:rounded-2xl lg:p-14">
+      <div class="flex flex-col items-start gap-4 lg:max-w-[560px]">
+        <h2 id="cta-title" class="text-h1 text-ink">Take the first step, at your own pace</h2>
+        <p class="text-body-l text-ink lg:max-w-[520px]">
+          Book a time online, or leave your number and we will call you back within one working day.
+        </p>
+        <Button href={routes.book} class="w-full lg:w-auto">Book an appointment</Button>
+      </div>
+
+      <RequestForm
+        id="callback"
+        source="home"
+        variant="compact"
+        headingLevel="h3"
+        class="w-full rounded-xl bg-surface p-6 shadow-card lg:w-[440px] lg:shrink-0 lg:p-7"
+      />
+    </div>
+  </div>
+</section>

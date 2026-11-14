@@ -1,0 +1,31 @@
+---
+/** W-01 Experience (81:2285) / M-01 Experience (82:3189). */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+const items = [
+  { title: 'Unhurried consultations', body: 'First consultations run 45 minutes, so you are heard properly and leave with a clear, written plan.' },
+  { title: 'Private consult suites', body: 'Every conversation happens behind a closed door, never at a counter, in a corridor or an open ward.' },
+  { title: 'Discreet by design', body: 'Reminders never name a diagnosis or a medicine, and your records open only for your care team.' },
+  { title: 'One doctor, start to finish', body: 'Follow-ups stay with the same psychiatrist, who already knows your history and your family.' },
+];
+---
+<section class="section-y bg-surface" aria-labelledby="experience-title">
+  <div class="container-page flex flex-col gap-5 lg:gap-12">
+    <SectionHeader
+      id="experience-title"
+      eyebrow="The Mind Center experience"
+      title="Private care, without the hospital feel"
+      lead="Banjara Hills is built for people who want expert treatment with time, privacy and discretion."
+    />
+    <ol class="grid gap-0 lg:grid-cols-4 lg:gap-6">
+      {items.map((it, i) => (
+        <li class="flex gap-4 border-t border-line pt-4 pb-5 lg:flex-col lg:gap-3 lg:border-t-2 lg:border-blueberry lg:pt-6 lg:pb-0">
+          <span class="w-7 shrink-0 text-small font-semibold text-muted">{String(i + 1).padStart(2, '0')}</span>
+          <div class="flex flex-col gap-1 lg:gap-3">
+            <h3 class="text-h4 text-ink">{it.title}</h3>
+            <p class="text-small text-ink-2 lg:text-body">{it.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+/**
+ * W-06 Intro (37:1173): breadcrumb, H1, lead and category chips (Web/ConcernChip look, 30:161).
+ * Chips are plain links to static category pages (no JS); only categories that have published posts are shown.
+ */
+import Breadcrumb from './Breadcrumb.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/lib/site';
+import { categoryHref } from './posts';
+
+interface Props {
+  title: string;
+  categories: string[];
+  /** Selected category; undefined = "All". */
+  current?: string;
+}
+const { title, categories, current } = Astro.props;
+const chips = [
+  { label: 'All', href: routes.blog, selected: !current },
+  ...categories.map((c) => ({ label: c, href: categoryHref(c), selected: c === current })),
+];
+const crumbs = current
+  ? [{ label: 'Home', href: routes.home }, { label: 'Blog', href: routes.blog }, { label: current }]
+  : [{ label: 'Home', href: routes.home }, { label: 'Blog' }];
+---
+<section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="blog-intro-title">
+  <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
+    <Breadcrumb items={crumbs} />
+    <h1 id="blog-intro-title" class="text-h1 text-ink">{title}</h1>
+    <p class="max-w-[720px] text-body-l text-ink-2">
+      Plain-language articles, each written or reviewed by a doctor at Bharosa. They are for information, not a diagnosis.
+    </p>
+    {categories.length > 1 && (
+      <nav aria-label="Article categories" class="w-full">
+        <ul class="flex flex-wrap gap-2.5 lg:gap-3">
+          {chips.map((c) => (
+            <li>
+              <a
+                href={c.href}
+                aria-current={c.selected ? 'page' : undefined}
+                class:list={[
+                  'inline-flex items-center gap-2 rounded-pill border px-4 py-2.5 text-small font-semibold transition-colors lg:px-5 lg:py-3',
+                  c.selected ? 'border-blueberry bg-blueberry text-inverse' : 'border-line-strong bg-surface text-ink hover:border-ink',
+                ]}
+              >
+                {c.selected && <Icon name="check" size={16} />}
+                {c.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+  </div>
+</section>

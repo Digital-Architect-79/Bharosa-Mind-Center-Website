@@ -1,0 +1,52 @@
+---
+/**
+ * W-02 Hero (34:504) + Crisis (34:591) / M-02 Intro (42:331), Crisis (42:344), Booking (42:351).
+ * One grid so mobile reads intro → crisis → booking, while desktop puts the booking card beside the intro
+ * and the crisis banner full width below. The crisis banner is never hidden.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import Eyebrow from '@/components/ui/Eyebrow.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import CrisisBanner from '@/components/ui/CrisisBanner.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import BookingCard from './BookingCard.astro';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+  breadcrumb: { name: string; href: string }[];
+}
+
+const { service, breadcrumb } = Astro.props;
+const d = service.data;
+const reviewer = d.reviewedBy ? await getEntry(d.reviewedBy) : undefined;
+const reviewerLine = reviewer
+  ? `Medically reviewed by ${reviewer.data.name}, ${reviewer.data.degrees.at(-1)} · Last reviewed ${
+      d.reviewedOn ? d.reviewedOn.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '[date]'
+    }`
+  : undefined;
+---
+<section class="bg-linen pt-6 pb-10 lg:pt-10 lg:pb-12" aria-labelledby="service-title">
+  <div class="container-page grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-16 lg:gap-y-16">
+    <div class="flex flex-col items-start gap-4 lg:col-start-1 lg:row-start-1 lg:gap-5">
+      <Breadcrumb items={breadcrumb} />
+      <Eyebrow>{d.eyebrow}</Eyebrow>
+      <h1 id="service-title" class="text-h1 text-ink lg:max-w-[736px]">{d.h1}</h1>
+      <p class="text-body-l text-ink-2 lg:max-w-[700px]">{d.lead}</p>
+      {d.facts.length > 0 && (
+        <ul class="flex flex-wrap gap-2 lg:gap-3">
+          {d.facts.map((f) => (
+            <li class="flex items-center gap-2 rounded-pill border border-line bg-surface px-4 py-2.5 text-small font-semibold text-ink">
+              <Icon name={f.icon as IconName} size={16} />{f.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      {reviewerLine && <p class="text-small text-ink-2">{reviewerLine}</p>}
+    </div>
+
+    <CrisisBanner class="lg:col-span-2 lg:row-start-2" />
+
+    <BookingCard class="w-full lg:col-start-2 lg:row-start-1 lg:self-start" />
+  </div>
+</section>

@@ -1,0 +1,176 @@
+import { defineCollection, reference } from 'astro:content';
+import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
+import { hubCategoryIds } from './lib/faq-hub-categories';
+
+/**
+ * Content collections (CLAUDE.md §10). Facts only — NMC 2026 rules:
+ * no testimonials, ratings, "best/leading" claims or outcome promises.
+ * Optional facts that are not yet confirmed are left out and render as nothing.
+ */
+
+/**
+ * Medical review gate (D-045). Every FAQ answer and article is `pending` until Dr. A. Uday Kiran approves it; the
+ * release check (`scripts/check-placeholders.mjs`) fails a production build while any published entry is pending.
+ * Service pages use `reviewedOn` for the same purpose (no date = not reviewed).
+ */
+const medicalReview = z.enum(['pending', 'approved']).default('pending');
+
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  schema: z.object({
+    title: z.string(), // card + H1 noun, e.g. "Depression"
+    h1: z.string(), // "Depression treatment in Banjara Hills"
+    summary: z.string(), // card text
+    lead: z.string(),
+    icon: z.string(), // Figma icon name
+    department: z.enum(['psychiatry', 'de-addiction', 'psychology', 'child-and-teen', 'sexual-health', 'advanced-care', 'day-care']),
+    order: z.number().default(100),
+    featured: z.boolean().default(false), // shown on the home grid
+    eyebrow: z.string().default('Condition'), // hero eyebrow on W-02
+    facts: z.array(z.object({ icon: z.string(), text: z.string() })).default([]), // hero pills: "First visit · about 45 minutes"
+    signsTitle: z.string().optional(), // default "Signs to watch for" (e.g. "Who it is for" on non-condition pages)
+    signsLead: z.string().optional(),
+    signs: z.array(z.string()).default([]),
+    treatmentsTitle: z.string().optional(), // default "How we treat <title>"
+    treatmentsLead: z.string().optional(),
+    treatments: z
+      .array(z.object({ icon: z.string(), title: z.string(), text: z.string() }))
+      .default([]),
+    planTitle: z.string().optional(), // default "What a typical plan looks like"
+    plan: z.array(z.object({ when: z.string(), title: z.string(), text: z.string() })).default([]), // "What a typical plan looks like"
+    related: z.array(reference('services')).default([]), // "Often goes with" chips
+    doctors: z.array(reference('doctors')).default([]), // "Doctors who treat …" sidebar
+    doctorsTitle: z.string().optional(), // default "Doctors who treat <title>"
+    faqTitle: z.string().optional(),
+    // Answers starting with "[" are awaiting review: shown as-is, left out of FAQPage JSON-LD.
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    reviewedBy: reference('doctors').optional(),
+    reviewedOn: z.coerce.date().optional(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string(),
+  }),
+});
+
+const doctors = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/doctors' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      role: z.string(), // "Consultant psychiatrist"
+      degrees: z.array(z.string()).min(1),
+      registration: z.string().optional(), // e.g. "TMC Reg. No. …" — never invented
+      languages: z.array(z.string()).default([]),
+      experienceYears: z.number().int().positive().optional(),
+      practisingSince: z.number().int().min(1950).optional(), // year; shown as "Practising since …"
+      focus: z.array(z.string()).default([]),
+      hours: z.string().optional(),
+      branch: z.enum(['banjara-hills', 'lb-nagar', 'kothapet', 'achampet']).default('banjara-hills'),
+      photo: image().optional(), // consented photo only
+      photoAlt: z.string().optional(),
+      order: z.number().default(100),
+      isFounder: z.boolean().default(false),
+      bookable: z.boolean().default(true),
+      /**
+       * D-044: listed on the site (cards, directory, profile page, "Doctors who treat …") only once the
+       * doctor is confirmed to consult here. Unconfirmed entries stay in the collection, unpublished.
+       */
+      listed: z.boolean().default(false),
+      // ---- W-04 / W-05 (Figma 36:789, 36:1073). All optional: a profile renders only what exists. ----
+      shortName: z.string().optional(), // "Dr. Uday Kiran" → "About Dr. Uday Kiran"
+      headline: z.string().optional(), // profile subtitle; falls back to `role`
+      qualifications: z.string().optional(), // degrees with institutions; falls back to `degrees`
+      highlight: z.string().optional(), // one verifiable fact, e.g. "Founded Bharosa in 2018"
+      /** W-04 filter chips. A chip is shown only when at least one doctor carries it. */
+      specialties: z.array(z.enum(['psychiatry', 'child-and-adolescent', 'clinical-psychology', 'addiction'])).default([]),
+      consultLine: z.string().optional(), // booking card sub-line, e.g. "Psychiatry · 30 minutes · ₹[FEE]"
+      aboutLead: z.string().optional(), // large lead line above the markdown body
+      schedule: z.array(z.object({ day: z.string(), time: z.string() })).default([]),
+      scheduleNote: z.string().optional(),
+      /** false = example hours: the card carries a "[confirm]" marker so `check:placeholders` blocks prod. */
+      scheduleConfirmed: z.boolean().default(false),
+      journey: z.array(z.object({ when: z.string(), title: z.string(), text: z.string().optional() })).default([]),
+      recognition: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+      featuredIn: z.string().optional(),
+      books: z
+        .array(z.object({ title: z.string(), text: z.string(), cover: image().optional(), coverAlt: z.string().optional() }))
+        .default([]),
+      quote: z.object({ text: z.string(), attribution: z.string() }).optional(),
+    }),
+});
+
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      excerpt: z.string(), // card + featured text
+      lead: z.string().optional(), // article standfirst under the H1 (W-07); falls back to `excerpt`
+      category: z.string(),
+      publishedOn: z.coerce.date(),
+      readingMinutes: z.number().int().positive(),
+      medicallyReviewedBy: reference('doctors'),
+      reviewedOn: z.coerce.date(),
+      author: z.string().optional(),
+      cover: image().optional(),
+      coverAlt: z.string().optional(), // required with a cover: describes the actual photo
+      featured: z.boolean().default(false),
+      draft: z.boolean().default(false),
+      medicalReview, // set to 'approved' (and reviewedOn to the real date) only after the doctor signs off
+      relatedService: reference('services').optional(), // the one primary service page (SEO plan §4)
+      /** 2–4 related resources with descriptive, varied anchor text (SEO plan §4). Internal paths only. */
+      related: z.array(z.object({ href: z.string().startsWith('/'), label: z.string() })).max(4).default([]),
+      keyPoints: z.array(z.string()).default([]), // W-07 "Key points" box; hidden when empty
+      references: z.array(z.string()).default([]), // W-07 "References"; clinical guideline or peer-reviewed sources
+    }).refine((d) => !d.cover || !!d.coverAlt, { message: 'A cover photo needs coverAlt (meaningful alt text)' }),
+});
+
+const branches = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/branches' }),
+  schema: z.object({
+    name: z.string(), // "Mind Center"
+    area: z.string(), // "Banjara Hills"
+    kind: z.string(), // "Outpatient and day care"
+    summary: z.string(),
+    href: z.string(),
+    phone: z.string().optional(),
+    badge: z.string().optional(), // e.g. "NABH" — only when the certificate is held
+    shortName: z.string().optional(), // link label, e.g. "LB Nagar"
+    imageCaption: z.string().optional(), // caption for the real-photo placeholder
+    address: z.string().optional(), // full postal address, shown on the branch page
+    postalCode: z.string().optional(),
+    hours: z.string().optional(), // outpatient hours, plain words
+    order: z.number(),
+  }),
+});
+
+/**
+ * FAQs. One collection, one answer per question (SEO kit FAQ tracker): `topic` places an entry on the home page
+ * (`first-visit`) or day care page (`day-care`); `hub` places it on the FAQ hub /mental-health-faqs/ (D-046).
+ * Hub-only entries live in `faqs/hub/<anchor>.md` with `topic: hub`; an existing entry that answers a hub question
+ * carries a `hub` block too, with the tracker's `anchor` and `question` wording.
+ * Answers may use fact tokens such as {phone} or {fee} (see `src/lib/faq-hub.ts`), filled from `site.ts` at build.
+ */
+const faqs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/faqs' }),
+  schema: z.object({
+    q: z.string(),
+    topic: z.enum(['first-visit', 'day-care', 'privacy', 'fees', 'general', 'hub']),
+    order: z.number().default(100),
+    medicalReview,
+    reviewedBy: reference('doctors').optional(), // shown with reviewedOn once medicalReview is approved
+    reviewedOn: z.coerce.date().optional(),
+    hub: z
+      .object({
+        n: z.number().int().min(1).max(100), // FAQ tracker row
+        category: z.enum(hubCategoryIds),
+        anchor: z.string().regex(/^[a-z0-9-]+$/).optional(), // default: the file name
+        question: z.string().optional(), // default: q
+        service: z.string().startsWith('/'), // mapped page (tracker column F)
+        also: z.array(z.string().startsWith('/')).default([]), // tracker column G
+      })
+      .optional(),
+  }),
+});
+
+export const collections = { services, doctors, posts, branches, faqs };
