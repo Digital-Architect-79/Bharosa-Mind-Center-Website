@@ -6,7 +6,10 @@
 import { getCollection } from 'astro:content';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import BranchCard from '@/components/ui/BranchCard.astro';
+import type { ImageMetadata } from 'astro';
 import { routes } from '@/lib/site';
+import mindCenterPhoto from '@/assets/facility/clinic-office-4.png';
+import lbNagarPhoto from '@/assets/branches/lb-nagar/entrance.webp';
 
 interface Props {
   /** Branch id of the page showing this section; null on pages that are not a branch (About). */
@@ -28,9 +31,9 @@ const {
 } = Astro.props;
 const branches = (await getCollection('branches')).sort((a, b) => a.data.order - b.data.order);
 
-const card: Record<string, { caption: string; link: string }> = {
-  'banjara-hills': { caption: 'Photo: Mind Center reception', link: 'Book here' },
-  'lb-nagar': { caption: 'Photo: LB Nagar hospital', link: 'Visit LB Nagar' },
+const card: Record<string, { caption: string; link: string; image?: ImageMetadata }> = {
+  'banjara-hills': { caption: 'Consultation room at Bharosa Mind Center, Banjara Hills', link: 'Book here', image: mindCenterPhoto },
+  'lb-nagar': { caption: 'Entrance of the LB Nagar hospital', link: 'Visit LB Nagar', image: lbNagarPhoto },
   kothapet: { caption: 'Photo: Kothapet residence', link: 'Visit Kothapet' },
   achampet: { caption: 'Photo: Eternal Home grounds', link: 'Visit Achampet' },
 };
@@ -64,6 +67,7 @@ const card: Record<string, { caption: string; link: string }> = {
                 href={isHere && b.id === 'banjara-hills' ? routes.book : b.data.href}
                 linkLabel={isHere && b.id !== 'banjara-hills' ? 'You are here' : (card[b.id]?.link ?? `Visit ${b.data.name}`)}
                 imageCaption={card[b.id]?.caption ?? `Photo: ${b.data.name}`}
+                image={card[b.id]?.image}
               />
             </li>
           );

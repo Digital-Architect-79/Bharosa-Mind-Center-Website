@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" width="2000" height="1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="2000" height="1000" fill="#FAF0DC"/>
+<circle cx="1000" cy="500" r="420" fill="#FFF3CF"/>
+<circle cx="300" cy="180" r="140" fill="#F3E4C4"/>
+<circle cx="1720" cy="820" r="180" fill="#F3E4C4"/>
+<circle cx="1640" cy="220" r="18" fill="#FFC933"/><circle cx="380" cy="800" r="12" fill="#172A3F" opacity=".25"/>
+<circle cx="1500" cy="140" r="8" fill="#172A3F" opacity=".25"/><circle cx="520" cy="420" r="10" fill="#FFC933"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<line x1="1000" y1="240" x2="1000" y2="780" stroke="#172A3F" stroke-width="22"/>
+<path d="M1010 290 h230 l50 40 -50 40 h-230 Z" fill="#FFC933" stroke="#172A3F" stroke-width="14"/>
+<path d="M990 430 h-230 l-50 40 50 40 h230 Z" fill="#FFFAF0" stroke="#172A3F" stroke-width="14"/>
+<path d="M1010 570 h200 l50 40 -50 40 h-200 Z" fill="#FFFAF0" stroke="#172A3F" stroke-width="14"/>
+<ellipse cx="1000" cy="790" rx="120" ry="22" fill="#172A3F" opacity=".2"/></g>
+</svg>

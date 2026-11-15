@@ -1,9 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+import consultRoom from '@/assets/facility/consultation-office-1.png';
 /** W-01 Hero (76:2267) / M-01 Hero (77:639). */
 import Eyebrow from '@/components/ui/Eyebrow.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
 import { routes, site } from '@/lib/site';
 ---
 <section class="bg-linen pt-8 pb-10 lg:pt-16 lg:pb-20" aria-labelledby="hero-title">
@@ -23,9 +24,6 @@ import { routes, site } from '@/lib/site';
         <span>Or call <a href={`tel:${site.phone.tel}`} class="font-semibold text-ink lg:font-normal lg:text-ink-2">{site.phone.display}</a> · {site.hours.days}</span>
       </p>
     </div>
-    <ImagePlaceholder
-      caption="Photo: consultation room at Banjara Hills (real branch photo)"
-      class="h-[260px] w-full lg:h-[460px] lg:flex-1"
-    />
+    <Image src={consultRoom} alt="Consultation room at Bharosa Mind Center, Banjara Hills" width={1536} height={1024} loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
   </div>
 </section>

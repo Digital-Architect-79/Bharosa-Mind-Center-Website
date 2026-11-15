@@ -16,6 +16,17 @@ import Button from '@/components/ui/Button.astro';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
 import Network from '@/components/home/Network.astro';
 import { routes, site } from '@/lib/site';
+import entrance from '@/assets/branches/lb-nagar/entrance.webp';
+import reception from '@/assets/branches/lb-nagar/reception.webp';
+import ward from '@/assets/branches/lb-nagar/ward.webp';
+import patientBays from '@/assets/branches/lb-nagar/patient-bays.webp';
+import consultationRoom from '@/assets/branches/lb-nagar/consultation-room.webp';
+import { Image } from 'astro:assets';
+import nikithaPhoto from '@/assets/team/dr-b-nikitha-reddy.webp';
+import priyankaPhoto from '@/assets/team/dr-priyanka.webp';
+import madhuPhoto from '@/assets/team/dr-madhu-vamsi-ganduri.webp';
+import rajKumarPhoto from '@/assets/team/dr-raj-kumar.webp';
+import rajeshPhoto from '@/assets/team/dr-rajesh-kumar-r.webp';
 
 const branch = await getEntry('branches', 'lb-nagar');
 if (!branch) throw new Error('Missing branches/lb-nagar.md');
@@ -32,11 +43,11 @@ const services = [
 
 // Doctors at LB Nagar (72:1917). Facts as shown in Figma; unconfirmed roles stay visible placeholders.
 const team = [
-  { name: 'Dr. B. Nikitha Reddy', role: 'Chief Psychiatrist · MBBS, MD (Psychiatry), IMH Visakhapatnam' },
-  { name: 'Dr. Priyanka', role: '[Role — confirm]' },
-  { name: 'Dr. Madhu Vamsi Ganduri', role: '[Role — confirm]' },
-  { name: 'Dr. Raj Kumar', role: '[Role — confirm]' },
-  { name: 'Dr. Rajesh Kumar R', role: 'Anaesthetist, ECT' },
+  { name: 'Dr. B. Nikitha Reddy', photo: nikithaPhoto, role: 'Chief Psychiatrist · MBBS, MD (Psychiatry), IMH Visakhapatnam' },
+  { name: 'Dr. Priyanka', photo: priyankaPhoto, role: '[Role — confirm]' },
+  { name: 'Dr. Madhu Vamsi Ganduri', photo: madhuPhoto, role: '[Role — confirm]' },
+  { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: '[Role — confirm]' },
+  { name: 'Dr. Rajesh Kumar R', photo: rajeshPhoto, role: 'Anaesthetist, ECT' },
 ];
 
 const visit = [
@@ -60,7 +71,7 @@ const hospitalJsonLd = {
     ? {
         address: {
           '@type': 'PostalAddress',
-          streetAddress: branch.data.address.replace(/,?\s*Hyderabad\s*\d*$/, ''),
+          streetAddress: branch.data.address.replace(/,?\s*Hyderabad\b.*$/, ''),
           addressLocality: 'Hyderabad',
           addressRegion: 'Telangana',
           ...(branch.data.postalCode ? { postalCode: branch.data.postalCode } : {}),
@@ -90,7 +101,8 @@ const crumbs = [
       { value: 'NABH', label: 'accredited [cert no. — confirm]' },
       { value: 'Since 2018', label: 'in LB Nagar' },
     ]}
-    photoCaption="Photo · LB Nagar hospital, exterior or lounge"
+    photoCaption="Entrance of Bharosa Neuro Psychiatry Hospital, LB Nagar"
+    photo={entrance}
   >
     <Button href={hospitalLine.telHref} variant="accent">Call {hospitalLine.display}</Button>
     <Button href={hospitalLine.whatsappHref} variant="ghost-inverse">WhatsApp us</Button>
@@ -107,13 +119,14 @@ const crumbs = [
       <PhotoGrid
         label="Photos of the LB Nagar hospital"
         captions={[
-          'Photo · Private room',
+          'Reception at the LB Nagar hospital',
+          'Inpatient ward at the LB Nagar hospital',
+          'Curtained patient bays at the LB Nagar hospital',
+          'Consultation room at the LB Nagar hospital',
           'Photo · Dining',
-          'Photo · Lounge and common area',
-          'Photo · Nurse station',
-          'Photo · Activity room',
           'Photo · Family visiting area',
         ]}
+        photos={[reception, ward, patientBays, consultationRoom]}
       />
     </div>
   </section>
@@ -131,7 +144,11 @@ const crumbs = [
       <ul class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
         {team.map((d) => (
           <li class="flex flex-col gap-2.5">
-            <ImagePlaceholder caption="Photo · Portrait" class="aspect-[220/260] w-full" />
+            {d.photo ? (
+              <Image src={d.photo} alt={`Portrait of ${d.name}`} widths={[220, 440]} sizes="(min-width: 1024px) 220px, 45vw" class="block aspect-[220/260] w-full rounded-xl object-cover object-[50%_20%]" />
+            ) : (
+              <ImagePlaceholder caption="Photo · Portrait" class="aspect-[220/260] w-full" />
+            )}
             <h3 class="text-body font-semibold text-ink">{d.name}</h3>
             <p class="text-small text-ink-2">{d.role}</p>
           </li>

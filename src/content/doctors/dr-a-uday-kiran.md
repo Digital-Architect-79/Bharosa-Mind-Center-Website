@@ -51,8 +51,12 @@ featuredIn: "Featured on Suman TV, Prime9 and Signature Studios, and in Vaartha 
 books:
   - title: "Peace of Mind Formula"
     text: "A practical guide to everyday mental health."
+    cover: "../../assets/books/peace-of-mind-formula.jpg"
+    coverAlt: "Cover of Peace of Mind Formula by Dr. A. Uday Kiran"
   - title: "100 Stories of Healing"
     text: "Recovery stories in English, Hindi, Telugu and Urdu. Presented to the Governor of Telangana on 30 May 2026."
+    cover: "../../assets/books/100-stories-of-healing.jpg"
+    coverAlt: "Cover of 100 Stories of Healing by Dr. A. Uday Kiran"
 quote:
   text: "Mental health care is not a privilege, it is a basic human necessity."
   attribution: "Dr. A. Uday Kiran, Founder, Bharosa"

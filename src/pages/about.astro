@@ -1,5 +1,6 @@
 ---
 /** W-09 About Bharosa · /about/ (Figma 72:1569). No mobile frame: sections reflow like the home page. */
+import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -10,6 +11,9 @@ import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
 import Network from '@/components/home/Network.astro';
 import { routes, site } from '@/lib/site';
 import { socialProfiles } from '@/lib/seo';
+import bharosaBuilding from '@/assets/brand/bharosa-hospital-building.png';
+import alishaPhoto from '@/assets/team/alisha-baniya.webp';
+import abhilashPhoto from '@/assets/team/m-abhilash-reddy.webp';
 
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const doctors = await getCollection('doctors');
@@ -32,14 +36,15 @@ const principles = [
 ];
 
 // Leadership (72:1652). A person links to their profile when they are in the doctors collection.
-const leaders = [
+const leaders: { name: string; role: string; photo?: ImageMetadata }[] = [
   { name: 'Dr. A. Uday Kiran', role: 'Founder & CEO' },
-  { name: 'Alisha Baniya', role: 'Vice President' },
-  { name: 'M. Abhilash Reddy', role: 'Operations Manager' },
+  { name: 'Alisha Baniya', role: 'Vice President', photo: alishaPhoto },
+  { name: 'M. Abhilash Reddy', role: 'Operations Manager', photo: abhilashPhoto },
   { name: 'Dr. Anusha', role: 'Duty Medical Officer [confirm title]' },
-].map((p) => {
+];
+const leadership = leaders.map((p) => {
   const doc = doctors.find((d) => d.data.listed && d.data.name === p.name);
-  return { ...p, href: doc ? routes.doctor(doc.id) : undefined, photo: doc?.data.photo, photoAlt: doc?.data.photoAlt };
+  return { ...p, href: doc ? routes.doctor(doc.id) : undefined, photo: doc?.data.photo ?? p.photo, photoAlt: doc?.data.photoAlt };
 });
 
 // In the media (72:1772).
@@ -83,7 +88,8 @@ const crumbs = [
       { value: '4', label: 'centres in Telangana' },
       { value: 'NABH', label: 'accredited hospital' },
     ]}
-    photoCaption="Photo · Bharosa"
+    photoCaption="Bharosa Neuro Psychiatry Hospitals building with the Bharosa logo"
+    photo={bharosaBuilding}
     photoTall
   />
 
@@ -123,7 +129,7 @@ const crumbs = [
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <Heading id="leadership-title" eyebrow="Leadership" title="The people who run Bharosa" />
       <ul class="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
-        {leaders.map((p) => (
+        {leadership.map((p) => (
           <li class="flex flex-col gap-3">
             {p.photo ? (
               <Image src={p.photo} alt={p.photoAlt ?? `Portrait of ${p.name}`} width={564} height={680} class="aspect-[282/340] w-full rounded-xl object-cover object-[50%_15%]" />

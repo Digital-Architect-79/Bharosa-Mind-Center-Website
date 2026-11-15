@@ -3,6 +3,8 @@ title: "Stress or burnout? Signs that work pressure is affecting your health"
 excerpt: "How everyday work stress differs from burnout, the warning signs in body, mind and behaviour, and when to talk to a professional."
 lead: "Some pressure at work is normal. Burnout is what happens when it does not let up, and rest no longer refills the tank."
 category: "Stress"
+cover: "../../assets/blog/stress-or-burnout-signs.svg"
+coverAlt: "Illustration of a laptop showing a low battery"
 publishedOn: 2026-11-12
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran

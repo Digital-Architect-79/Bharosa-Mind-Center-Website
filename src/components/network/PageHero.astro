@@ -4,6 +4,8 @@
  * Blueberry band: yellow eyebrow, display H1, lead, optional actions (default slot), fact strip, photo slot.
  * No mobile frame in Figma: copy stacks above the photo, like the home hero.
  */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
 import Breadcrumb from '@/components/services/Breadcrumb.astro';
 
@@ -17,11 +19,13 @@ interface Props {
   facts?: { value: string; label: string }[];
   /** Caption for the real-photo slot (Figma layer name). */
   photoCaption: string;
+  /** Optional real photo; photoCaption becomes its alt text. */
+  photo?: ImageMetadata;
   /** Desktop photo height in Figma: 600 (About) or 560 (branch pages). */
   photoTall?: boolean;
 }
 
-const { breadcrumb, eyebrow, title, lead, facts = [], photoCaption, photoTall = false } = Astro.props;
+const { breadcrumb, eyebrow, title, lead, facts = [], photoCaption, photo, photoTall = false } = Astro.props;
 ---
 <section class="section-y bg-blueberry" aria-labelledby="hero-title">
   <div class="container-page flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,580px)_minmax(0,480px)] lg:items-center lg:gap-x-20">
@@ -46,10 +50,22 @@ const { breadcrumb, eyebrow, title, lead, facts = [], photoCaption, photoTall = 
         </ul>
       )}
     </div>
-    <ImagePlaceholder
-      caption={photoCaption}
-      rounded="2xl"
-      class:list={['h-[260px] w-full', photoTall ? 'lg:h-[600px]' : 'lg:h-[560px]']}
-    />
+    {photo ? (
+      <Image
+        src={photo}
+        alt={photoCaption}
+        widths={[480, 960, 1280]}
+        sizes="(min-width: 1024px) 480px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class:list={['block h-[260px] w-full min-w-0 rounded-2xl object-cover', photoTall ? 'lg:h-[600px]' : 'lg:h-[560px]']}
+      />
+    ) : (
+      <ImagePlaceholder
+        caption={photoCaption}
+        rounded="2xl"
+        class:list={['h-[260px] w-full', photoTall ? 'lg:h-[600px]' : 'lg:h-[560px]']}
+      />
+    )}
   </div>
 </section>

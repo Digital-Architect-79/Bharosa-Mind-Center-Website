@@ -1,7 +1,8 @@
 ---
+import { Image } from 'astro:assets';
+import dayCareRoom from '@/assets/facility/day-care-ward-2.png';
 /** W-03 Hero (35:672): blueberry band, breadcrumb, display headline, one accent action, photo slot. */
 import Button from '@/components/ui/Button.astro';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import { routes } from '@/lib/site';
 
@@ -21,6 +22,6 @@ const { breadcrumb } = Astro.props;
       </p>
       <Button href={routes.bookType('day_care_assessment')} variant="accent" class="w-full sm:w-auto">Book an assessment</Button>
     </div>
-    <ImagePlaceholder caption="Photo: day care room at Banjara Hills (real branch photo)" class="h-[260px] w-full lg:h-[460px] lg:flex-1" />
+    <Image src={dayCareRoom} alt="Day care room at Bharosa Mind Center, Banjara Hills" width={1672} height={941} loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
   </div>
 </section>

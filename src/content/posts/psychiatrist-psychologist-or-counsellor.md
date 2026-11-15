@@ -3,6 +3,8 @@ title: "Psychiatrist, psychologist or counsellor: who should you see first?"
 excerpt: "How psychiatrists, clinical psychologists and counsellors differ in training and in what they do, and a simple way to decide who to see first."
 lead: "All three help with mental health, but they are trained differently and do different work. Here is how to choose a starting point."
 category: "First visit"
+cover: "../../assets/blog/psychiatrist-psychologist-or-counsellor.svg"
+coverAlt: "Illustration of a signpost pointing three ways"
 publishedOn: 2026-11-12
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran

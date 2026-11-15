@@ -3,23 +3,35 @@
  * Grid of real-photo slots (W-10 72:1869, W-11 72:2192, W-12 72:2404).
  * Every slot stays a visible ImagePlaceholder until a consented photo of the actual space is supplied.
  */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
 
 interface Props {
   captions: string[];
+  /** Optional real photos, by slot index. A slot without one stays a placeholder; its caption becomes the alt text. */
+  photos?: (ImageMetadata | undefined)[];
   /** Desktop columns: 3 (384 × 300 slots) or 4 (282 × 280 slots). */
   cols?: 3 | 4;
   label: string;
 }
-const { captions, cols = 3, label } = Astro.props;
+const { captions, photos = [], cols = 3, label } = Astro.props;
 ---
 <ul
   class:list={['grid w-full grid-cols-2 gap-3 md:gap-4 lg:gap-6', cols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}
   aria-label={label}
 >
-  {captions.map((c) => (
-    <li>
-      <ImagePlaceholder caption={c} class:list={['w-full', cols === 4 ? 'h-[180px] md:h-[240px] lg:h-[280px]' : 'h-[180px] md:h-[240px] lg:h-[300px]']} />
-    </li>
-  ))}
+  {captions.map((c, i) => {
+    const size = cols === 4 ? 'h-[180px] md:h-[240px] lg:h-[280px]' : 'h-[180px] md:h-[240px] lg:h-[300px]';
+    const photo = photos[i];
+    return (
+      <li class="min-w-0">
+        {photo ? (
+          <Image src={photo} alt={c} widths={[400, 800]} sizes="(min-width: 1024px) 384px, 50vw" class:list={['block w-full rounded-xl object-cover', size]} />
+        ) : (
+          <ImagePlaceholder caption={c} class:list={['w-full', size]} />
+        )}
+      </li>
+    );
+  })}
 </ul>
