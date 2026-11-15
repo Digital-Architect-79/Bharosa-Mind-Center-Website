@@ -91,6 +91,10 @@ The site shows these as visible placeholders like `[confirm]`.
 
 Dr. Uday Kiran's portrait is **done**.
 
+**Update 15 Nov 2026:** temporary images are now in the Banjara Hills slots (photos 1–4), the LB Nagar hero and
+grid, the LB Nagar doctors, the About page and the book covers (owner-approved stand-ins). Photos 1–5 and the LB Nagar
+entrance still need real photographs; see `docs/launch-notes.md` A4.
+
 A half-day professional shoot at Banjara Hills covers photos 1–5. The other centres need one visit each.
 
 ---
