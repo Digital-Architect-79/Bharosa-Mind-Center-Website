@@ -1,8 +1,9 @@
 ---
+import { Image } from 'astro:assets';
+import dayCareRoom from '@/assets/facility/day-care-ward-2.png';
 /** W-01 Day care band (32:267) / M-01 Day care (40:178). */
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
 import { routes } from '@/lib/site';
 const points = [
   'Daily review by a psychiatrist',
@@ -29,7 +30,7 @@ const points = [
         </ul>
         <Button href={routes.dayCare} variant="accent" class="mt-1 w-full lg:w-auto lg:self-start">Explore day care</Button>
       </div>
-      <ImagePlaceholder caption="Photo: day care room (real branch photo)" class="hidden h-[440px] w-[480px] shrink-0 lg:flex" />
+      <Image src={dayCareRoom} alt="Day care room at Bharosa Mind Center, Banjara Hills" width={1672} height={941} class="hidden h-[440px] w-[480px] shrink-0 rounded-xl object-cover object-[30%_50%] lg:block" />
     </div>
   </div>
 </section>

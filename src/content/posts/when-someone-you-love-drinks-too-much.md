@@ -3,6 +3,8 @@ title: "When someone you love drinks too much: where families can start"
 excerpt: "Practical first steps for families worried about a relative's drinking: how to talk, what not to do, when withdrawal is an emergency, and where to get help."
 lead: "You cannot make someone stop drinking. But families often take the first step towards help, and there is a lot you can do."
 category: "Families"
+cover: "../../assets/blog/when-someone-you-love-drinks-too-much.svg"
+coverAlt: "Illustration of a home with a heart and a glass set aside"
 publishedOn: 2026-11-12
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran

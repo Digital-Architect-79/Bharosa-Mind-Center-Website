@@ -3,6 +3,8 @@ title: "Your first psychiatry appointment in Banjara Hills: what happens and wha
 excerpt: "What happens at a first psychiatry appointment, what to bring, and how to prepare, from booking to leaving with a plan at Bharosa Mind Center."
 lead: "A first psychiatry appointment is a conversation, not a test. Knowing what to expect makes it easier to walk in."
 category: "First visit"
+cover: "../../assets/blog/first-psychiatry-appointment-what-to-expect.svg"
+coverAlt: "Illustration of an open door and a clipboard"
 publishedOn: 2026-11-12
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran

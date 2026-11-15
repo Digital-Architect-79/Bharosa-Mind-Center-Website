@@ -3,6 +3,8 @@ title: "Preparing your child for an ADHD assessment"
 excerpt: "What an ADHD assessment for a child usually involves, what to gather beforehand, how to explain it to your child, and what happens next."
 lead: "A good assessment looks at your child's whole life, not just a checklist. A little preparation makes it more useful for everyone."
 category: "Children and teens"
+cover: "../../assets/blog/preparing-your-child-for-an-adhd-assessment.svg"
+coverAlt: "Illustration of building blocks and a puzzle piece"
 publishedOn: 2026-11-12
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran

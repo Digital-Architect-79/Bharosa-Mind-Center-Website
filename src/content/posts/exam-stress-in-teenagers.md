@@ -3,6 +3,8 @@ title: "When exam stress is more than stress: a guide for parents of teenagers"
 excerpt: "How to tell normal exam nerves from anxiety or depression in a teenager, how parents can help at home, and the signs that need urgent help."
 lead: "Some nerves before exams are normal. When worry takes over sleep, food and friendships, your child may need more than encouragement."
 category: "Children and teens"
+cover: "../../assets/blog/exam-stress-in-teenagers.svg"
+coverAlt: "Illustration of a stack of books, a pencil and a clock"
 publishedOn: 2026-11-12
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran

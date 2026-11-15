@@ -1,5 +1,7 @@
 ---
 /** Figma Web/BranchCard (60:139). One card per Bharosa centre. Facts only — no superlatives (NMC 2026). */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import ImagePlaceholder from './ImagePlaceholder.astro';
 
@@ -15,13 +17,19 @@ interface Props {
   tag?: string;
   /** Placeholder caption until a real photo of the centre is available. */
   imageCaption: string;
+  /** Optional real photo of the centre; imageCaption becomes its alt text. */
+  image?: ImageMetadata;
   class?: string;
 }
 
-const { name, location, summary, href, linkLabel, tag, imageCaption, class: className } = Astro.props;
+const { name, location, summary, href, linkLabel, tag, imageCaption, image, class: className } = Astro.props;
 ---
 <article class:list={['flex flex-col overflow-hidden rounded-xl border border-line bg-surface', className]}>
-  <ImagePlaceholder caption={imageCaption} class="h-[180px] w-full shrink-0" />
+  {image ? (
+    <Image src={image} alt={imageCaption} widths={[320, 640]} sizes="(min-width: 1024px) 282px, 282px" class="block h-[180px] w-full shrink-0 rounded-xl object-cover" />
+  ) : (
+    <ImagePlaceholder caption={imageCaption} class="h-[180px] w-full shrink-0" />
+  )}
   <div class="flex flex-1 flex-col items-start gap-2 px-5 pt-5 pb-6">
     {tag && <span class="rounded-pill bg-yellow-soft px-2.5 py-1 text-caption font-semibold text-ink">{tag}</span>}
     <h3 class="w-full truncate text-h4 text-ink">{name}</h3>

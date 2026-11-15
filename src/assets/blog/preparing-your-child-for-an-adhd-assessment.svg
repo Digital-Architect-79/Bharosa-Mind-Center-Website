@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" width="2000" height="1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="2000" height="1000" fill="#FAF0DC"/>
+<circle cx="1000" cy="500" r="420" fill="#FFF3CF"/>
+<circle cx="300" cy="180" r="140" fill="#F3E4C4"/>
+<circle cx="1720" cy="820" r="180" fill="#F3E4C4"/>
+<circle cx="1640" cy="220" r="18" fill="#FFC933"/><circle cx="380" cy="800" r="12" fill="#172A3F" opacity=".25"/>
+<circle cx="1500" cy="140" r="8" fill="#172A3F" opacity=".25"/><circle cx="520" cy="420" r="10" fill="#FFC933"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<rect x="780" y="560" width="160" height="160" rx="14" fill="#FFC933" stroke="#172A3F" stroke-width="14"/>
+<rect x="960" y="560" width="160" height="160" rx="14" fill="#FFFAF0" stroke="#172A3F" stroke-width="14"/>
+<rect x="870" y="380" width="160" height="160" rx="14" fill="#172A3F"/>
+<path d="M1150 380 h70 a35 35 0 1 1 70 0 h70 v70 a35 35 0 1 0 0 70 v70 h-210 Z" fill="#FFC933" stroke="#172A3F" stroke-width="14"/>
+<text x="860" y="670" font-family="Poppins, sans-serif" font-size="80" font-weight="700" fill="#172A3F" text-anchor="middle">A</text>
+<text x="1040" y="670" font-family="Poppins, sans-serif" font-size="80" font-weight="700" fill="#172A3F" text-anchor="middle">B</text></g>
+</svg>
