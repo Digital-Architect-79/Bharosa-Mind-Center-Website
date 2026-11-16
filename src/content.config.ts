@@ -173,4 +173,34 @@ const faqs = defineCollection({
   }),
 });
 
-export const collections = { services, doctors, posts, branches, faqs };
+/** A YouTube video ID from a Shorts, watch, youtu.be or embed link, or a bare 11-character ID. */
+const youtubeId = z
+  .string()
+  .transform((v) => v.trim().match(/(?:shorts\/|watch\?v=|youtu\.be\/|embed\/|^)([\w-]{11})(?:[?&/#]|$)/)?.[1] ?? '')
+  .refine((id) => id.length === 11, { message: 'Paste the YouTube link, e.g. https://www.youtube.com/shorts/<id>' });
+
+/**
+ * Short videos on the home page ("Hear it from our doctors" carousel), from the network's YouTube channel.
+ * Pick which appear with `show` and `order`. The thumbnail is fetched from YouTube at build time and served from
+ * this site; YouTube's player (privacy-enhanced mode) is only loaded when a visitor taps play. This is an exception
+ * to rule 1 that needs the owner's approval and a CSP `frame-src` change: see docs/launch-notes.md.
+ * Captions are medical text: Dr. A. Uday Kiran approves them (rule 6).
+ */
+const videos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/videos' }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(), // card caption, e.g. "OCD is more than habits or cleanliness"
+        tag: z.string(), // chip on the thumbnail, e.g. "OCD"
+        youtube: youtubeId.optional(), // the video's YouTube link; until set, the card shows a placeholder
+        cover: image().optional(), // optional own thumbnail in src/assets/videos/, instead of YouTube's
+        coverAlt: z.string().optional(),
+        speaker: reference('doctors'),
+        show: z.boolean().default(true), // false = kept in the repo, not on the site
+        order: z.number().default(100), // lower comes first
+      })
+      .refine((d) => !d.cover || !!d.coverAlt, { message: 'A cover needs coverAlt (meaningful alt text)' }),
+});
+
+export const collections = { services, doctors, posts, branches, faqs, videos };

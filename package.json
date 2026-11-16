@@ -17,6 +17,7 @@
     "check:placeholders": "node scripts/check-placeholders.mjs",
     "test": "node --test \"test/*.test.mjs\"",
     "shots": "node scripts/shots.mjs",
+    "videos:frames": "node scripts/video-frames.mjs",
     "check": "astro check && node --test \"test/*.test.mjs\""
   },
   "dependencies": {

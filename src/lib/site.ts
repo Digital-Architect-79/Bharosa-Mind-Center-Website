@@ -56,7 +56,7 @@ export const site = {
   patientPortalUrl: null as string | null, // Phase 3
   /** The network's own profiles, as linked from bharosahospitals.com (owner, 2026-11-13; D-051). */
   social: [
-    { label: 'Instagram', href: 'https://www.instagram.com/bharosa_hospitals/' as string | null },
+    { label: 'Instagram', href: 'https://www.instagram.com/bharosaneuropsychiatryhospital/' as string | null },
     { label: 'Facebook', href: 'https://www.facebook.com/p/Bharosa-NEURO-Psychiatry-Hospitals-61573830419066/' as string | null },
     { label: 'YouTube', href: 'https://www.youtube.com/@BharosaNeuroPsychiatryHospital' as string | null },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/bharosa-neuo-psychiatry-hospitals/' as string | null },
