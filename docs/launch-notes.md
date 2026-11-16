@@ -153,7 +153,8 @@ FAQs and posts have `medicalReview: pending`; service pages have no `reviewedOn`
   (`recognition`, `featuredIn`, `books`, `quote`).
 - [ ] The site must not say "best", "top", "leading" or "No. 1" (NMC; CLAUDE.md rule 15). The aim of
   being seen as the leading centre in Banjara Hills is met through photos, facts and an easy, fast site.
-- [ ] **Owner decision: YouTube player on the home page** ("Hear it from our doctors", `src/components/home/Videos.astro`).
+- [ ] **YouTube player on the home page** ("Hear it from our doctors", `src/components/home/Videos.astro`).
+  **Approved by the owner on 2026-11-16 (platform D-057); merged as PR #2.** Items 1–3 below are done; item 4 is open.
   This is an exception to CLAUDE.md rule 1, which bans YouTube embeds. How it is built to keep the footprint small:
   nothing from YouTube loads until a visitor taps play; the covers are frames saved in `src/assets/videos/`
   (`pnpm videos:frames`), served from this site; the player is YouTube's privacy-enhanced mode
