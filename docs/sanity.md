@@ -1,0 +1,81 @@
+# Content in Sanity
+
+Site content (services, doctors, articles, FAQs, branches and videos) is edited in Sanity Studio and pulled in when
+the site is built. The site itself stays static: no Sanity code, request or image URL reaches the browser, so the
+CSP and rule 1 are unchanged.
+
+- Sanity project `p5wugvm9`, dataset `production`.
+- Studio code: `studio/`, a separate app with its own `package.json` and lockfile. It is not part of the site bundle.
+
+## How it fits together
+
+| Piece | Where | What it does |
+|---|---|---|
+| Studio schemas | `studio/schemaTypes/` | One document type per collection. Field names match `src/content.config.ts`. |
+| Build loader | `src/lib/sanity-loader.ts` | Fetches published documents, downloads images into `.astro/sanity/assets/`, renders Markdown bodies. |
+| Switch | `CONTENT_SOURCE` | `sanity` loads from Sanity. Unset loads the Markdown in `src/content/`. CI sets `sanity`. |
+| Medical review gate | `scripts/check-placeholders.mjs` | With `CONTENT_SOURCE=sanity` it reads the review state the loader wrote to `.astro/sanity/review-*.json`. |
+| Import | `studio/scripts/import-markdown.ts` | Copies `src/content/` into the dataset. Safe to re-run: it replaces documents, it does not duplicate them. |
+
+Every document still goes through the same collection schema as before. A Sanity document that breaks the schema
+(for example a cover with no alt text) fails the build, so nothing broken gets published.
+
+Bodies stay Markdown, in a "Body (Markdown)" field, so pages render exactly as they did from `.md` files. When the
+loader was added, both builds gave the same HTML on all 51 pages, apart from hashed asset filenames.
+
+## Editing
+
+1. Open the Studio (`pnpm --dir studio dev` → http://localhost:3333, or the hosted Studio once it is deployed with
+   `pnpm --dir studio deploy`).
+2. Edit and **Publish**. Drafts are never built.
+3. Publishing triggers a rebuild of the live site (see "Rebuild on publish" below), live within a few minutes.
+
+Rules 3, 4, 6 and 7 apply in the Studio exactly as they do in Markdown:
+
+- **Medical text** (services, FAQs, articles, video captions) changes only with Dr. A. Uday Kiran's approval. Set
+  "Medical review" to Approved, and fill "Reviewed on", only after that sign-off.
+- **Photos:** real, consented photos only, each with alt text.
+- **Open facts stay in `[square brackets]`.** Never fill them with guesses.
+- **No** testimonials, ratings, "best/leading" claims or outcome promises.
+
+Sanity keeps each document's history (the clock icon), so an edit can be rolled back.
+
+## Rebuild on publish
+
+The workflow listens for a `repository_dispatch` event of type `sanity-publish`. The owner sets this up once in
+Sanity (manage → API → Webhooks):
+
+- URL: `https://api.github.com/repos/<owner>/<repo>/dispatches`
+- Method `POST`, dataset `production`, trigger on create, update and delete, filter
+  `_type in ["service","doctor","post","faq","branch","video"]`, drafts off.
+- Headers: `Accept: application/vnd.github+json` and `Authorization: Bearer <token>`, where the token is a
+  fine-grained GitHub token for this repo only, with "Contents: read and write". It is stored in Sanity, never
+  in this repo.
+- Body (projection): `{"event_type": "sanity-publish"}`
+
+Until the webhook is set up, start a rebuild by hand: Actions → website → Run workflow on `main`.
+
+## Access
+
+The dataset is public-read, which suits public site content. If it is ever made private, add a Viewer token as the
+CI secret `SANITY_READ_TOKEN` and pass it to the build step. It is build-time only: never name it `PUBLIC_` (rule 10).
+
+## The Markdown files
+
+`src/content/` stays in the repo as the fallback and as the import source. While CI builds from Sanity, **editing
+those files does not change the live site**. After the switch has settled, the owner can delete them (the build then
+needs `CONTENT_SOURCE=sanity` everywhere), or keep them and re-import when Sanity is reset:
+
+```sh
+cd studio
+pnpm import:markdown            # dry run
+pnpm import:markdown -- --write # overwrites the matching Sanity documents
+```
+
+The import overwrites documents with the same id, so it replaces any Studio edits to those entries.
+
+## Changing a field
+
+Change both sides in one PR: the collection schema in `src/content.config.ts` and the document type in
+`studio/schemaTypes/`. Then run `pnpm --dir studio exec sanity schema validate`,
+`CONTENT_SOURCE=sanity pnpm build` and `pnpm build`.

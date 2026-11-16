@@ -2,6 +2,15 @@ import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { hubCategoryIds } from './lib/faq-hub-categories';
+import { sanityLoader, sanityTypes } from './lib/sanity-loader';
+
+/**
+ * Where content comes from (docs/sanity.md). `CONTENT_SOURCE=sanity` loads every collection from Sanity at build
+ * time; otherwise the Markdown files in src/content/ are used. Both go through the same schemas below.
+ */
+const fromSanity = (process.env.CONTENT_SOURCE ?? import.meta.env.CONTENT_SOURCE) === 'sanity';
+const source = (collection: keyof typeof sanityTypes) =>
+  fromSanity ? sanityLoader(collection) : glob({ pattern: '**/*.md', base: `./src/content/${collection}` });
 
 /**
  * Content collections (CLAUDE.md §10). Facts only — NMC 2026 rules:
@@ -17,7 +26,7 @@ import { hubCategoryIds } from './lib/faq-hub-categories';
 const medicalReview = z.enum(['pending', 'approved']).default('pending');
 
 const services = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  loader: source('services'),
   schema: z.object({
     title: z.string(), // card + H1 noun, e.g. "Depression"
     h1: z.string(), // "Depression treatment in Banjara Hills"
@@ -53,7 +62,7 @@ const services = defineCollection({
 });
 
 const doctors = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/doctors' }),
+  loader: source('doctors'),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -100,7 +109,7 @@ const doctors = defineCollection({
 });
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
+  loader: source('posts'),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -126,7 +135,7 @@ const posts = defineCollection({
 });
 
 const branches = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/branches' }),
+  loader: source('branches'),
   schema: z.object({
     name: z.string(), // "Mind Center"
     area: z.string(), // "Banjara Hills"
@@ -152,7 +161,7 @@ const branches = defineCollection({
  * Answers may use fact tokens such as {phone} or {fee} (see `src/lib/faq-hub.ts`), filled from `site.ts` at build.
  */
 const faqs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/faqs' }),
+  loader: source('faqs'),
   schema: z.object({
     q: z.string(),
     topic: z.enum(['first-visit', 'day-care', 'privacy', 'fees', 'general', 'hub']),
@@ -187,7 +196,7 @@ const youtubeId = z
  * Captions are medical text: Dr. A. Uday Kiran approves them (rule 6).
  */
 const videos = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/videos' }),
+  loader: source('videos'),
   schema: ({ image }) =>
     z
       .object({

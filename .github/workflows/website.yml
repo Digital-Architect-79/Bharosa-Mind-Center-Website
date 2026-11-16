@@ -7,6 +7,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Sent by a Sanity webhook when an editor publishes content (docs/sanity.md). Runs on main, so it rebuilds and
+  # publishes the live site with the new content.
+  repository_dispatch:
+    types: [sanity-publish]
 
 permissions:
   contents: read
@@ -24,6 +28,8 @@ env:
   # Before launch the site is a hidden preview and placeholders are allowed. At launch the owner sets this to '0',
   # so a build with any [placeholder] text left fails instead of publishing.
   ALLOW_PLACEHOLDERS: '1'
+  # Content is read from Sanity at build time (docs/sanity.md). Unset it to build from the Markdown in src/content/.
+  CONTENT_SOURCE: sanity
   WEBSITE_DEPLOY_ROLE_ARN: arn:aws:iam::650343983118:role/bharosa-mc-ci-website-deploy-prod
   WEBSITE_BUCKET: bharosa-mc-website-prod
   WEBSITE_DISTRIBUTION_ID: E11EKZ5EC3HKN9
