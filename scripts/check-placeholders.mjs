@@ -63,7 +63,19 @@ const has = (fm, key, value) => new RegExp(`^${key}:\\s*["']?${value}["']?\\s*(#
 
 /** Published entries whose medical text has not been approved. Drafts (`draft: true`) are not published. */
 const pendingReview = [];
-for (const [dir, approved] of [
+if (process.env.CONTENT_SOURCE === 'sanity') {
+  // Content came from Sanity (docs/sanity.md): the build's loader wrote each entry's review state here.
+  const CACHE = fileURLToPath(new URL('../.astro/sanity/', import.meta.url));
+  const approved = {
+    faqs: (e) => e.medicalReview === 'approved',
+    posts: (e) => e.medicalReview === 'approved',
+    services: (e) => !!e.reviewedOn,
+  };
+  for (const [dir, ok] of Object.entries(approved)) {
+    const entries = JSON.parse(await readFile(join(CACHE, `review-${dir}.json`), 'utf8'));
+    for (const e of entries) if (!e.draft && !ok(e)) pendingReview.push(e.path);
+  }
+} else for (const [dir, approved] of [
   ['faqs', (fm) => has(fm, 'medicalReview', 'approved')],
   ['posts', (fm) => has(fm, 'medicalReview', 'approved')],
   ['services', (fm) => /^reviewedOn:\s*\S/m.test(fm)],
@@ -87,7 +99,9 @@ if (pendingReview.length) {
   console.log(`Awaiting medical review (${pendingReview.length}; set medicalReview: approved, or reviewedOn for services):`);
   // Summarise the FAQ hub folder rather than listing 96 files.
   const hub = pendingReview.filter((f) => f.startsWith('faqs/hub/'));
-  for (const f of pendingReview.filter((f) => !f.startsWith('faqs/hub/'))) console.log(`  src/content/${f}`);
-  if (hub.length) console.log(`  src/content/faqs/hub/*.md (${hub.length} FAQ hub answers)`);
+  const where = process.env.CONTENT_SOURCE === 'sanity' ? 'Sanity: ' : 'src/content/';
+  const ext = process.env.CONTENT_SOURCE === 'sanity' ? '' : '.md';
+  for (const f of pendingReview.filter((f) => !f.startsWith('faqs/hub/'))) console.log(`  ${where}${f}`);
+  if (hub.length) console.log(`  ${where}faqs/hub/*${ext} (${hub.length} FAQ hub answers)`);
 }
 process.exit(process.env.ALLOW_PLACEHOLDERS === '1' ? 0 : 1);
