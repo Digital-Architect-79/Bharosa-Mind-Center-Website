@@ -4,8 +4,8 @@ This file is for anyone changing this repo, people and AI coding assistants alik
 CLAUDE.md). Read it before changing anything. If a request conflicts with a rule here, stop and ask the owner.
 
 The repo is the public marketing site for Bharosa Mind Center, Banjara Hills, Hyderabad
-(https://www.bharosamindcenter.com). It is static Astro: no server code, no database and no secrets. Staff
-software, booking and the patient portal live elsewhere and are not part of this repo.
+(https://www.bharosamindcenter.com). It is static Astro: no server code, no database and no secrets. Content is
+edited in Sanity and pulled in at build time only. Staff software, booking and the patient portal live elsewhere and are not part of this repo.
 
 Code comments sometimes cite `CLAUDE.md §n` or `D-nnn`. Those point to the platform's own rulebook and
 decisions log, which the owner holds. The rules that apply here are all in this file.
@@ -13,8 +13,17 @@ decisions log, which the owner holds. The rules that apply here are all in this 
 ## Stack (do not swap)
 
 - Astro 7, static output, `trailingSlash: 'always'`, Tailwind 4. Node 22 and pnpm 10.
-- **Content** lives in Markdown content collections in `src/content/`: `services`, `doctors`, `posts`, `branches`
-  and `faqs`. Their schemas are in `src/content.config.ts`. Do not add a CMS, database or backend.
+- **Content** is edited in **Sanity** (project `p5wugvm9`, dataset `production`; Studio in `studio/`) and read at
+  build time into the content collections `services`, `doctors`, `posts`, `branches`, `faqs` and `videos`
+  (`src/lib/sanity-loader.ts`, see `docs/sanity.md`). Their schemas are in `src/content.config.ts`, and every
+  Sanity document must pass them.
+  - Sanity is build-time only: no Sanity SDK, API call or `cdn.sanity.io` image in the browser. Images are
+    downloaded at build and served through Astro's `<Image>`.
+  - `CONTENT_SOURCE=sanity` (set in CI) reads from Sanity. Unset, the build uses the Markdown in `src/content/`,
+    kept as a fallback and import source. While CI builds from Sanity, editing that Markdown does not change the
+    live site.
+  - A field change touches both `src/content.config.ts` and `studio/schemaTypes/`, in the same PR.
+  - Do not add any other CMS, database or backend.
 - **Fonts:** Poppins (headings) and Inter (body), self-hosted through `@fontsource`. The logo is shipped as
   image files from `src/assets/brand/`.
 - **Colours:** Bharosa Yellow `#FFC933`, Linen `#FFFAF0`, Blue Berry `#172A3F`. Use only the tokens in
@@ -34,9 +43,12 @@ decisions log, which the owner holds. The rules that apply here are all in this 
 | `src/components/ui/` | Shared `Web/*` components from Figma |
 | `src/components/<page>/` | Page sections |
 | `src/pages/` | Routes: `/`, `/services/`, `/services/[slug]/`, `/doctors/`, `/doctors/[slug]/`, `/blog/`, `/blog/[slug]/`, `/contact/`, `/about/`, `/lb-nagar/`, `/kothapet/`, `/achampet/`, legal pages |
+| `src/lib/sanity-loader.ts` | Build-time Sanity loader (documents, images, review state) |
+| `studio/` | Sanity Studio (own `package.json`), schemas in `studio/schemaTypes/`, Markdown import in `studio/scripts/` |
 | `src/assets/` | Photos, logos and graphics, processed by Astro at build time |
 | `public/` | Files served as they are: favicons, `robots.txt`. Keep it small. |
 | `scripts/` | `check-seo.mjs` (runs after every build), `check-placeholders.mjs`, `site-paths.mjs`, `deploy-web.sh` (CI only) |
+| `docs/sanity.md` | How content flows from Sanity, editing rules, rebuild webhook |
 | `docs/launch-notes.md` | Facts still waiting on the client, plus design changes in progress |
 | `docs/seo/` | Hand-over for the SEO team |
 
@@ -66,6 +78,8 @@ decisions log, which the owner holds. The rules that apply here are all in this 
    - Do not change its meaning, even when rewording.
    - Articles need `medicallyReviewedBy` and `reviewedOn`.
    - If medical copy has to change, say so in the PR so the owner can get it re-approved.
+   - In Sanity the same applies: set "Medical review" to Approved only after Dr. Uday Kiran signs off. Sanity publishes skip PR
+     review, so whoever publishes is responsible for that approval.
 7. **Facts in `[square brackets]` are open decisions.**
    - Leave them visible; never replace them with made-up values.
    - A doctor field that is missing renders as nothing.
@@ -103,4 +117,6 @@ decisions log, which the owner holds. The rules that apply here are all in this 
 - Branch from `main` (`feat/…`, `fix/…`), open a pull request, and name the Figma frame it implements.
 - Every PR runs `astro check`, the tests, the build (with the SEO check) and the dependency audit. It must pass.
 - The owner reviews and merges. **Merging to `main` publishes the live site** within a few minutes.
+- **Publishing in Sanity also rebuilds and publishes the live site** (webhook → `repository_dispatch`, see
+  `docs/sanity.md`).
 - Before you open a PR: `pnpm check && pnpm build`.
