@@ -153,6 +153,18 @@ FAQs and posts have `medicalReview: pending`; service pages have no `reviewedOn`
   (`recognition`, `featuredIn`, `books`, `quote`).
 - [ ] The site must not say "best", "top", "leading" or "No. 1" (NMC; CLAUDE.md rule 15). The aim of
   being seen as the leading centre in Banjara Hills is met through photos, facts and an easy, fast site.
+- [ ] **Owner decision: YouTube player on the home page** ("Hear it from our doctors", `src/components/home/Videos.astro`).
+  This is an exception to CLAUDE.md rule 1, which bans YouTube embeds. How it is built to keep the footprint small:
+  nothing from YouTube loads until a visitor taps play; the covers are frames saved in `src/assets/videos/`
+  (`pnpm videos:frames`), served from this site; the player is YouTube's privacy-enhanced mode
+  (`youtube-nocookie.com`), which still stores data in the visitor's browser once the video plays.
+  If approved:
+  1. CloudFront CSP: add `frame-src https://www.youtube-nocookie.com`. Until then the live site blocks the player,
+     and a tap shows an empty frame.
+  2. CLAUDE.md rule 1: record the exception.
+  3. Privacy notice: say that playing a video loads YouTube (Google), which may store data in the browser.
+  4. Dr. A. Uday Kiran approves the video captions (`src/content/videos/*.md`, rule 6).
+  If not approved: change the card to open the video on YouTube instead (a plain link, already the no-JS fallback).
 
 ### A9. Domain switch (D-052)
 - Done on AWS (2026-11-14): the website's address is `https://www.bharosamindcenter.com` (Hostinger has no ALIAS for
