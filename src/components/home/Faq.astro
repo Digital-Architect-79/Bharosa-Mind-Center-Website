@@ -9,9 +9,9 @@ import { routes, site } from '@/lib/site';
 
 const faqs = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
 ---
-<section class="section-y bg-linen max-lg:pt-0" aria-labelledby="faq-title">
+<section class="section-y bg-linen" aria-labelledby="faq-title">
   <div class="container-page flex flex-col gap-2 lg:flex-row lg:items-start lg:gap-20">
-    <div class="flex flex-col items-start gap-6 lg:w-[360px] lg:shrink-0">
+    <div class="flex flex-col items-start gap-6 lg:w-[400px] lg:shrink-0">
       <SectionHeader
         id="faq-title"
         eyebrow="FAQ"

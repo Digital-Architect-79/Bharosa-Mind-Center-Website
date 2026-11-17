@@ -20,7 +20,9 @@ const { title, href, meta, reviewer, cover, coverAlt = '', class: className } = 
 ---
 <article class:list={['group relative flex flex-col gap-4', className]}>
   {cover ? (
-    <Image src={cover} alt={coverAlt} width={768} height={440} class="h-[220px] w-full rounded-xl object-cover" />
+    <div class="h-[220px] w-full overflow-hidden rounded-xl">
+      <Image src={cover} alt={coverAlt} width={768} height={440} class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+    </div>
   ) : (
     <div class="flex h-[220px] w-full items-center justify-center rounded-xl bg-linen-deep" aria-hidden="true" data-placeholder="image">
       <Icon name="image" size={32} class="text-ink-2" />

@@ -193,3 +193,22 @@ The owner delegated the choice (D-042); all seven are applied.
 | C5 | **Balance the founder section** | Quote and "Featured on" moved under the recognition cards (still pending A8). |
 | C6 | **Trust strip adds hours and address** | From `site.ts` (`hours.short`, street + area). |
 | C7 | **Subtle motion** | CSS scroll-driven fade-in per section and header shadow; off with reduced motion and in browsers without scroll timelines; no JavaScript. |
+
+## C8. Premium finish (owner, 2026-11-17)
+From a full design review at 1440px and 390px. The owner approved everything except new photography (A4) and a
+font change (a serif for large headlines stays an open brand decision).
+
+| Area | Change |
+|---|---|
+| **Home length** | 16 sections down to 11. "Experience" and "Privacy and family" are one section, so privacy is explained once. While Dr. Uday Kiran is the only listed doctor, the founder section introduces him (portrait, facts, profile link) and the separate doctors section is skipped; it returns with a second listed doctor. "Visit" is folded into the closing panel (address, hours, directions, contacts beside the call-back form). The concern picker moved up, right after the trust strip. |
+| **Variety** | Conditions are an editorial list (name, one line, arrow) instead of 12 icon cards, with department links below. Experience is a numbered list beside a sticky heading. The founder section ends with one large quote and recognition as a quiet list. |
+| **One radius family** | Buttons are pills, like every chip and filter. Cards stay 20 px, large panels 28 px. |
+| **Header** | Five items: Services, Day care, Doctors, Patient guide (first visit, FAQs, articles) and Contact. The menu opens on hover or with the button (keyboard and touch), closes on Escape or a click outside. The phone menu keeps the flat list. |
+| **Crisis banner** | Outlined with a red rule and a red Call button, instead of a pink fill that clashed with the yellow panel. Same text, still on every page. |
+| **Service pages** | The sidebar stays in view while the article scrolls and has a Request an appointment button; doctors show their photo, not an icon. |
+| **States** | Buttons lift slightly on hover and press; cards and photos respond to hover; link arrows move. |
+| **Video covers** | Re-cropped to the doctor's head and shoulders, above the captions burnt into the videos (`src/assets/videos/`). `pnpm videos:frames` only fills missing covers, so these stay unless run with `--force`. |
+| **Fixes** | Branch-card photos no longer have rounded inner corners; the footer email no longer runs into the next column on phones. |
+
+**Not changed, by rule:** `[confirm]` placeholders stay visible at full size (rule 7) until the facts arrive; the release
+check keeps them out of the launch build.
