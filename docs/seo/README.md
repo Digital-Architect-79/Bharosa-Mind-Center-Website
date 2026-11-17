@@ -49,8 +49,8 @@ anything is published.
 
 - **No Google Analytics, no tag manager, no third-party script.** The website counts call, WhatsApp, form
   and booking actions itself, as daily totals per page, without cookies or personal data.
-- **Search Console** is verified by a DNS TXT record at Hostinger, with no script, and gives queries,
-  clicks and indexing.
+- **Search Console** is verified by a `google-site-verification` meta tag in `src/layouts/BaseLayout.astro`
+  (no script; keep it, or verification lapses) and gives queries, clicks and indexing.
 - Where the plan says "configure GA4", read "Search Console + the site's own counts".
 
 ### The site's own counts (built, D-048)
@@ -112,7 +112,7 @@ month (KPI dashboard).
   the psychiatry consultation page; blog category pages are noindex (D-047).
 - [x] [dev] Own-count measurement: page views, call, WhatsApp, book, directions and email taps, call-back
   requests and the booking funnel, per page and referrer host per day (D-048). Report and CSV in the OP system.
-- [ ] [dev] Search Console: DNS TXT record at Hostinger, then submit the sitemap (at launch).
+- [ ] [dev] Search Console: verification meta tag added (`BaseLayout.astro`); verify, then submit the sitemap.
 - [x] [dev] Old `/banjara-hills/…` URLs redirect with a 301 to the same page at the root, in one hop (D-020,
   D-048; tested over every current page). Live at the next infrastructure apply.
 - [ ] [seo] Technical baseline audit on the preview; on-page checklist per URL from the Keyword map.
