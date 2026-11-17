@@ -1,13 +1,13 @@
 ---
 /**
- * W-01 Services (32:150) / M-01 Services (40:115). Cards come from the `services` collection.
- * Phones (< md) get every featured condition as a compact row instead of 4 tall cards (D-044, C1).
+ * W-01 Services (32:150) / M-01 Services (40:115). Rows come from the `services` collection.
+ * An editorial list rather than a grid of icon cards (C8): name, one line, an arrow. Three columns on desktop,
+ * one on phones. The department links under the heading jump to the groups on /services/.
  */
 import { getCollection } from 'astro:content';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
-import ServiceCard from '@/components/ui/ServiceCard.astro';
 import Button from '@/components/ui/Button.astro';
-import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import Icon from '@/components/ui/Icon.astro';
 import { routes } from '@/lib/site';
 import { departments } from '@/lib/departments';
 
@@ -15,56 +15,37 @@ const all = (await getCollection('services')).filter((s) => s.data.department !=
 const featured = all.filter((s) => s.data.featured).sort((a, b) => a.data.order - b.data.order);
 ---
 <section class="section-y bg-surface" aria-labelledby="services-title">
-  <div class="container-page flex flex-col gap-6 lg:gap-12">
-    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+  <div class="container-page flex flex-col gap-8 lg:gap-14">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
       <SectionHeader
         id="services-title"
         eyebrow="Conditions we treat"
         title="Everything Bharosa treats, under one roof"
         lead="The full range of care from Bharosa Neuro Psychiatry Hospitals: psychiatry, de-addiction, psychology, child and family care, and sexual health."
       />
-      <Button href={routes.services} variant="secondary" class="hidden lg:inline-flex">All services</Button>
+      <Button href={routes.services} variant="secondary" iconAfter="arrow-right" class="hidden lg:inline-flex">All {all.length} services</Button>
     </div>
 
-    <nav aria-label="Departments" class="hidden overflow-hidden rounded-lg border border-line lg:flex">
-      {departments.map((d, i) => (
-        <a
-          href={`${routes.services}#${d.id}`}
-          class:list={[
-            'flex-1 py-3.5 text-center text-small font-semibold transition-colors',
-            i === 0 ? 'bg-blueberry text-inverse' : 'border-l border-line text-ink hover:bg-subtle',
-          ]}
-        >{d.label}</a>
-      ))}
-    </nav>
-
-    <ul class="flex flex-col overflow-hidden rounded-xl border border-line md:hidden" aria-label="Conditions">
+    <ul class="grid border-b border-line md:grid-cols-2 md:gap-x-10 lg:grid-cols-3 lg:gap-x-14" aria-label="Conditions">
       {featured.map((s) => (
-        <li class="border-b border-line last:border-b-0">
-          <a href={routes.service(s.id)} class="flex items-center gap-3 px-4 py-3 active:bg-subtle">
-            <span class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-yellow-soft text-ink">
-              <Icon name={s.data.icon as IconName} size={18} />
+        <li class="border-t border-line">
+          <a href={routes.service(s.id)} class="group flex items-start gap-4 py-5 lg:py-6">
+            <span class="flex min-w-0 flex-1 flex-col gap-1">
+              <span class="text-h4 text-ink decoration-yellow decoration-2 underline-offset-4 group-hover:underline">{s.data.title}</span>
+              <span class="text-small text-ink-2 max-md:hidden">{s.data.summary}</span>
             </span>
-            <span class="flex-1 text-body font-semibold text-ink">{s.data.title}</span>
-            <Icon name="chevron-right" size={18} class="text-ink-2" />
+            <Icon name="arrow-right" size={20} class="mt-1 shrink-0 text-ink-2 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink" />
           </a>
         </li>
       ))}
     </ul>
 
-    <ul class="grid gap-6 max-md:hidden md:grid-cols-2 lg:grid-cols-4">
-      {featured.map((s) => (
-        <li>
-          <ServiceCard
-            class="h-full"
-            icon={s.data.icon as IconName}
-            title={s.data.title}
-            description={s.data.summary}
-            href={routes.service(s.id)}
-          />
-        </li>
+    <nav aria-label="Departments" class="flex flex-wrap items-center gap-x-2 gap-y-3 max-md:hidden">
+      <span class="mr-2 text-small text-ink-2">Browse by department</span>
+      {departments.map((d) => (
+        <a href={`${routes.services}#${d.id}`} class="rounded-pill border border-line px-4 py-2 text-small font-semibold text-ink transition-colors duration-200 hover:border-ink hover:bg-subtle">{d.label}</a>
       ))}
-    </ul>
+    </nav>
     <Button href={routes.services} variant="secondary" block class="md:hidden">All {all.length} services</Button>
   </div>
 </section>

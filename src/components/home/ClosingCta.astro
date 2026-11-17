@@ -1,21 +1,55 @@
 ---
 /**
- * W-01 Closing CTA (33:530). Not in M-01; on mobile the form stacks under the copy.
- * Phase 1: the call-back request is the shared RequestForm (components/contact), posting to apps/patient /api/booking-requests.
+ * W-01 Closing CTA (33:530), merged with Visit (33:422) so the page ends once, with every way to reach us (C8).
+ * Left: the invitation, booking, then address, hours and contacts with Google Maps links (no embed, D-044 C4).
+ * Right: the call-back form (Phase 1: the shared RequestForm posting to apps/patient /api/booking-requests).
  */
 import Button from '@/components/ui/Button.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import RequestForm from '@/components/contact/RequestForm.astro';
-import { routes } from '@/lib/site';
+import { routes, site } from '@/lib/site';
+
+const a = site.address;
+const contacts: { icon: IconName; label: string; value: string; href: string }[] = [
+  { icon: 'phone', label: 'Phone', value: site.phone.display, href: `tel:${site.phone.tel}` },
+  { icon: 'chat', label: 'WhatsApp', value: 'Chat on WhatsApp', href: site.whatsapp.href },
+  { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
+];
 ---
-<section class="bg-linen pb-12 lg:pb-24" aria-labelledby="cta-title">
+<section id="visit" class="bg-surface pb-12 lg:pb-24" aria-labelledby="cta-title">
   <div class="container-page">
-    <div class="flex flex-col gap-8 rounded-xl bg-yellow p-7 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:rounded-2xl lg:p-14">
-      <div class="flex flex-col items-start gap-4 lg:max-w-[560px]">
-        <h2 id="cta-title" class="text-h1 text-ink">Take the first step, at your own pace</h2>
-        <p class="text-body-l text-ink lg:max-w-[520px]">
-          Book a time online, or leave your number and we will call you back within one working day.
-        </p>
-        <Button href={routes.book} class="w-full lg:w-auto">Book an appointment</Button>
+    <div class="grid gap-10 rounded-2xl bg-yellow p-7 md:p-10 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16 lg:p-14">
+      <div class="flex flex-col items-start gap-8">
+        <div class="flex flex-col items-start gap-4">
+          <h2 id="cta-title" class="text-h1 text-ink">Take the first step, at your own pace</h2>
+          <p class="text-body-l text-ink lg:max-w-[520px]">
+            Book a time online, or leave your number and we will call you back within one working day.
+          </p>
+          <Button href={routes.book} class="w-full sm:w-auto">Book an appointment</Button>
+        </div>
+
+        <div class="grid w-full gap-6 border-t border-ink/15 pt-8 sm:grid-cols-2">
+          <div class="flex flex-col gap-2">
+            <p class="text-eyebrow text-ink">Visit us</p>
+            <address class="text-body not-italic text-ink">
+              {a.building}, {a.street}<br />{a.locality}, {a.area}<br />{a.city} {a.postalCode}
+            </address>
+            <p class="text-small text-ink">{site.hours.long}</p>
+            <a href={site.directionsUrl} rel="noopener" target="_blank" class="group mt-1 inline-flex items-center gap-1.5 text-body font-semibold text-ink" aria-label="Get directions in Google Maps (opens in a new tab)">
+              <Icon name="navigation" size={18} /><span class="underline-offset-4 group-hover:underline">Get directions</span>
+            </a>
+          </div>
+          <dl class="flex flex-col gap-3">
+            {contacts.map((c) => (
+              <div class="flex items-center gap-3">
+                <dt class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-ink/10 text-ink">
+                  <Icon name={c.icon} size={18} /><span class="sr-only">{c.label}</span>
+                </dt>
+                <dd class="min-w-0 text-small font-semibold whitespace-nowrap text-ink"><a href={c.href} class="underline-offset-4 hover:underline">{c.value}</a></dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
 
       <RequestForm
@@ -23,7 +57,7 @@ import { routes } from '@/lib/site';
         source="home"
         variant="compact"
         headingLevel="h3"
-        class="w-full rounded-xl bg-surface p-6 shadow-card lg:w-[440px] lg:shrink-0 lg:p-7"
+        class="w-full self-start rounded-xl bg-surface p-6 shadow-card lg:p-7"
       />
     </div>
   </div>

@@ -11,9 +11,12 @@ const posts = (await getCollection('posts', (p) => p.data.featured && !p.data.dr
   .sort((a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime() || a.id.localeCompare(b.id))
   .slice(0, 3);
 
+interface Props { class?: string }
+const { class: className } = Astro.props;
+
 const cards = await Promise.all(posts.map(async (p) => ({ post: p, reviewer: reviewerLine(await getReviewer(p), p) })));
 ---
-<section class="section-y bg-linen" aria-labelledby="blog-title">
+<section class:list={['section-y bg-surface', className]} aria-labelledby="blog-title">
   <div class="container-page flex flex-col gap-6 lg:gap-12">
     <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <SectionHeader

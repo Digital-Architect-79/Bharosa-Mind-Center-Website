@@ -6,6 +6,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { getEntries } from 'astro:content';
+import { Image } from 'astro:assets';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
 import { routes, site } from '@/lib/site';
@@ -99,7 +100,8 @@ const h2 = 'text-h2 text-ink';
       </div>
     )}
 
-    <div class:list={['flex flex-col gap-6', hasArticle ? 'lg:w-[400px] lg:shrink-0' : 'lg:flex-row lg:items-stretch [&>*]:lg:max-w-[400px] [&>*]:lg:flex-1']}>
+    {/* The sidebar stays in view while the article scrolls (C8), so booking is always one tap away. */}
+    <div class:list={['flex flex-col gap-6', hasArticle ? 'lg:sticky lg:top-28 lg:w-[400px] lg:shrink-0 lg:self-start' : 'lg:flex-row lg:items-stretch [&>*]:lg:max-w-[400px] [&>*]:lg:flex-1']}>
       {doctors.length === 0 && (
         <section class="flex flex-col gap-3 rounded-xl bg-linen p-6" aria-labelledby="doctors-title">
           <h2 id="doctors-title" class="text-h4 text-ink">Who you will see</h2>
@@ -113,9 +115,13 @@ const h2 = 'text-h2 text-ink';
           <ul class="flex flex-col gap-4">
             {doctors.map((doc) => (
               <li class="flex items-center gap-3">
-                <span class="flex size-12 shrink-0 items-center justify-center rounded-pill bg-linen-deep text-ink-2" aria-hidden="true">
-                  <Icon name="users" size={20} />
-                </span>
+                {doc.data.photo ? (
+                  <Image src={doc.data.photo} alt={doc.data.photoAlt ?? `Portrait of ${doc.data.name}`} width={96} height={96} class="size-12 shrink-0 rounded-pill object-cover object-[50%_15%]" />
+                ) : (
+                  <span class="flex size-12 shrink-0 items-center justify-center rounded-pill bg-linen-deep text-ink-2" aria-hidden="true">
+                    <Icon name="users" size={20} />
+                  </span>
+                )}
                 <div class="flex min-w-0 flex-col gap-0.5">
                   <a href={routes.doctor(doc.id)} class="text-body font-semibold text-ink hover:underline hover:underline-offset-2">{doc.data.name}</a>
                   <p class="text-small text-ink-2">{doc.data.role}</p>
@@ -128,6 +134,7 @@ const h2 = 'text-h2 text-ink';
       <section class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-6" aria-labelledby="talk-title">
         <h2 id="talk-title" class="text-h4 text-ink">Not sure this is the right page?</h2>
         <p class="text-small text-ink-2">Tell the front desk what is going on and they will book the right person for you.</p>
+        <Button href={routes.book} block>Request an appointment</Button>
         <div class="flex gap-2">
           <Button href={`tel:${site.phone.tel}`} variant="secondary" size="md" class="flex-1">Call</Button>
           <Button href={site.whatsapp.href} variant="secondary" size="md" class="flex-1">WhatsApp</Button>

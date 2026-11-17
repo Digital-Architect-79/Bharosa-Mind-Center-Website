@@ -147,6 +147,25 @@ export const mainNav = [
   { label: 'Contact', mobileLabel: 'Contact and visit', href: routes.contact },
 ] as const;
 
+/**
+ * Desktop header (C8): five items instead of seven. The visitor guides sit under one "Patient guide" menu; the
+ * mobile menu keeps the flat `mainNav` list.
+ */
+export const desktopNav = [
+  { label: 'Services', href: routes.services },
+  { label: 'Day care', href: routes.dayCare },
+  { label: 'Doctors', href: routes.doctors },
+  {
+    label: 'Patient guide',
+    children: [
+      { label: 'Your first visit', note: 'What happens, step by step', href: routes.firstVisit },
+      { label: 'Mental health FAQs', note: 'Answers to common questions', href: routes.faqs },
+      { label: 'Guides and articles', note: 'Reviewed by our doctors', href: routes.blog },
+    ],
+  },
+  { label: 'Contact', href: routes.contact },
+] as const;
+
 export const footerCare = [
   { label: 'Psychiatry consultation', href: routes.service('psychiatry-consultation') },
   { label: 'Depression', href: routes.service('depression') },

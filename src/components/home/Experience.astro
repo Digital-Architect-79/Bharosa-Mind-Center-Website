@@ -1,28 +1,49 @@
 ---
-/** W-01 Experience (81:2285) / M-01 Experience (82:3189). */
+/**
+ * W-01 Experience (81:2285) / M-01 Experience (82:3189), merged with Privacy and family (33:338) so privacy is
+ * explained once on the page (C8). Left: the promise and family support; right: five numbered commitments.
+ */
 import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/lib/site';
+
 const items = [
   { title: 'Unhurried consultations', body: 'First consultations run 45 minutes, so you are heard properly and leave with a clear, written plan.' },
   { title: 'Private consult suites', body: 'Every conversation happens behind a closed door, never at a counter, in a corridor or an open ward.' },
-  { title: 'Discreet by design', body: 'Reminders never name a diagnosis or a medicine, and your records open only for your care team.' },
+  { title: 'Discreet by design', body: 'Messages and reminders never mention a diagnosis or a medicine, and we never confirm to anyone that you are our patient.' },
+  { title: 'Records for your care team only', body: 'Only your care team can open your records, and your records are stored in India.' },
   { title: 'One doctor, start to finish', body: 'Follow-ups stay with the same psychiatrist, who already knows your history and your family.' },
 ];
 ---
-<section class="section-y bg-surface" aria-labelledby="experience-title">
-  <div class="container-page flex flex-col gap-5 lg:gap-12">
-    <SectionHeader
-      id="experience-title"
-      eyebrow="The Mind Center experience"
-      title="Private care, without the hospital feel"
-      lead="Banjara Hills is built for people who want expert treatment with time, privacy and discretion."
-    />
-    <ol class="grid gap-0 lg:grid-cols-4 lg:gap-6">
+<section class="section-y bg-linen" aria-labelledby="experience-title">
+  <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+    <div class="flex flex-col gap-8 lg:sticky lg:top-32 lg:self-start">
+      <SectionHeader
+        id="experience-title"
+        eyebrow="The Mind Center experience"
+        title="Private care, without the hospital feel"
+        size="h1"
+        lead="Banjara Hills is built for people who want expert treatment with time, privacy and discretion."
+      />
+      <div class="flex flex-col items-start gap-3 rounded-xl border border-line bg-surface p-6 lg:p-7">
+        <span class="flex size-11 items-center justify-center rounded-pill bg-yellow-soft text-ink"><Icon name="users" size={20} /></span>
+        <h3 class="text-h4 text-ink">Support for families</h3>
+        <p class="text-body text-ink-2">
+          Caring for someone is hard. With the patient's consent, we involve family in planning, explain each medicine, and hold family sessions so everyone knows how to help at home.
+        </p>
+        <a href={routes.post('talking-to-someone-you-love-about-a-psychiatrist')} class="group inline-flex items-center gap-1.5 text-body font-semibold text-ink">
+          <span class="decoration-yellow decoration-2 underline-offset-4 group-hover:underline">How families can help</span><Icon name="arrow-right" size={18} class="transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+
+    <ol class="flex flex-col">
       {items.map((it, i) => (
-        <li class="flex gap-4 border-t border-line pt-4 pb-5 lg:flex-col lg:gap-3 lg:border-t-2 lg:border-blueberry lg:pt-6 lg:pb-0">
-          <span class="w-7 shrink-0 text-small font-semibold text-muted">{String(i + 1).padStart(2, '0')}</span>
-          <div class="flex flex-col gap-1 lg:gap-3">
-            <h3 class="text-h4 text-ink">{it.title}</h3>
-            <p class="text-small text-ink-2 lg:text-body">{it.body}</p>
+        <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-t border-line py-6 last:border-b lg:grid-cols-[4rem_minmax(0,1fr)] lg:py-8">
+          <span class="font-heading text-h3 text-muted">{String(i + 1).padStart(2, '0')}</span>
+          <div class="flex flex-col gap-2">
+            <h3 class="text-h3 text-ink">{it.title}</h3>
+            <p class="text-body text-ink-2 lg:text-body-l">{it.body}</p>
           </div>
         </li>
       ))}

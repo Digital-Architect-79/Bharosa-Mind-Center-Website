@@ -1,29 +1,34 @@
 ---
-/** W-01 Home · / (Figma 32:5) — M-01 on mobile (40:5). */
+/**
+ * W-01 Home · / (Figma 32:5) — M-01 on mobile (40:5).
+ * Shortened from 16 sections to 11 (C8, docs/launch-notes.md): privacy is explained once (Experience), the founder
+ * section introduces the doctor while he is the only one listed, and the closing panel carries the address.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import TrustStrip from '@/components/home/TrustStrip.astro';
-import Experience from '@/components/home/Experience.astro';
 import ConcernFinder from '@/components/home/ConcernFinder.astro';
 import Services from '@/components/home/Services.astro';
 import DayCareBand from '@/components/home/DayCareBand.astro';
+import Experience from '@/components/home/Experience.astro';
 import FirstVisit from '@/components/home/FirstVisit.astro';
 import Founder from '@/components/home/Founder.astro';
 import Doctors from '@/components/home/Doctors.astro';
 import Network from '@/components/home/Network.astro';
-import PrivacyFamily from '@/components/home/PrivacyFamily.astro';
 import Faq from '@/components/home/Faq.astro';
-import Visit from '@/components/home/Visit.astro';
 import Videos from '@/components/home/Videos.astro';
 import Blog from '@/components/home/Blog.astro';
 import Crisis from '@/components/home/Crisis.astro';
 import ClosingCta from '@/components/home/ClosingCta.astro';
 import { getCollection } from 'astro:content';
 import { faqPageJsonLd } from '@/lib/faq-hub';
+import { listedDoctors } from '@/lib/doctors';
 
 // FAQPage JSON-LD for medically approved answers only (D-045, D-046).
 const faqs = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
 const faqJsonLd = faqPageJsonLd(faqs);
+// While the founder is the only doctor listed, the Founder section introduces him; the doctor grid returns with a second.
+const showDoctors = (await listedDoctors()).length > 1;
 ---
 <BaseLayout
   title="Psychiatrist in Banjara Hills, Hyderabad · Bharosa Mind Center"
@@ -32,20 +37,18 @@ const faqJsonLd = faqPageJsonLd(faqs);
 >
   <Hero />
   <TrustStrip />
-  <Experience />
   <ConcernFinder />
   <Services />
   <DayCareBand />
+  <Experience />
   <FirstVisit />
   <Founder />
-  <Doctors />
-  {/* Doctors, Network and Privacy share one white background: one gap between them, not two (D-044, C3). */}
-  <Network class="pt-0" />
-  <PrivacyFamily class="lg:pt-0" />
+  {showDoctors && <Doctors />}
+  <Network />
   <Faq />
-  <Visit />
+  {/* Videos, articles, the crisis line and the closing panel share one white background. */}
   <Videos />
-  <Blog />
+  <Blog class="pt-0 lg:pt-0" />
   <Crisis />
   <ClosingCta />
 </BaseLayout>

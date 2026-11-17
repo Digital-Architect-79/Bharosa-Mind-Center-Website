@@ -1,12 +1,16 @@
 ---
-/** Figma Web/CrisisBanner. Shown on condition pages and the booking flow. Never hide behind a click. */
+/**
+ * Figma Web/CrisisBanner. Shown on every page that needs it and in the booking flow. Never hide behind a click.
+ * Outlined, with a red rule and icon (C8): just as visible as the old pink fill, without clashing with the yellow
+ * call-to-action panels next to it.
+ */
 import Icon from './Icon.astro';
 import { site } from '@/lib/site';
 interface Props { class?: string; compact?: boolean }
 const { class: className, compact = false } = Astro.props;
 ---
 <aside
-  class:list={['flex items-start gap-4 rounded-lg bg-danger-soft px-4 py-4 md:items-center md:px-6 md:py-5', className]}
+  class:list={['flex items-start gap-4 rounded-xl border border-line border-l-4 border-l-danger bg-surface px-5 py-4 md:items-center md:px-6 md:py-5', className]}
   aria-label="Crisis help"
 >
   <Icon name="life-buoy" size={compact ? 24 : 28} class="text-danger" />
@@ -15,6 +19,6 @@ const { class: className, compact = false } = Astro.props;
   </p>
   <a
     href={`tel:${site.crisisLine.tel}`}
-    class="hidden shrink-0 items-center justify-center rounded-md border border-line-strong bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:border-ink md:inline-flex"
-  >Call {site.crisisLine.display}</a>
+    class="hidden shrink-0 items-center justify-center gap-2 rounded-pill bg-danger px-5 py-2.5 text-sm font-semibold text-inverse transition-[filter] duration-200 hover:brightness-110 md:inline-flex"
+  ><Icon name="phone" size={16} />Call {site.crisisLine.display}</a>
 </aside>

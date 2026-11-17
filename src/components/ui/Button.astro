@@ -21,14 +21,16 @@ const { href, variant = 'primary', size = 'lg', icon, iconAfter, block = false, 
 const callerSetsDisplay = /(^|\s)(hidden|flex|inline-flex|block|inline-block|grid)(\s|$)/.test(className ?? '');
 const classes = [
   !callerSetsDisplay && 'inline-flex',
-  'items-center justify-center gap-2 rounded-md text-sm font-semibold leading-5 whitespace-nowrap transition-colors duration-150 select-none',
+  // Pill shape, the same as every chip and filter on the site (one radius family for anything you tap; C8).
+  'items-center justify-center gap-2 rounded-pill text-sm font-semibold leading-5 whitespace-nowrap select-none',
+  'transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:translate-y-px',
   'disabled:opacity-50 disabled:pointer-events-none',
-  size === 'lg' ? 'px-6 py-3.5' : 'px-4 py-2.5',
+  size === 'lg' ? 'px-7 py-3.5' : 'px-5 py-2.5',
   {
-    primary: 'bg-blueberry text-inverse border border-blueberry hover:bg-raised',
-    secondary: 'bg-surface text-ink border border-line-strong hover:border-ink',
-    accent: 'bg-yellow text-ink border border-yellow hover:brightness-95',
-    'ghost-inverse': 'bg-transparent text-inverse border border-inverse-2/40 hover:border-inverse',
+    primary: 'bg-blueberry text-inverse border border-blueberry hover:bg-raised hover:shadow-card',
+    secondary: 'bg-surface text-ink border border-line-strong hover:border-ink hover:bg-subtle',
+    accent: 'bg-yellow text-ink border border-yellow hover:brightness-95 hover:shadow-card',
+    'ghost-inverse': 'bg-transparent text-inverse border border-inverse-2/40 hover:border-inverse hover:bg-inverse/5',
   }[variant],
   block && 'w-full',
   className,

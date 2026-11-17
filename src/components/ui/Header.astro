@@ -3,7 +3,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Button from './Button.astro';
-import { mainNav, routes, site } from '@/lib/site';
+import { desktopNav, mainNav, routes, site } from '@/lib/site';
 
 interface Props { current?: string }
 const { current = Astro.url.pathname } = Astro.props;
@@ -13,6 +13,8 @@ const activeHref = mainNav
   .filter((href) => !href.includes('#') && href !== routes.home && current.startsWith(href))
   .sort((a, b) => b.length - a.length)[0];
 const isCurrent = (href: string) => href === activeHref;
+const linkClass =
+  'relative py-2 transition-colors duration-200 hover:text-ink-2 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-yellow';
 ---
 <header class="site-header sticky top-0 z-40 border-b border-line bg-linen">
   <div class="container-page flex h-16 items-center justify-between gap-6 nav:h-[84px]">
@@ -21,16 +23,47 @@ const isCurrent = (href: string) => href === activeHref;
     </a>
 
     <nav aria-label="Main" class="hidden nav:block">
-      <ul class="flex items-center gap-8 text-small font-semibold text-ink">
-        {mainNav.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class="relative py-2 hover:text-ink-2 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-yellow"
-              aria-current={isCurrent(item.href) ? 'page' : undefined}
-            >{item.label}</a>
-          </li>
-        ))}
+      <ul class="flex items-center gap-9 text-small font-semibold text-ink">
+        {desktopNav.map((item) =>
+          'children' in item ? (
+            <li class="group relative" data-nav-group>
+              <button
+                type="button"
+                class:list={[linkClass, 'inline-flex items-center gap-1']}
+                aria-expanded="false"
+                aria-controls="nav-patient-guide"
+                aria-current={item.children.some((c) => isCurrent(c.href)) ? 'page' : undefined}
+                data-nav-toggle
+              >
+                {item.label}<Icon name="chevron-down" size={16} class="transition-transform duration-200 group-hover:rotate-180 group-data-[open]:rotate-180" />
+              </button>
+              {/* Opens on hover with CSS; the button toggles it for keyboard and touch (script below). */}
+              <div
+                id="nav-patient-guide"
+                class="invisible absolute top-full left-1/2 z-50 w-[300px] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-[open]:visible group-data-[open]:translate-y-0 group-data-[open]:opacity-100"
+              >
+                <ul class="flex flex-col rounded-xl border border-line bg-surface p-2 shadow-card">
+                  {item.children.map((c) => (
+                    <li>
+                      <a
+                        href={c.href}
+                        class="flex flex-col rounded-lg px-4 py-3 transition-colors duration-150 hover:bg-linen aria-[current=page]:bg-linen"
+                        aria-current={isCurrent(c.href) ? 'page' : undefined}
+                      >
+                        <span class="text-small font-semibold text-ink">{c.label}</span>
+                        <span class="text-caption font-normal text-ink-2">{c.note}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a href={item.href} class={linkClass} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ),
+        )}
       </ul>
     </nav>
 
@@ -99,6 +132,31 @@ const isCurrent = (href: string) => href === activeHref;
     });
     matchMedia('(min-width: 1120px)').addEventListener('change', (e) => {
       if (e.matches) menu.close();
+    });
+  }
+
+  // Desktop "Patient guide" menu: the button toggles it for keyboard and touch; Escape and a click outside close it.
+  for (const group of document.querySelectorAll<HTMLElement>('[data-nav-group]')) {
+    const toggle = group.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    if (!toggle) continue;
+    const set = (open: boolean) => {
+      group.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => set(!group.hasAttribute('data-open')));
+    group.addEventListener('mouseenter', () => toggle.setAttribute('aria-expanded', 'true'));
+    group.addEventListener('mouseleave', () => set(false));
+    group.addEventListener('focusout', (e) => {
+      if (!group.contains(e.relatedTarget as Node | null)) set(false);
+    });
+    group.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        set(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (!group.contains(e.target as Node)) set(false);
     });
   }
 </script>
