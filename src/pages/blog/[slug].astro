@@ -5,13 +5,14 @@
  */
 import type { GetStaticPaths } from 'astro';
 import { getEntry, render } from 'astro:content';
+import { getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleHeader from '@/components/blog/ArticleHeader.astro';
 import ArticleBody from '@/components/blog/ArticleBody.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { routes, site } from '@/lib/site';
-import { getPublishedPosts, getReviewer, isoDate, isReviewed, type Post } from '@/components/blog/posts';
+import { getPublishedPosts, getReviewer, isoDate, isReviewed, modifiedOn, type Post } from '@/components/blog/posts';
 import { linkLabels } from '@/lib/faq-hub';
 
 export const getStaticPaths = (async () => {
@@ -48,6 +49,16 @@ const resources = d.related;
 
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const url = new URL(routes.post(post.id), siteUrl).href;
+const seoTitle = d.seo.title || d.title;
+const seoDescription = d.seo.description || d.excerpt;
+const modified = isoDate(modifiedOn(post));
+const keywords = [...new Set([d.seo.focusKeyword, ...d.seo.keywords].filter((k): k is string => !!k))];
+// Share/search image: a photo cover as a 1200 px wide JPEG (what every crawler and chat app reads). SVG
+// illustration covers are skipped: share previews do not support SVG.
+const og = d.cover && d.cover.format !== 'svg' ? await getImage({ src: d.cover, width: 1200, format: 'jpeg', quality: 80 }) : undefined;
+const ogSize = og && { width: Number(og.attributes.width), height: Number(og.attributes.height) };
+const imageUrl = og && new URL(og.src, siteUrl).href;
+const wordCount = (post.body ?? '').split(/\s+/).filter(Boolean).length;
 const publisher = { '@type': 'MedicalOrganization', name: site.legalEntity, url: new URL(routes.home, siteUrl).href };
 const jsonLd = [
   {
@@ -55,8 +66,8 @@ const jsonLd = [
     '@type': 'MedicalWebPage',
     '@id': `${url}#webpage`,
     url,
-    name: d.title,
-    description: d.excerpt,
+    name: seoTitle,
+    description: seoDescription,
     inLanguage: 'en-IN',
     ...(reviewed && { lastReviewed: isoDate(d.reviewedOn) }),
     ...(reviewed && reviewer && {
@@ -68,7 +79,11 @@ const jsonLd = [
       headline: d.title,
       description: d.excerpt,
       datePublished: isoDate(d.publishedOn),
-      dateModified: isoDate(reviewed ? d.reviewedOn : d.publishedOn),
+      dateModified: modified,
+      ...(imageUrl && { image: { '@type': 'ImageObject', url: imageUrl, ...ogSize } }),
+      ...(keywords.length && { keywords: keywords.join(', ') }),
+      ...(wordCount && { wordCount }),
+      inLanguage: 'en-IN',
       articleSection: d.category,
       timeRequired: `PT${d.readingMinutes}M`,
       author: d.author ? { '@type': 'Person', name: d.author } : publisher,
@@ -83,7 +98,15 @@ const jsonLd = [
   ]),
 ];
 ---
-<BaseLayout title={d.title} description={d.excerpt} jsonLd={jsonLd}>
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  jsonLd={jsonLd}
+  ogImage={og?.src}
+  ogImageSize={ogSize}
+  ogImageAlt={d.coverAlt}
+  article={{ publishedTime: isoDate(d.publishedOn), modifiedTime: modified, section: d.category, tags: keywords }}
+>
   <article>
     <ArticleHeader post={post} reviewer={reviewer} />
     <ArticleBody keyPoints={d.keyPoints} references={d.references} primary={primary} related={resources}>

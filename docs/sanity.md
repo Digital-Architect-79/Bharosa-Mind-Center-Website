@@ -40,6 +40,38 @@ Rules 3, 4, 6 and 7 apply in the Studio exactly as they do in Markdown:
 
 Sanity keeps each document's history (the clock icon), so an edit can be rolled back.
 
+## Blog and search (SEO)
+
+The Studio sidebar opens on **Blog**: all articles, those awaiting medical review, hidden ones (draft flag on),
+those missing a focus keyword, and articles by category.
+
+Each article has an **SEO** tab:
+
+- **Focus keyword**: the phrase a patient would type into Google. One per article; the panel warns if another
+  article already uses it.
+- **Related keywords** (up to 5), **SEO title** (≤ 60 characters; " · Bharosa Mind Center" is added) and
+  **Meta description** (120–160). Empty title or description fall back to the article title and excerpt.
+- A live **SEO score** (0–100) with a Google result preview and a checklist: keyword in title, description, URL,
+  opening and a subheading; keyword density; length; subheadings; internal links; key points; references;
+  medical review; and NMC words ("best", "top", "cure", "guaranteed" …). Aim for 80+, but accurate medical text
+  comes first: never change medical meaning to raise the score (rule 6).
+
+**Last updated** (Main tab) is for real revisions only. It shows on the article, sets `dateModified` and the
+sitemap `<lastmod>`, which is what makes Google re-crawl the page.
+
+What the site outputs per article: self-referencing canonical, robots `max-image-preview:large`, Open Graph
+`article` tags, Twitter card, share image from a photo cover (1200 px JPEG; SVG covers have none), and
+MedicalWebPage + Article JSON-LD with keywords, word count and image. `pnpm build` fails on a missing or
+non-self canonical, duplicate titles or descriptions, broken links, orphans, or a sitemap that disagrees with
+`noindex`.
+
+### Search Console (once, by the owner)
+
+1. Sitemaps → submit `sitemap-index.xml` and `blog/rss.xml` (the feed tells Google about new articles fast).
+2. After publishing a new article: URL Inspection → paste its URL → Request indexing.
+3. Check Pages → "Why pages aren't indexed" monthly. "Crawled, currently not indexed" on a new article usually
+   clears in days; on an old one, improve the article (score, links to it from service pages).
+
 ## Rebuild on publish
 
 The workflow listens for a `repository_dispatch` event of type `sanity-publish`. The owner sets this up once in

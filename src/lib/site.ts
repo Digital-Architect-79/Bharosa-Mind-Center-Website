@@ -112,6 +112,7 @@ export const routes = {
   faq: (anchor: string) => `${BRANCH_BASE}/mental-health-faqs/#${anchor}`,
   blog: `${BRANCH_BASE}/blog/`,
   post: (slug: string) => `${BRANCH_BASE}/blog/${slug}/`,
+  blogRss: `${BRANCH_BASE}/blog/rss.xml`,
   contact: `${BRANCH_BASE}/contact/`,
   /** `request` mode: the request form on the contact page. `live` mode: the booking pages (BK-01). */
   book: liveBooking ? `${bookingOrigin}/book` : requestForm,

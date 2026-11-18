@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Build-time SEO and link checks over dist/ (D-047; SEO plan §7, §13). Run after `astro build`; fails on any error.
-//   - every page: a <title>, a meta description and a canonical; one <h1>; meaningful alt on every <img>
+//   - every page: a <title>, a meta description and a self-referencing https canonical; one <h1>; meaningful alt
+//     on every <img>; absolute share-image URLs
 //   - titles and descriptions unique across pages
 //   - every internal link resolves, including #fragments (a FAQ hub anchor that does not exist is a broken link)
 //   - no orphan pages: every page is linked from at least one other page
@@ -64,6 +65,18 @@ for (const [path, { html }] of pages) {
   if (!title) err(path, 'missing <title>');
   if (!description) err(path, 'missing meta description');
   if (!canonical && !is404(path)) err(path, 'missing canonical link');
+  // Canonical must point at this exact page; anything else shows in Search Console as "Alternate page" or
+  // "Duplicate, Google chose different canonical" and the page drops out of the index.
+  if (canonical && !is404(path)) {
+    const href = attr(canonical[0], 'href');
+    let own;
+    try { own = new URL(href).pathname; } catch { err(path, `canonical is not an absolute URL: ${href}`); }
+    if (own && own !== path) err(path, `canonical points to ${own}, not to itself`);
+    if (!/^https:\/\//.test(href)) err(path, `canonical is not https: ${href}`);
+  }
+  for (const [tag] of html.matchAll(/<meta (?:property|name)="(?:og|twitter):image"[^>]*>/g)) {
+    if (!/^https:\/\//.test(attr(tag, 'content'))) err(path, `share image is not an absolute https URL`);
+  }
   if (!is404(path)) {
     if (title) titles.set(title, [...(titles.get(title) ?? []), path]);
     if (description) descriptions.set(description, [...(descriptions.get(description) ?? []), path]);

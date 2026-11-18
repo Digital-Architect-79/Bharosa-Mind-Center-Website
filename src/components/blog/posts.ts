@@ -32,6 +32,19 @@ export const formatDate = (d: Date) =>
 
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
+/**
+ * Last real change to an article: the latest of published, updated and (once approved) reviewed dates.
+ * Used for dateModified, article:modified_time and the sitemap <lastmod>, so Google re-crawls revised articles.
+ */
+export const modifiedOn = (post: Post) =>
+  new Date(
+    Math.max(
+      post.data.publishedOn.getTime(),
+      post.data.updatedOn?.getTime() ?? 0,
+      post.data.medicalReview === 'approved' ? post.data.reviewedOn.getTime() : 0,
+    ),
+  );
+
 export type Reviewer = { name: string; degree?: string; degrees: string[]; role: string; href: string };
 
 export async function getReviewer(post: Post): Promise<Reviewer | undefined> {
