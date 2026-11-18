@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
 
 /**
- * Network news for the home page "News from Bharosa" section: News and What's New posted on Dr. A. Uday Kiran's
+ * Network news for the home page "News from Bharosa" section (one row: the latest 3): News and What's New posted on Dr. A. Uday Kiran's
  * site (drudaykiran.in, public Sanity project `mp4bqu8n`), plus its Free Resources page. The same items appear on
  * the other Bharosa sites; the sync dashboard (bharosa-sync.vercel.app) checks each home page shows them.
  *
@@ -24,6 +24,8 @@ export const UDAY_SITE = 'https://www.drudaykiran.in';
 const CUTOFF = '2026-10-10';
 const NEWS_LIMIT = 3;
 const WHATS_NEW_LIMIT = 4;
+/** One row on the home page, like the articles section above it: the latest 3 of all kinds. */
+export const SHOW = 3;
 
 /**
  * Items this site leaves out because it already covers them itself (duplicates), by Sanity document id.
@@ -146,7 +148,12 @@ export function udayUpdatesLoader(): Loader {
         },
       ];
 
-      for (const e of entries) {
+      const rank = { News: 0, "What's new": 1, 'Free resources': 2 } as const;
+      const latest = entries
+        .sort((a, b) => b.date.localeCompare(a.date) || rank[a.kind] - rank[b.kind])
+        .slice(0, SHOW);
+
+      for (const e of latest) {
         // A photo or poster whose own text makes an NMC claim (e.g. an award poster reading "Best …") is not used;
         // the card shows a neutral icon panel instead. The alt text describes the image, so it is the signal.
         let cover: string | undefined;
@@ -167,7 +174,7 @@ export function udayUpdatesLoader(): Loader {
         });
         store.set({ id: e.id, data, filePath: relative(ROOT, entryFile).split('\\').join('/'), digest: generateDigest(data) });
       }
-      logger.info(`${entries.length} news items from drudaykiran.in`);
+      logger.info(`${latest.length} of ${entries.length} news items from drudaykiran.in (latest ${SHOW})`);
     },
   };
 }
