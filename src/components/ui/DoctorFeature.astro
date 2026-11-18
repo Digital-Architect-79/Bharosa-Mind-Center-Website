@@ -41,7 +41,7 @@ const facts: { icon: IconName; label: string; text: string }[] = [
   aria-labelledby={`doctor-${doctor.id}`}
 >
   {d.photo ? (
-    <Image src={d.photo} alt={d.photoAlt ?? `Portrait of ${d.name}`} width={800} height={900} class="h-[320px] w-full object-cover object-[50%_15%] md:h-full md:min-h-[420px]" />
+    <Image src={d.photo} alt={d.photoAlt ?? `Portrait of ${d.name}`} width={800} height={1067} class="h-[320px] w-full object-cover object-[50%_15%] md:h-full md:min-h-[420px] md:object-[78%_top]" />
   ) : (
     <ImagePlaceholder caption={`Portrait: ${d.name}`} rounded="none" class="h-[200px] w-full md:h-full md:min-h-[420px]" />
   )}
