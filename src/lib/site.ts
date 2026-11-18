@@ -54,6 +54,8 @@ export const site = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=17.419961%2C78.433759',
   directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=17.419961%2C78.433759',
   patientPortalUrl: null as string | null, // Phase 3
+  /** Dr. A. Uday Kiran's site: network news, events and free resources (home "News from Bharosa"). */
+  networkNewsUrl: 'https://www.drudaykiran.in/media',
   /** The network's own profiles, as linked from bharosahospitals.com (owner, 2026-11-13; D-051). */
   social: [
     { label: 'Instagram', href: 'https://www.instagram.com/bharosaneuropsychiatryhospital/' as string | null },

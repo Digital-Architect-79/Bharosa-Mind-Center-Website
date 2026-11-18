@@ -18,6 +18,7 @@ import Network from '@/components/home/Network.astro';
 import Faq from '@/components/home/Faq.astro';
 import Videos from '@/components/home/Videos.astro';
 import Blog from '@/components/home/Blog.astro';
+import Updates from '@/components/home/Updates.astro';
 import Crisis from '@/components/home/Crisis.astro';
 import ClosingCta from '@/components/home/ClosingCta.astro';
 import { getCollection } from 'astro:content';
@@ -46,9 +47,10 @@ const showDoctors = (await listedDoctors()).length > 1;
   {showDoctors && <Doctors />}
   <Network />
   <Faq />
-  {/* Videos, articles, the crisis line and the closing panel share one white background. */}
+  {/* Videos, articles, network news, the crisis line and the closing panel share one white background. */}
   <Videos />
   <Blog class="pt-0 lg:pt-0" />
+  <Updates class="pt-0 lg:pt-0" />
   <Crisis />
   <ClosingCta />
 </BaseLayout>

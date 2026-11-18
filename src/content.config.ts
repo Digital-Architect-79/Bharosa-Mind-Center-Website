@@ -3,6 +3,7 @@ import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { hubCategoryIds } from './lib/faq-hub-categories';
 import { sanityLoader, sanityTypes } from './lib/sanity-loader';
+import { udayUpdatesLoader } from './lib/uday-updates-loader';
 
 /**
  * Where content comes from (docs/sanity.md). `CONTENT_SOURCE=sanity` loads every collection from Sanity at build
@@ -222,4 +223,22 @@ const videos = defineCollection({
       .refine((d) => !d.cover || !!d.coverAlt, { message: 'A cover needs coverAlt (meaningful alt text)' }),
 });
 
-export const collections = { services, doctors, posts, branches, faqs, videos };
+/**
+ * Home "News from Bharosa": network News, What's New and Free Resources posted on drudaykiran.in, loaded at build
+ * time (src/lib/uday-updates-loader.ts). Short summaries that link to the full post; no medical text is copied.
+ */
+const updates = defineCollection({
+  loader: udayUpdatesLoader(),
+  schema: ({ image }) =>
+    z.object({
+      kind: z.enum(['News', "What's new", 'Free resources']),
+      title: z.string(),
+      date: z.coerce.date(),
+      summary: z.string().default(''),
+      href: z.string().startsWith('https://'),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+    }),
+});
+
+export const collections = { services, doctors, posts, branches, faqs, videos, updates };
