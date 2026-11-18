@@ -65,6 +65,27 @@ MedicalWebPage + Article JSON-LD with keywords, word count and image. `pnpm buil
 non-self canonical, duplicate titles or descriptions, broken links, orphans, or a sitemap that disagrees with
 `noindex`.
 
+### Redirects
+
+Changing the **Page address** of a published article, service or doctor and publishing creates a **Redirect**
+from the old URL to the new one automatically (sidebar → Redirect). Redirects that pointed at the old URL are
+moved to the new one, so there are no chains; moving a page back removes the reverse redirect.
+
+Add a redirect by hand for any other moved or deleted page: Old address `/blog/old-name/`, New address
+`/blog/new-name/`. Do not delete automatic redirects: the old URL would become a 404 in Search Console.
+
+The site is static, so each redirect is a small page at the old URL with an instant refresh and a canonical to the
+new URL, which Google treats as a permanent redirect. `pnpm build` fails if a redirect's target does not exist,
+points to another redirect, or if a page links to a redirect instead of the final page.
+
+### Instant indexing (IndexNow)
+
+After every production deploy, `scripts/indexnow.mjs` sends the pages whose HTML changed (and removed pages) to
+IndexNow: Bing, Yandex, Seznam and Naver re-crawl them within minutes, and ChatGPT search reads Bing's index.
+Google does not use IndexNow; it reads the sitemap `<lastmod>`. The key file in `public/` (32 hex characters
+`.txt`) is public by design and is not a secret. Do not delete or rename it. Bing Webmaster Tools → import the
+site from Search Console to see the submissions.
+
 ### Search Console (once, by the owner)
 
 1. Sitemaps → submit `sitemap-index.xml` and `blog/rss.xml` (the feed tells Google about new articles fast).
@@ -79,7 +100,7 @@ Sanity (manage → API → Webhooks):
 
 - URL: `https://api.github.com/repos/<owner>/<repo>/dispatches`
 - Method `POST`, dataset `production`, trigger on create, update and delete, filter
-  `_type in ["service","doctor","post","faq","branch","video"]`, drafts off.
+  `_type in ["service","doctor","post","faq","branch","video","redirect"]`, drafts off.
 - Headers: `Accept: application/vnd.github+json` and `Authorization: Bearer <token>`, where the token is a
   fine-grained GitHub token for this repo only, with "Contents: read and write". It is stored in Sanity, never
   in this repo.

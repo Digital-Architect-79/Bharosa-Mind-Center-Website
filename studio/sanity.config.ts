@@ -3,6 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
 import {structure} from './structure'
+import {pagePath, withRedirectOnSlugChange} from './actions/publishWithRedirect'
 
 export default defineConfig({
   name: 'default',
@@ -15,5 +16,11 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
+  },
+
+  document: {
+    // Publishing a page with a new address keeps the old URL working (automatic redirect).
+    actions: (prev, ctx) =>
+      ctx.schemaType in pagePath ? prev.map((a) => (a.action === 'publish' ? withRedirectOnSlugChange(a) : a)) : prev,
   },
 })

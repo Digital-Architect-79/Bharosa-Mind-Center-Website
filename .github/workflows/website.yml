@@ -76,3 +76,5 @@ jobs:
           role-to-assume: ${{ env.WEBSITE_DEPLOY_ROLE_ARN }}
           aws-region: ap-south-1
       - run: bash scripts/deploy-web.sh
+        env:
+          INDEXNOW_HOST: www.bharosamindcenter.com # submit changed pages to IndexNow after deploy

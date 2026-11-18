@@ -1,6 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {bodyField, doctorRef, imageField, medicalReviewField, slugField, stringList} from './shared'
 import {seoField} from './seo'
+import {analyse, type Article} from '../components/seoAnalysis'
 
 /** Blog article (W-06, W-07). Mirrors `posts` in src/content.config.ts. Medical text: approved by Dr. A. Uday Kiran. */
 export const post = defineType({
@@ -52,5 +53,17 @@ export const post = defineType({
     {...seoField, group: 'seo'},
   ],
   orderings: [{title: 'Newest', name: 'newest', by: [{field: 'publishedOn', direction: 'desc'}]}],
-  preview: {select: {title: 'title', subtitle: 'medicalReview', media: 'cover'}},
+  // The list shows each article's SEO score, like an SEO plugin's posts column (duplicate-keyword check excluded).
+  preview: {
+    select: {
+      title: 'title', slug: 'slug', excerpt: 'excerpt', body: 'body', seo: 'seo', medicalReview: 'medicalReview',
+      keyPoints: 'keyPoints', references: 'references', related: 'related', relatedService: 'relatedService',
+      cover: 'cover', coverAlt: 'coverAlt',
+    },
+    prepare: (doc: Article) => {
+      const {score} = analyse(doc)
+      const dot = score >= 80 ? '🟢' : score >= 50 ? '🟠' : '🔴'
+      return {title: doc.title, subtitle: `${dot} SEO ${score} · review ${doc.medicalReview ?? 'pending'}`, media: doc.cover as any}
+    },
+  },
 })

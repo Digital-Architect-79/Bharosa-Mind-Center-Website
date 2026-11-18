@@ -17,6 +17,12 @@ aws s3 sync "$DIST/_astro" "s3://$WEBSITE_BUCKET/_astro" \
   --cache-control "public, max-age=31536000, immutable"
 
 # 2. Everything else (HTML, sitemap, robots, favicons), short cache; remove files no longer built.
+#    The ETags (MD5) of the HTML already live are kept first, so IndexNow (step 5) can submit only real changes.
+BEFORE="$(mktemp)"
+if [ -n "${INDEXNOW_HOST:-}" ]; then
+  aws s3api list-objects-v2 --bucket "$WEBSITE_BUCKET" --region "$REGION" \
+    --query "Contents[?ends_with(Key, '.html')].[Key, ETag]" --output text > "$BEFORE" || : > "$BEFORE"
+fi
 aws s3 sync "$DIST" "s3://$WEBSITE_BUCKET" \
   --region "$REGION" \
   --exclude "_astro/*" \
@@ -29,3 +35,10 @@ aws s3 sync "$DIST/_astro" "s3://$WEBSITE_BUCKET/_astro" --region "$REGION" --de
 
 aws cloudfront create-invalidation --distribution-id "$WEBSITE_DISTRIBUTION_ID" --paths "/*" >/dev/null
 echo "Deployed $DIST to s3://$WEBSITE_BUCKET and invalidated $WEBSITE_DISTRIBUTION_ID"
+
+# 5. IndexNow: tell Bing and other IndexNow engines which pages changed or were removed (scripts/indexnow.mjs).
+#    On only when INDEXNOW_HOST is set (production). Never fails the deploy.
+if [ -n "${INDEXNOW_HOST:-}" ]; then
+  node scripts/indexnow.mjs "$BEFORE" "$DIST" "$INDEXNOW_HOST" || true
+fi
+rm -f "$BEFORE"

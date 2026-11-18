@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchRedirects } from './src/lib/sanity-loader.ts';
 
 const site = process.env.PUBLIC_SITE_URL ?? 'https://www.bharosamindcenter.com';
 
@@ -43,10 +44,18 @@ const lastmodFromPages = {
   },
 };
 
+/**
+ * Redirects from the Studio (moved or renamed pages). Static output turns each into a tiny page at the old URL
+ * with an instant meta refresh and a canonical to the new URL, which Google treats as a permanent redirect.
+ * No script, so the CSP is unchanged. `check-seo` fails if a target is missing or is itself a redirect.
+ */
+const redirects = process.env.CONTENT_SOURCE === 'sanity' ? await fetchRedirects() : {};
+
 export default defineConfig({
   site,
   trailingSlash: 'always',
   output: 'static',
+  redirects,
   // No inline <script>/<style>: the CloudFront CSP is strict (CLAUDE.md §13).
   build: { inlineStylesheets: 'never', format: 'directory' },
   integrations: [
