@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Build-time SEO and link checks over dist/ (D-047; SEO plan §7, §13). Run after `astro build`; fails on any error.
-//   - every page: a <title>, a meta description and a canonical; one <h1>; meaningful alt on every <img>
+//   - every page: a <title>, a meta description and a self-referencing https canonical; one <h1>; meaningful alt
+//     on every <img>; absolute share-image URLs
 //   - titles and descriptions unique across pages
 //   - every internal link resolves, including #fragments (a FAQ hub anchor that does not exist is a broken link)
 //   - no orphan pages: every page is linked from at least one other page
 //   - the sitemap lists exactly the indexable pages (noindex pages stay out)
 //   - every page except home has a visible breadcrumb and BreadcrumbList JSON-LD
+//   - redirects point at a real page (no chains, no 404) and stay out of the sitemap
 //   - JSON-LD parses and has no ratings or reviews (NMC 2026)
 //   - JavaScript per page under 50 KB gzipped (CLAUDE.md §10); the largest is reported
 // Usage: node scripts/check-seo.mjs   (DIST=<dir> to check another output folder)
@@ -37,9 +39,15 @@ const toPath = (file) => {
 };
 
 const pages = new Map(); // path → { html, ids:Set }
+const redirects = new Map(); // old path → target path (Studio "Redirect" documents, built as meta-refresh pages)
 for await (const file of walk(DIST)) {
   if (!file.endsWith('.html')) continue;
   const html = await readFile(file, 'utf8');
+  const refresh = html.match(/<meta http-equiv="refresh" content="\d+;\s*url=([^"]+)"/i);
+  if (refresh) {
+    redirects.set(toPath(file), new URL(decode(refresh[1]), 'https://x').pathname);
+    continue;
+  }
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1])));
   pages.set(toPath(file), { file, html, ids });
 }
@@ -64,6 +72,18 @@ for (const [path, { html }] of pages) {
   if (!title) err(path, 'missing <title>');
   if (!description) err(path, 'missing meta description');
   if (!canonical && !is404(path)) err(path, 'missing canonical link');
+  // Canonical must point at this exact page; anything else shows in Search Console as "Alternate page" or
+  // "Duplicate, Google chose different canonical" and the page drops out of the index.
+  if (canonical && !is404(path)) {
+    const href = attr(canonical[0], 'href');
+    let own;
+    try { own = new URL(href).pathname; } catch { err(path, `canonical is not an absolute URL: ${href}`); }
+    if (own && own !== path) err(path, `canonical points to ${own}, not to itself`);
+    if (!/^https:\/\//.test(href)) err(path, `canonical is not https: ${href}`);
+  }
+  for (const [tag] of html.matchAll(/<meta (?:property|name)="(?:og|twitter):image"[^>]*>/g)) {
+    if (!/^https:\/\//.test(attr(tag, 'content'))) err(path, `share image is not an absolute https URL`);
+  }
   if (!is404(path)) {
     if (title) titles.set(title, [...(titles.get(title) ?? []), path]);
     if (description) descriptions.set(description, [...(descriptions.get(description) ?? []), path]);
@@ -104,6 +124,10 @@ for (const [path, { html }] of pages) {
     const [rawPath, fragment] = href.split('#');
     const target = rawPath === '' ? path : posix.resolve(path.endsWith('/') ? path : posix.dirname(path) + '/', rawPath);
     const normalised = target.endsWith('/') || /\.[a-z0-9]+$/i.test(target) ? target : `${target}/`;
+    if (redirects.has(normalised)) {
+      err(path, `link to ${href} goes through a redirect: link to ${redirects.get(normalised)} instead`);
+      continue;
+    }
     const page = pages.get(normalised);
     if (!page) {
       if (!existsSync(join(DIST, normalised))) err(path, `broken link ${href}`);
@@ -116,6 +140,12 @@ for (const [path, { html }] of pages) {
 
 for (const [t, ps] of titles) if (ps.length > 1) errors.push(`duplicate title "${t}": ${ps.join(', ')}`);
 for (const [d, ps] of descriptions) if (ps.length > 1) errors.push(`duplicate description "${d.slice(0, 60)}…": ${ps.join(', ')}`);
+
+// ---- redirects: target must be a real page, never another redirect (chain) or a 404 ----
+for (const [from, to] of redirects) {
+  if (redirects.has(to)) errors.push(`redirect ${from} → ${to} points to another redirect (chain): point it at the final page`);
+  else if (!pages.has(to)) errors.push(`redirect ${from} → ${to}: target page does not exist`);
+}
 
 // ---- orphans ----
 for (const [p, from] of inbound) {
@@ -140,7 +170,8 @@ for (const [p, { html }] of pages) {
   if (noindex && inSitemap.has(p)) errors.push(`${p}: noindex page is in the sitemap`);
   if (!noindex && !inSitemap.has(p)) errors.push(`${p}: indexable page missing from the sitemap`);
 }
-for (const p of inSitemap) if (!pages.has(p)) errors.push(`sitemap lists ${p}, which is not built`);
+for (const p of inSitemap) if (redirects.has(p)) errors.push(`sitemap lists ${p}, which is a redirect`);
+  else if (!pages.has(p)) errors.push(`sitemap lists ${p}, which is not built`);
 
 // ---- JavaScript per page (gzipped) ----
 const jsSize = new Map();
@@ -161,7 +192,7 @@ for (const [p, { html }] of pages) {
 
 const indexable = [...pages].filter(([p, { html }]) => !is404(p) && !isNoindex(html)).length;
 console.log(
-  `Checked ${pages.size} pages (${indexable} indexable, ${inSitemap.size} in the sitemap), ${linksChecked} internal links. ` +
+  `Checked ${pages.size} pages (${indexable} indexable, ${inSitemap.size} in the sitemap), ${redirects.size} redirects, ${linksChecked} internal links. ` +
     `Largest JavaScript: ${(largest.bytes / 1024).toFixed(1)} KB gzipped on ${largest.path || '(none)'}.`,
 );
 for (const w of warn) console.log(`  note: ${w}`);

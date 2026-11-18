@@ -40,6 +40,59 @@ Rules 3, 4, 6 and 7 apply in the Studio exactly as they do in Markdown:
 
 Sanity keeps each document's history (the clock icon), so an edit can be rolled back.
 
+## Blog and search (SEO)
+
+The Studio sidebar opens on **Blog**: all articles, those awaiting medical review, hidden ones (draft flag on),
+those missing a focus keyword, and articles by category.
+
+Each article has an **SEO** tab:
+
+- **Focus keyword**: the phrase a patient would type into Google. One per article; the panel warns if another
+  article already uses it.
+- **Related keywords** (up to 5), **SEO title** (≤ 60 characters; " · Bharosa Mind Center" is added) and
+  **Meta description** (120–160). Empty title or description fall back to the article title and excerpt.
+- A live **SEO score** (0–100) with a Google result preview and a checklist: keyword in title, description, URL,
+  opening and a subheading; keyword density; length; subheadings; internal links; key points; references;
+  medical review; and NMC words ("best", "top", "cure", "guaranteed" …). Aim for 80+, but accurate medical text
+  comes first: never change medical meaning to raise the score (rule 6).
+
+**Last updated** (Main tab) is for real revisions only. It shows on the article, sets `dateModified` and the
+sitemap `<lastmod>`, which is what makes Google re-crawl the page.
+
+What the site outputs per article: self-referencing canonical, robots `max-image-preview:large`, Open Graph
+`article` tags, Twitter card, share image from a photo cover (1200 px JPEG; SVG covers have none), and
+MedicalWebPage + Article JSON-LD with keywords, word count and image. `pnpm build` fails on a missing or
+non-self canonical, duplicate titles or descriptions, broken links, orphans, or a sitemap that disagrees with
+`noindex`.
+
+### Redirects
+
+Changing the **Page address** of a published article, service or doctor and publishing creates a **Redirect**
+from the old URL to the new one automatically (sidebar → Redirect). Redirects that pointed at the old URL are
+moved to the new one, so there are no chains; moving a page back removes the reverse redirect.
+
+Add a redirect by hand for any other moved or deleted page: Old address `/blog/old-name/`, New address
+`/blog/new-name/`. Do not delete automatic redirects: the old URL would become a 404 in Search Console.
+
+The site is static, so each redirect is a small page at the old URL with an instant refresh and a canonical to the
+new URL, which Google treats as a permanent redirect. `pnpm build` fails if a redirect's target does not exist,
+points to another redirect, or if a page links to a redirect instead of the final page.
+
+### Instant indexing (IndexNow)
+
+After every production deploy, `scripts/indexnow.mjs` sends the pages whose HTML changed (and removed pages) to
+IndexNow: Bing, Yandex, Seznam and Naver re-crawl them within minutes, and ChatGPT search reads Bing's index.
+Google does not use IndexNow; it reads the sitemap `<lastmod>`. The key file in `public/` (32 hex characters
+`.txt`) is public by design and is not a secret. Do not delete or rename it. Bing Webmaster Tools → import the
+site from Search Console to see the submissions.
+
+### Search Console (once, by the owner)
+
+1. Sitemaps → submit `sitemap-index.xml` and `blog/rss.xml` (the feed tells Google about new articles fast).
+2. After publishing a new article: URL Inspection → paste its URL → Request indexing.
+3. Check Pages → "Why pages aren't indexed" monthly. "Crawled, currently not indexed" on a new article usually
+   clears in days; on an old one, improve the article (score, links to it from service pages).
+
 ## Rebuild on publish
 
 The workflow listens for a `repository_dispatch` event of type `sanity-publish`. The owner sets this up once in
@@ -47,7 +100,7 @@ Sanity (manage → API → Webhooks):
 
 - URL: `https://api.github.com/repos/<owner>/<repo>/dispatches`
 - Method `POST`, dataset `production`, trigger on create, update and delete, filter
-  `_type in ["service","doctor","post","faq","branch","video"]`, drafts off.
+  `_type in ["service","doctor","post","faq","branch","video","redirect"]`, drafts off.
 - Headers: `Accept: application/vnd.github+json` and `Authorization: Bearer <token>`, where the token is a
   fine-grained GitHub token for this repo only, with "Contents: read and write". It is stored in Sanity, never
   in this repo.

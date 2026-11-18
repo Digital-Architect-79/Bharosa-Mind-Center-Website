@@ -5,7 +5,7 @@ import Footer from '@/components/ui/Footer.astro';
 import MobileActionBar from '@/components/ui/MobileActionBar.astro';
 import SiteCounts from '@/components/ui/SiteCounts.astro';
 import { breadcrumbJsonLd, clinicJsonLd } from '@/lib/seo';
-import { site } from '@/lib/site';
+import { routes, site } from '@/lib/site';
 
 interface Props {
   /** Page title without the brand suffix. */
@@ -19,11 +19,17 @@ interface Props {
   actionPhone?: { tel: string; display: string };
   noindex?: boolean;
   ogImage?: string;
+  /** Social share image details, when `ogImage` is set. */
+  ogImageAlt?: string;
+  ogImageSize?: { width: number; height: number };
+  /** Article pages: og:type "article" plus published/modified time, section and tags. */
+  article?: { publishedTime: string; modifiedTime: string; section: string; tags?: string[] };
   /** Breadcrumb trail for BreadcrumbList JSON-LD (Home first, this page last), for pages that do not add their own. */
   breadcrumb?: { name: string; href: string }[];
 }
 
-const { title, description, jsonLd = [], hideActionBar = false, actionPhone, noindex = false, ogImage, breadcrumb } = Astro.props;
+const { title, description, jsonLd = [], hideActionBar = false, actionPhone, noindex = false, ogImage, ogImageAlt, ogImageSize, article, breadcrumb } =
+  Astro.props;
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
@@ -39,7 +45,8 @@ const structured = [clinicJsonLd(siteUrl), ...(breadcrumb ? [breadcrumbJsonLd(si
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {/* Indexable pages allow large image previews and full snippets (Google Discover and rich results). */}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="theme-color" content="#fffaf0" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="google-site-verification" content="qAaXiVz64OnO1Jji59AHSnZ2_tUNk8a3fqYWZ00QLog" />
@@ -47,13 +54,25 @@ const structured = [clinicJsonLd(siteUrl), ...(breadcrumb ? [breadcrumbJsonLd(si
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_IN" />
     {ogImage && <meta property="og:image" content={new URL(ogImage, siteUrl).href} />}
+    {ogImage && ogImageSize && <meta property="og:image:width" content={String(ogImageSize.width)} />}
+    {ogImage && ogImageSize && <meta property="og:image:height" content={String(ogImageSize.height)} />}
+    {ogImage && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    {article && <meta property="article:published_time" content={article.publishedTime} />}
+    {article && <meta property="article:modified_time" content={article.modifiedTime} />}
+    {article && <meta property="article:section" content={article.section} />}
+    {article?.tags?.map((t) => <meta property="article:tag" content={t} />)}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={new URL(ogImage, siteUrl).href} />}
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} articles`} href={routes.blogRss} />
 
     {structured.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
   </head>

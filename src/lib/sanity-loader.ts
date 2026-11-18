@@ -152,3 +152,18 @@ export function sanityLoader(collection: Collection): Loader {
     },
   };
 }
+
+/**
+ * Redirects edited in the Studio ("Redirect" documents), as Astro `redirects` config: { '/old/': '/new/' }.
+ * Read by astro.config.mjs at build time. A full site URL in `to` is reduced to its path.
+ */
+export async function fetchRedirects(): Promise<Record<string, string>> {
+  const rows = await query<{ from?: string; to?: string }[]>(`*[_type == "redirect" && defined(from) && defined(to)]{from, to}`);
+  const out: Record<string, string> = {};
+  for (const { from, to } of rows) {
+    if (!from || !to) continue;
+    const target = to.replace(/^https:\/\/www\.bharosamindcenter\.com/, '');
+    if (from !== target) out[from] = target;
+  }
+  return out;
+}

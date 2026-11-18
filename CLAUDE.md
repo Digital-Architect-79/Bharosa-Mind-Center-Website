@@ -47,7 +47,7 @@ decisions log, which the owner holds. The rules that apply here are all in this 
 | `studio/` | Sanity Studio (own `package.json`), schemas in `studio/schemaTypes/`, Markdown import in `studio/scripts/` |
 | `src/assets/` | Photos, logos and graphics, processed by Astro at build time |
 | `public/` | Files served as they are: favicons, `robots.txt`. Keep it small. |
-| `scripts/` | `check-seo.mjs` (runs after every build), `check-placeholders.mjs`, `site-paths.mjs`, `deploy-web.sh` (CI only) |
+| `scripts/` | `check-seo.mjs` (runs after every build), `check-placeholders.mjs`, `site-paths.mjs`, `deploy-web.sh` and `indexnow.mjs` (CI only) |
 | `docs/sanity.md` | How content flows from Sanity, editing rules, rebuild webhook |
 | `docs/launch-notes.md` | Facts still waiting on the client, plus design changes in progress |
 | `docs/seo/` | Hand-over for the SEO team |

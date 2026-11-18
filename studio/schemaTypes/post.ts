@@ -1,5 +1,7 @@
 import {defineField, defineType} from 'sanity'
 import {bodyField, doctorRef, imageField, medicalReviewField, slugField, stringList} from './shared'
+import {seoField} from './seo'
+import {analyse, type Article} from '../components/seoAnalysis'
 
 /** Blog article (W-06, W-07). Mirrors `posts` in src/content.config.ts. Medical text: approved by Dr. A. Uday Kiran. */
 export const post = defineType({
@@ -8,6 +10,7 @@ export const post = defineType({
   type: 'document',
   groups: [
     {name: 'main', title: 'Main', default: true},
+    {name: 'seo', title: 'SEO'},
     {name: 'review', title: 'Medical review'},
     {name: 'extras', title: 'Key points, references, links'},
   ],
@@ -18,6 +21,14 @@ export const post = defineType({
     defineField({name: 'lead', title: 'Standfirst', type: 'text', rows: 2, group: 'main'}),
     defineField({name: 'category', title: 'Category', type: 'string', group: 'main', validation: (r) => r.required()}),
     defineField({name: 'publishedOn', title: 'Published on', type: 'date', group: 'main', validation: (r) => r.required()}),
+    defineField({
+      name: 'updatedOn', title: 'Last updated', group: 'main', type: 'date',
+      description: 'Set when the article is meaningfully revised. Tells Google to re-crawl it. Leave empty if never updated.',
+      validation: (r) => r.custom((v, ctx) => {
+        const pub = (ctx.document as any)?.publishedOn
+        return !v || !pub || v >= pub ? true : 'Cannot be before the published date'
+      }),
+    }),
     defineField({name: 'readingMinutes', title: 'Reading minutes', type: 'number', group: 'main', validation: (r) => r.required().integer().positive()}),
     defineField({name: 'author', title: 'Author', type: 'string', group: 'main'}),
     {...imageField('cover', 'Cover'), group: 'main'},
@@ -39,7 +50,20 @@ export const post = defineType({
     {...stringList('keyPoints', 'Key points'), group: 'extras'},
     {...stringList('references', 'References', 'Clinical guideline or peer-reviewed sources.'), group: 'extras'},
     {...bodyField, group: 'main'},
+    {...seoField, group: 'seo'},
   ],
   orderings: [{title: 'Newest', name: 'newest', by: [{field: 'publishedOn', direction: 'desc'}]}],
-  preview: {select: {title: 'title', subtitle: 'medicalReview', media: 'cover'}},
+  // The list shows each article's SEO score, like an SEO plugin's posts column (duplicate-keyword check excluded).
+  preview: {
+    select: {
+      title: 'title', slug: 'slug', excerpt: 'excerpt', body: 'body', seo: 'seo', medicalReview: 'medicalReview',
+      keyPoints: 'keyPoints', references: 'references', related: 'related', relatedService: 'relatedService',
+      cover: 'cover', coverAlt: 'coverAlt',
+    },
+    prepare: (doc: Article) => {
+      const {score} = analyse(doc)
+      const dot = score >= 80 ? '🟢' : score >= 50 ? '🟠' : '🔴'
+      return {title: doc.title, subtitle: `${dot} SEO ${score} · review ${doc.medicalReview ?? 'pending'}`, media: doc.cover as any}
+    },
+  },
 })

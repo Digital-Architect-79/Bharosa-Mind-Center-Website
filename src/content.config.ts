@@ -118,6 +118,16 @@ const posts = defineCollection({
       category: z.string(),
       publishedOn: z.coerce.date(),
       readingMinutes: z.number().int().positive(),
+      updatedOn: z.coerce.date().optional(), // last meaningful revision: dateModified + sitemap <lastmod>
+      /** Search settings (Studio "SEO" tab). Empty title/description fall back to `title` and `excerpt`. */
+      seo: z
+        .object({
+          focusKeyword: z.string().optional(),
+          keywords: z.array(z.string()).max(5).default([]),
+          title: z.string().max(70).optional(),
+          description: z.string().max(200).optional(),
+        })
+        .default({ keywords: [] }),
       medicallyReviewedBy: reference('doctors'),
       reviewedOn: z.coerce.date(),
       author: z.string().optional(),
