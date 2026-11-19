@@ -2,13 +2,15 @@
 title: "Looking for a rehabilitation centre in Banjara Hills? What families should know first"
 excerpt: "Looking for a rehabilitation centre in Banjara Hills? How detox and rehab differ, which level of care fits, and what to ask before you choose a centre."
 lead: "The right rehab starts with the right assessment, not with a bed."
+cover: "../../assets/blog/rehabilitation-centre-in-banjara-hills.svg"
+coverAlt: "Illustration of steps rising towards the sun"
 category: "Families"
 publishedOn: 2026-11-19
 readingMinutes: 6
 medicallyReviewedBy: dr-a-uday-kiran
 reviewedOn: 2026-11-19
-medicalReview: pending
-draft: true
+medicalReview: approved
+draft: false
 relatedService: alcohol-and-drugs
 related:
   - { href: "/mental-health-faqs/#what-can-a-de-addiction-assessment-involve", label: "What a de-addiction assessment involves" }

@@ -2,13 +2,15 @@
 title: "Finding the right psychiatrist in Banjara Hills: how to tell a good fit"
 excerpt: "How to find the right psychiatrist in Banjara Hills: why no ranking can tell you, how to match a doctor to the problem, and signs that care is working."
 lead: "The right psychiatrist depends on the problem and the person. Here is how to tell."
+cover: "../../assets/blog/right-psychiatrist-in-banjara-hills.svg"
+coverAlt: "Illustration of a magnifying glass over a check mark"
 category: "First visit"
 publishedOn: 2026-11-19
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran
 reviewedOn: 2026-11-19
-medicalReview: pending
-draft: true
+medicalReview: approved
+draft: false
 relatedService: psychiatry-consultation
 related:
   - { href: "/blog/seeing-a-psychiatrist-in-banjara-hills/", label: "Six things to check before you book" }
