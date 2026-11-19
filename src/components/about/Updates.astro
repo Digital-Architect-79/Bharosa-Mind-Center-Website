@@ -1,0 +1,36 @@
+---
+/**
+ * About page "News and updates": the latest network news from the local `updates` collection
+ * (src/content/updates/, docs/updates.md). Text only, no links or photos. Left out when there is nothing to show.
+ */
+import { getCollection } from 'astro:content';
+import Heading from '@/components/network/Heading.astro';
+
+interface Props { limit?: number }
+const { limit = 6 } = Astro.props;
+
+const items = (await getCollection('updates', (u) => u.data.show))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, limit);
+const dateLine = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+---
+{items.length > 0 && (
+  <section class="section-y bg-linen" aria-labelledby="updates-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="updates-title" eyebrow="Across Bharosa" title="News and updates" />
+      <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {items.map((u) => (
+          <li>
+            <article class="flex h-full flex-col gap-3 rounded-xl bg-surface p-6">
+              <p class="text-eyebrow text-ink-2">
+                <time datetime={u.data.date.toISOString().slice(0, 10)}>{dateLine(u.data.date)}</time> · {u.data.where}
+              </p>
+              <h3 class="text-h4 text-ink">{u.data.title}</h3>
+              <p class="text-small text-ink-2">{u.data.summary}</p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
