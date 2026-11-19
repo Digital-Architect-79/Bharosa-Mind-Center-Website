@@ -28,7 +28,7 @@ references:
   - "Ministry of Health and Family Welfare, Government of India. Tele-MANAS: National Tele Mental Health Programme, helpline 14416."
 seo:
   focusKeyword: "psychiatrist in banjara hills"
-  keywords: ["psychiatrist near banjara hills", "psychiatrist banjara hills hyderabad", "psychiatrist near jubilee hills", "how to choose a psychiatrist", "psychiatry consultation hyderabad"]
+  keywords: ["psychiatrist near banjara hills", "psychiatrist banjara hills", "psychiatrist near jubilee hills", "how to choose a psychiatrist in banjara hills", "psychiatry consultation hyderabad"]
   title: "Psychiatrist in Banjara Hills: 6 tips"
   description: "When to see a psychiatrist in Banjara Hills, what they do, and six things to check before you book, so you can choose care with confidence."
 ---
@@ -63,7 +63,7 @@ A psychiatrist has a medical degree (MBBS) followed by specialist training in ps
 
 A clinical psychologist is trained in assessment and talking therapies, such as cognitive behavioural therapy (CBT), but does not prescribe medicines. Many people benefit from both. If you are unsure who to see first, read [psychiatrist, psychologist or counsellor](/blog/psychiatrist-psychologist-or-counsellor/).
 
-## Six things to check before you choose a psychiatrist in Banjara Hills
+## How to choose a psychiatrist in Banjara Hills: six things to check
 
 1. **Registration.** Every doctor practising in India must be registered with the National Medical Commission or a state medical council, such as the Telangana Medical Council. You can search the Indian Medical Register online by name or registration number. Here is [how to verify a doctor's registration](/mental-health-faqs/#how-can-i-verify-a-doctors-qualifications-and-registration).
 
