@@ -222,4 +222,34 @@ const videos = defineCollection({
       .refine((d) => !d.cover || !!d.coverAlt, { message: 'A cover needs coverAlt (meaningful alt text)' }),
 });
 
-export const collections = { services, doctors, posts, branches, faqs, videos };
+/**
+ * Updates: short network news (events, openings, programmes) shown on the About page. Kept as Markdown in this repo
+ * only, in src/content/updates/ (never read from Sanity or another site), and added on request by whoever maintains
+ * the repo (docs/updates.md). Text only: no links (the network's other sites are not linked), no photos, and the
+ * NMC wording rules apply (rule 4). The checks below fail the build when an entry breaks them.
+ */
+const BANNED_UPDATE_WORDS =
+  /\b(best|top|leading|no\.?\s?1|number one|world[- ]class|expert|excellence|excellent|transforming|guarantee[ds]?|cure[ds]?|miracle|award[- ]winning|unmatched|finest|premier)\b/i;
+const updateText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1)
+    .max(max)
+    .refine((t) => !/https?:\/\/|www\.|\.(com|in|org)\b/i.test(t), { message: 'Updates carry no links or web addresses' })
+    .refine((t) => !BANNED_UPDATE_WORDS.test(t), { message: 'NMC wording (rule 4): no superlatives, outcome promises or "expert/excellence" claims' });
+
+const updates = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/updates' }),
+  schema: z
+    .object({
+      title: updateText(90),
+      summary: updateText(240),
+      date: z.coerce.date(),
+      where: z.enum(['Bharosa network', 'Banjara Hills', 'LB Nagar', 'Kothapet', 'Achampet']).default('Bharosa network'),
+      show: z.boolean().default(true), // false = kept in the repo, not on the site
+    })
+    .strict(), // no cover, link or other fields
+});
+
+export const collections = { services, doctors, posts, branches, faqs, videos, updates };

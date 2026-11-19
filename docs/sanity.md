@@ -16,6 +16,7 @@ CSP and rule 1 are unchanged.
 | Switch | `CONTENT_SOURCE` | `sanity` loads from Sanity. Unset loads the Markdown in `src/content/`. CI sets `sanity`. |
 | Medical review gate | `scripts/check-placeholders.mjs` | With `CONTENT_SOURCE=sanity` it reads the review state the loader wrote to `.astro/sanity/review-*.json`. |
 | Import | `studio/scripts/import-markdown.ts` | Copies `src/content/` into the dataset. Safe to re-run: it replaces documents, it does not duplicate them. |
+| Exception: updates | `src/content/updates/` | Network news on the About page is Markdown in the repo only, in both modes. Not in Sanity (`docs/updates.md`). |
 
 Every document still goes through the same collection schema as before. A Sanity document that breaks the schema
 (for example a cover with no alt text) fails the build, so nothing broken gets published.
