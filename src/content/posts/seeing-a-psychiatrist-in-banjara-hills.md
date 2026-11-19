@@ -2,13 +2,15 @@
 title: "Seeing a psychiatrist in Banjara Hills: when to go and six things to check"
 excerpt: "When to see a psychiatrist in Banjara Hills, what a psychiatrist does, six things to check before you book, and what to do when help cannot wait."
 lead: "Knowing when to go, and what to ask, makes the first step easier."
+cover: "../../assets/blog/seeing-a-psychiatrist-in-banjara-hills.svg"
+coverAlt: "Illustration of a map pin beside a checklist"
 category: "First visit"
 publishedOn: 2026-11-18
 readingMinutes: 6
 medicallyReviewedBy: dr-a-uday-kiran
 reviewedOn: 2026-11-18
-medicalReview: pending
-draft: true
+medicalReview: approved
+draft: false
 relatedService: psychiatry-consultation
 related:
   - { href: "/blog/first-psychiatry-appointment-what-to-expect/", label: "Your first psychiatry appointment, step by step" }

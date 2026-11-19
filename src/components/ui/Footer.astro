@@ -1,7 +1,6 @@
 ---
 /** Figma Web/Footer · Desktop / Mobile. Columns: brand + descriptor, Care, Help, Visit (NAP), Our network. */
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
 import { footerCare, footerDescriptor, footerHelp, legalNav, network, site } from '@/lib/site';
 const year = new Date().getFullYear();
 const linkCls = 'text-small text-inverse-2 hover:text-inverse';
@@ -40,14 +39,6 @@ const headCls = 'text-eyebrow text-yellow';
           <ul class="flex flex-col gap-3">{network.map((l) => <li><a class={linkCls} href={l.href}>{l.label}</a></li>)}</ul>
         </nav>
       </div>
-    </div>
-
-    <div class="flex flex-col gap-3 rounded-lg bg-raised px-5 py-5 lg:flex-row lg:items-center lg:py-4">
-      <Icon name="life-buoy" size={20} class="hidden text-yellow lg:block" />
-      <p class="text-small font-semibold text-yellow lg:hidden">Need urgent help?</p>
-      <p class="text-small">
-        <span class="hidden lg:inline">Need urgent help? </span>Call {site.crisisLine.name} on <a class="font-semibold text-inverse" href={`tel:${site.crisisLine.tel}`}>{site.crisisLine.display}</a> (free, 24×7), or go to the nearest emergency department. Bharosa LB Nagar has 24×7 emergency care: <a class="font-semibold text-inverse" href={`tel:${site.lbNagarEmergency.tel}`}>{site.lbNagarEmergency.display}</a>.
-      </p>
     </div>
 
     <div class="flex flex-col gap-4 border-t border-raised pt-6 text-small">
