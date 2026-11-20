@@ -1,7 +1,7 @@
 ---
 /**
  * W-01 Founder (62:1581) / M-01 Founder (64:545), now also the doctor introduction while Dr. Uday Kiran is the
- * only doctor listed at Banjara Hills (C8): portrait, facts, then recognition as a quiet list and one large quote.
+ * only doctor listed at Banjara Hills (C8): portrait, facts, one large quote and the media line. Awards follow in Honours.astro.
  * `Doctors.astro` takes over again as soon as a second doctor is listed. Facts only (NMC 2026).
  * The awards and "Featured on" list wait on the NMC compliance check (docs/launch-notes.md A8).
  */
@@ -23,12 +23,6 @@ const credentials = [
   ...(d.languages.length ? [`Speaks ${d.languages.join(', ')}`] : []),
 ];
 
-const recognitions = [
-  { title: 'APJ Abdul Kalam Award', text: 'Excellence in Mental Health & Psychiatry' },
-  { title: 'Vaidya Sree Award 2026', text: '16th edition, presented by the Mother Foundation' },
-  { title: '100 Stories of Healing', text: 'Recovery stories in English, Hindi, Telugu and Urdu. Presented to the Governor of Telangana, May 2026' },
-  { title: 'ICMR–NIE certified', text: 'Basic Course in Biomedical Research, as required by the NMC' },
-];
 ---
 <section class="section-y bg-blueberry" aria-labelledby="founder-title">
   <div class="container-page flex flex-col gap-12 lg:gap-20">
@@ -76,15 +70,7 @@ const recognitions = [
       </figure>
 
       <div class="flex flex-col gap-6">
-        <p id="recognition-title" class="text-eyebrow text-yellow">Recognition</p>
-        <ul class="grid gap-x-10 gap-y-6 sm:grid-cols-2" aria-labelledby="recognition-title">
-          {recognitions.map((r) => (
-            <li class="flex flex-col gap-1 border-l-2 border-yellow/60 pl-4">
-              <span class="text-h4 text-inverse">{r.title}</span>
-              <span class="text-small text-inverse-2">{r.text}</span>
-            </li>
-          ))}
-        </ul>
+        {/* His awards and certifications are in the "Honours and recognition" section that follows (Honours.astro). */}
         <p class="text-small text-inverse-2">Featured on Suman TV · Prime9 · Signature Studios · Vaartha · Udyama Bharat</p>
       </div>
     </div>

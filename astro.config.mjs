@@ -56,6 +56,10 @@ export default defineConfig({
   trailingSlash: 'always',
   output: 'static',
   redirects,
+  // Rasterize SVG article covers to a 1200 px JPEG for og:image and the Article JSON-LD `image` (src/pages/blog/[slug].astro).
+  // Crawlers and chat apps ignore SVG share images, and Google flags Article markup without an image. Covers are
+  // uploaded by the clinic's own editors in Sanity and processed only at build time. Pages still serve the SVG itself.
+  image: { dangerouslyProcessSVG: true },
   // No inline <script>/<style>: the CloudFront CSP is strict (CLAUDE.md §13).
   build: { inlineStylesheets: 'never', format: 'directory' },
   integrations: [

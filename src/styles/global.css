@@ -132,7 +132,8 @@
 @utility section-y { padding-block: var(--section-y); }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  /* scroll-padding-top: in-page links (#first-visit, /about/#founder-title …) land below the sticky header. */
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 112px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     background: var(--brand-linen);

@@ -54,6 +54,7 @@ export function sitePaths() {
     ...ids('doctors').map((s) => `/doctors/${s}/`),
     ...ids('posts').map((s) => `/blog/${s}/`),
     ...postCategories().map((s) => `/blog/category/${s}/`),
+    ...ids('updates').map((s) => `/news/${s.replace(/^\d{4}-\d{2}-\d{2}-/, '')}/`),
   ]);
   return [...all].sort();
 }

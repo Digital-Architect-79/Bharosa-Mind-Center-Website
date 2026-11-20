@@ -23,7 +23,7 @@ const linkClass =
     </a>
 
     <nav aria-label="Main" class="hidden nav:block">
-      <ul class="flex items-center gap-9 text-small font-semibold text-ink">
+      <ul class="flex items-center gap-6 whitespace-nowrap text-small font-semibold text-ink xl:gap-9">
         {desktopNav.map((item) =>
           'children' in item ? (
             <li class="group relative" data-nav-group>
@@ -31,7 +31,7 @@ const linkClass =
                 type="button"
                 class:list={[linkClass, 'inline-flex items-center gap-1']}
                 aria-expanded="false"
-                aria-controls="nav-patient-guide"
+                aria-controls={`nav-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 aria-current={item.children.some((c) => isCurrent(c.href)) ? 'page' : undefined}
                 data-nav-toggle
               >
@@ -39,7 +39,7 @@ const linkClass =
               </button>
               {/* Opens on hover with CSS; the button toggles it for keyboard and touch (script below). */}
               <div
-                id="nav-patient-guide"
+                id={`nav-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                 class="invisible absolute top-full left-1/2 z-50 w-[300px] -translate-x-1/2 translate-y-1 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-data-[open]:visible group-data-[open]:translate-y-0 group-data-[open]:opacity-100"
               >
                 <ul class="flex flex-col rounded-xl border border-line bg-surface p-2 shadow-card">

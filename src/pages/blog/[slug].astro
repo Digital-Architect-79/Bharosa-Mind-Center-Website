@@ -53,9 +53,9 @@ const seoTitle = d.seo.title || d.title;
 const seoDescription = d.seo.description || d.excerpt;
 const modified = isoDate(modifiedOn(post));
 const keywords = [...new Set([d.seo.focusKeyword, ...d.seo.keywords].filter((k): k is string => !!k))];
-// Share/search image: a photo cover as a 1200 px wide JPEG (what every crawler and chat app reads). SVG
-// illustration covers are skipped: share previews do not support SVG.
-const og = d.cover && d.cover.format !== 'svg' ? await getImage({ src: d.cover, width: 1200, format: 'jpeg', quality: 80 }) : undefined;
+// Share/search image: the cover as a 1200 px wide JPEG (what every crawler and chat app reads). SVG illustration
+// covers are rasterized too (astro.config.mjs `dangerouslyProcessSVG`): Google flags Article markup without `image`.
+const og = d.cover ? await getImage({ src: d.cover, width: 1200, format: 'jpeg', quality: 80 }) : undefined;
 const ogSize = og && { width: Number(og.attributes.width), height: Number(og.attributes.height) };
 const imageUrl = og && new URL(og.src, siteUrl).href;
 const wordCount = (post.body ?? '').split(/\s+/).filter(Boolean).length;
@@ -71,7 +71,15 @@ const jsonLd = [
     inLanguage: 'en-IN',
     ...(reviewed && { lastReviewed: isoDate(d.reviewedOn) }),
     ...(reviewed && reviewer && {
-      reviewedBy: { '@type': 'Physician', name: reviewer.name, url: new URL(reviewer.href, siteUrl).href },
+      // Person, not Physician: Google reads schema.org Physician as a LocalBusiness (a doctor's office) and then
+      // reports "Missing field address". The @id links to the full profile on the doctor page.
+      reviewedBy: {
+        '@type': 'Person',
+        '@id': `${new URL(reviewer.href, siteUrl).href}#doctor`,
+        name: reviewer.name,
+        url: new URL(reviewer.href, siteUrl).href,
+        jobTitle: reviewer.role,
+      },
     }),
     audience: { '@type': 'MedicalAudience', audienceType: 'Patient' },
     mainEntity: {

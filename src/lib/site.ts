@@ -120,6 +120,11 @@ export const routes = {
   /** Always the call-back request form, whatever the booking mode. */
   requestCallback: requestForm,
   about: '/about/',
+  /** A section of the About page, e.g. `aboutSection('founder-title')`. */
+  aboutSection: (id: string) => `/about/#${id}`,
+  /** News and events from across the network (src/content/updates/). */
+  news: '/news/',
+  newsItem: (slug: string) => `/news/${slug}/`,
   lbNagar: '/lb-nagar/',
   kothapet: '/kothapet/',
   achampet: '/achampet/',
@@ -145,6 +150,9 @@ export const mainNav = [
   { label: 'Your first visit', href: routes.firstVisit },
   { label: 'FAQs', mobileLabel: 'Mental health FAQs', href: routes.faqs },
   { label: 'Blog', href: routes.blog },
+  { label: 'About Bharosa', href: routes.about },
+  { label: 'Dr. A. Uday Kiran', mobileLabel: 'Dr. A. Uday Kiran, founder', href: routes.aboutSection('founder-title') },
+  { label: 'News and media', href: routes.news },
   { label: 'Contact', mobileLabel: 'Contact and visit', href: routes.contact },
 ] as const;
 
@@ -162,6 +170,16 @@ export const desktopNav = [
       { label: 'Your first visit', note: 'What happens, step by step', href: routes.firstVisit },
       { label: 'Mental health FAQs', note: 'Answers to common questions', href: routes.faqs },
       { label: 'Guides and articles', note: 'Reviewed by our doctors', href: routes.blog },
+    ],
+  },
+  {
+    label: 'About',
+    children: [
+      { label: 'About Bharosa', note: 'Our story and what we stand for', href: routes.about },
+      { label: 'Dr. A. Uday Kiran', note: 'Our founder and his journey', href: routes.aboutSection('founder-title') },
+      { label: 'Books and recognition', note: 'Published works and awards', href: routes.aboutSection('books-title') },
+      { label: 'Our centres', note: 'Four centres in Telangana', href: routes.aboutSection('network-title') },
+      { label: 'News and media', note: 'Events and press coverage', href: routes.news },
     ],
   },
   { label: 'Contact', href: routes.contact },
@@ -186,6 +204,7 @@ export const footerHelp = [
   { label: 'Second opinion', href: routes.service('second-opinion') },
   { label: 'Our doctors', href: routes.doctors },
   { label: 'Guides and articles', href: routes.blog },
+  { label: 'News and events', href: routes.news },
   { label: 'About Bharosa', href: routes.about },
 ] as const;
 

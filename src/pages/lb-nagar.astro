@@ -13,7 +13,8 @@ import PhotoGrid from '@/components/network/PhotoGrid.astro';
 import CtaBand from '@/components/network/CtaBand.astro';
 import { hospitalLine } from '@/components/network/contact';
 import Button from '@/components/ui/Button.astro';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Monogram from '@/components/ui/Monogram.astro';
+import MapCard from '@/components/network/MapCard.astro';
 import Network from '@/components/home/Network.astro';
 import { routes, site } from '@/lib/site';
 import entrance from '@/assets/branches/lb-nagar/entrance.webp';
@@ -116,15 +117,15 @@ const crumbs = [
         title="A stay that feels looked after"
         lead="Every part of a stay, from the room to the meals to visiting hours, is planned so patients and families feel at ease."
       />
+      {/* Dining and family visiting area photos to add when supplied. */}
       <PhotoGrid
+        cols={4}
         label="Photos of the LB Nagar hospital"
         captions={[
           'Reception at the LB Nagar hospital',
           'Inpatient ward at the LB Nagar hospital',
           'Curtained patient bays at the LB Nagar hospital',
           'Consultation room at the LB Nagar hospital',
-          'Photo · Dining',
-          'Photo · Family visiting area',
         ]}
         photos={[reception, ward, patientBays, consultationRoom]}
       />
@@ -147,7 +148,7 @@ const crumbs = [
             {d.photo ? (
               <Image src={d.photo} alt={`Portrait of ${d.name}`} widths={[220, 440]} sizes="(min-width: 1024px) 220px, 45vw" class="block aspect-[220/260] w-full rounded-xl object-cover object-[50%_20%]" />
             ) : (
-              <ImagePlaceholder caption="Photo · Portrait" class="aspect-[220/260] w-full" />
+              <Monogram name={d.name} class="aspect-[220/260] w-full rounded-xl" />
             )}
             <h3 class="text-body font-semibold text-ink">{d.name}</h3>
             <p class="text-small text-ink-2">{d.role}</p>
@@ -161,7 +162,12 @@ const crumbs = [
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <Heading id="visit-title" eyebrow="Visit" title="Find us in LB Nagar" />
       <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,620fr)_minmax(0,516fr)] lg:items-start lg:gap-16">
-        <ImagePlaceholder caption="Photo · Map · Karmanghat, LB Nagar" class="h-[220px] w-full lg:h-[360px]" />
+        <MapCard
+          title="Bharosa Neuro Psychiatry Hospital"
+          address="Karmanghat, LB Nagar, Hyderabad 500079"
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Bharosa Neuro Psychiatry Hospital, Karmanghat, LB Nagar, Hyderabad 500079')}`}
+          class="h-[260px] w-full lg:h-[360px]"
+        />
         <dl class="flex flex-col gap-5">
           {visit.map((v) => (
             <div class="flex flex-col gap-1 border-t border-line-strong pt-4">

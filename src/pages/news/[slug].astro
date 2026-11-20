@@ -1,0 +1,161 @@
+---
+/**
+ * /news/[slug]/: one news item from src/content/updates/ (docs/updates.md): title, date and place, the main photo,
+ * the Markdown body, a photo gallery (photos and press clippings) and more news.
+ */
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/blog/Breadcrumb.astro';
+import NewsCard from '@/components/news/NewsCard.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes, site } from '@/lib/site';
+import { getNews, isoDay, newsDate, newsSlug, type NewsItem } from '@/lib/news';
+
+export const getStaticPaths = (async () => {
+  const items = await getNews();
+  return items.map((item) => ({
+    params: { slug: newsSlug(item) },
+    props: { item, more: items.filter((i) => i.id !== item.id).slice(0, 3) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props { item: NewsItem; more: NewsItem[] }
+const { item, more } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const url = new URL(routes.newsItem(newsSlug(item)), siteUrl).href;
+const shareSrc = d.photo ?? d.cardPhoto;
+const og = shareSrc ? await getImage({ src: shareSrc, width: 1200, format: 'jpeg', quality: 80 }) : undefined;
+const ogSize = og && { width: Number(og.attributes.width), height: Number(og.attributes.height) };
+const publisher = { '@type': 'MedicalOrganization', name: site.legalEntity, url: new URL(routes.home, siteUrl).href };
+// Full-size versions for "open photo" links in the gallery.
+const gallery = await Promise.all(
+  d.gallery.map(async (g) => ({ ...g, full: (await getImage({ src: g.image, width: 1600, format: 'webp' })).src })),
+);
+const place = d.where === 'Bharosa network' ? '' : ` · ${d.where}`;
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'News and media', href: routes.news },
+  { name: d.title, href: routes.newsItem(newsSlug(item)) },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    '@id': `${url}#article`,
+    headline: d.title,
+    description: d.summary,
+    datePublished: isoDay(d.date),
+    inLanguage: 'en-IN',
+    ...(og && { image: { '@type': 'ImageObject', url: new URL(og.src, siteUrl).href, ...ogSize } }),
+    author: publisher,
+    publisher,
+    mainEntityOfPage: url,
+  },
+  breadcrumbJsonLd(siteUrl, crumbs),
+];
+---
+<BaseLayout
+  title={d.title}
+  description={d.summary}
+  jsonLd={jsonLd}
+  ogImage={og?.src}
+  ogImageSize={ogSize}
+  ogImageAlt={d.photo ? d.photoAlt : d.cardPhotoAlt}
+  article={{ publishedTime: isoDay(d.date), modifiedTime: isoDay(d.date), section: 'News', tags: [] }}
+>
+  <article>
+    <header class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-14">
+      <div class="container-page">
+        <div class="mx-auto flex max-w-[760px] flex-col items-start gap-4 lg:gap-5">
+          <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: 'News and media', href: routes.news }, { label: d.title }]} />
+          <p class="flex items-center gap-2 text-eyebrow uppercase text-ink-2">
+            <Icon name="calendar" size={16} />
+            <time datetime={isoDay(d.date)}>{newsDate(d.date)}</time>{place}
+          </p>
+          <h1 class="text-h1 text-ink">{d.title}</h1>
+          <p class="text-body-l text-ink-2">{d.summary}</p>
+        </div>
+      </div>
+    </header>
+
+    {d.photo && (
+      <div class="bg-surface pt-8 lg:pt-12">
+        <figure class="container-page flex flex-col items-center gap-3">
+          <Image
+            src={d.photo}
+            alt={d.photoAlt ?? ''}
+            width={1200}
+            loading="eager"
+            class="h-auto max-h-[80dvh] w-auto max-w-full rounded-xl shadow-card"
+          />
+          {d.photoCaption && <figcaption class="text-small text-ink-2">{d.photoCaption}</figcaption>}
+        </figure>
+      </div>
+    )}
+
+    <section class="bg-surface pt-10 pb-12 lg:pt-14 lg:pb-16" aria-label="Article">
+      <div class="container-page">
+        <div class="news-body mx-auto flex max-w-[760px] flex-col gap-6">
+          <Content />
+        </div>
+      </div>
+    </section>
+
+    {gallery.length > 0 && (
+      <section class="bg-surface pb-16 lg:pb-24" aria-labelledby="gallery-title">
+        <div class="container-page flex flex-col gap-6 lg:gap-8">
+          <h2 id="gallery-title" class="mx-auto w-full max-w-[1000px] text-h3 text-ink">Photos and coverage</h2>
+          {/* Two columns, each photo or press clipping at its own shape (never cropped). */}
+          <ul class="mx-auto w-full max-w-[1000px] gap-6 sm:columns-2 [&>li]:mb-6 [&>li]:break-inside-avoid">
+            {gallery.map((g) => (
+              <li>
+                <figure class="flex flex-col gap-2">
+                  <a href={g.full} class="group block overflow-hidden rounded-xl bg-linen-deep shadow-card" target="_blank" rel="noopener">
+                    <Image
+                      src={g.image}
+                      alt={g.alt}
+                      width={800}
+                      class="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                    />
+                    <span class="sr-only"> (open full size)</span>
+                  </a>
+                  {g.caption && <figcaption class="text-small text-ink-2">{g.caption}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+  </article>
+
+  {more.length > 0 && (
+    <section class="section-y bg-linen" aria-labelledby="more-news-title">
+      <div class="container-page flex flex-col gap-6 lg:gap-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 id="more-news-title" class="text-h2 text-ink">More news</h2>
+          <a href={routes.news} class="text-small font-semibold text-ink underline underline-offset-2 hover:decoration-2">All news and media</a>
+        </div>
+        <ul class="grid gap-10 md:grid-cols-2 md:gap-x-6 lg:grid-cols-3">
+          {more.map((m) => <li><NewsCard item={m} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  @reference "../../styles/global.css";
+
+  .news-body :global(p) { @apply text-body-l text-ink; }
+  .news-body :global(em) { @apply italic; }
+  .news-body :global(strong) { @apply font-semibold; }
+  .news-body :global(h2) { @apply mt-2 text-h3 text-ink; }
+  .news-body :global(blockquote) { @apply border-l-2 border-yellow pl-5 text-ink-2; }
+</style>

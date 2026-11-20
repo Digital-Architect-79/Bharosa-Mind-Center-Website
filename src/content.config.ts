@@ -223,10 +223,12 @@ const videos = defineCollection({
 });
 
 /**
- * Updates: short network news (events, openings, programmes) shown on the About page. Kept as Markdown in this repo
- * only, in src/content/updates/ (never read from Sanity or another site), and added on request by whoever maintains
- * the repo (docs/updates.md). Text only: no links (the network's other sites are not linked), no photos, and the
- * NMC wording rules apply (rule 4). The checks below fail the build when an entry breaks them.
+ * Updates: network news (events, openings, press, recognitions). Kept as Markdown in this repo only, in
+ * src/content/updates/ (never read from Sanity at runtime or hot-linked from another site), and added on request by
+ * whoever maintains the repo (docs/updates.md). Shown as "News and events" on the home page, as "News and updates"
+ * on the About page, and as /news/ with one page per item (the Markdown body is the article).
+ * Photos are real, consented photos in src/assets/news/ (CLAUDE.md rule 3). No links in the text, and the NMC wording
+ * rules apply (rule 4). The checks below fail the build when an entry breaks them.
  */
 const BANNED_UPDATE_WORDS =
   /\b(best|top|leading|no\.?\s?1|number one|world[- ]class|expert|excellence|excellent|transforming|guarantee[ds]?|cure[ds]?|miracle|award[- ]winning|unmatched|finest|premier)\b/i;
@@ -241,15 +243,59 @@ const updateText = (max: number) =>
 
 const updates = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/updates' }),
-  schema: z
-    .object({
-      title: updateText(90),
-      summary: updateText(240),
-      date: z.coerce.date(),
-      where: z.enum(['Bharosa network', 'Banjara Hills', 'LB Nagar', 'Kothapet', 'Achampet']).default('Bharosa network'),
-      show: z.boolean().default(true), // false = kept in the repo, not on the site
-    })
-    .strict(), // no cover, link or other fields
+  schema: ({ image }) =>
+    z
+      .object({
+        title: updateText(90),
+        summary: updateText(240),
+        date: z.coerce.date(),
+        where: z.enum(['Bharosa network', 'Banjara Hills', 'LB Nagar', 'Kothapet', 'Achampet']).default('Bharosa network'),
+        photo: image().optional(), // main photo on the news page (and on cards, unless `cardPhoto` is set)
+        photoAlt: z.string().optional(),
+        photoCaption: updateText(160).optional(),
+        cardPhoto: image().optional(), // optional different image for the home and /news/ cards
+        cardPhotoAlt: z.string().optional(),
+        gallery: z
+          .array(z.object({ image: image(), alt: z.string().trim().min(1), caption: updateText(160).optional() }).strict())
+          .max(12)
+          .default([]),
+        show: z.boolean().default(true), // false = kept in the repo, not on the site
+      })
+      .strict() // no link or other fields
+      .refine((d) => !d.photo || !!d.photoAlt?.trim(), { message: 'A photo needs photoAlt (meaningful alt text)' })
+      .refine((d) => !d.cardPhoto || !!d.cardPhotoAlt?.trim(), { message: 'A cardPhoto needs cardPhotoAlt' }),
 });
 
-export const collections = { services, doctors, posts, branches, faqs, videos, updates };
+/**
+ * Highlights: the home page "What's new" carousel (src/components/home/WhatsNew.astro, docs/updates.md). Openings,
+ * programmes and similar news from across the network, each with an optional real, consented photo (CLAUDE.md rule 3)
+ * in src/assets/highlights/ and an optional link to a page on THIS site (a `routes` key, never another site).
+ * Kept in this repo only. Same NMC wording rules as updates: no poster slogans, superlatives or outcome promises.
+ */
+const HIGHLIGHT_LINKS = ['lbNagar', 'kothapet', 'achampet', 'dayCare', 'services', 'contact', 'about'] as const;
+const highlights = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/highlights' }),
+  schema: ({ image }) =>
+    z
+      .object({
+        status: updateText(24), // short label above the title, e.g. "Now open"
+        title: updateText(70),
+        summary: updateText(140).optional(), // one line under the title; or `where`
+        where: z.enum(['Bharosa network', 'Banjara Hills', 'LB Nagar', 'Kothapet', 'Achampet']).optional(),
+        photo: image().optional(), // until set, the card shows the visible image placeholder
+        photoAlt: z.string().optional(),
+        link: z.enum(HIGHLIGHT_LINKS).optional(), // button in the details popup goes to this page on this site
+        // Details popup ("View details"): optional fuller text, a short list and a closing line.
+        tagline: updateText(60).optional(),
+        description: updateText(500).optional(),
+        listHeading: updateText(60).optional(),
+        list: z.array(updateText(60)).max(8).default([]),
+        closingLine: updateText(100).optional(),
+        order: z.number().default(100), // lower comes first
+        show: z.boolean().default(true), // false = kept in the repo, not on the site
+      })
+      .strict()
+      .refine((d) => !d.photo || !!d.photoAlt?.trim(), { message: 'A photo needs photoAlt (meaningful alt text)' }),
+});
+
+export const collections = { services, doctors, posts, branches, faqs, videos, updates, highlights };

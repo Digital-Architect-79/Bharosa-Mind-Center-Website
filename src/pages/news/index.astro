@@ -1,0 +1,59 @@
+---
+/**
+ * /news/ "News and media": every shown item from src/content/updates/, newest first, each linking to its own page.
+ * Same content as the home "News and events" row and the About page list (docs/updates.md).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/blog/Breadcrumb.astro';
+import NewsCard from '@/components/news/NewsCard.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes, site } from '@/lib/site';
+import { getNews, isoDay, newsSlug } from '@/lib/news';
+
+const items = await getNews();
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const jsonLd = [
+  breadcrumbJsonLd(siteUrl, [
+    { name: 'Home', href: routes.home },
+    { name: 'News and media', href: routes.news },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'News and media',
+    url: new URL(routes.news, siteUrl).href,
+    publisher: { '@type': 'MedicalOrganization', name: site.legalEntity },
+    hasPart: items.map((n) => ({
+      '@type': 'NewsArticle',
+      headline: n.data.title,
+      url: new URL(routes.newsItem(newsSlug(n)), siteUrl).href,
+      datePublished: isoDay(n.data.date),
+    })),
+  },
+];
+---
+<BaseLayout
+  title="News and media from Bharosa · Bharosa Mind Center"
+  description="Events, press coverage and recognitions from across the Bharosa network: Banjara Hills, LB Nagar, Kothapet and Achampet."
+  jsonLd={jsonLd}
+>
+  <header class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-14">
+    <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
+      <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: 'News and media' }]} />
+      <h1 class="text-h1 text-ink">News and media</h1>
+      <p class="max-w-[720px] text-body-l text-ink-2">
+        Events, press coverage and recognitions from across the Bharosa network.
+      </p>
+    </div>
+  </header>
+
+  <section class="bg-surface pt-10 pb-16 lg:pt-14 lg:pb-24" aria-label="All news">
+    <div class="container-page">
+      <ul class="grid gap-10 md:grid-cols-2 md:gap-x-6 md:gap-y-12 lg:grid-cols-3">
+        {items.map((item) => (
+          <li><NewsCard item={item} summary headingLevel="h2" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

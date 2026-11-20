@@ -1,0 +1,40 @@
+---
+/** News card (home "News and events" row and the /news/ grid): image, date, title; the whole card links to the item. */
+import { Image } from 'astro:assets';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import { routes } from '@/lib/site';
+import { cardImage, isoDay, newsDate, newsSlug, type NewsItem } from '@/lib/news';
+
+interface Props { item: NewsItem; summary?: boolean; headingLevel?: 'h2' | 'h3' }
+const { item, summary = false, headingLevel: H = 'h3' } = Astro.props;
+const d = item.data;
+const img = cardImage(item);
+---
+<article class="group relative flex h-full flex-col gap-4">
+  <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-linen-deep shadow-card">
+    {img ? (
+      <Image
+        src={img.src}
+        alt={img.alt}
+        width={640}
+        height={480}
+        position="top"
+        class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+      />
+    ) : (
+      <ImagePlaceholder caption={`Photo to come: ${d.title}`} class="h-full w-full" />
+    )}
+  </div>
+  <p class="text-eyebrow uppercase text-ink-2">
+    <time datetime={isoDay(d.date)}>{newsDate(d.date)}</time>{d.where !== 'Bharosa network' && <> · {d.where}</>}
+  </p>
+  <H class="text-h4 text-ink">
+    <a
+      href={routes.newsItem(newsSlug(item))}
+      class="after:absolute after:inset-0 after:rounded-xl group-hover:underline group-hover:underline-offset-2 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-blueberry"
+    >
+      {d.title}
+    </a>
+  </H>
+  {summary && <p class="-mt-2 text-small text-ink-2">{d.summary}</p>}
+</article>
