@@ -13,6 +13,12 @@ import CtaBand from '@/components/network/CtaBand.astro';
 import { hospitalLine } from '@/components/network/contact';
 import Button from '@/components/ui/Button.astro';
 import Network from '@/components/home/Network.astro';
+import lounge from '@/assets/branches/achampet/lounge.webp';
+import privateRoom from '@/assets/branches/achampet/private-room.webp';
+import dining from '@/assets/branches/achampet/dining.webp';
+import room from '@/assets/branches/achampet/room.webp';
+import recreationRoom from '@/assets/branches/achampet/recreation-room.webp';
+import hallway from '@/assets/branches/achampet/hallway.webp';
 import { routes, site } from '@/lib/site';
 
 // Why Achampet (72:2378).
@@ -38,7 +44,8 @@ const crumbs = [
     eyebrow="Bharosa Eternal Home  ·  Achampet"
     title="Recovery, with room to breathe."
     lead="Premium residential care in a natural setting, away from the noise of the city. [Distance from Hyderabad — confirm]"
-    photoCaption="Photo · Eternal Home grounds"
+    photoCaption="Design render of the common lounge at Bharosa Eternal Home, Achampet"
+    photo={lounge}
   >
     <Button href={routes.book} variant="accent">Plan a visit</Button>
     <Button href={hospitalLine.telHref} variant="ghost-inverse">Call {hospitalLine.display}</Button>
@@ -62,18 +69,19 @@ const crumbs = [
         id="property-title"
         eyebrow="The property"
         title="A first look at Eternal Home"
-        lead="Real photos of the property go here."
+        lead="Design renders of the rooms and shared spaces. Photos of the finished property will follow."
       />
       <PhotoGrid
         label="Photos of Bharosa Eternal Home"
         captions={[
-          'Photo · Arrival and grounds',
-          'Photo · Private suite',
-          'Photo · Dining',
-          'Photo · Garden',
-          'Photo · Yoga deck or activity space',
-          'Photo · Evening view',
+          'Design render: common lounge',
+          'Design render: private room',
+          'Design render: dining area',
+          'Design render: single room',
+          'Design render: recreation room',
+          'Design render: hallway and storage',
         ]}
+        photos={[lounge, privateRoom, dining, room, recreationRoom, hallway]}
       />
     </div>
   </section>

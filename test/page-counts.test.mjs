@@ -19,6 +19,7 @@ const STATIC_PATHS = new Set([
   '/kothapet/',
   '/lb-nagar/',
   '/mental-health-faqs/',
+  '/news/',
   '/privacy/',
   '/refund-cancellation/',
   '/services/',
@@ -30,6 +31,7 @@ const DYNAMIC_PATHS = [
   new RegExp(`^/doctors/(${SLUG})/$`),
   new RegExp(`^/blog/category/(${SLUG})/$`),
   new RegExp(`^/blog/(?!category/$)(${SLUG})/$`),
+  new RegExp(`^/news/(${SLUG})/$`),
 ];
 
 const counted = (p) => STATIC_PATHS.has(p) || DYNAMIC_PATHS.some((re) => (re.exec(p)?.[1]?.length ?? 99) <= 80);

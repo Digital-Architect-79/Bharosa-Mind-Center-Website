@@ -4,6 +4,7 @@
  * Beds, visiting schedule and daily routine are open decisions (CLAUDE.md §20) and stay visible placeholders.
  * Figma uses the Bharosa hospital line (+91 95050 58886) for this centre; it has no number of its own yet.
  */
+import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/network/PageHero.astro';
 import Heading from '@/components/network/Heading.astro';
@@ -13,6 +14,7 @@ import CtaBand from '@/components/network/CtaBand.astro';
 import { hospitalLine } from '@/components/network/contact';
 import Button from '@/components/ui/Button.astro';
 import Network from '@/components/home/Network.astro';
+import kothapetBuilding from '@/assets/branches/kothapet/building.webp';
 import { routes, site } from '@/lib/site';
 
 // Who it is for (72:2150).
@@ -49,7 +51,8 @@ const crumbs = [
       { value: 'Weeks to months', label: 'typical stay' },
       { value: 'Family visits', label: '[schedule — confirm]' },
     ]}
-    photoCaption="Photo · Kothapet residence"
+    photoCaption="Design render of the Bharosa building at Kothapet"
+    photo={kothapetBuilding}
   >
     <Button href={hospitalLine.whatsappHref} variant="accent">Talk to our team</Button>
     <Button href={hospitalLine.telHref} variant="ghost-inverse">Call {hospitalLine.display}</Button>
@@ -77,11 +80,17 @@ const crumbs = [
   <section class="section-y bg-linen" aria-labelledby="spaces-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <Heading id="spaces-title" eyebrow="Spaces" title="Rooms and shared spaces" />
-      <PhotoGrid
-        cols={4}
-        label="Photos of the Kothapet residence"
-        captions={['Photo · Room', 'Photo · Dining', 'Photo · Common area', 'Photo · Garden or terrace']}
-      />
+      {/* Room, dining, common area and garden photos to add when supplied (PhotoGrid, cols={4}). */}
+      <figure class="flex flex-col gap-3">
+        <Image
+          src={kothapetBuilding}
+          alt="Design render of the Bharosa building at Kothapet"
+          widths={[640, 1280, 1920]}
+          sizes="(min-width: 1280px) 1200px, 100vw"
+          class="aspect-[16/9] h-auto w-full rounded-xl object-cover shadow-card"
+        />
+        <figcaption class="text-small text-ink-2">Design render of the Bharosa building at Kothapet. Photos of the rooms and shared spaces will follow.</figcaption>
+      </figure>
     </div>
   </section>
 

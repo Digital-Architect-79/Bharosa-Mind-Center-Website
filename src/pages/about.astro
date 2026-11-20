@@ -7,7 +7,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/network/PageHero.astro';
 import Heading from '@/components/network/Heading.astro';
 import Rows from '@/components/network/Rows.astro';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Monogram from '@/components/ui/Monogram.astro';
 import Network from '@/components/home/Network.astro';
 import Updates from '@/components/about/Updates.astro';
 import { routes, site } from '@/lib/site';
@@ -15,6 +15,11 @@ import { socialProfiles } from '@/lib/seo';
 import bharosaBuilding from '@/assets/brand/bharosa-hospital-building.png';
 import alishaPhoto from '@/assets/team/alisha-baniya.webp';
 import abhilashPhoto from '@/assets/team/m-abhilash-reddy.webp';
+import founderPhoto from '@/assets/doctors/dr-a-uday-kiran-with-book.jpg';
+import peaceOfMindCover from '@/assets/books/peace-of-mind-formula.jpg';
+import storiesOfHealingCover from '@/assets/books/100-stories-of-healing.jpg';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
 
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const doctors = await getCollection('doctors');
@@ -51,14 +56,52 @@ const leadership = leaders.map((p) => {
 // In the media (72:1772).
 const outlets = ['Suman TV', 'Prime9', 'Signature Studios', 'Vaartha', 'Udyama Bharat'];
 
-// Honours: the network's own, then the founder's (`recognition` on his doctor entry; kept per D-051).
+// Honours: the network's own. The founder's own recognition is listed in the founder section above.
 const founderDoc = doctors.find((d) => d.data.isFounder);
 const honours = [
-  { title: 'HYBIZ TV Healthcare Awards 2026', text: '6th edition. Bharosa Neuro Psychiatry Hospitals, for mental health and de-addiction care' },
-  ...(founderDoc?.data.recognition ?? []).map((r) => ({ ...r, text: `${r.text} · ${founderDoc!.data.name}` })),
+  { title: 'HYBIZ TV Healthcare Awards 2026', text: '6th edition. Bharosa Neuro Psychiatry Hospitals, for mental health and de-addiction care', href: routes.newsItem('hybiz-tv-healthcare-awards') },
 ];
 
-const founder = doctors.find((d) => d.data.isFounder);
+const founder = founderDoc;
+
+// Our founder: story (plain-language summary of his own account), journey from his doctor entry, books, recognition.
+const founderStory = [
+  'Dr. Uday Kiran studied medicine at Kamineni Medical College, Hyderabad, and trained in General Medicine. In those years he met many patients who had lived with mental illness for a long time without a clear diagnosis or the right care. That became the reason for his work.',
+  'From 2016 he worked in psychiatry and addiction care, and in 2018 he founded Bharosa Neuro Psychiatry Hospital in Karmanghat, LB Nagar. Bharosa means trust in Hindi and Urdu.',
+  'He later completed his MD in Psychiatry at Osmania Medical College. Today Bharosa cares for people with mental illness and addiction at four centres in Telangana, with treatment that is ethical, evidence-based and planned together with families.',
+];
+const founderQuote =
+  'I chose psychiatry not because it was the path of least resistance, but because it was the path that mattered most, to the people the medical system often leaves behind.';
+const journey = (founderDoc?.data.journey ?? []).map((j) => ({ label: j.when, title: j.title, text: j.text }));
+const books = [
+  {
+    title: 'Peace of Mind Formula',
+    subtitle: 'A 90-day plan for a calmer mind',
+    text: 'A practical guide to understanding and looking after your mental health, written for everyday readers. It turns years of clinical work into simple steps for stress, anxiety and emotional resilience.',
+    cover: peaceOfMindCover,
+    coverAlt: 'Cover of Peace of Mind Formula by Dr. A. Uday Kiran',
+  },
+  {
+    title: '100 Stories of Healing',
+    subtitle: '100 stories, 100 families',
+    text: 'Real recovery stories from patients and families at Bharosa, in English, Hindi, Telugu and Urdu. It shows that mental illness and addiction can be treated, and that asking for help is the first step. Presented to the Governor of Telangana on 30 May 2026.',
+    cover: storiesOfHealingCover,
+    coverAlt: 'Cover of 100 Stories of Healing by Dr. A. Uday Kiran',
+    href: routes.newsItem('meeting-governor-of-telangana'),
+    hrefLabel: 'Read about the book launch',
+  },
+];
+const recognition = [
+  { title: 'Dr. APJ Abdul Kalam Award', text: 'Excellence in Mental Health & Psychiatry', icon: 'award' as const },
+  { title: '16th Vaidya Sree Award, 2026', text: 'Presented by the Mother Foundation', icon: 'award' as const },
+  {
+    title: 'Met the Governor of Telangana',
+    text: 'Raj Bhavan, Hyderabad, 30 May 2026',
+    icon: 'users' as const,
+    href: routes.newsItem('meeting-governor-of-telangana'),
+  },
+  { title: 'ICMR–NIE certification', text: 'Basic Course in Biomedical Research, as required by the National Medical Commission', icon: 'file-text' as const },
+];
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -83,7 +126,17 @@ const crumbs = [
 <BaseLayout
   title="About Bharosa Neuro Psychiatry Hospitals"
   description="Bharosa Neuro Psychiatry Hospitals has cared for people with mental illness and addiction in Telangana since 2018. Four centres, founded and led by Dr. A. Uday Kiran."
-  jsonLd={[orgJsonLd]}
+  jsonLd={[
+    orgJsonLd,
+    ...books.map((b) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Book',
+      name: b.title,
+      description: b.text,
+      inLanguage: 'en',
+      ...(founder ? { author: { '@type': 'Person', name: founder.data.name, url: new URL(routes.doctor(founder.id), siteUrl).href } } : {}),
+    })),
+  ]}
   breadcrumb={crumbs}
 >
   <PageHero
@@ -110,6 +163,86 @@ const crumbs = [
         lead="Dr. Uday Kiran founded Bharosa after years in psychiatry and addiction care, to give families in Hyderabad ethical, evidence-based treatment close to home."
       />
       <Rows rows={story} ordered />
+    </div>
+  </section>
+
+  {founder && (
+    <section class="section-y bg-page" aria-labelledby="founder-title">
+      <div class="container-page flex flex-col gap-12 lg:gap-16">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-16">
+          <Image
+            src={founderPhoto}
+            alt="Dr. A. Uday Kiran in his office at Bharosa, holding his book 100 Stories of Healing"
+            width={800}
+            height={1000}
+            position="top"
+            class="aspect-[4/5] w-full rounded-xl object-cover shadow-card lg:sticky lg:top-28"
+          />
+          <div class="flex flex-col items-start gap-6">
+            <Heading id="founder-title" eyebrow="Our founder" title={founder.data.name} lead="Founder & CEO, Bharosa Neuro Psychiatry Hospitals · MBBS, MD (Psychiatry)" />
+            <div class="flex max-w-[680px] flex-col gap-4">
+              {founderStory.map((p) => <p class="text-body-l text-ink">{p}</p>)}
+            </div>
+            <figure class="flex max-w-[680px] flex-col gap-2 border-l-4 border-l-yellow pl-5">
+              <blockquote class="text-h4 text-ink"><p>“{founderQuote}”</p></blockquote>
+              <figcaption class="text-small text-ink-2">{founder.data.name}</figcaption>
+            </figure>
+            <Button href={routes.doctor(founder.id)} variant="secondary">View his doctor profile</Button>
+          </div>
+        </div>
+
+        {journey.length > 0 && (
+          <div class="flex flex-col gap-6">
+            <h3 id="journey-title" class="text-h2 text-ink">His journey</h3>
+            <Rows rows={journey} ordered />
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="section-y bg-linen" aria-labelledby="books-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading id="books-title" eyebrow="Published works" title="Books by Dr. Uday Kiran" />
+      <ul class="grid gap-6 lg:grid-cols-2">
+        {books.map((b) => (
+          <li class="flex flex-col gap-6 rounded-xl bg-surface p-6 sm:flex-row sm:items-start lg:p-8">
+            <Image
+              src={b.cover}
+              alt={b.coverAlt}
+              width={320}
+              class="h-auto w-[140px] shrink-0 rounded-lg shadow-card sm:w-[160px]"
+            />
+            <div class="flex flex-col items-start gap-3">
+              <h3 class="text-h3 text-ink">{b.title}</h3>
+              <p class="text-eyebrow uppercase text-ink-2">{b.subtitle}</p>
+              <p class="text-body text-ink-2">{b.text}</p>
+              {b.href && (
+                <a href={b.href} class="inline-flex items-center gap-2 text-small font-semibold text-ink underline underline-offset-2 hover:decoration-2">
+                  {b.hrefLabel}<Icon name="arrow-right" size={16} />
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-col gap-6 border-t border-line-strong pt-8 lg:pt-12">
+        <h3 id="recognition-title" class="text-h2 text-ink">Recognition</h3>
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-labelledby="recognition-title">
+          {recognition.map((r) => (
+            <li class="relative flex flex-col gap-3 rounded-xl bg-surface p-6">
+              <span class="flex size-11 items-center justify-center rounded-full bg-yellow-soft text-ink" aria-hidden="true">
+                <Icon name={r.icon} size={22} />
+              </span>
+              <p class="text-h4 text-ink">
+                {r.href ? <a href={r.href} class="after:absolute after:inset-0 hover:underline hover:underline-offset-2">{r.title}</a> : r.title}
+              </p>
+              <p class="text-small text-ink-2">{r.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -142,7 +275,7 @@ const crumbs = [
             {p.photo ? (
               <Image src={p.photo} alt={p.photoAlt ?? `Portrait of ${p.name}`} width={564} height={680} class="aspect-[282/340] w-full rounded-xl object-cover object-[50%_15%]" />
             ) : (
-              <ImagePlaceholder caption={`Photo · ${p.name}`} class="aspect-[282/340] w-full" />
+              <Monogram name={p.name} class="aspect-[282/340] w-full rounded-xl" />
             )}
             <h3 class="text-h3 text-ink">
               {p.href ? <a href={p.href} class="hover:underline hover:underline-offset-2">{p.name}</a> : p.name}
@@ -168,7 +301,7 @@ const crumbs = [
           <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-labelledby="honours-title">
             {honours.map((h) => (
               <li class="flex flex-col gap-1 border-l-4 border-l-yellow pl-4">
-                <p class="text-h4 text-ink">{h.title}</p>
+                <p class="text-h4 text-ink">{h.href ? <a href={h.href} class="hover:underline hover:underline-offset-2">{h.title}</a> : h.title}</p>
                 <p class="text-small text-ink-2">{h.text}</p>
               </li>
             ))}

@@ -1,0 +1,94 @@
+---
+/**
+ * Home "Honours and recognition": awards and certifications of Bharosa and Dr. A. Uday Kiran (src/lib/honours.ts),
+ * as a swipeable row of photo cards (three per view on desktop, arrows for the rest). Facts only (CLAUDE.md rule 4).
+ */
+import { Image } from 'astro:assets';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { honours } from '@/lib/honours';
+import { routes } from '@/lib/site';
+---
+<section class="section-y overflow-hidden bg-linen" aria-labelledby="honours-title">
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeader
+        id="honours-title"
+        eyebrow="Honours and recognition"
+        title="Awards and achievements"
+        lead="Recognition for Bharosa and its founder, Dr. A. Uday Kiran."
+      />
+      <a href={routes.about} class="inline-flex items-center gap-2 text-small font-semibold text-ink underline underline-offset-2 hover:decoration-2">
+        More about Dr. Uday Kiran<Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+
+    <div class="relative" data-carousel>
+      <ul
+        class="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-[var(--gutter)] scroll-px-[var(--gutter)] pb-2 [scrollbar-width:none] lg:mx-0 lg:gap-6 lg:px-0 lg:scroll-px-0 [&::-webkit-scrollbar]:hidden"
+        data-carousel-track
+      >
+        {honours.map((h) => (
+          <li class="w-[80%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
+            <article class="group relative flex h-full flex-col overflow-hidden rounded-xl bg-surface shadow-card">
+              <div class:list={['aspect-[4/3] w-full overflow-hidden', h.fit === 'contain' ? 'bg-surface p-3' : 'bg-linen-deep']}>
+                {h.fit === 'contain' ? (
+                  <Image src={h.image} alt={h.alt} width={720} class="h-full w-full object-contain" />
+                ) : (
+                  <Image
+                    src={h.image}
+                    alt={h.alt}
+                    width={720}
+                    height={540}
+                    position="top"
+                    class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                )}
+              </div>
+              <div class="flex flex-1 flex-col gap-2 border-t border-line p-5 lg:p-6">
+                <p class="flex items-center gap-2 text-eyebrow uppercase text-ink-2">
+                  <Icon name="award" size={16} class="text-yellow" />
+                  {h.who}{h.when && <> · {h.when}</>}
+                </p>
+                <h3 class="text-h4 text-ink">
+                  {h.href ? (
+                    <a
+                      href={h.href}
+                      class="after:absolute after:inset-0 after:rounded-xl group-hover:underline group-hover:underline-offset-2 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-blueberry"
+                    >
+                      {h.title}
+                    </a>
+                  ) : (
+                    h.title
+                  )}
+                </h3>
+                <p class="text-small text-ink-2">{h.by}</p>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        class="absolute left-0 top-[calc((100%-9rem)*0.5)] hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-linen focus-visible:outline-2 focus-visible:outline-blueberry disabled:pointer-events-none disabled:opacity-0 lg:[&:not([hidden])]:flex"
+        data-carousel-prev
+        hidden
+      >
+        <Icon name="arrow-left" size={24} label="Previous" />
+      </button>
+      <button
+        type="button"
+        class="absolute right-0 top-[calc((100%-9rem)*0.5)] hidden size-14 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-linen focus-visible:outline-2 focus-visible:outline-blueberry disabled:pointer-events-none disabled:opacity-0 lg:[&:not([hidden])]:flex"
+        data-carousel-next
+        hidden
+      >
+        <Icon name="arrow-right" size={24} label="Next" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/carousel';
+</script>

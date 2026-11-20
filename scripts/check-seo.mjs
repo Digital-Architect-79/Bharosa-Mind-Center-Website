@@ -103,8 +103,24 @@ for (const [path, { html }] of pages) {
   // JSON-LD: valid JSON, no ratings or reviews.
   for (const [, body] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
-      const json = JSON.stringify(JSON.parse(body));
+      const data = JSON.parse(body);
+      const json = JSON.stringify(data);
       if (/"(aggregateRating|review|reviewRating)"/.test(json)) err(path, 'JSON-LD has a rating or review (NMC 2026)');
+      // Fields Google's Rich Results Test / Search Console require, so they are caught here and not after indexing.
+      const visit = (node) => {
+        if (Array.isArray(node)) return node.forEach(visit);
+        if (!node || typeof node !== 'object') return;
+        const types = [node['@type']].flat();
+        // Google reads schema.org Physician as a LocalBusiness (a doctor's office): it needs an address.
+        if (types.includes('Physician') && !node.address) err(path, `JSON-LD Physician "${node.name}" has no address`);
+        if (types.some((t) => ['Article', 'BlogPosting', 'NewsArticle'].includes(t)) && node.mainEntityOfPage) {
+          if (!node.image) err(path, 'JSON-LD Article has no image');
+          if (!node.headline) err(path, 'JSON-LD Article has no headline');
+          if (!node.datePublished) err(path, 'JSON-LD Article has no datePublished');
+        }
+        Object.values(node).forEach(visit);
+      };
+      visit(data);
     } catch {
       err(path, 'JSON-LD does not parse');
     }

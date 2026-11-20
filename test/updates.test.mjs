@@ -1,6 +1,6 @@
-// Network updates (src/content/updates/, docs/updates.md) are text only: front matter, no body, no links and none of
-// the wording NMC rules out (CLAUDE.md rule 4). The content schema checks title and summary at build; this test also
-// catches anything written in a body, which the site never shows. `pnpm test` (node:test, no Astro needed).
+// Network updates (src/content/updates/, docs/updates.md): front matter plus an optional article body (shown on
+// /news/<slug>/), with no links and none of the wording NMC rules out (CLAUDE.md rule 4). The content schema checks
+// title, summary and captions at build; this test also covers the body text. `pnpm test` (node:test, no Astro needed).
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
@@ -15,9 +15,8 @@ describe('updates', () => {
   for (const f of files) {
     const text = readFileSync(new URL(f, DIR), 'utf8');
     const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-    it(`${f} has front matter only`, () => {
+    it(`${f} starts with front matter`, () => {
       assert.ok(m, 'starts with a --- front matter block');
-      assert.equal(m[2].trim(), '', 'no body text: put everything in title and summary');
     });
     it(`${f} has no links and no NMC-banned wording`, () => {
       assert.doesNotMatch(text, LINK);

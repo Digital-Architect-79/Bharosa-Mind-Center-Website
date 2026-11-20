@@ -78,3 +78,9 @@ jobs:
       - run: bash scripts/deploy-web.sh
         env:
           INDEXNOW_HOST: www.bharosamindcenter.com # submit changed pages to IndexNow after deploy
+      # The build cannot see CDN headers. Fail (red job) if the live site sends X-Robots-Tag: noindex or robots.txt
+      # blocks everything, which once hid every page from Google (scripts/check-live-headers.mjs).
+      - name: Live indexability check
+        run: |
+          sleep 30 # let the CloudFront invalidation settle
+          node scripts/check-live-headers.mjs "$PUBLIC_SITE_URL"

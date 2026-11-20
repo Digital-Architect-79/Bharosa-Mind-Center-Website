@@ -1,0 +1,198 @@
+---
+/**
+ * Home "What's new": openings and programmes from across the Bharosa network, as a swipeable row of cards
+ * (three per view on desktop, with arrows when there are more). "View details" opens a popup (native <dialog>) with
+ * the full text, a short list and, when set, a button to the related page on this site.
+ * Entries live in src/content/highlights/ (docs/updates.md). Photos are real and consented only (CLAUDE.md rule 3);
+ * without one the visible image placeholder shows. Left out when there is nothing to show.
+ */
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/lib/site';
+
+const linkLabel = {
+  lbNagar: 'Visit the LB Nagar hospital page',
+  kothapet: 'Visit the Kothapet page',
+  achampet: 'Visit the Achampet page',
+  dayCare: 'Read about psychiatric day care',
+  services: 'See all services',
+  contact: 'Contact us',
+  about: 'About Bharosa',
+} as const;
+
+const items = (await getCollection('highlights', (h) => h.data.show))
+  .sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id))
+  .map((h) => ({ ...h.data, key: `highlight-${h.id.replace(/[^a-z0-9-]/gi, '')}` }));
+const many = items.length > 3; // arrows only when the row is wider than one view on desktop
+const place = (where?: string) => (!where ? '' : where === 'Bharosa network' ? where : `Bharosa · ${where}`);
+---
+{items.length > 0 && (
+  <section class="section-y overflow-hidden bg-blueberry" aria-labelledby="whats-new-title" data-whats-new>
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <SectionHeader id="whats-new-title" eyebrow="Across Bharosa" title="What's new" tone="inverse" />
+
+      <div class="relative" data-carousel>
+        <ul
+          class="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-[var(--gutter)] scroll-px-[var(--gutter)] pb-2 [scrollbar-width:none] lg:mx-0 lg:gap-6 lg:px-0 lg:scroll-px-0 [&::-webkit-scrollbar]:hidden"
+          data-carousel-track
+        >
+          {items.map((h) => (
+            <li class="w-[80%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-3rem)/3)]">
+              <article class="group relative flex h-full flex-col gap-4">
+                <div class="aspect-[4/5] w-full overflow-hidden rounded-xl bg-raised shadow-card">
+                  {h.photo ? (
+                    <Image
+                      src={h.photo}
+                      alt={h.photoAlt ?? ''}
+                      width={640}
+                      height={800}
+                      position="top"
+                      class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <ImagePlaceholder caption={`Photo to come: ${h.title}`} class="h-full w-full" />
+                  )}
+                </div>
+                <p class="flex items-center gap-2 text-eyebrow uppercase text-yellow">
+                  <span class="size-1.5 shrink-0 rounded-full bg-yellow" aria-hidden="true"></span>
+                  {h.status}
+                </p>
+                <h3 class="text-h4 text-inverse group-hover:underline group-hover:underline-offset-2">{h.title}</h3>
+                {h.summary && <p class="-mt-2 text-small text-inverse-2">{h.summary}</p>}
+                {h.where && (
+                  <p class="flex items-center gap-2 text-small text-inverse-2">
+                    <Icon name="map-pin" size={16} class="text-yellow" />
+                    {place(h.where)}
+                  </p>
+                )}
+                {/* The whole card opens the popup; the visible "View details" is the label. */}
+                <button
+                  type="button"
+                  class="mt-auto inline-flex items-center gap-2 self-start pt-1 text-eyebrow uppercase text-yellow after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-yellow"
+                  aria-haspopup="dialog"
+                  aria-controls={h.key}
+                  data-highlight-open={h.key}
+                >
+                  View details<span class="sr-only">: {h.title}</span>
+                  <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-0.5" />
+                </button>
+              </article>
+            </li>
+          ))}
+        </ul>
+
+        {many && (
+          <>
+            <button
+              type="button"
+              class="absolute left-0 top-[calc(((100%-10rem)*0.5))] hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-linen focus-visible:outline-2 focus-visible:outline-yellow disabled:pointer-events-none disabled:opacity-0 lg:[&:not([hidden])]:flex"
+              data-carousel-prev
+              hidden
+            >
+              <Icon name="arrow-left" size={24} label="Previous" />
+            </button>
+            <button
+              type="button"
+              class="absolute right-0 top-[calc(((100%-10rem)*0.5))] hidden size-14 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-linen focus-visible:outline-2 focus-visible:outline-yellow disabled:pointer-events-none disabled:opacity-0 lg:[&:not([hidden])]:flex"
+              data-carousel-next
+              hidden
+            >
+              <Icon name="arrow-right" size={24} label="Next" />
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+
+    {items.map((h) => (
+      <dialog
+        id={h.key}
+        aria-labelledby={`${h.key}-title`}
+        class="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[1120px] overflow-y-auto rounded-2xl border border-raised bg-blueberry p-0 text-inverse shadow-card backdrop:bg-blueberry/80 backdrop:backdrop-blur-sm"
+        data-highlight-dialog
+      >
+        <div class="relative grid gap-6 p-5 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-12 lg:p-12">
+          <form method="dialog" class="absolute right-3 top-3 lg:right-5 lg:top-5">
+            <button
+              class="inline-flex size-11 items-center justify-center rounded-full bg-raised text-inverse transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-yellow"
+              autofocus
+            >
+              <Icon name="x" size={22} label="Close" />
+            </button>
+          </form>
+
+          <div class="max-lg:mt-10">
+            {/* Shown whole at its own shape (photos and posters alike), never cropped. */}
+            {h.photo ? (
+              <Image src={h.photo} alt={h.photoAlt ?? ''} width={720} class="mx-auto h-auto max-h-[75dvh] w-auto max-w-full rounded-xl shadow-card" />
+            ) : (
+              <ImagePlaceholder caption={`Photo to come: ${h.title}`} class="aspect-[4/3] w-full shadow-card" />
+            )}
+          </div>
+
+          <div class="flex flex-col items-start gap-5">
+            <p class="inline-flex items-center gap-2 rounded-pill border border-yellow/60 bg-yellow/10 px-4 py-1.5 text-eyebrow uppercase text-yellow">
+              <span class="size-1.5 shrink-0 rounded-full bg-yellow" aria-hidden="true"></span>
+              {h.status}
+            </p>
+            <div class="flex flex-col gap-2">
+              <h2 id={`${h.key}-title`} class="text-h2 text-inverse">{h.title}</h2>
+              {h.tagline && <p class="text-eyebrow uppercase text-inverse-2">{h.tagline}</p>}
+            </div>
+            {(h.description ?? h.summary) && <p class="text-body-l text-inverse-2">{h.description ?? h.summary}</p>}
+            {h.where && (
+              <p class="flex items-center gap-2 text-small text-inverse-2">
+                <Icon name="map-pin" size={16} class="text-yellow" />
+                {place(h.where)}
+              </p>
+            )}
+            {h.list.length > 0 && (
+              <div class="w-full rounded-xl border border-raised bg-raised/40 p-5 lg:p-6">
+                {h.listHeading && <h3 class="mb-4 text-eyebrow uppercase text-yellow">{h.listHeading}</h3>}
+                <ul class="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {h.list.map((item) => (
+                    <li class="flex items-start gap-3 text-body text-inverse">
+                      <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-yellow/15 text-yellow" aria-hidden="true">
+                        <Icon name="check" size={14} />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {h.closingLine && <p class="text-body italic text-inverse-2">{h.closingLine}</p>}
+            {h.link && (
+              <Button href={routes[h.link]} variant="accent" class="max-sm:w-full">
+                {linkLabel[h.link]}
+              </Button>
+            )}
+          </div>
+        </div>
+      </dialog>
+    ))}
+  </section>
+)}
+
+<script>
+  import '@/scripts/carousel';
+
+  // "View details" opens the card's popup. Esc and the close button close it (native <dialog>); so does a click
+  // on the dimmed area outside the panel. The page behind does not scroll while it is open.
+  for (const opener of document.querySelectorAll<HTMLButtonElement>('[data-highlight-open]')) {
+    const dialog = document.getElementById(opener.dataset.highlightOpen ?? '');
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+    opener.addEventListener('click', () => {
+      dialog.showModal();
+      document.documentElement.classList.add('overflow-hidden');
+    });
+    dialog.addEventListener('close', () => document.documentElement.classList.remove('overflow-hidden'));
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

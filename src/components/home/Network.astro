@@ -10,6 +10,8 @@ import type { ImageMetadata } from 'astro';
 import { routes } from '@/lib/site';
 import mindCenterPhoto from '@/assets/facility/clinic-office-4.png';
 import lbNagarPhoto from '@/assets/branches/lb-nagar/entrance.webp';
+import kothapetPhoto from '@/assets/branches/kothapet/building.webp';
+import achampetPhoto from '@/assets/branches/achampet/lounge.webp';
 
 interface Props {
   /** Branch id of the page showing this section; null on pages that are not a branch (About). */
@@ -34,8 +36,8 @@ const branches = (await getCollection('branches')).sort((a, b) => a.data.order -
 const card: Record<string, { caption: string; link: string; image?: ImageMetadata }> = {
   'banjara-hills': { caption: 'Consultation room at Bharosa Mind Center, Banjara Hills', link: 'Book here', image: mindCenterPhoto },
   'lb-nagar': { caption: 'Entrance of the LB Nagar hospital', link: 'Visit LB Nagar', image: lbNagarPhoto },
-  kothapet: { caption: 'Photo: Kothapet residence', link: 'Visit Kothapet' },
-  achampet: { caption: 'Photo: Eternal Home grounds', link: 'Visit Achampet' },
+  kothapet: { caption: 'Design render of the Bharosa building at Kothapet', link: 'Visit Kothapet', image: kothapetPhoto },
+  achampet: { caption: 'Design render of the common lounge at Bharosa Eternal Home, Achampet', link: 'Visit Achampet', image: achampetPhoto },
 };
 ---
 <section class:list={['section-y', background === 'linen' ? 'bg-linen' : 'bg-surface', className]} aria-labelledby="network-title">
