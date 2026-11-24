@@ -53,9 +53,12 @@ For **each** doctor at Banjara Hills (NMC: facts only):
 - conditions they see (used for the "Doctors who treat …" lists)
 
 Dr. A. Uday Kiran, specifically:
-- [ ] TMC registration number (now `Reg. No. [confirm]`): `src/content/doctors/dr-a-uday-kiran.md`
-- [ ] languages (now `[Languages — confirm]`)
-- [ ] Banjara Hills consulting hours (example hours shown with a `[confirm]` marker)
+- [x] TMC registration number: TSMC/FMR/35492 (owner, 2026-11-24, from the council's certificate). That
+  certificate lists MBBS only (registered 19 Dec 2024); the owner says the MD (Psychiatry) exams are passed and the
+  certificate is on the way. **Open:** register the MD with the council as an additional qualification, and correct
+  the profile's journey years (MBBS 2008–2014, residency 2014–2016), which do not match the certificate.
+- [x] languages: English, Telugu, Hindi
+- [x] Banjara Hills consulting hours: every day, 10:00 am – 6:00 pm (owner, 2026-11-24)
 - [ ] portrait photo (consented)
 - [ ] signature image (for prescriptions, OP system)
 
@@ -95,8 +98,8 @@ Photos of patients are not used.
 | Privacy notice (DPDP) | **approved by the owner, 2026-11-13 (D-050)** (DPDP Act 2023 + Rules 2025, MHCA 2017) | `src/pages/privacy.astro` |
 | Terms of use | **approved by the owner, 2026-11-13 (D-050)** | `src/pages/terms.astro` |
 | Refund & cancellation policy (Razorpay check; includes "nothing is shipped") | **approved by the owner, 2026-11-13 (D-050)**. 24-hour notice and 5–7 working days are in `refundPolicy` | `src/pages/refund-cancellation.astro`, `lib/site.ts` |
-| Grievance officer: name, email, phone | **done (D-050):** Arjun Raj, Grievance Officer, grievance@bharosamindcenter.com, +91 93918 51459. **Create that address at Hostinger** (forward to the officer's mailbox) | `lib/site.ts` → `grievanceOfficer` + `settings.compliance.grievance_officer` |
-| Clinical establishment registration no. | not shown | footer / about (CLAUDE.md §20) |
+| Grievance officer: name, email, phone | **done (D-050):** Arjun Raj, Grievance Officer, grievance@bharosamindcenter.com, +91 93918 51459. Mailbox created at Hostinger (owner, 2026-11-24) | `lib/site.ts` → `grievanceOfficer` + `settings.compliance.grievance_officer` |
+| Clinical establishment registration no. | not shown. (The Form 20 drug licence sent on 2026-11-24 is Bharosa Pharmacy, Kharmanghat, not this registration and not Banjara Hills: not used.) | footer / about (CLAUDE.md §20) |
 | GSTIN, pharmacy licence numbers | not on the website; needed for OP invoices | `settings` |
 
 ### A6. Network pages
@@ -164,7 +167,7 @@ FAQs and posts have `medicalReview: pending`; service pages have no `reviewedOn`
      and a tap shows an empty frame.
   2. CLAUDE.md rule 1: record the exception.
   3. Privacy notice: say that playing a video loads YouTube (Google), which may store data in the browser.
-  4. Dr. A. Uday Kiran approves the video captions (`src/content/videos/*.md`, rule 6).
+  4. Dr. A. Uday Kiran approves the video captions (`src/content/videos/*.md`, rule 6). **Approved (owner, 2026-11-24).**
   If not approved: change the card to open the video on YouTube instead (a plain link, already the no-JS fallback).
 
 ### A9. Domain switch (D-052)

@@ -11,7 +11,7 @@ degrees:
   - "MBBS"
   - "MD (Psychiatry)"
 qualifications: "MBBS, Kamineni Medical College · MD (Psychiatry), Osmania Medical College"
-registration: "Telangana Medical Council Reg. No. [confirm]"
+registration: "Telangana Medical Council Reg. No. TSMC/FMR/35492"
 highlight: "Founded Bharosa in 2018"
 languages:
   - "English"
@@ -34,8 +34,7 @@ consultLine: "Psychiatry consultation · fee shown when you book"
 aboutLead: "He started Bharosa so families would not have to travel far, or wait long, for good psychiatric care."
 # Confirmed by the owner, 2026-11-13.
 schedule:
-  - { day: "Every day", time: "10:00 am – 12:00 pm" }
-  - { day: "Every day", time: "3:00 pm – 6:00 pm" }
+  - { day: "Every day", time: "10:00 am – 6:00 pm" }
 scheduleConfirmed: true
 journey:
   - { when: "2008–2014", title: "MBBS", text: "Kamineni Medical College" }
