@@ -13,8 +13,12 @@ interface Props {
   categories: string[];
   /** Selected category; undefined = "All". */
   current?: string;
+  /** Category-specific lead, shown before the generic note. */
+  lead?: string;
+  /** Related service page for the category. */
+  service?: { label: string; href: string };
 }
-const { title, categories, current } = Astro.props;
+const { title, categories, current, lead, service } = Astro.props;
 const chips = [
   { label: 'All', href: routes.blog, selected: !current },
   ...categories.map((c) => ({ label: c, href: categoryHref(c), selected: c === current })),
@@ -27,9 +31,15 @@ const crumbs = current
   <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
     <Breadcrumb items={crumbs} />
     <h1 id="blog-intro-title" class="text-h1 text-ink">{title}</h1>
+    {lead && <p class="max-w-[720px] text-body-l text-ink">{lead}</p>}
     <p class="max-w-[720px] text-body-l text-ink-2">
       Plain-language articles, each written or reviewed by a doctor at Bharosa. They are for information, not a diagnosis.
     </p>
+    {service && (
+      <p class="text-body text-ink-2">
+        Related care: <a href={service.href} class="font-semibold text-ink underline underline-offset-4 hover:no-underline">{service.label}</a>
+      </p>
+    )}
     {categories.length > 1 && (
       <nav aria-label="Article categories" class="w-full">
         <ul class="flex flex-wrap gap-2.5 lg:gap-3">

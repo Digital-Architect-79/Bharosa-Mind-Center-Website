@@ -2,8 +2,9 @@
 /**
  * W-06 category filter (chips in Intro 37:1174) · /blog/category/<slug>/.
  * Static pages instead of a client-side filter (D-003: no JS needed). Same Intro + Grid as W-06, no Featured block.
- * `noindex` and left out of the sitemap (astro.config.mjs, D-047): with one to three articles each they are thin
- * lists that repeat /blog/. They stay as navigation for readers; crawlers reach every article from /blog/.
+ * Indexable and in the sitemap (reverses the D-047 noindex, 2026-11-24): Search Console reported them as
+ * "Excluded by 'noindex' tag". Each page has its own intro and a link to the related service (`categoryInfo`),
+ * so it is not a bare repeat of /blog/.
  */
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -11,7 +12,7 @@ import BlogIntro from '@/components/blog/BlogIntro.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { routes } from '@/lib/site';
-import { categoriesOf, categoryHref, categorySlug, getPublishedPosts, type Post } from '@/components/blog/posts';
+import { categoriesOf, categoryHref, categoryInfo, categorySlug, getPublishedPosts, type Post } from '@/components/blog/posts';
 
 export const getStaticPaths = (async () => {
   const posts = await getPublishedPosts();
@@ -23,6 +24,9 @@ export const getStaticPaths = (async () => {
 
 interface Props { category: string; categories: string[]; posts: Post[] }
 const { category, categories, posts } = Astro.props;
+
+const info = categoryInfo[category];
+const service = info?.service ? { label: info.service.label, href: routes.service(info.service.slug) } : undefined;
 
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const jsonLd = [
@@ -37,9 +41,14 @@ const jsonLd = [
   title={`${category} · Guides from our psychiatrists`}
   description={`Plain-language articles about ${category.toLowerCase()}, each written or reviewed by a doctor at Bharosa Mind Center, Banjara Hills.`}
   jsonLd={jsonLd}
-  noindex
 >
-  <BlogIntro title={`${category}: guides from our psychiatrists`} categories={categories} current={category} />
+  <BlogIntro
+    title={`${category}: guides from our psychiatrists`}
+    categories={categories}
+    current={category}
+    lead={info?.lead}
+    service={service}
+  />
   <section class="bg-surface pt-12 pb-16 lg:pt-16 lg:pb-24" aria-label={`${category} articles`}>
     <div class="container-page">
       <PostGrid posts={posts} />
