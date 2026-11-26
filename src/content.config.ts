@@ -199,7 +199,7 @@ const youtubeId = z
   .refine((id) => id.length === 11, { message: 'Paste the YouTube link, e.g. https://www.youtube.com/shorts/<id>' });
 
 /**
- * Short videos on the home page ("Hear it from our doctors" carousel), from the network's YouTube channel.
+ * Short videos on the home page ("Mental health in a minute" carousel), from the network's YouTube channel.
  * Pick which appear with `show` and `order`. The thumbnail is fetched from YouTube at build time and served from
  * this site; YouTube's player (privacy-enhanced mode) is only loaded when a visitor taps play. This is an exception
  * to rule 1 that needs the owner's approval and a CSP `frame-src` change: see docs/launch-notes.md.
