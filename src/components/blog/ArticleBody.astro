@@ -16,8 +16,10 @@ interface Props {
   primary?: Link;
   /** 2–4 related resources with descriptive anchors. */
   related?: Link[];
+  /** "In this article" jump list from the post's ## headings; shown when there are 3 or more. */
+  toc?: Link[];
 }
-const { keyPoints = [], references = [], primary, related = [] } = Astro.props;
+const { keyPoints = [], references = [], primary, related = [], toc = [] } = Astro.props;
 ---
 <section class="bg-surface pt-10 pb-12 lg:pt-14 lg:pb-16" aria-label="Article">
   <div class="container-page">
@@ -34,6 +36,22 @@ const { keyPoints = [], references = [], primary, related = [] } = Astro.props;
             ))}
           </ul>
         </aside>
+      )}
+
+      {toc.length >= 3 && (
+        <details class="group rounded-xl border border-line px-6 lg:px-7">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-h4 text-ink [&::-webkit-details-marker]:hidden">
+            In this article
+            <Icon name="chevron-down" size={20} class="transition-transform duration-200 group-open:rotate-180" />
+          </summary>
+          <nav aria-label="In this article" class="pb-4">
+            <ol class="flex flex-col">
+              {toc.map((t) => (
+                <li><a href={t.href} class="flex min-h-11 items-center text-body text-ink-2 hover:text-ink hover:underline hover:underline-offset-2">{t.label}</a></li>
+              ))}
+            </ol>
+          </nav>
+        </details>
       )}
 
       <div class="prose-article">
@@ -71,6 +89,7 @@ const { keyPoints = [], references = [], primary, related = [] } = Astro.props;
           <p class="text-body text-ink">
             Call {site.crisisLine.name} on <a href={`tel:${site.crisisLine.tel}`} class="font-semibold underline underline-offset-2">{site.crisisLine.display}</a> now (free, 24×7), or go to the nearest emergency department. You can also call a friend or family member and ask them to stay with you.
           </p>
+          <div class="pt-2"><a href={`tel:${site.crisisLine.tel}`} class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-pill bg-danger px-5 text-sm font-semibold text-inverse hover:brightness-110 sm:w-auto"><Icon name="phone" size={16} />Call {site.crisisLine.name} {site.crisisLine.display}</a></div>
         </div>
       </aside>
 

@@ -20,7 +20,7 @@ const { items, class: className } = Astro.props;
           {it.href ? (
             <a
               href={it.href}
-              class:list={[last ? 'font-semibold text-ink' : 'text-ink-2', 'hover:text-ink hover:underline hover:underline-offset-2']}
+              class:list={[last ? 'font-semibold text-ink' : 'text-ink-2', '-my-3 inline-block py-3 hover:text-ink hover:underline hover:underline-offset-2']}
               aria-current={it.current ? 'page' : undefined}
             >{it.label}</a>
           ) : (

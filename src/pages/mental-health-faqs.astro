@@ -48,6 +48,21 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
         common concerns, children and teens, therapy, de-addiction, privacy and fees. They are general information,
         not a diagnosis. Each answer links to the page with more detail.
       </p>
+      {/* Search: shown only once the script runs (without JavaScript, find-in-page still works on <details>). */}
+      <div class="w-full max-w-[760px]" data-faq-search hidden>
+        <label for="faq-search" class="sr-only">Search the questions</label>
+        <div class="relative">
+          <Icon name="search" size={20} class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-2" />
+          <input
+            id="faq-search"
+            type="search"
+            placeholder="Search the questions, e.g. sleep, fees, teenager"
+            autocomplete="off"
+            class="h-[52px] w-full rounded-pill border border-line-strong bg-surface pl-12 pr-5 text-body text-ink placeholder:text-ink-2 focus-visible:outline-2 focus-visible:outline-blueberry"
+          />
+        </div>
+        <p class="pt-2 text-small text-ink-2" aria-live="polite" data-faq-status></p>
+      </div>
       <nav aria-label="FAQ topics" class="w-full lg:hidden">
         <ul class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2.5">
           {groups.map((g) => (
@@ -118,4 +133,26 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
   };
   openTarget();
   addEventListener('hashchange', openTarget);
+
+  // Search: filters the questions as you type (question and answer text); topics with no match are hidden.
+  const box = document.querySelector<HTMLElement>('[data-faq-search]');
+  const input = document.querySelector<HTMLInputElement>('#faq-search');
+  const status = document.querySelector<HTMLElement>('[data-faq-status]');
+  const sections = [...document.querySelectorAll<HTMLElement>('section[id] details')].map((d) => d.closest('section')!);
+  const groups = [...new Set(sections)];
+  if (box && input && status) {
+    box.hidden = false;
+    const items = groups.flatMap((g) => [...g.querySelectorAll<HTMLDetailsElement>('details')].map((d) => ({ d, g, text: d.textContent!.toLowerCase() })));
+    input.addEventListener('input', () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const it of items) {
+        const hit = words.every((w) => it.text.includes(w));
+        it.d.hidden = !hit;
+        if (hit) shown++;
+      }
+      for (const g of groups) g.hidden = words.length > 0 && !items.some((it) => it.g === g && !it.d.hidden);
+      status.textContent = words.length === 0 ? '' : shown === 0 ? 'No questions match. Try another word, or ask us on WhatsApp.' : `${shown} question${shown === 1 ? '' : 's'} match.`;
+    });
+  }
 </script>

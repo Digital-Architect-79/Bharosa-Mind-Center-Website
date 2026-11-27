@@ -27,7 +27,7 @@ const cards = await Promise.all(posts.map(async (p) => ({ post: p, reviewer: rev
       />
       <Button href={routes.blog} variant="secondary" class="max-lg:hidden">All articles</Button>
     </div>
-    <ul class="grid gap-10 md:grid-cols-3 md:gap-6">
+    <ul class="grid gap-6 md:grid-cols-3 md:gap-6">
       {cards.map(({ post, reviewer }) => (
         <li>
           <BlogCard

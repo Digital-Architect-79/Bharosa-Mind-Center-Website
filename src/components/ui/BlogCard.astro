@@ -18,13 +18,14 @@ interface Props {
 
 const { title, href, meta, reviewer, cover, coverAlt = '', class: className } = Astro.props;
 ---
-<article class:list={['group relative flex flex-col gap-4', className]}>
+{/* Phones: compact row (small thumbnail beside the text) so three cards fit on about one screen (mobile audit #11). */}
+<article class:list={['group relative grid grid-cols-[88px_minmax(0,1fr)] items-start gap-x-4 gap-y-1.5 md:flex md:flex-col md:gap-4', className]}>
   {cover ? (
-    <div class="h-[220px] w-full overflow-hidden rounded-xl">
+    <div class="row-span-3 size-[88px] overflow-hidden rounded-lg md:h-[220px] md:w-full md:rounded-xl">
       <Image src={cover} alt={coverAlt} width={768} height={440} class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
     </div>
   ) : (
-    <div class="flex h-[220px] w-full items-center justify-center rounded-xl bg-linen-deep" aria-hidden="true" data-placeholder="image">
+    <div class="row-span-3 flex size-[88px] items-center justify-center rounded-lg bg-linen-deep md:h-[220px] md:w-full md:rounded-xl" aria-hidden="true" data-placeholder="image">
       <Icon name="image" size={32} class="text-ink-2" />
     </div>
   )}
@@ -32,5 +33,5 @@ const { title, href, meta, reviewer, cover, coverAlt = '', class: className } = 
   <h3 class="text-h4 text-ink">
     <a href={href} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-2">{title}</a>
   </h3>
-  <p class="text-small text-ink-2 lg:truncate">{reviewer}</p>
+  <p class="text-small text-ink-2 max-md:line-clamp-1 lg:truncate">{reviewer}</p>
 </article>

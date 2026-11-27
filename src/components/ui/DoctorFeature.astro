@@ -18,10 +18,12 @@ interface Props {
   tone?: 'surface' | 'linen';
   /** Short line under the facts, e.g. that more doctors will join. */
   note?: string;
+  /** First thing on screen (the /doctors/ page): load at once, not lazily (LCP). */
+  eager?: boolean;
   class?: string;
 }
 
-const { doctor, headingLevel: H = 'h3', tone = 'surface', note, class: className } = Astro.props;
+const { doctor, headingLevel: H = 'h3', tone = 'surface', note, eager = false, class: className } = Astro.props;
 const d = doctor.data;
 const firstName = d.shortName ?? d.name;
 
@@ -41,7 +43,7 @@ const facts: { icon: IconName; label: string; text: string }[] = [
   aria-labelledby={`doctor-${doctor.id}`}
 >
   {d.photo ? (
-    <Image src={d.photo} alt={d.photoAlt ?? `Portrait of ${d.name}`} width={800} height={1067} class="h-[320px] w-full object-cover object-[50%_15%] md:h-full md:min-h-[420px] md:object-[78%_top]" />
+    <Image src={d.photo} alt={d.photoAlt ?? `Portrait of ${d.name}`} width={800} height={1067} widths={[400, 600, 800]} sizes="(min-width: 768px) 400px, 100vw" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} class="h-[320px] w-full object-cover object-[50%_15%] md:h-full md:min-h-[420px] md:object-[78%_top]" />
   ) : (
     <ImagePlaceholder caption={`Portrait: ${d.name}`} rounded="none" class="h-[200px] w-full md:h-full md:min-h-[420px]" />
   )}

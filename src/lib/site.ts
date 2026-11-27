@@ -13,8 +13,14 @@ export const site = {
   legalLine: 'A unit of Bharosa Neuro Psychiatry Hospitals',
   legalEntity: 'Bharosa Neuro Psychiatry Hospitals',
   phone: { display: '+91 93918 51459', tel: '+919391851459' },
-  whatsapp: { display: '+91 93918 51459', href: 'https://wa.me/919391851459' },
+  /** Pre-filled message so the visitor need not type, and the desk sees the chat came from the website. */
+  whatsapp: {
+    display: '+91 93918 51459',
+    href: `https://wa.me/919391851459?text=${encodeURIComponent("Hi, I'd like to book a consultation at Bharosa Mind Center (website)")}`,
+  },
   email: 'hello@bharosamindcenter.com',
+  /** Call-back promise on the request form (owner, 2026-11-28). The centre is open 24 hours. */
+  callbackTime: 'usually within 2 hours',
   lbNagarEmergency: { display: '+91 95050 58886', tel: '+919505058886' },
   crisisLine: { name: 'Tele-MANAS', display: '14416', tel: '14416' },
   address: {
@@ -117,6 +123,8 @@ export const routes = {
   /** `request` mode: the request form on the contact page. `live` mode: the booking pages (BK-01). */
   book: liveBooking ? `${bookingOrigin}/book` : requestForm,
   bookType,
+  /** On the home page in `request` mode, Book scrolls to the call-back form on the page instead of leaving it. */
+  bookOnHome: liveBooking ? `${bookingOrigin}/book` : '#callback',
   /** Always the call-back request form, whatever the booking mode. */
   requestCallback: requestForm,
   about: '/about/',

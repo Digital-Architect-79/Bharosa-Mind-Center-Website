@@ -51,7 +51,7 @@ const structured = [clinicJsonLd(siteUrl, { logo: schemaLogo.src, image: schemaC
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -62,6 +62,7 @@ const structured = [clinicJsonLd(siteUrl, { logo: schemaLogo.src, image: schemaC
     <meta name="google-site-verification" content="qAaXiVz64OnO1Jji59AHSnZ2_tUNk8a3fqYWZ00QLog" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content={article ? 'article' : 'website'} />
