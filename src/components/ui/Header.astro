@@ -51,7 +51,7 @@ const linkClass =
                         aria-current={isCurrent(c.href) ? 'page' : undefined}
                       >
                         <span class="text-small font-semibold text-ink">{c.label}</span>
-                        <span class="text-caption font-normal text-ink-2">{c.note}</span>
+                        <span class="text-small font-normal text-ink-2">{c.note}</span>
                       </a>
                     </li>
                   ))}
@@ -68,8 +68,13 @@ const linkClass =
     </nav>
 
     <div class="flex items-center gap-3 nav:gap-5">
-      <a href={`tel:${site.phone.tel}`} class="hidden items-center gap-2 text-small font-semibold text-ink xl:flex">
-        <Icon name="phone" size={18} />{site.phone.display}
+      {/* Icon only from 1280 px; the number shows from 1440 px, on one line, so it never wraps next to the nav. */}
+      <a
+        href={`tel:${site.phone.tel}`}
+        class="hidden min-h-10 items-center gap-2 whitespace-nowrap text-small font-semibold text-ink xl:flex"
+        aria-label={`Call ${site.phone.display}`}
+      >
+        <Icon name="phone" size={18} /><span class="hidden min-[1440px]:inline">{site.phone.display}</span>
       </a>
       <Button href={routes.book} size="md" class="nav:hidden">Book</Button>
       <Button href={routes.book} size="md" class="hidden nav:inline-flex">Book appointment</Button>

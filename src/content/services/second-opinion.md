@@ -33,7 +33,7 @@ plan:
 related: [psychiatry-consultation, depression, bipolar, schizophrenia]
 doctors: [dr-a-uday-kiran]
 doctorsTitle: "Your psychiatrist"
-seoTitle: "Psychiatric second opinion in Banjara Hills, Hyderabad"
+seoTitle: "Psychiatric second opinion, Hyderabad"
 seoDescription: "A psychiatric second opinion at Bharosa Mind Center, Banjara Hills, Hyderabad: a psychiatrist reviews your diagnosis, records and treatment with you."
 reviewedOn: 2026-11-13
 ---

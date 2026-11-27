@@ -33,7 +33,7 @@ plan:
   - { when: "Sessions", title: "Regular work", text: "Sessions follow a plan and a pace you agree with your therapist." }
   - { when: "Review", title: "Checking progress", text: "You look together at what is helping and change the plan when needed." }
 related: [stress-and-burnout, trauma, sexual-and-marital, anxiety]
-seoTitle: "Counselling and therapy in Banjara Hills, Hyderabad"
+seoTitle: "Counselling and therapy, Banjara Hills"
 seoDescription: "Counselling and talking therapies at Bharosa Mind Center, Banjara Hills, Hyderabad, with clinical psychologists, for individuals, couples and families."
 reviewedOn: 2026-11-13
 ---

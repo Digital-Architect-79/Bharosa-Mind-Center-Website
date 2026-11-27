@@ -26,7 +26,7 @@ treatments:
   - { icon: heart, title: "Counselling and therapy", text: "Sessions with a psychologist on stress, boundaries, unhelpful thinking and problem solving." }
   - { icon: sun, title: "A practical plan", text: "Sleep, activity, breaks and workload changes you can keep, reviewed with you." }
 related: [anxiety, sleep, depression, counselling-and-therapy]
-seoTitle: "Stress and burnout counselling in Banjara Hills, Hyderabad"
+seoTitle: "Stress and burnout help, Banjara Hills"
 seoDescription: "Help for work and life stress and burnout at Bharosa Mind Center, Banjara Hills, Hyderabad: an assessment, counselling and a practical plan. No referral needed."
 reviewedOn: 2026-11-13
 ---

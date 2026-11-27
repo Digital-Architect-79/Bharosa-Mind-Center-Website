@@ -33,7 +33,7 @@ const { name, location, summary, href, linkLabel, tag, imageCaption, image, clas
     <ImagePlaceholder caption={imageCaption} rounded="none" class="h-[180px] w-full shrink-0" />
   )}
   <div class="flex flex-1 flex-col items-start gap-2 px-5 pt-5 pb-6">
-    {tag && <span class="rounded-pill bg-yellow-soft px-2.5 py-1 text-caption font-semibold text-ink">{tag}</span>}
+    {tag && <span class="rounded-pill bg-yellow-soft px-3 py-1 text-small font-semibold text-ink">{tag}</span>}
     <h3 class="w-full truncate text-h4 text-ink">{name}</h3>
     <p class="flex items-center gap-1.5 text-small text-ink-2"><Icon name="map-pin" size={14} />{location}</p>
     <p class="min-h-[66px] text-small text-ink">{summary}</p>

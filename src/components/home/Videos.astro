@@ -110,7 +110,7 @@ const videos = await Promise.all(
                   )}
                 </div>
                 <h3 class="text-h4 text-ink">{v.title}</h3>
-                {v.speaker && <p class="text-eyebrow -mt-2 uppercase text-muted">{v.speaker}</p>}
+                {v.speaker && <p class="text-eyebrow -mt-2 uppercase text-ink-2">{v.speaker}</p>}
               </article>
             </li>
           ))}
@@ -121,16 +121,18 @@ const videos = await Promise.all(
           class="absolute left-0 top-[calc((100%-6rem)/2)] hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-linen focus-visible:outline-2 focus-visible:outline-blueberry disabled:pointer-events-none disabled:opacity-0 lg:[&:not([hidden])]:flex"
           data-videos-prev
           hidden
+          aria-label="Previous videos"
         >
-          <Icon name="arrow-left" size={24} label="Previous videos" />
+          <Icon name="arrow-left" size={24} />
         </button>
         <button
           type="button"
           class="absolute right-0 top-[calc((100%-6rem)/2)] hidden size-14 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-linen focus-visible:outline-2 focus-visible:outline-blueberry disabled:pointer-events-none disabled:opacity-0 lg:[&:not([hidden])]:flex"
           data-videos-next
           hidden
+          aria-label="Next videos"
         >
-          <Icon name="arrow-right" size={24} label="Next videos" />
+          <Icon name="arrow-right" size={24} />
         </button>
       </div>
 

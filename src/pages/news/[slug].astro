@@ -61,8 +61,8 @@ const jsonLd = [
 ];
 ---
 <BaseLayout
-  title={d.title}
-  description={d.summary}
+  title={d.seoTitle ?? d.title}
+  description={d.seoDescription ?? d.summary}
   jsonLd={jsonLd}
   ogImage={og?.src}
   ogImageSize={ogSize}
