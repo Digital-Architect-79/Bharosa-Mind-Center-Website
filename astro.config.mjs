@@ -13,7 +13,7 @@ const site = process.env.PUBLIC_SITE_URL ?? 'https://www.bharosamindcenter.com';
  * Pages that carry `noindex` stay out of the sitemap. `scripts/check-seo.mjs` fails the build if the sitemap and
  * the robots meta tags ever disagree.
  */
-const NOINDEX_PREFIXES = ['/blog/category/', '/404'];
+const NOINDEX_PREFIXES = ['/404'];
 
 /**
  * Sitemap <lastmod> from each page's own `article:modified_time` (article pages only). Accurate lastmod is what

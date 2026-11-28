@@ -104,12 +104,13 @@ month (KPI dashboard).
 - [x] [dev] Breadcrumbs (visible + BreadcrumbList) on every page except home, including the new pages and the hub.
 - [x] [dev] Structured data: MedicalClinic, Physician, Organization, BreadcrumbList, and FAQPage for approved answers
   only (none yet). Checked at build: parses, no ratings or reviews. `sameAs` waits for real profile URLs.
-- [x] [dev] `robots.txt` and XML sitemap **in place**; noindex pages (blog categories) are left out, and the build
+- [x] [dev] `robots.txt` and XML sitemap **in place**; noindex pages (only 404) are left out, and the build
   fails if the sitemap and noindex tags disagree. The preview is noindex until launch.
 - [x] [dev] Duplicate title/description, broken link, orphan page and alt-text checks run on every build
   (`scripts/check-seo.mjs`). `/llms.txt` is generated from the site data.
 - [x] [dev] SEO kit findings fixed: `/contact/` title is now "Contact and directions"; the family article links
-  the psychiatry consultation page; blog category pages are noindex (D-047).
+  the psychiatry consultation page; blog category pages were noindex (D-047), made indexable on 2026-11-24 with
+  their own intro and a related-service link each, after Search Console reported "Excluded by 'noindex' tag".
 - [x] [dev] Own-count measurement: page views, call, WhatsApp, book, directions and email taps, call-back
   requests and the booking funnel, per page and referrer host per day (D-048). Report and CSV in the OP system.
 - [ ] [dev] Search Console: verification meta tag added (`BaseLayout.astro`); verify, then submit the sitemap.
