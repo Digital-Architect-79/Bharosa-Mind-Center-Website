@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import { routes } from './site';
+import timesHealthAward from '@/assets/news/times-health-award-2026.jpg';
 import hybizAward from '@/assets/news/hybiz-award.jpg';
 import apjKalamCeremony from '@/assets/honours/apj-kalam-award-ceremony.webp';
 import vaidyaSree from '@/assets/honours/vaidya-sree-award-2026.webp';
@@ -23,6 +24,15 @@ export type Honour = {
 };
 
 export const honours: Honour[] = [
+  {
+    title: 'The Times of India health awards, Telangana & AP 2026',
+    by: 'Recognition in neuropsychiatry, Park Hyatt, Hyderabad',
+    when: 'Nov 2026',
+    who: 'Bharosa',
+    image: timesHealthAward,
+    alt: 'Dr. A. Uday Kiran on stage receiving the trophy and certificate for Bharosa at The Times of India health awards 2026',
+    href: routes.newsItem('times-health-award-neuropsychiatry'),
+  },
   {
     title: 'HYBIZ TV Healthcare Awards 2026',
     by: '6th edition, for mental health and de-addiction care',
