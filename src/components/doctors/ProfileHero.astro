@@ -44,7 +44,7 @@ const facts: { icon: IconName; text: string; label: string }[] = [
 
     <div class="w-full max-w-[320px] md:col-start-1 md:row-span-2 md:row-start-1">
       {d.photo ? (
-        <Image src={d.photo} alt={d.photoAlt ?? `Portrait of ${d.name}`} width={640} height={800} class="aspect-[4/5] w-full rounded-xl object-cover object-[50%_15%]" />
+        <Image src={d.photo} alt={d.photoAlt ?? `Portrait of ${d.name}`} width={640} height={800} widths={[320, 480, 640]} sizes="(min-width: 1280px) 320px, (min-width: 768px) 240px, 320px" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full rounded-xl object-cover object-[50%_15%]" />
       ) : (
         <ImagePlaceholder caption={`Portrait · ${isPlaceholder ? 'doctor' : d.name}`} class="aspect-[4/5] w-full" />
       )}

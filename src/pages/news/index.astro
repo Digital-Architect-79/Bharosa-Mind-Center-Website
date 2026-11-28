@@ -50,8 +50,8 @@ const jsonLd = [
   <section class="bg-surface pt-10 pb-16 lg:pt-14 lg:pb-24" aria-label="All news">
     <div class="container-page">
       <ul class="grid gap-10 md:grid-cols-2 md:gap-x-6 md:gap-y-12 lg:grid-cols-3">
-        {items.map((item) => (
-          <li><NewsCard item={item} summary headingLevel="h2" /></li>
+        {items.map((item, i) => (
+          <li><NewsCard item={item} summary headingLevel="h2" eager={i === 0} /></li>
         ))}
       </ul>
     </div>

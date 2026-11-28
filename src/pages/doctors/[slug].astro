@@ -61,7 +61,11 @@ const crumbs = [
   { name: 'Doctors', href: routes.doctors },
   { name: displayName, href: routes.doctor(doctor.id) },
 ];
-const title = isPlaceholder ? `${d.role} in Banjara Hills` : `${d.name}, ${d.role} in Banjara Hills`;
+// Shortest form that keeps the whole title (with the brand suffix) near 60 characters, so search results do not cut it.
+const fits = (t: string) => `${t} · ${site.name}`.length <= 60;
+const title = isPlaceholder
+  ? `${d.role} in Banjara Hills`
+  : ([`${d.name}, ${d.role} in Banjara Hills`, `${d.name}, ${d.role}`].find(fits) ?? `${d.name}, ${d.role.replace(/^Consultant /, '')}`);
 const description = `${displayName}, ${d.role} at ${site.name}, Banjara Hills, Hyderabad. ${d.degrees.join(', ')}.${
   languages.length ? ` Languages: ${languages.join(', ')}.` : ''
 }`;

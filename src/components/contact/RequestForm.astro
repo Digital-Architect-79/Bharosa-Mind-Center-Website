@@ -43,7 +43,7 @@ const titleId = `${id}-title`;
   <div class="flex flex-col gap-4" data-fields>
     <div class="flex flex-col gap-2 lg:gap-4">
       <H id={titleId} class:list={[full ? 'text-h3' : 'text-h4', 'text-ink']}>Request a call back</H>
-      {full && <p class="text-small text-ink-2">Leave your number and the front desk will call you within one working day.</p>}
+      {full && <p class="text-small text-ink-2">Leave your number and the front desk will call you back, {site.callbackTime}.</p>}
     </div>
 
     <input type="hidden" name="kind" value="callback" />
@@ -84,7 +84,7 @@ const titleId = `${id}-title`;
     )}
 
     <div class="group flex flex-col gap-1.5" data-field>
-      <label class="flex cursor-pointer items-start gap-3 text-small text-ink">
+      <label class="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-small text-ink">
         <span class="relative flex size-[22px] shrink-0">
           <input
             id={`${id}-consent`}
@@ -117,7 +117,7 @@ const titleId = `${id}-title`;
       <Icon name="info" size={20} class="text-danger" />
       <p>
         Sorry, we could not send your request. Please try again, or call us on
-        <a href={`tel:${site.phone.tel}`} class="font-semibold underline underline-offset-2">{site.phone.display}</a>.
+        <a href={`tel:${site.phone.tel}`} class="py-1.5 font-semibold underline underline-offset-2">{site.phone.display}</a>.
       </p>
     </div>
 
@@ -129,14 +129,14 @@ const titleId = `${id}-title`;
       <Icon name="check" size={22} />
     </span>
     <p class:list={[full ? 'text-h3' : 'text-h4', 'text-ink']}>Thank you. We have your request.</p>
-    <p class="text-small text-ink-2">The front desk will call you within one working day, from {site.phone.display}.</p>
+    <p class="text-small text-ink-2">The front desk will call you back, {site.callbackTime}, from {site.phone.display}.</p>
   </div>
 
   {full && (
     <div class="mt-4 flex items-start gap-3 rounded-md bg-danger-soft p-4">
       <Icon name="life-buoy" size={20} class="mt-px text-danger" />
       <p class="text-small text-ink">
-        This form is not for emergencies. In crisis, call {site.crisisLine.name} <a href={`tel:${site.crisisLine.tel}`} class="font-semibold underline underline-offset-2">{site.crisisLine.display}</a> or go to the nearest emergency department.
+        This form is not for emergencies. In crisis, call {site.crisisLine.name} <a href={`tel:${site.crisisLine.tel}`} class="py-1.5 font-semibold underline underline-offset-2">{site.crisisLine.display}</a> or go to the nearest emergency department.
       </p>
     </div>
   )}

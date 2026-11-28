@@ -49,7 +49,7 @@ const beforeVisit = [
       <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: 'Contact' }]} />
       <h1 id="contact-title" class="text-h1 text-ink">Contact and visit</h1>
       <p class="max-w-[720px] text-body-l text-ink-2">
-        Talk to the front desk by phone or WhatsApp, or visit us on {site.address.street}. Most messages are answered within the hour during opening times.
+        Talk to the front desk by phone or WhatsApp, or visit us on {site.address.street}. Most messages are answered within the hour.
       </p>
     </div>
   </section>
@@ -74,10 +74,13 @@ const beforeVisit = [
           <p class="text-body text-ink-2">
             Read <a href={routes.service('psychiatry-consultation')} class="font-semibold text-ink underline underline-offset-2">what happens in a psychiatry consultation</a>, or browse <a href={routes.faq('appointments')} class="font-semibold text-ink underline underline-offset-2">questions about appointments</a>.
           </p>
-          <p class="flex items-start gap-3 rounded-lg bg-danger-soft p-4 text-small text-ink">
+          <div class="flex flex-col gap-3 rounded-lg bg-danger-soft p-4 text-small text-ink">
+          <p class="flex items-start gap-3">
             <Icon name="life-buoy" size={20} class="mt-0.5 text-danger" />
-            <span>Do not wait for an appointment in an emergency. Call 112, or {site.crisisLine.name} on <a href={`tel:${site.crisisLine.tel}`} class="font-semibold underline underline-offset-2">{site.crisisLine.display}</a>. Bharosa LB Nagar is open 24×7 on <a href={`tel:${site.lbNagarEmergency.tel}`} class="font-semibold underline underline-offset-2">{site.lbNagarEmergency.display}</a>.</span>
+            <span>Do not wait for an appointment in an emergency. Call 112, or {site.crisisLine.name} on <a href={`tel:${site.crisisLine.tel}`} class="py-1.5 font-semibold underline underline-offset-2">{site.crisisLine.display}</a>. Bharosa LB Nagar is open 24×7 on <a href={`tel:${site.lbNagarEmergency.tel}`} class="py-1.5 font-semibold underline underline-offset-2">{site.lbNagarEmergency.display}</a>.</span>
           </p>
+          <a href={`tel:${site.crisisLine.tel}`} class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-pill bg-danger px-5 text-sm font-semibold text-inverse hover:brightness-110 sm:w-auto"><Icon name="phone" size={16} />Call {site.crisisLine.name} {site.crisisLine.display}</a>
+          </div>
         </section>
         {bookingMode === 'live' && (
           <p class="text-body text-ink-2">

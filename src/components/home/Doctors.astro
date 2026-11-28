@@ -22,7 +22,7 @@ const single = doctors.length === 1 ? doctors[0] : undefined;
         id="doctors-title"
         eyebrow="Our team"
         title="Meet the doctors at Banjara Hills"
-        lead="Dr. A. Uday Kiran consults at Banjara Hills. More psychiatrists and psychologists will join as the centre opens."
+        lead="Dr. A. Uday Kiran consults at Banjara Hills. More psychiatrists and psychologists will join the team soon."
       />
       {!single && <Button href={routes.doctors} variant="secondary" class="max-lg:hidden">All doctors</Button>}
     </div>
@@ -46,7 +46,7 @@ const single = doctors.length === 1 ? doctors[0] : undefined;
               photoAlt={d.data.photoAlt}
               photoCaption={`Portrait: ${d.data.name}`}
               profileHref={routes.doctor(d.id)}
-              bookHref={d.data.bookable ? routes.book : undefined}
+              bookHref={d.data.bookable ? routes.bookOnHome : undefined}
             />
           </li>
         ))}

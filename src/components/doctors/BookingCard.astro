@@ -31,7 +31,7 @@ const { consultLine, doctorName, class: className } = Astro.props;
   <p class="text-body text-ink">
     {live
       ? 'Choose a day and time online. The fee is shown before you pay.'
-      : 'Send a request with a day and time that suit you. We call you back within one working day to confirm.'}
+      : `Send a request with a day and time that suit you. We call you back, ${site.callbackTime}, to confirm.`}
   </p>
   <Button href={routes.book} block aria-label={live ? `Book an appointment with ${doctorName}` : `Request an appointment with ${doctorName}`}>
     {live ? 'Book appointment' : 'Request an appointment'}

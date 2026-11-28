@@ -66,7 +66,7 @@ const card: Record<string, { caption: string; link: string; image?: ImageMetadat
                 location={b.data.area}
                 summary={b.data.summary}
                 tag={isHere ? 'You are here' : (b.data.badge ?? b.data.kind)}
-                href={isHere && b.id === 'banjara-hills' ? routes.book : b.data.href}
+                href={isHere && b.id === 'banjara-hills' ? routes.bookOnHome : b.data.href}
                 linkLabel={isHere && b.id !== 'banjara-hills' ? 'You are here' : (card[b.id]?.link ?? `Visit ${b.data.name}`)}
                 imageCaption={card[b.id]?.caption ?? `Photo: ${b.data.name}`}
                 image={card[b.id]?.image}

@@ -10,15 +10,15 @@ interface Props { class?: string; compact?: boolean }
 const { class: className, compact = false } = Astro.props;
 ---
 <aside
-  class:list={['flex items-start gap-4 rounded-xl border border-line border-l-4 border-l-danger bg-surface px-5 py-4 md:items-center md:px-6 md:py-5', className]}
+  class:list={['flex flex-wrap items-start gap-4 rounded-xl md:flex-nowrap border border-line border-l-4 border-l-danger bg-surface px-5 py-4 md:items-center md:px-6 md:py-5', className]}
   aria-label="Crisis help"
 >
   <Icon name="life-buoy" size={compact ? 24 : 28} class="text-danger" />
-  <p class="flex-1 text-body font-semibold text-ink">
+  <p class="min-w-0 flex-1 text-body font-semibold text-ink">
     In crisis or thinking about harming yourself? Call {site.crisisLine.name} on <a href={`tel:${site.crisisLine.tel}`} class="underline underline-offset-2 md:no-underline">{site.crisisLine.display}</a> (free, 24×7) or go to the nearest emergency department now.
   </p>
   <a
     href={`tel:${site.crisisLine.tel}`}
-    class="hidden shrink-0 items-center justify-center gap-2 rounded-pill bg-danger px-5 py-2.5 text-sm font-semibold text-inverse transition-[filter] duration-200 hover:brightness-110 md:inline-flex"
-  ><Icon name="phone" size={16} />Call {site.crisisLine.display}</a>
+    class="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-pill bg-danger px-5 py-2.5 text-sm font-semibold text-inverse transition-[filter] duration-200 hover:brightness-110 md:min-h-11 md:w-auto"
+  ><Icon name="phone" size={16} />Call {site.crisisLine.name} {site.crisisLine.display}</a>
 </aside>

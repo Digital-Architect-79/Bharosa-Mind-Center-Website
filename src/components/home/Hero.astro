@@ -11,19 +11,19 @@ import { routes, site } from '@/lib/site';
   <div class="container-page flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
     <div class="flex flex-col gap-5 lg:w-[600px] lg:shrink-0">
       <Eyebrow>{site.name} · {site.branch}</Eyebrow>
-      <h1 id="hero-title" class="text-display text-ink">Private psychiatric care in Banjara Hills</h1>
+      <h1 id="hero-title" class="text-display text-ink">Psychiatrist in Banjara Hills, Hyderabad</h1>
       <p class="text-body-l text-ink-2 lg:max-w-[560px]">
         Every service of Bharosa Neuro Psychiatry Hospitals, from psychiatry and therapy to de-addiction and day care, in an unhurried, discreet setting.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row sm:gap-4">
-        <Button href={routes.book}>Book an appointment</Button>
+        <Button href={routes.bookOnHome}>Book an appointment</Button>
         <Button href={site.whatsapp.href} variant="secondary">Chat on WhatsApp</Button>
       </div>
       <p class="flex items-center gap-2 text-small text-ink-2">
         <Icon name="phone" size={18} />
-        <span>Or call <a href={`tel:${site.phone.tel}`} class="font-semibold text-ink lg:font-normal lg:text-ink-2">{site.phone.display}</a> · {site.hours.days}</span>
+        <span>Or call <a href={`tel:${site.phone.tel}`} class="py-1.5 font-semibold text-ink lg:font-normal lg:text-ink-2">{site.phone.display}</a> · {site.hours.days}</span>
       </p>
     </div>
-    <Image src={consultRoom} alt="Consultation room at Bharosa Mind Center, Banjara Hills" width={1536} height={1024} loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
+    <Image src={consultRoom} alt="Consultation room at Bharosa Mind Center, Banjara Hills" width={1536} height={1024} widths={[400, 700, 1000, 1536]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
   </div>
 </section>
