@@ -3,6 +3,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Button from './Button.astro';
+import { getCollection } from 'astro:content';
 import { desktopNav, mainNav, routes, site } from '@/lib/site';
 
 interface Props { current?: string }
@@ -13,6 +14,12 @@ const activeHref = mainNav
   .filter((href) => !href.includes('#') && href !== routes.home && current.startsWith(href))
   .sort((a, b) => b.length - a.length)[0];
 const isCurrent = (href: string) => href === activeHref;
+const bookHref = current === routes.home ? routes.bookOnHome : routes.book;
+// Mobile menu "Conditions we treat": every service page except day care (it has its own row).
+const conditions = (await getCollection('services'))
+  .filter((s) => s.id !== 'day-care')
+  .map((s) => ({ label: s.data.title, href: routes.service(s.id) }))
+  .sort((a, b) => a.label.localeCompare(b.label));
 const linkClass =
   'relative py-2 transition-colors duration-200 hover:text-ink-2 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-0.5 aria-[current=page]:after:bg-yellow';
 ---
@@ -76,11 +83,10 @@ const linkClass =
       >
         <Icon name="phone" size={18} /><span class="hidden min-[1440px]:inline">{site.phone.display}</span>
       </a>
-      <Button href={routes.book} size="md" class="nav:hidden">Book</Button>
-      <Button href={routes.book} size="md" class="hidden nav:inline-flex">Book appointment</Button>
+      <Button href={bookHref} size="md" class="hidden nav:inline-flex">Book appointment</Button>
       <button
         type="button"
-        class="-mr-2 inline-flex size-10 items-center justify-center rounded-md text-ink nav:hidden"
+        class="-mr-2 inline-flex size-11 items-center justify-center rounded-md text-ink nav:hidden"
         aria-label="Open menu"
         aria-haspopup="dialog"
         aria-controls="site-menu"
@@ -91,35 +97,54 @@ const linkClass =
   </div>
 </header>
 
-<dialog id="site-menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-linen p-0 text-ink backdrop:bg-transparent nav:hidden" aria-label="Menu">
-  <div class="flex h-16 items-center justify-between px-5">
+{/* Menu: the page behind is locked (global.css), the links scroll, and Book / Call / WhatsApp stay pinned at the bottom. */}
+<dialog id="site-menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-linen p-0 text-ink backdrop:bg-transparent open:flex open:flex-col nav:hidden" aria-label="Menu">
+  <div class="flex h-16 shrink-0 items-center justify-between px-5">
     <a href={routes.home} aria-label={`${site.name} home`}><Logo size="mobile" class="w-[116px]" /></a>
-    <button type="button" class="-mr-2 inline-flex size-10 items-center justify-center rounded-md" aria-label="Close menu" data-menu-close>
+    <button type="button" class="-mr-2 inline-flex size-11 items-center justify-center rounded-md" aria-label="Close menu" data-menu-close>
       <Icon name="x" size={24} />
     </button>
   </div>
-  <nav aria-label="Main" class="px-5 py-2">
+  <nav aria-label="Main" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-2">
     <ul>
-      {mainNav.map((item) => (
-        <li>
-          <a href={item.href} class="flex items-center justify-between border-b border-line py-[18px] text-h3 text-ink" data-menu-close>
-            {'mobileLabel' in item ? item.mobileLabel : item.label}
-            <Icon name="chevron-right" size={20} />
-          </a>
-        </li>
+      {mainNav.map((item, i) => (
+        <>
+          <li>
+            <a href={item.href} class="flex items-center border-b border-line py-[18px] text-h3 text-ink" data-menu-close>
+              {'mobileLabel' in item ? item.mobileLabel : item.label}
+            </a>
+          </li>
+          {i === 0 && (
+            <li>
+              <details class="group border-b border-line">
+                <summary class="flex cursor-pointer list-none items-center justify-between py-[18px] text-h3 text-ink [&::-webkit-details-marker]:hidden">
+                  Conditions we treat
+                  <Icon name="chevron-down" size={20} class="transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <ul class="flex flex-col pb-3">
+                  {conditions.map((c) => (
+                    <li><a href={c.href} class="flex min-h-11 items-center pl-4 text-body text-ink-2 hover:text-ink" data-menu-close>{c.label}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
+          )}
+        </>
       ))}
     </ul>
+    {site.patientPortalUrl && (
+      <a href={site.patientPortalUrl} class="flex min-h-11 items-center gap-2.5 pt-4 text-body font-semibold text-ink-2">
+        <Icon name="user" size={18} />Patient sign in
+      </a>
+    )}
   </nav>
-  <div class="flex flex-col gap-2.5 px-5 py-6">
-    <Button href={routes.book} block>Book an appointment</Button>
-    <Button href={`tel:${site.phone.tel}`} variant="secondary" block>Call {site.phone.display}</Button>
-    <Button href={site.whatsapp.href} variant="secondary" block>Chat on WhatsApp</Button>
+  <div class="flex shrink-0 flex-col gap-2.5 border-t border-line bg-linen px-5 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+    <Button href={bookHref} block data-menu-close>Book an appointment</Button>
+    <div class="flex gap-2.5">
+      <Button href={`tel:${site.phone.tel}`} variant="secondary" class="flex-1">Call</Button>
+      <Button href={site.whatsapp.href} variant="secondary" class="flex-1">WhatsApp</Button>
+    </div>
   </div>
-  {site.patientPortalUrl && (
-    <a href={site.patientPortalUrl} class="flex items-center gap-2.5 px-5 text-body font-semibold text-ink-2">
-      <Icon name="user" size={18} />Patient sign in
-    </a>
-  )}
 </dialog>
 
 <script>

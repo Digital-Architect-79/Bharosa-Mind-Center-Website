@@ -33,7 +33,7 @@ const credentials = [
           alt={d.photoAlt ?? `Portrait of ${d.name}`}
           widths={[480, 800]}
           sizes="(min-width: 1024px) 460px, (min-width: 768px) 40vw, 100vw"
-          class="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_15%] max-md:max-h-[440px]"
+          class="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_15%] max-md:hidden"
         />
       )}
 
@@ -41,8 +41,22 @@ const credentials = [
         <p class="flex items-center gap-2 text-eyebrow text-yellow">
           <span class="h-0.5 w-5 shrink-0 bg-yellow" aria-hidden="true"></span>Our founder · consults at Banjara Hills
         </p>
-        <h2 id="founder-title" class="text-h1 text-inverse">{d.name}</h2>
-        <p class="text-body-l text-inverse-2">
+        {/* Phones: a small square photo beside the name instead of a full-screen portrait (mobile audit #9). */}
+        <div class="flex items-center gap-4">
+          {d.photo && (
+            <Image
+              src={d.photo}
+              alt=""
+              aria-hidden="true"
+              width={96}
+              height={96}
+              densities={[1, 2, 3]}
+              class="size-24 shrink-0 rounded-xl object-cover object-[50%_15%] md:hidden"
+            />
+          )}
+          <h2 id="founder-title" class="text-h1 text-inverse">{d.name}</h2>
+        </div>
+        <p class="text-body-l text-inverse-2 max-md:line-clamp-3">
           Dr. Uday Kiran started Bharosa in LB Nagar in 2018 with one aim: ethical, evidence-based psychiatric and de-addiction care that every family can reach. Bharosa now cares for people across four centres in Telangana.
         </p>
         <ul class="flex flex-col gap-3 border-t border-inverse/10 pt-6">
@@ -53,7 +67,7 @@ const credentials = [
           ))}
         </ul>
         <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
-          <Button href={routes.book} variant="accent">Book with {d.shortName ?? d.name}</Button>
+          <Button href={routes.bookOnHome} variant="accent">Book with {d.shortName ?? d.name}</Button>
           <Button href={routes.doctor(founder.id)} variant="ghost-inverse" iconAfter="arrow-right">View full profile</Button>
         </div>
       </div>

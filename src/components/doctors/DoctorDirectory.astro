@@ -58,6 +58,7 @@ const filters: { value: 'all' | Specialty; label: string }[] = [
   <div class="container-page pb-12 lg:pb-24">
     {single ? (
       <DoctorFeature
+        eager
         doctor={single}
         headingLevel="h2"
         note="More psychiatrists and psychologists will join the team soon."

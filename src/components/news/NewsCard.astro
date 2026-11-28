@@ -5,8 +5,8 @@ import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
 import { routes } from '@/lib/site';
 import { cardImage, isoDay, newsDate, newsSlug, type NewsItem } from '@/lib/news';
 
-interface Props { item: NewsItem; summary?: boolean; headingLevel?: 'h2' | 'h3' }
-const { item, summary = false, headingLevel: H = 'h3' } = Astro.props;
+interface Props { item: NewsItem; summary?: boolean; headingLevel?: 'h2' | 'h3'; /** First card on /news/: no lazy load (LCP). */ eager?: boolean }
+const { item, summary = false, headingLevel: H = 'h3', eager = false } = Astro.props;
 const d = item.data;
 const img = cardImage(item);
 ---
@@ -18,6 +18,10 @@ const img = cardImage(item);
         alt={img.alt}
         width={640}
         height={480}
+        widths={[360, 640]}
+        sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
         position="top"
         class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />

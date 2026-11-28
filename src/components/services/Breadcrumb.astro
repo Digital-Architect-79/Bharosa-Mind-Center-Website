@@ -27,7 +27,7 @@ const inverse = tone === 'inverse';
           {last ? (
             <span aria-current="page" class:list={[separator === 'chevron' && 'font-semibold', !inverse && separator === 'chevron' && 'text-ink']}>{it.name}</span>
           ) : (
-            <a href={it.href} class:list={['hover:underline hover:underline-offset-2', inverse ? 'hover:text-inverse' : 'hover:text-ink']}>{it.name}</a>
+            <a href={it.href} class:list={['-my-3 inline-block py-3 hover:underline hover:underline-offset-2', inverse ? 'hover:text-inverse' : 'hover:text-ink']}>{it.name}</a>
           )}
         </li>
       );

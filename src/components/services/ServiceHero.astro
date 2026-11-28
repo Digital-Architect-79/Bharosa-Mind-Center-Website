@@ -11,6 +11,8 @@ import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import CrisisBanner from '@/components/ui/CrisisBanner.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import BookingCard from './BookingCard.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes, site } from '@/lib/site';
 
 interface Props {
   service: CollectionEntry<'services'>;
@@ -33,6 +35,11 @@ const reviewerLine = reviewer
       <Eyebrow>{d.eyebrow}</Eyebrow>
       <h1 id="service-title" class="text-h1 text-ink lg:max-w-[736px]">{d.h1}</h1>
       <p class="text-body-l text-ink-2 lg:max-w-[700px]">{d.lead}</p>
+      {/* Phones and tablets: the booking card sits below the fold, so the first screen gets its own Book / Call row. */}
+      <div class="flex w-full gap-2.5 lg:hidden">
+        <Button href={routes.book} class="flex-1">Book</Button>
+        <Button href={`tel:${site.phone.tel}`} variant="secondary" icon="phone" class="flex-1">Call</Button>
+      </div>
       {d.facts.length > 0 && (
         <ul class="flex flex-wrap gap-2 lg:gap-3">
           {d.facts.map((f) => (

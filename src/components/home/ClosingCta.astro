@@ -7,7 +7,7 @@
 import Button from '@/components/ui/Button.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import RequestForm from '@/components/contact/RequestForm.astro';
-import { routes, site } from '@/lib/site';
+import { bookingMode, routes, site } from '@/lib/site';
 
 const a = site.address;
 const contacts: { icon: IconName; label: string; value: string; href: string }[] = [
@@ -23,9 +23,11 @@ const contacts: { icon: IconName; label: string; value: string; href: string }[]
         <div class="flex flex-col items-start gap-4">
           <h2 id="cta-title" class="text-h1 text-ink">Take the first step, at your own pace</h2>
           <p class="text-body-l text-ink lg:max-w-[520px]">
-            Book a time online, or leave your number and we will call you back within one working day.
+            {bookingMode === 'live'
+              ? `Book a time online, or leave your number and the front desk will call you back, ${site.callbackTime}.`
+              : `Leave your number and the front desk will call you back, ${site.callbackTime}. Or call or WhatsApp us now.`}
           </p>
-          <Button href={routes.book} class="w-full sm:w-auto">Book an appointment</Button>
+          <Button href={routes.bookOnHome} class="w-full sm:w-auto">Book an appointment</Button>
         </div>
 
         <div class="grid w-full gap-6 border-t border-ink/15 pt-8 sm:grid-cols-2">
