@@ -74,16 +74,18 @@ import { routes } from '@/lib/site';
         class="absolute left-0 top-[calc((100%-9rem)*0.5)] hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-linen focus-visible:outline-2 focus-visible:outline-blueberry disabled:pointer-events-none disabled:opacity-0 lg:[&:not([hidden])]:flex"
         data-carousel-prev
         hidden
+        aria-label="Previous"
       >
-        <Icon name="arrow-left" size={24} label="Previous" />
+        <Icon name="arrow-left" size={24} />
       </button>
       <button
         type="button"
         class="absolute right-0 top-[calc((100%-9rem)*0.5)] hidden size-14 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-linen focus-visible:outline-2 focus-visible:outline-blueberry disabled:pointer-events-none disabled:opacity-0 lg:[&:not([hidden])]:flex"
         data-carousel-next
         hidden
+        aria-label="Next"
       >
-        <Icon name="arrow-right" size={24} label="Next" />
+        <Icon name="arrow-right" size={24} />
       </button>
     </div>
   </div>

@@ -6,6 +6,9 @@ import MobileActionBar from '@/components/ui/MobileActionBar.astro';
 import SiteCounts from '@/components/ui/SiteCounts.astro';
 import { breadcrumbJsonLd, clinicJsonLd } from '@/lib/seo';
 import { routes, site } from '@/lib/site';
+import { getImage } from 'astro:assets';
+import shareCard from '@/assets/brand/share-card.png';
+import logoImage from '@/assets/brand/logo-onlight.png';
 
 interface Props {
   /** Page title without the brand suffix. */
@@ -28,14 +31,21 @@ interface Props {
   breadcrumb?: { name: string; href: string }[];
 }
 
-const { title, description, jsonLd = [], hideActionBar = false, actionPhone, noindex = false, ogImage, ogImageAlt, ogImageSize, article, breadcrumb } =
-  Astro.props;
+const { title, description, jsonLd = [], hideActionBar = false, actionPhone, noindex = false, article, breadcrumb } = Astro.props;
+// Pages without their own share image (home, services, doctors, contact …) use the brand card: logo on Linen, 1200×630.
+const fallbackOg = Astro.props.ogImage ? undefined : await getImage({ src: shareCard, width: 1200, format: 'jpeg', quality: 85 });
+const ogImage = Astro.props.ogImage ?? fallbackOg?.src;
+const ogImageSize = Astro.props.ogImage ? Astro.props.ogImageSize : { width: 1200, height: 630 };
+const ogImageAlt = Astro.props.ogImage ? Astro.props.ogImageAlt : `${site.name} logo`;
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
 // The page's own path for the counts (D-048), whatever URL served it (e.g. the 404 page for any missing URL).
 const countPath = Astro.url.pathname;
-const structured = [clinicJsonLd(siteUrl), ...(breadcrumb ? [breadcrumbJsonLd(siteUrl, breadcrumb)] : []), ...jsonLd];
+// Schema logo and image: the PNG logo and the brand share card (JPEG), as Google wants raster files.
+const schemaCard = fallbackOg ?? (await getImage({ src: shareCard, width: 1200, format: 'jpeg', quality: 85 }));
+const schemaLogo = await getImage({ src: logoImage, format: 'png' });
+const structured = [clinicJsonLd(siteUrl, { logo: schemaLogo.src, image: schemaCard.src }), ...(breadcrumb ? [breadcrumbJsonLd(siteUrl, breadcrumb)] : []), ...jsonLd];
 ---
 <!doctype html>
 <html lang="en-IN">

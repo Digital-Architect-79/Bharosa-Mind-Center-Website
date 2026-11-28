@@ -39,7 +39,7 @@ plan:
 related: [second-opinion, counselling-and-therapy, depression, anxiety]
 doctors: [dr-a-uday-kiran]
 doctorsTitle: "Your psychiatrist"
-seoTitle: "Psychiatry consultation in Banjara Hills, Hyderabad"
-seoDescription: "Book a psychiatry consultation at Bharosa Mind Center, Banjara Hills, Hyderabad: an unhurried assessment, a written plan and follow-up visits. No referral needed."
+seoTitle: "Psychiatry consultation, Banjara Hills"
+seoDescription: "A psychiatry consultation at Bharosa Mind Center, Banjara Hills, Hyderabad: an unhurried assessment, a written plan and follow-up visits. No referral needed."
 reviewedOn: 2026-11-13
 ---

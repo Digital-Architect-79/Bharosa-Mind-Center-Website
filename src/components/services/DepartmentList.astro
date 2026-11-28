@@ -30,7 +30,7 @@ const row = 'flex items-center justify-between gap-2 border-t border-line py-3.5
         aria-labelledby={`dept-${g.id}`}
       >
         <div class="flex flex-col gap-2.5 lg:w-[340px] lg:shrink-0">
-          <p class="text-small font-semibold text-muted" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <p class="text-small font-semibold text-ink-2" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
           <h2 id={`dept-${g.id}`} class="text-h3 text-ink">{g.title}</h2>
           <p class="text-body text-ink-2">{g.about}</p>
         </div>

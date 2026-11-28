@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { readFile, readdir } from 'node:fs/promises';
+import { copyFile, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchRedirects } from './src/lib/sanity-loader.ts';
@@ -45,6 +45,21 @@ const lastmodFromPages = {
 };
 
 /**
+ * Many SEO tools look for /sitemap.xml first; the sitemap integration writes /sitemap-index.xml. Copy it after the
+ * sitemap is written (integrations run in order) so both URLs answer with the same index. Static, no redirect needed.
+ */
+/** @type {import('astro').AstroIntegration} */
+const sitemapAlias = {
+  name: 'sitemap-alias',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      const root = fileURLToPath(dir);
+      await copyFile(join(root, 'sitemap-index.xml'), join(root, 'sitemap.xml'));
+    },
+  },
+};
+
+/**
  * Redirects from the Studio (moved or renamed pages). Static output turns each into a tiny page at the old URL
  * with an instant meta refresh and a canonical to the new URL, which Google treats as a permanent redirect.
  * No script, so the CSP is unchanged. `check-seo` fails if a target is missing or is itself a redirect.
@@ -71,6 +86,7 @@ export default defineConfig({
         return date ? { ...item, lastmod: date } : item;
       },
     }),
+    sitemapAlias,
   ],
   vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

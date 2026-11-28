@@ -7,6 +7,6 @@ icon: sun
 department: day-care
 order: 1000
 featured: false
-seoDescription: "Psychiatric day care at Bharosa Mind Center, Banjara Hills, Hyderabad: daily psychiatrist review, individual and group therapy, and family meetings, while you sleep at home."
+seoDescription: "Day care at Bharosa Mind Center, Banjara Hills, Hyderabad: daily psychiatrist review, individual and group therapy, and family meetings, while you sleep at home."
 reviewedOn: 2026-11-13
 ---

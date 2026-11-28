@@ -7,7 +7,7 @@ export const socialProfiles = () => site.social.map((s) => s.href).filter((h): h
  * schema.org MedicalClinic for the Banjara Hills branch, on every page. Facts only (NMC 2026: no ratings, reviews
  * or claims), and only what the page footer and location card also show: name, phone, email, address, hours, map.
  */
-export function clinicJsonLd(siteUrl: URL) {
+export function clinicJsonLd(siteUrl: URL, media?: { logo: string; image: string }) {
   const a = site.address;
   return {
     '@context': 'https://schema.org',
@@ -15,6 +15,7 @@ export function clinicJsonLd(siteUrl: URL) {
     '@id': new URL(`${routes.home}#clinic`, siteUrl).href,
     name: `${site.name} · ${site.branch}`,
     url: new URL(routes.home, siteUrl).href,
+    ...(media && { logo: new URL(media.logo, siteUrl).href, image: new URL(media.image, siteUrl).href }),
     telephone: site.phone.tel,
     email: site.email,
     medicalSpecialty: 'Psychiatric',

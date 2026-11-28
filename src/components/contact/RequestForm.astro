@@ -117,7 +117,7 @@ const titleId = `${id}-title`;
       <Icon name="info" size={20} class="text-danger" />
       <p>
         Sorry, we could not send your request. Please try again, or call us on
-        <a href={`tel:${site.phone.tel}`} class="font-semibold underline underline-offset-2">{site.phone.display}</a>.
+        <a href={`tel:${site.phone.tel}`} class="py-1.5 font-semibold underline underline-offset-2">{site.phone.display}</a>.
       </p>
     </div>
 
@@ -136,7 +136,7 @@ const titleId = `${id}-title`;
     <div class="mt-4 flex items-start gap-3 rounded-md bg-danger-soft p-4">
       <Icon name="life-buoy" size={20} class="mt-px text-danger" />
       <p class="text-small text-ink">
-        This form is not for emergencies. In crisis, call {site.crisisLine.name} <a href={`tel:${site.crisisLine.tel}`} class="font-semibold underline underline-offset-2">{site.crisisLine.display}</a> or go to the nearest emergency department.
+        This form is not for emergencies. In crisis, call {site.crisisLine.name} <a href={`tel:${site.crisisLine.tel}`} class="py-1.5 font-semibold underline underline-offset-2">{site.crisisLine.display}</a> or go to the nearest emergency department.
       </p>
     </div>
   )}
