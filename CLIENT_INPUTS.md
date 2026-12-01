@@ -26,7 +26,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 11 | Profiles for every doctor and psychologist who consults at Banjara Hills (name, role, degrees, registration, languages, conditions, photo) | Doctors directory and "Who you will see" on service pages |
 | 12 | Photos of the Banjara Hills centre: entrance, reception, consult rooms, day care room, therapy room | Home hero, contact page, service pages |
 | 13 | Nearest metro station, landmarks and parking details | Contact page |
-| 14 | Grievance officer: name, email, response time | Contact page and footer |
+| 14 | Grievance officer: response time (name and email are set, D-050) | A short "we reply within …" line on the grievance block |
 | 15 | Whether Telugu and Hindi versions are wanted | Language switcher |
 | 16 | Medical sign-off on the new text for 10 service pages | `docs/review-thin-service-pages-2026-12-01.md`; the text waits as Sanity drafts |
 
