@@ -4,7 +4,7 @@
 title: "Counselling and therapy"
 h1: "Counselling and therapy in Banjara Hills"
 summary: "Talking therapies with clinical psychologists, one to one, as a couple or as a family."
-lead: "Talking therapy for adults, teenagers, couples and families at Bharosa Mind Center, Banjara Hills, with clinical psychologists, on its own or alongside care from a psychiatrist. Book a first appointment by phone, WhatsApp or the request form, and the front desk will match you with the right person."
+lead: "Talking therapy for adults, teenagers, couples and families at Bharosa Mind Center, Banjara Hills, with clinical psychologists, on its own or alongside care from a psychiatrist. Book a first appointment by phone, WhatsApp or the request form, and we will match you with the right person."
 icon: heart
 department: psychology
 order: 300
@@ -22,7 +22,7 @@ signs:
   - "Low confidence, anger, or finding it hard to cope"
   - "Support alongside medicines from a psychiatrist"
 treatmentsTitle: "Talking therapies, explained"
-treatmentsLead: "These are common approaches. Your therapist explains the plan before you start, and the front desk can tell you which therapies are available at Banjara Hills."
+treatmentsLead: "These are common approaches. Your therapist explains the plan before you start, and we can tell you which therapies are available at Banjara Hills."
 treatments:
   - { icon: lightbulb, title: "Cognitive behavioural therapy (CBT)", text: "Works on the links between thoughts, feelings and actions, with practical tasks between sessions." }
   - { icon: users, title: "Couples and family therapy", text: "Sessions together to talk more easily and to support someone who is unwell." }

@@ -1,5 +1,5 @@
 ---
-/** Figma Web/BlogCard (31:103). Every medical article shows its medical reviewer. */
+/** Figma Web/BlogCard (31:103). The reviewer shows once, on the article itself (site audit 2026-12-01), not on cards. */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -9,14 +9,14 @@ interface Props {
   href: string;
   /** e.g. "Depression · 6 min read". */
   meta: string;
-  /** e.g. "Medically reviewed by Dr. A. Uday Kiran, MD (Psychiatry)". */
-  reviewer: string;
+  /** Unused on the card since the 2026-12-01 audit; kept so callers need no change. */
+  reviewer?: string;
   cover?: ImageMetadata;
   coverAlt?: string;
   class?: string;
 }
 
-const { title, href, meta, reviewer, cover, coverAlt = '', class: className } = Astro.props;
+const { title, href, meta, cover, coverAlt = '', class: className } = Astro.props;
 ---
 {/* Phones: compact row (small thumbnail beside the text) so three cards fit on about one screen (mobile audit #11). */}
 <article class:list={['group relative grid grid-cols-[88px_minmax(0,1fr)] items-start gap-x-4 gap-y-1.5 md:flex md:flex-col md:gap-4', className]}>
@@ -33,5 +33,4 @@ const { title, href, meta, reviewer, cover, coverAlt = '', class: className } = 
   <h3 class="text-h4 text-ink">
     <a href={href} class="after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-2">{title}</a>
   </h3>
-  <p class="text-small text-ink-2 max-md:line-clamp-1 lg:truncate">{reviewer}</p>
 </article>

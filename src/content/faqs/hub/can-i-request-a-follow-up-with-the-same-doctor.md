@@ -10,6 +10,6 @@ hub:
 reviewedBy: dr-a-uday-kiran
 reviewedOn: 2026-11-13
 ---
-Yes. Seeing the same doctor over time helps, because they already know your history and how your treatment has gone. Ask for your doctor by name when you call or message the front desk on {phone}.
+Yes. Seeing the same doctor over time helps, because they already know your history and how your treatment has gone. Ask for your doctor by name when you call or message us on {phone}.
 
-If your doctor is not available on the day you need, the front desk will tell you and offer another time or another doctor, with your agreement.
+If your doctor is not available on the day you need, we will tell you and offer another time or another doctor, with your agreement.

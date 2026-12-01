@@ -9,6 +9,6 @@ hub:
 reviewedBy: dr-a-uday-kiran
 reviewedOn: 2026-11-13
 ---
-Call the front desk on {phone}, or send a {whatsapp} message on the same number. For records and other non-urgent questions, you can email {email}.
+Call us on {phone}, or send a {whatsapp} message on the same number. For records and other non-urgent questions, you can email {email}.
 
-The front desk is open {hours}. The centre is not an emergency service: if you need urgent help, call 112.
+We are open {hours}. The centre is not an emergency service: if you need urgent help, call 112.

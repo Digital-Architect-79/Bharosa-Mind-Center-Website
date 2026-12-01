@@ -4,6 +4,7 @@
  * (src/content/updates/, docs/updates.md). Text cards; each title links to the item's page under /news/.
  * Left out when there is nothing to show.
  */
+import { formatDate } from '@/lib/dates';
 import { getCollection } from 'astro:content';
 import Heading from '@/components/network/Heading.astro';
 import { routes } from '@/lib/site';
@@ -15,7 +16,7 @@ const { limit = 6 } = Astro.props;
 const items = (await getCollection('updates', (u) => u.data.show))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, limit);
-const dateLine = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const dateLine = formatDate;
 ---
 {items.length > 0 && (
   <section class="section-y bg-linen" aria-labelledby="updates-title">

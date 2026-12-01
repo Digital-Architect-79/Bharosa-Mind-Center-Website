@@ -32,7 +32,7 @@ treatments:
   - { icon: file-text, title: "A plan you agree", text: "What the psychiatrist thinks is going on, and the options: therapy, medicines, both, or a follow-up visit." }
 planTitle: "From booking to follow-up"
 plan:
-  - { when: "Before", title: "Book", text: "Call, WhatsApp or send a request, and the front desk confirms your time. Bring earlier prescriptions, reports and your current medicines." }
+  - { when: "Before", title: "Book", text: "Call, WhatsApp or send a request, and we confirm your time. Bring earlier prescriptions, reports and your current medicines." }
   - { when: "First visit", title: "Assessment", text: "About 45 minutes with a psychiatrist. You may fill in a short questionnaire. You leave with a written plan and, if needed, a prescription." }
   - { when: "Follow-up", title: "Review", text: "Follow-up visits check how the plan is working, any side effects, and what to change." }
   - { when: "Ongoing", title: "Staying well", text: "Visits become less frequent as things settle. A family member can join any review, with your agreement." }

@@ -1,7 +1,7 @@
 ---
 title: "Seeing a psychologist in Banjara Hills: what therapy involves and how to start"
 excerpt: "What a psychologist in Banjara Hills can help with, common talking therapies, what happens in sessions, and how to check a psychologist before you book."
-lead: "Talking therapy is a skill-building conversation, not just a chat. Here is what to expect."
+lead: "Talking therapy is a conversation that builds skills. This guide explains what to expect."
 cover: "../../assets/blog/psychologist-in-banjara-hills.svg"
 coverAlt: "Illustration of an armchair and a potted plant"
 category: "Treatment"

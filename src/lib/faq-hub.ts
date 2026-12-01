@@ -3,6 +3,7 @@
  * Facts are never typed into answers: a token such as {fee} is filled from `site.ts`, so an open fact stays one
  * visible [placeholder] that `check-placeholders` blocks until it is answered.
  */
+import { formatDate } from '@/lib/dates';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { fullAddress, routes, site } from './site';
 import { hubCategories, type HubCategoryId } from './faq-hub-categories';
@@ -62,8 +63,23 @@ export async function reviewedLine(f: Faq): Promise<string | undefined> {
   if (!isApproved(f) || !f.data.reviewedBy || !f.data.reviewedOn) return undefined;
   const doc = await getEntry(f.data.reviewedBy);
   if (!doc) return undefined;
-  const date = f.data.reviewedOn.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
+  const date = formatDate(f.data.reviewedOn);
   return `Medically reviewed by ${doc.data.name}, ${doc.data.degrees.at(-1)} on ${date}`;
+}
+
+/**
+ * One reviewer line for a page of answers: "Medically reviewed by Dr. …, MD (Psychiatry). Last reviewed 12 Nov 2026".
+ * Only when every answer on the page is approved by the same reviewer; otherwise nothing (no per-answer lines).
+ */
+export async function reviewSummary(items: Faq[]): Promise<string | undefined> {
+  if (items.length === 0 || !items.every((f) => isApproved(f) && f.data.reviewedBy && f.data.reviewedOn)) return undefined;
+  const ids = new Set(items.map((f) => f.data.reviewedBy!.id));
+  if (ids.size !== 1) return undefined;
+  const doc = await getEntry(items[0]!.data.reviewedBy!);
+  if (!doc) return undefined;
+  const last = new Date(Math.max(...items.map((f) => f.data.reviewedOn!.getTime())));
+  const date = formatDate(last);
+  return `Medically reviewed by ${doc.data.name}, ${doc.data.degrees.at(-1)}. Last reviewed ${date}`;
 }
 
 /** FAQPage JSON-LD for approved answers only (D-046). Returns [] while none is approved. */

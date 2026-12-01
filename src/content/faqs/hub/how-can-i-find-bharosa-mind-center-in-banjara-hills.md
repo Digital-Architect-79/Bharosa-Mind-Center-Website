@@ -11,4 +11,4 @@ reviewedOn: 2026-11-13
 ---
 Bharosa Mind Center is at {address}. The [contact page](/contact/) has a "Get directions" link that opens the route in Google Maps.
 
-If you cannot find the entrance, call the front desk on {phone} and they will guide you.
+If you cannot find the entrance, call us on {phone} and we will guide you.

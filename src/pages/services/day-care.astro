@@ -39,7 +39,7 @@ const crumbs = [
   <DayCareFit />
   <DayCareDay />
   <DayCareJoin />
-  <FaqSection title="Questions about day care" lead="Fees and insurance depend on your plan; the front desk will explain before you start." tone="surface">
+  <FaqSection title="Questions about day care" lead="Fees and insurance depend on your plan; we explain them before you start." tone="surface">
     {faqs.map((f, i) => (
       <FAQItem id={`faq-${f.id}`} question={f.data.q} open={i === 0}><FaqAnswer entry={f} /></FAQItem>
     ))}

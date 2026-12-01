@@ -12,7 +12,7 @@ interface Props {
   categories: string[];
   /** Selected category; undefined = "All". */
   current?: string;
-  /** Category-specific lead, shown before the generic note. */
+  /** Category-specific lead, shown instead of the general note. */
   lead?: string;
   /** Related service page for the category. */
   service?: { label: string; href: string };
@@ -27,9 +27,12 @@ const chips = [
   <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
     <h1 id="blog-intro-title" class="text-h1 text-ink">{title}</h1>
     {lead && <p class="max-w-[720px] text-body-l text-ink">{lead}</p>}
-    <p class="max-w-[720px] text-body-l text-ink-2">
-      Plain-language articles, each written or reviewed by a doctor at Bharosa. They are for information, not a diagnosis.
-    </p>
+    {/* Category pages have their own lead; the general note shows on /blog/ only (site audit 2026-12-01). */}
+    {!lead && (
+      <p class="max-w-[720px] text-body-l text-ink-2">
+        Each article is written or reviewed by a doctor at Bharosa. They are general information, not a diagnosis.
+      </p>
+    )}
     {service && (
       <p class="text-body text-ink-2">
         Related care: <a href={service.href} class="font-semibold text-ink underline underline-offset-4 hover:no-underline">{service.label}</a>

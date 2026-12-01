@@ -3,6 +3,7 @@
  * Figma Web/DoctorCard (31:69). Facts only: name, role + degrees, languages, years in practice.
  * Registration numbers belong on the profile page. Without a consented photo the slot stays a visible placeholder.
  */
+import { bookLabel } from '@/lib/site';
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
@@ -51,7 +52,7 @@ const { name, role, languages, experience, photo, photoAlt, photoCaption = 'Port
       </ul>
     )}
     <div class="mt-auto flex gap-2">
-      {bookHref && <Button href={bookHref} size="md" class="flex-1" aria-label={`Book with ${name}`}>Book</Button>}
+      {bookHref && <Button href={bookHref} size="md" class="flex-1" aria-label={`${bookLabel.long} with ${name}`}>{bookLabel.short}</Button>}
       <Button href={profileHref} variant="secondary" size="md" class="flex-1" aria-label={`Profile of ${name}`}>Profile</Button>
     </div>
   </div>

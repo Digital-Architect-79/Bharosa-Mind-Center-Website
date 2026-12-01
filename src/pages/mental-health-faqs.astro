@@ -4,8 +4,8 @@
  * W-02 FAQ pieces (FAQItem, SectionHeader, chips, crisis banner).
  * 100 questions in 8 categories, in the SEO kit's FAQ tracker order and with its anchor ids, so the tracker and
  * the site match. Every answer links to its mapped page. Answers are general information and are published only
- * after a clinician approves them: the release check blocks `medicalReview: pending` (D-045), the reviewer line
- * shows only once approved, and FAQPage JSON-LD carries approved answers only.
+ * after a clinician approves them: the release check blocks `medicalReview: pending` (D-045), FAQPage JSON-LD carries
+ * approved answers only, and the reviewer shows once, under the intro, not under every answer (site audit 2026-12-01).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FAQItem from '@/components/ui/FAQItem.astro';
@@ -13,13 +13,14 @@ import FaqAnswer from '@/components/ui/FaqAnswer.astro';
 import Icon from '@/components/ui/Icon.astro';
 import ServiceCta from '@/components/services/ServiceCta.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
-import { faqPageJsonLd, getHubFaqs, hubCategories, linkLabels } from '@/lib/faq-hub';
+import { faqPageJsonLd, getHubFaqs, hubCategories, linkLabels, reviewSummary } from '@/lib/faq-hub';
 import { routes, site } from '@/lib/site';
 
 const faqs = await getHubFaqs();
 const label = await linkLabels();
 const groups = hubCategories.map((c) => ({ ...c, items: faqs.filter((f) => f.category === c.id) }));
 const byEntry = new Map(faqs.map((f) => [f.entry.id, f.question]));
+const reviewed = await reviewSummary(faqs.map((f) => f.entry));
 
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const crumbs = [
@@ -45,6 +46,7 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
         common concerns, children and teens, therapy, de-addiction, privacy and fees. They are general information,
         not a diagnosis. Each answer links to the page with more detail.
       </p>
+      {reviewed && <p class="text-small font-semibold text-ink-2">{reviewed}</p>}
       {/* Search: shown only once the script runs (without JavaScript, find-in-page still works on <details>). */}
       <div class="w-full max-w-[760px]" data-faq-search hidden>
         <label for="faq-search" class="sr-only">Search the questions</label>
@@ -85,7 +87,7 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
             ))}
           </ol>
           <p class="pt-3 text-small text-ink-2">
-            Can't find your question? <a href={site.whatsapp.href} class="font-semibold text-ink underline underline-offset-2">WhatsApp the front desk</a> or call <a href={`tel:${site.phone.tel}`} class="font-semibold text-ink underline underline-offset-2">{site.phone.display}</a>.
+            Can't find your question? <a href={site.whatsapp.href} class="font-semibold text-ink underline underline-offset-2">WhatsApp us</a> or call <a href={`tel:${site.phone.tel}`} class="font-semibold text-ink underline underline-offset-2">{site.phone.display}</a>.
           </p>
         </div>
       </nav>
@@ -99,12 +101,14 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
               {g.items.map((f, i) => (
                 <FAQItem id={f.anchor} question={f.question} open={gi === 0 && i === 0} class="scroll-mt-24 nav:scroll-mt-28">
                   <FaqAnswer entry={f.entry} />
-                  <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-small">
+                  <div class="flex flex-wrap items-center gap-2 text-small">
                     <span class="text-ink-2">Read more:</span>
-                    {[f.service, ...f.also].map((href, k) => (
-                      <>{k > 0 && <span aria-hidden="true" class="text-muted">·</span>}<a href={href} class="font-semibold text-ink">{label(href)}</a></>
-                    ))}
-                  </p>
+                    <ul class="contents">
+                      {[f.service, ...f.also].map((href) => (
+                        <li><a href={href} class="inline-flex min-h-9 items-center rounded-pill border border-line-strong px-3 font-semibold text-ink hover:border-ink">{label(href)}</a></li>
+                      ))}
+                    </ul>
+                  </div>
                 </FAQItem>
               ))}
             </div>
@@ -117,7 +121,7 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
     </div>
   </div>
 
-  <ServiceCta padTop />
+  <ServiceCta padTop title="Talk to a psychiatrist" />
 </BaseLayout>
 
 <script>

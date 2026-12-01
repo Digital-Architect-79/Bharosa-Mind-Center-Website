@@ -2,7 +2,7 @@
 /**
  * W-10 LB Nagar hospital · /lb-nagar/ (Figma 72:1825). No mobile frame: sections reflow like the home page.
  * This is the inpatient hospital, so rooms and admission content belong here (unlike Banjara Hills).
- * NABH: the page shows only what Figma shows; the certificate number stays a [confirm] placeholder (CLAUDE.md §20).
+ * NABH: the page shows only what Figma shows; the certificate number is added when confirmed (CLIENT_INPUTS.md).
  */
 import { getEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -42,18 +42,18 @@ const services = [
   { label: '10 am–4 pm', title: 'Daycare Schizophrenia Program', text: 'Structured day programme, Monday to Saturday' },
 ];
 
-// Doctors at LB Nagar (72:1917). Facts as shown in Figma; unconfirmed roles stay visible placeholders.
+// Doctors at LB Nagar (72:1917). Facts as shown in Figma; a role shows only once confirmed (CLIENT_INPUTS.md).
 const team = [
   { name: 'Dr. B. Nikitha Reddy', photo: nikithaPhoto, role: 'Chief Psychiatrist · MBBS, MD (Psychiatry), IMH Visakhapatnam' },
-  { name: 'Dr. Priyanka', photo: priyankaPhoto, role: '[Role — confirm]' },
-  { name: 'Dr. Madhu Vamsi Ganduri', photo: madhuPhoto, role: '[Role — confirm]' },
-  { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: '[Role — confirm]' },
+  { name: 'Dr. Priyanka', photo: priyankaPhoto, role: '' },
+  { name: 'Dr. Madhu Vamsi Ganduri', photo: madhuPhoto, role: '' },
+  { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: '' },
   { name: 'Dr. Rajesh Kumar R', photo: rajeshPhoto, role: 'Anaesthetist, ECT' },
 ];
 
 const visit = [
-  { label: 'Address', value: branch.data.address ?? '[Address — confirm]' },
-  { label: 'Outpatient hours', value: branch.data.hours ?? '[Hours — confirm]' },
+  { label: 'Address', value: branch.data.address },
+  { label: 'Outpatient hours', value: branch.data.hours },
   { label: 'Emergency', value: 'Open 24×7' },
   { label: 'Phone and WhatsApp', value: hospitalLine.display, href: hospitalLine.telHref },
 ];
@@ -94,12 +94,11 @@ const crumbs = [
 >
   <PageHero
     breadcrumb={crumbs}
-    eyebrow="NABH-accredited  ·  Karmanghat, LB Nagar"
-    title="Bharosa Neuro Psychiatry Hospital"
-    lead="Our flagship hospital, run around comfort, privacy and family, with a psychiatric emergency team on call day and night."
+    title="Bharosa Neuro Psychiatry Hospital, LB Nagar"
+    lead="Our NABH-accredited flagship hospital in Karmanghat, run around comfort, privacy and family, with a psychiatric emergency team on call day and night."
     facts={[
       { value: '24×7', label: 'psychiatric emergency' },
-      { value: 'NABH', label: 'accredited [cert no. — confirm]' },
+      { value: 'NABH', label: 'accredited' },
       { value: 'Since 2018', label: 'in LB Nagar' },
     ]}
     photoCaption="Entrance of Bharosa Neuro Psychiatry Hospital, LB Nagar"
@@ -151,7 +150,7 @@ const crumbs = [
               <Monogram name={d.name} class="aspect-[220/260] w-full rounded-xl" />
             )}
             <h3 class="text-body font-semibold text-ink">{d.name}</h3>
-            <p class="text-small text-ink-2">{d.role}</p>
+            {d.role && <p class="text-small text-ink-2">{d.role}</p>}
           </li>
         ))}
       </ul>

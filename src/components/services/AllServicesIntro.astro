@@ -6,11 +6,11 @@ interface Props { breadcrumb: { name: string; href: string }[] }
 ---
 <section class="bg-linen pt-6 pb-10 lg:py-16" aria-labelledby="services-title">
   <div class="container-page flex flex-col items-start gap-4">
-    <h1 id="services-title" class="text-h1 text-ink lg:max-w-[820px]">The complete care of Bharosa, in Banjara Hills</h1>
+    <h1 id="services-title" class="text-h1 text-ink lg:max-w-[820px]">Services at Bharosa Mind Center</h1>
     <p class="text-body-l text-ink-2 lg:max-w-[760px]">
-      Every department of Bharosa Neuro Psychiatry Hospitals, offered at the Mind Center in a private, unhurried setting. Inpatient and emergency care continue at our LB Nagar hospital.
+      Every department of Bharosa Neuro Psychiatry Hospitals is offered on Road No. 14, Banjara Hills, including admission for detox and acute care.
     </p>
-    <nav aria-label="Departments" class="mt-2 w-full overflow-x-auto rounded-lg border border-line [scrollbar-width:thin]">
+    <nav aria-label="Departments" class="mt-2 w-full overflow-x-auto rounded-lg border border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <ul class="flex min-w-max lg:min-w-0">
         {catalogue.map((g, i) => (
           <li class:list={['flex-1', i > 0 && 'border-l border-line']}>

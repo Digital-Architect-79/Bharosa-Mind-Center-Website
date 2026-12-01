@@ -5,6 +5,7 @@
  * a bullet list, or a highlighted note. The text awaits Bharosa's legal review
  * (docs/website-launch-notes.md A5); the page itself never says "draft".
  */
+import { formatDate } from '@/lib/dates';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { legalNav, legalUpdatedOn, routes, site } from '@/lib/site';
@@ -20,7 +21,7 @@ interface Props {
   sections: LegalSection[];
 }
 const { title, description, intro, sections } = Astro.props;
-const updated = legalUpdatedOn.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+const updated = formatDate(legalUpdatedOn);
 const path = Astro.url.pathname;
 const others = legalNav.filter((l) => l.href !== path && !l.href.includes('#'));
 ---

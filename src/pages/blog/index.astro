@@ -35,10 +35,10 @@ const jsonLd = [
 ---
 <BaseLayout
   title="Mental health guides from our psychiatrists"
-  description="Plain-language articles on depression, anxiety, sleep and family mental health, each written or reviewed by a doctor at Bharosa Mind Center, Banjara Hills."
+  description="Articles on depression, anxiety, sleep and family mental health, each written or reviewed by a doctor at Bharosa Mind Center, Banjara Hills."
   jsonLd={jsonLd}
 >
-  <BlogIntro title="Guides from our psychiatrists" categories={categoriesOf(posts)} />
+  <BlogIntro title="Mental health guides" categories={categoriesOf(posts)} />
   {featured && <FeaturedPost post={featured} />}
   {rest.length > 0 && (
     <section class="bg-surface pt-12 pb-16 lg:pt-16 lg:pb-24" aria-label="All articles">

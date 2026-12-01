@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import BranchCard from '@/components/ui/BranchCard.astro';
 import type { ImageMetadata } from 'astro';
-import { routes } from '@/lib/site';
+import { bookLabel, routes } from '@/lib/site';
 import mindCenterPhoto from '@/assets/facility/clinic-office-4.png';
 import lbNagarPhoto from '@/assets/branches/lb-nagar/entrance.webp';
 import kothapetPhoto from '@/assets/branches/kothapet/building.webp';
@@ -34,7 +34,7 @@ const {
 const branches = (await getCollection('branches')).sort((a, b) => a.data.order - b.data.order);
 
 const card: Record<string, { caption: string; link: string; image?: ImageMetadata }> = {
-  'banjara-hills': { caption: 'Consultation room at Bharosa Mind Center, Banjara Hills', link: 'Book here', image: mindCenterPhoto },
+  'banjara-hills': { caption: 'Consultation room at Bharosa Mind Center, Banjara Hills', link: bookLabel.long, image: mindCenterPhoto },
   'lb-nagar': { caption: 'Entrance of the LB Nagar hospital', link: 'Visit LB Nagar', image: lbNagarPhoto },
   kothapet: { caption: 'Design render of the Bharosa building at Kothapet', link: 'Visit Kothapet', image: kothapetPhoto },
   achampet: { caption: 'Design render of the common lounge at Bharosa Eternal Home, Achampet', link: 'Visit Achampet', image: achampetPhoto },

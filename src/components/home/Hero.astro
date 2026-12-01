@@ -4,17 +4,17 @@ import consultRoom from '@/assets/facility/consultation-office-1.png';
 /** W-01 Hero (76:2267) / M-01 Hero (77:639). */
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { routes, site } from '@/lib/site';
+import { bookLabel, routes, site } from '@/lib/site';
 ---
 <section class="bg-linen pt-8 pb-10 lg:pt-16 lg:pb-20" aria-labelledby="hero-title">
   <div class="container-page flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
     <div class="flex flex-col gap-5 lg:w-[600px] lg:shrink-0">
       <h1 id="hero-title" class="text-display text-ink">Psychiatrist in Banjara Hills, Hyderabad</h1>
       <p class="text-body-l text-ink-2 lg:max-w-[560px]">
-        Every service of Bharosa Neuro Psychiatry Hospitals, from psychiatry and therapy to de-addiction and day care, in an unhurried, discreet setting.
+        Every service of Bharosa Neuro Psychiatry Hospitals, from psychiatry and therapy to de-addiction and day care, at one private centre on Road No. 14.
       </p>
       <div class="flex flex-col gap-3 sm:flex-row sm:gap-4">
-        <Button href={routes.bookOnHome}>Book an appointment</Button>
+        <Button href={routes.bookOnHome}>{bookLabel.long}</Button>
         <Button href={site.whatsapp.href} variant="secondary">Chat on WhatsApp</Button>
       </div>
       <p class="flex items-center gap-2 text-small text-ink-2">

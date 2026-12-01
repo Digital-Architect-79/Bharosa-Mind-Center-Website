@@ -1,6 +1,6 @@
 ---
 title: "Why you wake at 3 am, and what actually helps"
-excerpt: "Waking in the small hours is common. Here is why it happens, what to do when it does, and when to see a doctor."
+excerpt: "Waking in the small hours is common. Read why it happens, what to do when it does, and when to see a doctor."
 lead: "Brief waking at night is normal. Lying awake for an hour, night after night, is not something you have to put up with."
 category: "Sleep"
 cover: "../../assets/blog/night-waking-at-3am.svg"

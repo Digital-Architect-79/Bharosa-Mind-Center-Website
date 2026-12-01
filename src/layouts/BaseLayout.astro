@@ -39,13 +39,22 @@ const ogImageSize = Astro.props.ogImage ? Astro.props.ogImageSize : { width: 120
 const ogImageAlt = Astro.props.ogImage ? Astro.props.ogImageAlt : `${site.name} logo`;
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
-const fullTitle = title.includes(site.name) ? title : `${title} · ${site.name}`;
+// Brand suffix only while the whole title fits in about 60 characters (search results cut the rest); a shorter
+// "· Bharosa" before dropping it (site audit 2026-12-01).
+const bare = title.endsWith(` · ${site.name}`) ? title.slice(0, -` · ${site.name}`.length) : title;
+const fullTitle = bare.includes(site.name)
+  ? bare
+  : [`${bare} · ${site.name}`, `${bare} · Bharosa`, bare].find((t) => t.length <= 60) ?? bare;
 // The page's own path for the counts (D-048), whatever URL served it (e.g. the 404 page for any missing URL).
 const countPath = Astro.url.pathname;
 // Schema logo and image: the PNG logo and the brand share card (JPEG), as Google wants raster files.
 const schemaCard = fallbackOg ?? (await getImage({ src: shareCard, width: 1200, format: 'jpeg', quality: 85 }));
 const schemaLogo = await getImage({ src: logoImage, format: 'png' });
-const structured = [clinicJsonLd(siteUrl, { logo: schemaLogo.src, image: schemaCard.src }), ...(breadcrumb ? [breadcrumbJsonLd(siteUrl, breadcrumb)] : []), ...jsonLd];
+// The Banjara Hills MedicalClinic node only where the page is about the clinic itself: home, contact, doctors and
+// services (site audit 2026-12-01). Other pages (legal, articles, news, other centres) don't repeat it.
+const path = Astro.url.pathname;
+const clinicPage = path === routes.home || path === routes.contact || path.startsWith(routes.doctors) || path.startsWith(routes.services);
+const structured = [...(clinicPage ? [clinicJsonLd(siteUrl, { logo: schemaLogo.src, image: schemaCard.src })] : []), ...(breadcrumb ? [breadcrumbJsonLd(siteUrl, breadcrumb)] : []), ...jsonLd];
 ---
 <!doctype html>
 <html lang="en-IN">

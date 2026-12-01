@@ -1,7 +1,7 @@
 ---
 title: "Psychiatrist, psychologist or counsellor: who should you see first?"
 excerpt: "How psychiatrists, clinical psychologists and counsellors differ in training and in what they do, and a simple way to decide who to see first."
-lead: "All three help with mental health, but they are trained differently and do different work. Here is how to choose a starting point."
+lead: "All three help with mental health, but they are trained differently and do different work, so the right starting point depends on what you need."
 category: "First visit"
 cover: "../../assets/blog/psychiatrist-psychologist-or-counsellor.svg"
 coverAlt: "Illustration of a signpost pointing three ways"
@@ -28,7 +28,7 @@ references:
 ---
 If your symptoms are severe, have lasted more than a few weeks, affect your sleep, work or relationships, or you simply do not know what is wrong, start with a psychiatrist. A psychiatrist is a medical doctor who can assess the whole picture, including physical causes, and then refer you to a psychologist or counsellor if talking therapy is the right next step. For everyday stress or a difficult life change, a counsellor or psychologist can be a good place to start.
 
-In India these three words are often used loosely, which makes the choice confusing. Here is what each one means.
+In India these three words are often used loosely, which makes the choice confusing.
 
 ## The psychiatrist
 

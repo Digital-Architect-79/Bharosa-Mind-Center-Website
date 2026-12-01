@@ -27,7 +27,7 @@ references:
 ---
 A little worry before exams is normal, and it often helps young people focus. Exam stress becomes something more when it lasts for weeks, does not ease after the exams, and starts to affect sleep, eating, friendships or your child's sense of self-worth. At that point it may be anxiety or depression, and it is worth talking to a professional. If your child talks about self-harm or not wanting to live, get help the same day.
 
-Parents in India often carry this worry too. Board exams, entrance tests and coaching classes can put a whole family under pressure. Here is how to tell the difference, and how to help.
+Parents in India often carry this worry too. Board exams, entrance tests and coaching classes can put a whole family under pressure.
 
 ## Normal exam nerves
 

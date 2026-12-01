@@ -16,8 +16,6 @@ import Founder from '@/components/home/Founder.astro';
 import Honours from '@/components/home/Honours.astro';
 import Doctors from '@/components/home/Doctors.astro';
 import Network from '@/components/home/Network.astro';
-import WhatsNew from '@/components/home/WhatsNew.astro';
-import News from '@/components/home/News.astro';
 import Faq from '@/components/home/Faq.astro';
 import Videos from '@/components/home/Videos.astro';
 import Blog from '@/components/home/Blog.astro';
@@ -48,8 +46,6 @@ const showDoctors = (await listedDoctors()).length > 1;
   <Honours />
   {showDoctors && <Doctors />}
   <Network />
-  <WhatsNew />
-  <News />
   <Faq />
   {/* Videos, articles, the crisis line and the closing panel share one white background. */}
   <Videos />

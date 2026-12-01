@@ -35,7 +35,7 @@ export const site = {
     geo: { lat: 17.419961, lng: 78.433759 },
   },
   hours: {
-    short: 'Open 24 hours · every day',
+    short: 'Open 24 hours, every day',
     long: 'Open 24 hours, every day',
     days: 'every day, 24 hours',
     /** schema.org openingHours; update together with `long`. */
@@ -47,7 +47,7 @@ export const site = {
    * front desk tells callers and walk-ins. The amounts live in the database settings (booking.appointment_types).
    */
   fees: {
-    howToKnow: 'The fee is shown before you pay when you book online, and the front desk can tell you by phone or WhatsApp.',
+    howToKnow: 'We can tell you the fee by phone or WhatsApp before you book.',
   },
   /** Service-model facts confirmed by the owner (2026-11-13). FAQ hub answers use them through tokens. */
   serviceFacts: {
@@ -99,6 +99,20 @@ export const bookingMode: 'request' | 'live' = import.meta.env.PUBLIC_BOOKING_MO
 const bookingOrigin = ((import.meta.env.PUBLIC_BOOKING_API_URL as string | undefined) ?? '').replace(/\/$/, '');
 const requestForm = `${BRANCH_BASE}/contact/#request`;
 const liveBooking = bookingMode === 'live' && bookingOrigin !== '';
+
+/**
+ * Button wording: "Book" only once online booking is live; until then every button opens the call-back form and
+ * says "Request" (site audit 2026-12-01: the site promised online booking it did not have).
+ */
+export const bookLabel = {
+  long: liveBooking ? 'Book an appointment' : 'Request an appointment',
+  /** Header button: short enough to fit beside the nav from 1000 px. */
+  header: liveBooking ? 'Book appointment' : 'Request appointment',
+  short: liveBooking ? 'Book' : 'Request',
+  first: liveBooking ? 'Book a first consultation' : 'Request a first consultation',
+  assessment: liveBooking ? 'Book an assessment' : 'Request an assessment',
+  live: liveBooking,
+} as const;
 
 /** Online booking for one appointment type (keys from the `booking.appointment_types` setting). */
 const bookType = (type: 'new_consultation' | 'follow_up' | 'day_care_assessment') =>
@@ -152,11 +166,11 @@ export const legalNav = [
 
 export const mainNav = [
   { label: 'Services', href: routes.services },
-  { label: 'Day care', mobileLabel: 'Psychiatric day care', href: routes.dayCare },
+  { label: 'Day care', href: routes.dayCare },
   { label: 'Doctors', href: routes.doctors },
   { label: 'Your first visit', href: routes.firstVisit },
   { label: 'FAQs', mobileLabel: 'Mental health FAQs', href: routes.faqs },
-  { label: 'Blog', href: routes.blog },
+  { label: 'Guides and articles', href: routes.blog },
   { label: 'About Bharosa', href: routes.about },
   { label: 'Dr. A. Uday Kiran', mobileLabel: 'Dr. A. Uday Kiran, founder', href: routes.aboutSection('founder-title') },
   { label: 'News and media', href: routes.news },
@@ -222,10 +236,10 @@ export const footerHelp = [
 export const footerDescriptor = `${site.name}, ${site.branch}, ${site.address.city} – psychiatry, counselling and mental health support.`;
 
 export const network = [
-  { label: 'Mind Center · Banjara Hills', href: routes.home },
-  { label: 'Hospital · LB Nagar (NABH)', href: routes.lbNagar },
-  { label: 'Long-stay care · Kothapet', href: routes.kothapet },
-  { label: 'Eternal Home · Achampet', href: routes.achampet },
+  { label: 'Mind Center, Banjara Hills', href: routes.home },
+  { label: 'Hospital, LB Nagar (NABH)', href: routes.lbNagar },
+  { label: 'Long-stay care, Kothapet', href: routes.kothapet },
+  { label: 'Eternal Home, Achampet', href: routes.achampet },
 ] as const;
 
 export const fullAddress = () => {

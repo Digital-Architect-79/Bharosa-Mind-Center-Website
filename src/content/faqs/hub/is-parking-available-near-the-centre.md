@@ -11,4 +11,4 @@ reviewedOn: 2026-11-13
 ---
 Yes. {parking} Banjara Hills roads can be busy at peak times, so allow a little extra time to park and reach the front desk.
 
-If you or the person you are bringing has difficulty walking, tell the front desk when you book so they can help you on arrival.
+If you or the person you are bringing has difficulty walking, tell us when you book so we can help you on arrival.

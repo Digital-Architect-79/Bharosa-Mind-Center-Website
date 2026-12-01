@@ -11,7 +11,7 @@ const items: { icon: IconName; parts: string[]; sep?: string }[] = [
   { icon: 'shield-check', parts: ['A unit of', 'Bharosa Neuro Psychiatry Hospitals'] },
   { icon: 'users', parts: ['Led by Dr. A. Uday Kiran,', 'MD (Psychiatry)'] },
   { icon: 'lock', parts: ['Private rooms and', 'confidential records'] },
-  { icon: 'clock', parts: site.hours.short.split(' · '), sep: ' · ' },
+  { icon: 'clock', parts: site.hours.short.split(', '), sep: ', ' },
   { icon: 'map-pin', parts: [site.address.street, site.address.area], sep: ', ' },
 ];
 ---

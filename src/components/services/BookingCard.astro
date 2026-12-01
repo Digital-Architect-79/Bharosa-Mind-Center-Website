@@ -3,6 +3,8 @@
  * Phase 1 stand-in for Figma Web/BookingWidget (31:298). Same card, header and info rows,
  * but live day/slot picking is Phase 2 (CLAUDE.md §10), so it offers the request form,
  * WhatsApp and a phone call instead (docs/decisions.md D-007). No client JS.
+ * `urgent` (emergency, rapid tranquilisation, de-escalation): calling comes first and there is no request form,
+ * because a call-back is the wrong answer to an emergency (site audit 2026-12-01).
  */
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -10,19 +12,27 @@ import { bookingMode, routes, site } from '@/lib/site';
 
 interface Props {
   title?: string;
-  /** Defaults to "Psychiatry consultation · <fee from site.ts>". */
   subtitle?: string;
+  urgent?: boolean;
   class?: string;
 }
 
-// No length here: first consultations take about 45 minutes and follow-ups less, so one number would be wrong.
-const { title = 'Book a consultation', subtitle = 'Psychiatry consultation · fee shown when you book', class: className } = Astro.props;
-const rows = [
-  { icon: 'calendar', text: site.hours.short },
-  { icon: 'map-pin', text: `${site.address.street}, ${site.address.area}` },
-] as const;
 // Live booking (D-051): Book goes to the booking site, which confirms at once and shows each doctor's fee.
 const live = bookingMode === 'live';
+// No length here: first consultations take about 45 minutes and follow-ups less, so one number would be wrong.
+const { urgent = false, class: className } = Astro.props;
+const title = Astro.props.title ?? (urgent ? 'Need help now?' : live ? 'Book a consultation' : 'Request an appointment');
+const subtitle =
+  Astro.props.subtitle ??
+  (urgent
+    ? 'Call us. The centre is open 24 hours, every day. If a life is in immediate danger, call 112.'
+    : live
+      ? 'Psychiatry consultation. The fee is shown before you book.'
+      : 'Psychiatry consultation. We confirm the fee when we call you back.');
+const rows = [
+  { icon: 'calendar', text: site.hours.long },
+  { icon: 'map-pin', text: `${site.address.street}, ${site.address.area}` },
+] as const;
 ---
 <aside
   class:list={['flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 shadow-card lg:p-7', className]}
@@ -37,12 +47,22 @@ const live = bookingMode === 'live';
       <li class="flex items-center gap-2.5 text-small font-semibold text-ink"><Icon name={r.icon} size={18} class="text-ink-2" />{r.text}</li>
     ))}
   </ul>
-  <div class="flex flex-col gap-2.5">
-    <Button href={routes.book} block>{live ? 'Book appointment' : 'Request an appointment'}</Button>
-    <Button href={site.whatsapp.href} variant="secondary" block icon="chat">Chat on WhatsApp</Button>
-    <Button href={`tel:${site.phone.tel}`} variant="secondary" block icon="phone">Call {site.phone.display}</Button>
-  </div>
-  <p class="flex items-start gap-2 text-small text-ink-2">
-    <Icon name="info" size={16} class="mt-[3px]" />{live ? 'You get your booking reference straight away.' : 'The front desk confirms your time by phone or WhatsApp.'}
-  </p>
+  {urgent ? (
+    <div class="flex flex-col gap-2.5">
+      <Button href={`tel:${site.phone.tel}`} block icon="phone">Call {site.phone.display}</Button>
+      <Button href={`tel:${site.lbNagarEmergency.tel}`} variant="secondary" block icon="phone" aria-label={`Call Bharosa hospital, LB Nagar, ${site.lbNagarEmergency.display}`}>LB Nagar: {site.lbNagarEmergency.display}</Button>
+      <Button href={site.mapsUrl} variant="secondary" block icon="map-pin">Get directions</Button>
+    </div>
+  ) : (
+    <>
+      <div class="flex flex-col gap-2.5">
+        <Button href={routes.book} block>{live ? 'Book appointment' : 'Request an appointment'}</Button>
+        <Button href={site.whatsapp.href} variant="secondary" block icon="chat">Chat on WhatsApp</Button>
+        <Button href={`tel:${site.phone.tel}`} variant="secondary" block icon="phone">Call {site.phone.display}</Button>
+      </div>
+      <p class="flex items-start gap-2 text-small text-ink-2">
+        <Icon name="info" size={16} class="mt-[3px]" />{live ? 'You get your booking reference straight away.' : `We confirm your time by phone or WhatsApp, ${site.callbackTime}.`}
+      </p>
+    </>
+  )}
 </aside>

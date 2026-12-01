@@ -9,7 +9,7 @@ import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
-import { routes } from '@/lib/site';
+import { bookLabel, routes } from '@/lib/site';
 
 const founder = await getEntry('doctors', 'dr-a-uday-kiran');
 if (!founder) throw new Error('Missing doctor dr-a-uday-kiran');
@@ -66,27 +66,16 @@ const credentials = [
             </li>
           ))}
         </ul>
-        <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row">
-          <Button href={routes.bookOnHome} variant="accent">Book with {d.shortName ?? d.name}</Button>
+        <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row sm:flex-wrap">
+          <Button href={routes.bookOnHome} variant="accent">{bookLabel.live ? `Book with ${d.shortName ?? d.name}` : bookLabel.long}</Button>
           <Button href={routes.doctor(founder.id)} variant="ghost-inverse" iconAfter="arrow-right">View full profile</Button>
         </div>
       </div>
     </div>
 
-    <div class="grid gap-10 border-t border-inverse/10 pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20 lg:pt-14">
-      <figure class="flex flex-col gap-4">
-        <blockquote class="font-heading text-[clamp(24px,calc(0.95vw+20px),32px)] leading-[1.3] font-medium text-inverse">
-          <p>“Mental health care is not a privilege, it is a basic human necessity.”</p>
-        </blockquote>
-        <figcaption class="flex items-center gap-3 text-small font-semibold text-inverse-2">
-          <span class="h-0.5 w-8 bg-yellow" aria-hidden="true"></span>{d.name}
-        </figcaption>
-      </figure>
-
-      <div class="flex flex-col gap-6">
-        {/* His awards and certifications are in the "Honours and recognition" section that follows (Honours.astro). */}
-        <p class="text-small text-inverse-2">Featured on Suman TV · Prime9 · Signature Studios · Vaartha · Udyama Bharat</p>
-      </div>
+    {/* His quote is on /about/ only; awards and certifications follow in "Honours and recognition" (Honours.astro). */}
+    <div class="border-t border-inverse/10 pt-8 lg:pt-10">
+      <p class="text-small text-inverse-2">Featured on Suman TV, Prime9, Signature Studios, Vaartha and Udyama Bharat</p>
     </div>
   </div>
 </section>

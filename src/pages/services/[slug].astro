@@ -18,6 +18,7 @@ import { faqJsonLd } from '@/components/services/faq';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import type { HubCategoryId } from '@/lib/faq-hub';
 import { routes, site } from '@/lib/site';
+import { serviceNoun, closingTitle, URGENT_SERVICES } from '@/components/services/closing';
 
 export const getStaticPaths = (async () => {
   const services = await getCollection('services', (s) => s.id !== 'day-care');
@@ -34,7 +35,7 @@ const crumbs = [
   { name: 'Services', href: routes.services },
   { name: d.title, href: routes.service(service.id) },
 ];
-const noun = d.title.length <= 4 ? d.title : d.title.toLowerCase();
+const noun = serviceNoun(d.title);
 const faqTitle = d.faqTitle ?? `Questions about ${noun}`;
 // FAQ hub section to point to when no hub question is mapped to this page.
 const hubCategory: Record<CollectionEntry<'services'>['data']['department'], HubCategoryId> = {
@@ -55,7 +56,7 @@ const structuredFaqs = d.reviewedOn ? faqJsonLd(d.faqs) : [];
   description={d.seoDescription}
   jsonLd={[breadcrumbJsonLd(siteUrl, crumbs), ...structuredFaqs]}
 >
-  <ServiceHero service={service} breadcrumb={crumbs} />
+  <ServiceHero service={service} breadcrumb={crumbs} urgent={URGENT_SERVICES.has(service.id)} />
   <ServiceContent service={service} />
   {d.faqs.length > 0 ? (
     <FaqSection title={faqTitle} lead="Common questions about this service. Ask anything else on WhatsApp.">
@@ -67,5 +68,5 @@ const structuredFaqs = d.reviewedOn ? faqJsonLd(d.faqs) : [];
   ) : (
     <RelatedQuestions href={href} noun={noun} fallbackCategory={hubCategory[d.department]} />
   )}
-  <ServiceCta />
+  <ServiceCta title={closingTitle(service.id, d.title, d.department)} urgent={URGENT_SERVICES.has(service.id)} />
 </BaseLayout>

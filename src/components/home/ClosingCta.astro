@@ -1,20 +1,18 @@
 ---
 /**
  * W-01 Closing CTA (33:530), merged with Visit (33:422) so the page ends once, with every way to reach us (C8).
- * Left: the invitation, booking, then address, hours and contacts with Google Maps links (no embed, D-044 C4).
+ * Left: the invitation and booking, then one row with the address, directions and a call (no embed, D-044 C4). The full
+ * address block lives in the footer and on /contact/ (site audit 2026-12-01).
  * Right: the call-back form (Phase 1: the shared RequestForm posting to apps/patient /api/booking-requests).
  */
 import Button from '@/components/ui/Button.astro';
-import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import Icon from '@/components/ui/Icon.astro';
 import RequestForm from '@/components/contact/RequestForm.astro';
 import { bookingMode, routes, site } from '@/lib/site';
 
 const a = site.address;
-const contacts: { icon: IconName; label: string; value: string; href: string }[] = [
-  { icon: 'phone', label: 'Phone', value: site.phone.display, href: `tel:${site.phone.tel}` },
-  { icon: 'chat', label: 'WhatsApp', value: 'Chat on WhatsApp', href: site.whatsapp.href },
-  { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
-];
+const live = bookingMode === 'live';
+const link = 'group inline-flex items-center gap-1.5 text-body font-semibold text-ink';
 ---
 <section id="visit" class="bg-surface pb-12 lg:pb-24" aria-labelledby="cta-title">
   <div class="container-page">
@@ -23,34 +21,23 @@ const contacts: { icon: IconName; label: string; value: string; href: string }[]
         <div class="flex flex-col items-start gap-4">
           <h2 id="cta-title" class="text-h1 text-ink">Take the first step, at your own pace</h2>
           <p class="text-body-l text-ink lg:max-w-[520px]">
-            {bookingMode === 'live'
-              ? `Book a time online, or leave your number and the front desk will call you back, ${site.callbackTime}.`
-              : `Leave your number and the front desk will call you back, ${site.callbackTime}. Or call or WhatsApp us now.`}
+            {live
+              ? `Book a time online, or leave your number and we call you back, ${site.callbackTime}.`
+              : `Leave your number and we call you back, ${site.callbackTime}. Or call or WhatsApp us now.`}
           </p>
-          <Button href={routes.bookOnHome} class="w-full sm:w-auto">Book an appointment</Button>
+          <Button href={routes.bookOnHome} class="w-full sm:w-auto">{live ? 'Book an appointment' : 'Request an appointment'}</Button>
         </div>
 
-        <div class="grid w-full gap-6 border-t border-ink/15 pt-8 sm:grid-cols-2">
-          <div class="flex flex-col gap-2">
-            <p class="text-eyebrow text-ink">Visit us</p>
-            <address class="text-body not-italic text-ink">
-              {a.building}, {a.street}<br />{a.locality}, {a.area}<br />{a.city} {a.postalCode}
-            </address>
-            <p class="text-small text-ink">{site.hours.long}</p>
-            <a href={site.directionsUrl} rel="noopener" target="_blank" class="group mt-1 inline-flex items-center gap-1.5 text-body font-semibold text-ink" aria-label="Get directions in Google Maps (opens in a new tab)">
+        <div class="flex w-full flex-col gap-3 border-t border-ink/15 pt-6">
+          <p class="text-body text-ink">{a.street}, {a.locality}, {a.area}. {site.hours.long}.</p>
+          <div class="flex flex-wrap gap-x-6 gap-y-2">
+            <a href={site.directionsUrl} rel="noopener" target="_blank" class={link} aria-label="Get directions in Google Maps (opens in a new tab)">
               <Icon name="navigation" size={18} /><span class="underline-offset-4 group-hover:underline">Get directions</span>
             </a>
+            <a href={`tel:${site.phone.tel}`} class={link}>
+              <Icon name="phone" size={18} /><span class="underline-offset-4 group-hover:underline">Call {site.phone.display}</span>
+            </a>
           </div>
-          <dl class="flex flex-col gap-3">
-            {contacts.map((c) => (
-              <div class="flex items-center gap-3">
-                <dt class="flex size-9 shrink-0 items-center justify-center rounded-pill bg-ink/10 text-ink">
-                  <Icon name={c.icon} size={18} /><span class="sr-only">{c.label}</span>
-                </dt>
-                <dd class="min-w-0 text-small font-semibold whitespace-nowrap text-ink"><a href={c.href} class="underline-offset-4 hover:underline">{c.value}</a></dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 ---
 /**
  * W-12 Bharosa Eternal Home, Achampet · /achampet/ (Figma 72:2344). No mobile frame: sections reflow like the home page.
- * Property details are open decisions (CLAUDE.md §20) and stay visible [confirm] placeholders.
+ * Property details are open decisions (CLAUDE.md §20): a fact shows only once the owner confirms it (CLIENT_INPUTS.md).
  * Figma uses the Bharosa hospital line (+91 95050 58886) for this centre; it has no number of its own yet.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -22,13 +22,14 @@ import hallway from '@/assets/branches/achampet/hallway.webp';
 import { routes, site } from '@/lib/site';
 
 // Why Achampet (72:2378).
+// Set confirmed: true (and fill in the detail) once the owner confirms each one.
 const facts = [
-  { label: 'Rooms', title: 'Private rooms [types — confirm]' },
-  { label: 'Outdoors', title: 'Gardens and walking paths [confirm]' },
-  { label: 'Wellbeing', title: 'Yoga, mindfulness and recreation [confirm]' },
-  { label: 'Care', title: 'Psychiatrist-led treatment with nursing on site [confirm]' },
-  { label: 'Family', title: 'Family stays or visiting arrangements [confirm]' },
-];
+  { label: 'Rooms', title: 'Private rooms', confirmed: false },
+  { label: 'Outdoors', title: 'Gardens and walking paths', confirmed: false },
+  { label: 'Wellbeing', title: 'Yoga, mindfulness and recreation', confirmed: false },
+  { label: 'Care', title: 'Psychiatrist-led treatment with nursing on site', confirmed: false },
+  { label: 'Family', title: 'Family stays or visiting arrangements', confirmed: false },
+].filter((f) => f.confirmed);
 const crumbs = [
   { name: 'Home', href: routes.home },
   { name: 'Eternal Home, Achampet', href: routes.achampet },
@@ -41,9 +42,8 @@ const crumbs = [
 >
   <PageHero
     breadcrumb={crumbs}
-    eyebrow="Bharosa Eternal Home  ·  Achampet"
-    title="Recovery, with room to breathe."
-    lead="Premium residential care in a natural setting, away from the noise of the city. [Distance from Hyderabad — confirm]"
+    title="Bharosa Eternal Home, Achampet"
+    lead="Premium residential care in a natural setting, away from the noise of the city."
     photoCaption="Design render of the common lounge at Bharosa Eternal Home, Achampet"
     photo={lounge}
   >

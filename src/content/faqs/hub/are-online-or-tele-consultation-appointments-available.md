@@ -12,4 +12,4 @@ reviewedOn: 2026-11-13
 ---
 Yes. At Bharosa Mind Center, {online}. Your psychiatrist may suggest an in-person visit when an examination or a closer look at your reports and medicines would help.
 
-To book a video or phone consultation, call or {whatsapp} the front desk on {phone}.
+To book a video or phone consultation, call or {whatsapp} us on {phone}.

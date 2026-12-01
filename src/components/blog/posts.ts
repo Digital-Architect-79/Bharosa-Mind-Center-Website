@@ -67,8 +67,7 @@ export const categoryInfo: Record<string, { lead: string; service?: { label: str
 export const categoriesOf = (posts: Post[]) => [...new Set(posts.map((p) => p.data.category))];
 
 /** "11 November 2026" (Asia/Kolkata). */
-export const formatDate = (d: Date) =>
-  d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+export { formatDate } from '@/lib/dates';
 
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 

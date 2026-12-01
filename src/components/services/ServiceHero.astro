@@ -1,9 +1,9 @@
 ---
 /**
- * W-02 Hero (34:504) + Crisis (34:591) / M-02 Intro (42:331), Crisis (42:344), Booking (42:351).
- * One grid so mobile reads intro → crisis → booking, while desktop puts the booking card beside the intro
- * and the crisis banner full width below. The crisis banner is never hidden.
+ * W-02 Hero (34:504) / M-02 Intro (42:331), Booking (42:351): intro beside the booking card on desktop, above it on
+ * mobile. `urgent` pages (emergency, rapid tranquilisation, de-escalation) lead with a call, never the request form.
  */
+import { formatDate } from '@/lib/dates';
 import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
@@ -14,14 +14,15 @@ import { routes, site } from '@/lib/site';
 interface Props {
   service: CollectionEntry<'services'>;
   breadcrumb: { name: string; href: string }[];
+  urgent?: boolean;
 }
 
-const { service } = Astro.props;
+const { service, urgent = false } = Astro.props;
 const d = service.data;
 const reviewer = d.reviewedBy ? await getEntry(d.reviewedBy) : undefined;
 const reviewerLine = reviewer
-  ? `Medically reviewed by ${reviewer.data.name}, ${reviewer.data.degrees.at(-1)} · Last reviewed ${
-      d.reviewedOn ? d.reviewedOn.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '[date]'
+  ? `Medically reviewed by ${reviewer.data.name}, ${reviewer.data.degrees.at(-1)}${
+      d.reviewedOn ? `. Last reviewed ${formatDate(d.reviewedOn)}` : ''
     }`
   : undefined;
 ---
@@ -32,8 +33,14 @@ const reviewerLine = reviewer
       <p class="text-body-l text-ink-2 lg:max-w-[700px]">{d.lead}</p>
       {/* Phones and tablets: the booking card sits below the fold, so the first screen gets its own Book / Call row. */}
       <div class="flex w-full gap-2.5 lg:hidden">
-        <Button href={routes.book} class="flex-1">Book</Button>
-        <Button href={`tel:${site.phone.tel}`} variant="secondary" icon="phone" class="flex-1">Call</Button>
+        {urgent ? (
+          <Button href={`tel:${site.phone.tel}`} icon="phone" class="flex-1">Call {site.phone.display}</Button>
+        ) : (
+          <>
+            <Button href={routes.book} class="flex-1">Request</Button>
+            <Button href={`tel:${site.phone.tel}`} variant="secondary" icon="phone" class="flex-1">Call</Button>
+          </>
+        )}
       </div>
       {d.facts.length > 0 && (
         <ul class="flex flex-wrap gap-2 lg:gap-3">
@@ -47,6 +54,6 @@ const reviewerLine = reviewer
       {reviewerLine && <p class="text-small text-ink-2">{reviewerLine}</p>}
     </div>
 
-    <BookingCard class="w-full lg:col-start-2 lg:row-start-1 lg:self-start" />
+    <BookingCard urgent={urgent} class="w-full lg:col-start-2 lg:row-start-1 lg:self-start" />
   </div>
 </section>

@@ -30,7 +30,7 @@ order: 1
 isFounder: true
 bookable: true
 listed: true
-consultLine: "Psychiatry consultation · fee shown when you book"
+consultLine: "Psychiatry consultation. We confirm the fee when we call you back."
 aboutLead: "He started Bharosa so families would not have to travel far, or wait long, for good psychiatric care."
 # Confirmed by the owner, 2026-11-13.
 schedule:

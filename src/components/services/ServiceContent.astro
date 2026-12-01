@@ -1,15 +1,15 @@
 ---
 /**
  * W-02 Content (34:600) / M-02 Content (42:407): signs, how we treat, typical plan, related chips,
- * plus the sidebar (doctors who treat it, "Not sure this is the right page?").
+ * plus the sidebar (who you will see).
  * Every block is optional: an empty list renders nothing, never filler.
  */
 import type { CollectionEntry } from 'astro:content';
 import { getEntries } from 'astro:content';
 import { Image } from 'astro:assets';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
-import Button from '@/components/ui/Button.astro';
-import { routes, site } from '@/lib/site';
+import { routes } from '@/lib/site';
+import { serviceNoun } from './closing';
 
 interface Props { service: CollectionEntry<'services'> }
 
@@ -18,7 +18,7 @@ const d = service.data;
 const related = d.related.length ? await getEntries(d.related) : [];
 // Listed (confirmed) doctors only (D-044).
 const doctors = (d.doctors.length ? await getEntries(d.doctors) : []).filter((doc) => doc.data.listed);
-const noun = d.title.length <= 4 ? d.title : d.title.toLowerCase(); // keep acronyms like "OCD"
+const noun = serviceNoun(d.title);
 const hasArticle = d.signs.length > 0 || d.treatments.length > 0 || d.plan.length > 0 || related.length > 0;
 const h2 = 'text-h2 text-ink';
 ---
@@ -105,7 +105,7 @@ const h2 = 'text-h2 text-ink';
       {doctors.length === 0 && (
         <section class="flex flex-col gap-3 rounded-xl bg-linen p-6" aria-labelledby="doctors-title">
           <h2 id="doctors-title" class="text-h4 text-ink">Who you will see</h2>
-          <p class="text-small text-ink-2">Your first appointment is with a psychiatrist or psychologist at Banjara Hills. Their qualifications, registration and languages are on their profiles.</p>
+          <p class="text-small text-ink-2">Your first appointment is with a psychiatrist at Banjara Hills, who brings in a psychologist when therapy will help.</p>
           <a href={routes.doctors} class="inline-flex items-center gap-1.5 text-small font-semibold text-ink underline underline-offset-2">Meet our doctors<Icon name="arrow-right" size={16} /></a>
         </section>
       )}
@@ -131,18 +131,6 @@ const h2 = 'text-h2 text-ink';
           </ul>
         </section>
       )}
-      <section class="flex flex-col gap-3 rounded-xl border border-line bg-surface p-6" aria-labelledby="talk-title">
-        <h2 id="talk-title" class="text-h4 text-ink">Not sure this is the right page?</h2>
-        <p class="text-small text-ink-2">Tell the front desk what is going on and they will book the right person for you.</p>
-        <Button href={routes.book} block>Request an appointment</Button>
-        <div class="flex gap-2">
-          <Button href={`tel:${site.phone.tel}`} variant="secondary" size="md" class="flex-1">Call</Button>
-          <Button href={site.whatsapp.href} variant="secondary" size="md" class="flex-1">WhatsApp</Button>
-        </div>
-        <p class="text-small text-ink-2">
-          Or <a href={routes.contact} class="font-semibold text-ink underline underline-offset-2">find us and get directions</a> to {site.address.area}.
-        </p>
-      </section>
     </div>
   </div>
 </section>

@@ -40,9 +40,10 @@ const port = server.address().port;
 await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch();
 let failed = false;
-for (const width of [1440, 390]) {
+// WIDTHS=375,768,1004,1440 overrides the default pair.
+for (const width of (process.env.WIDTHS ?? '1440,390').split(',').map(Number)) {
   // Reduced motion: the scroll-driven fade-ins (D-044) would leave below-the-fold sections faded in a full-page capture.
-  const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport: { width, height: width < 768 ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
   for (const path of paths) {
     const resp = await page.goto(`http://127.0.0.1:${port}${path}`, { waitUntil: 'networkidle' });
     const status = resp?.status() ?? 0;

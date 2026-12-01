@@ -1,13 +1,13 @@
 /**
  * W-13 All services (Figma 82:2316): departments and the items listed under each, copied from Figma.
- * `slug` links an item to a `services` entry (several items may share one page). Items without a page
- * yet render as plain text, never as a link to filler content.
+ * `slug` links an item to a `services` entry, one item per page (site audit 2026-12-01: no two items lead to the same
+ * page; a `note` lists what the page covers). Items without a page are listed as "Also offered", never as links.
  * Section ids match `lib/departments.ts` (the home page links to `/services/#<id>`);
  * "programmes" is the extra W-13 group.
  */
 import { departments, type DepartmentId } from '@/lib/departments';
 
-export type CatalogueItem = { label: string; slug?: string };
+export type CatalogueItem = { label: string; slug?: string; note?: string };
 export type CatalogueGroup = { id: string; jumpLabel: string; title: string; about: string; items: CatalogueItem[] };
 
 const label = (id: DepartmentId) => departments.find((d) => d.id === id)?.label ?? id;
@@ -26,13 +26,11 @@ export const catalogue: CatalogueGroup[] = [
       { label: 'OCD', slug: 'ocd' },
       { label: 'Bipolar disorder', slug: 'bipolar' },
       { label: 'Schizophrenia', slug: 'schizophrenia' },
-      { label: 'PTSD', slug: 'trauma' },
+      { label: 'Trauma and PTSD', slug: 'trauma', note: 'Including trauma-focused therapy' },
       { label: 'Personality disorders', slug: 'personality-disorders' },
       { label: 'Somatoform disorders' },
       { label: 'Sleep disorders', slug: 'sleep' },
-      { label: 'Geriatric mental health', slug: 'memory-clinic' },
-      { label: "Dementia and Alzheimer's", slug: 'memory-clinic' },
-      { label: 'Crisis support', slug: 'emergency-psychiatry' },
+      { label: 'Memory and ageing', slug: 'memory-clinic', note: "Dementia, Alzheimer's, later-life mood" },
     ],
   },
   {
@@ -63,20 +61,12 @@ export const catalogue: CatalogueGroup[] = [
     title: 'Psychology and therapy',
     about: 'Structured talking therapies with clinical psychologists, one to one, as a family or in groups.',
     items: [
-      { label: 'Counselling and therapy', slug: 'counselling-and-therapy' },
-      { label: 'Stress and burnout', slug: 'stress-and-burnout' },
-      { label: 'CBT' },
-      { label: 'DBT' },
-      { label: 'REBT' },
-      { label: 'ACT' },
-      { label: 'MBCT' },
-      { label: 'EMDR' },
-      { label: 'Psychodynamic therapy' },
-      { label: 'Behavioural therapy' },
-      { label: 'Family therapy' },
-      { label: 'Group therapy' },
-      { label: 'Art therapy' },
-      { label: 'Music therapy' },
+      {
+        label: 'Counselling and therapy',
+        slug: 'counselling-and-therapy',
+        note: 'CBT, DBT, REBT, ACT, MBCT, EMDR, psychodynamic, behavioural, family, group, art and music therapy',
+      },
+      { label: 'Stress and burnout', slug: 'stress-and-burnout', note: 'Including stress management' },
     ],
   },
   {
@@ -85,12 +75,11 @@ export const catalogue: CatalogueGroup[] = [
     title: 'Child and adolescent',
     about: 'Care for children and teenagers, with parents involved at every step.',
     items: [
-      { label: 'Play therapy', slug: 'child-and-adolescent' },
-      { label: 'Art therapy', slug: 'child-and-adolescent' },
-      { label: 'Music therapy', slug: 'child-and-adolescent' },
-      { label: 'Behavioural therapy', slug: 'child-and-adolescent' },
-      { label: 'CBT for children', slug: 'child-and-adolescent' },
-      { label: 'Social skills (autism, ADHD)', slug: 'child-and-adolescent' },
+      {
+        label: 'Child and adolescent psychiatry',
+        slug: 'child-and-adolescent',
+        note: 'Play, art and music therapy, behavioural therapy, CBT for children, social skills',
+      },
       { label: 'Autism', slug: 'autism' },
       { label: 'ADHD', slug: 'adhd' },
       { label: 'Conduct disorder', slug: 'conduct-disorder' },
@@ -102,11 +91,7 @@ export const catalogue: CatalogueGroup[] = [
     title: 'Sexual and marital health',
     about: 'Confidential help for individuals and couples.',
     items: [
-      { label: 'Sex therapy', slug: 'sexual-and-marital' },
-      { label: 'Marital and couples therapy', slug: 'sexual-and-marital' },
-      { label: 'CBT for sexual concerns', slug: 'sexual-and-marital' },
-      { label: 'Trauma-focused therapy', slug: 'trauma' },
-      { label: 'Stress management' },
+      { label: 'Sexual and marital health', slug: 'sexual-and-marital', note: 'Sex therapy, couples therapy, CBT for sexual concerns' },
     ],
   },
   {

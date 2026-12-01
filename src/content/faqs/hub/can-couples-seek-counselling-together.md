@@ -10,4 +10,4 @@ hub:
 reviewedBy: dr-a-uday-kiran
 reviewedOn: 2026-11-13
 ---
-Yes. Couples counselling brings both partners into the same sessions to talk about communication, conflict, trust, intimacy or major decisions. The therapist stays neutral and makes sure each person is heard. Individual sessions are sometimes suggested alongside the joint ones. What you discuss is confidential, and the front desk can help you book the right clinician on {phone}.
+Yes. Couples counselling brings both partners into the same sessions to talk about communication, conflict, trust, intimacy or major decisions. The therapist stays neutral and makes sure each person is heard. Individual sessions are sometimes suggested alongside the joint ones. What you discuss is confidential, and we can help you book the right clinician on {phone}.

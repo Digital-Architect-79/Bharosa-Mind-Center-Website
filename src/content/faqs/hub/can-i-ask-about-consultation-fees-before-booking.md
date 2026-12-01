@@ -10,6 +10,6 @@ hub:
 reviewedBy: dr-a-uday-kiran
 reviewedOn: 2026-11-13
 ---
-Yes. You can ask the front desk about fees before you book, by phone or {whatsapp} on {phone}. If you book online, the fee is shown before you pay.
+Yes. You can ask us about fees before you book, by phone or {whatsapp} on {phone}.
 
-Tests, therapy sessions and medicines are charged separately, and the front desk tells you the cost before anything is done.
+Tests, therapy sessions and medicines are charged separately, and we tell you the cost before anything is done.

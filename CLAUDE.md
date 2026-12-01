@@ -87,10 +87,13 @@ decisions log, which the owner holds. The rules that apply here are all in this 
    - If medical copy has to change, say so in the PR so the owner can get it re-approved.
    - In Sanity the same applies: set "Medical review" to Approved only after Dr. Uday Kiran signs off. Sanity publishes skip PR
      review, so whoever publishes is responsible for that approval.
-7. **Facts in `[square brackets]` are open decisions.**
-   - Leave them visible; never replace them with made-up values.
+7. **Open facts are hidden, not bracketed** (owner, 2026-12-01, site audit; platform D-069).
+   - An element whose value is not confirmed (a year, a bed count, a role, a certificate number) is left out of the
+     page until the owner sends the value. Never show "[… confirm]" text and never invent a value.
+   - List each missing value in `CLIENT_INPUTS.md` with where it goes.
    - A doctor field that is missing renders as nothing.
-   - The release check (`scripts/check-placeholders.mjs`) lists them.
+   - `pnpm build` runs `scripts/content-guard.mjs`, which fails on any bracketed placeholder in the built pages and warns
+     on phrases repeated too often on one page; `scripts/check-placeholders.mjs` is the release check.
 8. **Copy:** plain English, short labels and no superlatives. Use the brand names "Bharosa Mind Center" and "A unit of
    Bharosa Neuro Psychiatry Hospitals", and the one logo lockup.
 9. **No vendor, agency or developer names anywhere** on the site: no "Designed by …", no credits, no comments

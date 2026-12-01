@@ -56,7 +56,7 @@ Not everyone needs to live in a centre. The level of care depends on how much th
 
 - **Day care.** A structured programme during the day, with daily review and group and individual therapy, while the person sleeps at home. In Banjara Hills, Bharosa offers [psychiatric day care](/services/day-care/).
 
-- **A hospital stay.** Advised when withdrawal needs close medical watch, when there are other serious health or mental health problems, or when it is not safe at home. Within Bharosa, admission is at [the hospital in LB Nagar](/lb-nagar/), open 24×7.
+- **A hospital stay.** Advised when withdrawal needs close medical watch, when there are other serious health or mental health problems, or when it is not safe at home. Within Bharosa, admission is at Banjara Hills or at [the hospital in LB Nagar](/lb-nagar/).
 
 - **Long-stay residential care.** For some people who need a longer period away from their usual setting, such as at the [Kothapet residence](/kothapet/).
 

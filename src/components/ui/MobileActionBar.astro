@@ -1,7 +1,7 @@
 ---
 /** Figma Web/MobileActionBar: sticky Call · WhatsApp · Book. Hidden on desktop. */
 import Button from './Button.astro';
-import { routes, site } from '@/lib/site';
+import { bookLabel, routes, site } from '@/lib/site';
 
 interface Props {
   /** Number for Call / WhatsApp. Defaults to the Banjara Hills line. */
@@ -10,8 +10,8 @@ interface Props {
 const { phone = site.phone } = Astro.props;
 const waHref = phone.tel === site.phone.tel ? site.whatsapp.href : `https://wa.me/${phone.tel.replace(/\D/g, '')}`;
 ---
-<div class="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-line bg-surface px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] nav:hidden">
+<div class="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-line bg-surface px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] md:hidden">
   <Button href={`tel:${phone.tel}`} variant="secondary" size="md" class="flex-1">Call</Button>
   <Button href={waHref} variant="secondary" size="md" class="flex-1">WhatsApp</Button>
-  <Button href={Astro.url.pathname === routes.home ? routes.bookOnHome : routes.book} size="md" class="flex-1">Book</Button>
+  <Button href={Astro.url.pathname === routes.home ? routes.bookOnHome : routes.book} size="md" class="flex-1">{bookLabel.short}</Button>
 </div>

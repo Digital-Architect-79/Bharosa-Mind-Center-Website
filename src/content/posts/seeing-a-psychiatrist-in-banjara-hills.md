@@ -66,7 +66,7 @@ A clinical psychologist is trained in assessment and talking therapies, such as 
 
 ## How to choose a psychiatrist in Banjara Hills: six things to check
 
-1. **Registration.** Every doctor practising in India must be registered with the National Medical Commission or a state medical council, such as the Telangana Medical Council. You can search the Indian Medical Register online by name or registration number. Here is [how to verify a doctor's registration](/mental-health-faqs/#how-can-i-verify-a-doctors-qualifications-and-registration).
+1. **Registration.** Every doctor practising in India must be registered with the National Medical Commission or a state medical council, such as the Telangana Medical Council. You can search the Indian Medical Register online by name or registration number. Read [how to verify a doctor's registration](/mental-health-faqs/#how-can-i-verify-a-doctors-qualifications-and-registration).
 
 2. **Qualifications.** Look for a postgraduate qualification in psychiatry: MD (Psychiatry), DNB (Psychiatry) or DPM (Diploma in Psychological Medicine). For a child or teenager, ask whether the doctor sees young people regularly.
 

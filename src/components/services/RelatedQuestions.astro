@@ -45,7 +45,7 @@ const rowCls = 'group flex items-center justify-between gap-4 border-b border-li
       </ul>
     )}
     <p class="pt-2 text-body text-ink-2">
-      See all answers about <a href={routes.faq(category)} class="font-semibold text-ink underline underline-offset-2">{categoryTitle}</a>, or browse the <a href={routes.faqs} class="font-semibold text-ink underline underline-offset-2">full list of 100 questions</a>.
+      See all answers about <a href={routes.faq(category)} class="font-semibold text-ink underline underline-offset-2">{categoryTitle}</a>.
     </p>
   </div>
 ) : (
@@ -56,7 +56,6 @@ const rowCls = 'group flex items-center justify-between gap-4 border-b border-li
           id="hub-questions-title"
           eyebrow="FAQ"
           title={`Questions people ask about ${noun}`}
-          lead="Short, plain answers in our mental health FAQs. Ask the front desk anything else."
         />
         <Button href={routes.faq(category)} variant="secondary" class="max-lg:hidden">More on {categoryTitle}</Button>
       </div>
@@ -72,7 +71,7 @@ const rowCls = 'group flex items-center justify-between gap-4 border-b border-li
           {questions.length === 0 && <>Common questions about {noun} are answered under </>}
           {questions.length === 0
             ? <a href={routes.faq(category)} class="font-semibold text-ink underline underline-offset-2">{categoryTitle}</a>
-            : <>Browse the <a href={routes.faqs} class="font-semibold text-ink underline underline-offset-2">full list of 100 questions</a>, grouped by topic.</>}
+            : <a href={routes.faqs} class="font-semibold text-ink underline underline-offset-2">All FAQs</a>}
           {questions.length === 0 && <> in our <a href={routes.faqs} class="font-semibold text-ink underline underline-offset-2">mental health FAQs</a>.</>}
         </p>
       </div>

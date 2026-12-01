@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Button from './Button.astro';
 import { getCollection } from 'astro:content';
-import { desktopNav, mainNav, routes, site } from '@/lib/site';
+import { bookLabel, desktopNav, mainNav, routes, site } from '@/lib/site';
 
 interface Props { current?: string }
 const { current = Astro.url.pathname } = Astro.props;
@@ -15,7 +15,7 @@ const activeHref = mainNav
   .sort((a, b) => b.length - a.length)[0];
 const isCurrent = (href: string) => href === activeHref;
 const bookHref = current === routes.home ? routes.bookOnHome : routes.book;
-// Mobile menu "Conditions we treat": every service page except day care (it has its own row).
+// Mobile menu "Find a condition or service": every service page except day care (it has its own row).
 const conditions = (await getCollection('services'))
   .filter((s) => s.id !== 'day-care')
   .map((s) => ({ label: s.data.title, href: routes.service(s.id) }))
@@ -26,11 +26,11 @@ const linkClass =
 <header class="site-header sticky top-0 z-40 border-b border-line bg-linen">
   <div class="container-page flex h-16 items-center justify-between gap-6 nav:h-[84px]">
     <a href={routes.home} class="shrink-0" aria-label={`${site.name} home`}>
-      <Logo eager size="header" class="w-[116px] nav:w-[187px]" />
+      <Logo eager size="header" class="w-[116px] nav:w-[150px] xl:w-[187px]" />
     </a>
 
     <nav aria-label="Main" class="hidden nav:block">
-      <ul class="flex items-center gap-6 whitespace-nowrap text-small font-semibold text-ink xl:gap-9">
+      <ul class="flex items-center gap-5 whitespace-nowrap text-small font-semibold text-ink xl:gap-9">
         {desktopNav.map((item) =>
           'children' in item ? (
             <li class="group relative" data-nav-group>
@@ -74,7 +74,7 @@ const linkClass =
       </ul>
     </nav>
 
-    <div class="flex items-center gap-3 nav:gap-5">
+    <div class="flex items-center gap-3 nav:gap-4 xl:gap-5">
       {/* Icon only from 1280 px; the number shows from 1440 px, on one line, so it never wraps next to the nav. */}
       <a
         href={`tel:${site.phone.tel}`}
@@ -83,7 +83,7 @@ const linkClass =
       >
         <Icon name="phone" size={18} /><span class="hidden min-[1440px]:inline">{site.phone.display}</span>
       </a>
-      <Button href={bookHref} size="md" class="hidden nav:inline-flex">Book appointment</Button>
+      <Button href={bookHref} size="md" class="hidden nav:inline-flex">{bookLabel.header}</Button>
       <button
         type="button"
         class="-mr-2 inline-flex size-11 items-center justify-center rounded-md text-ink nav:hidden"
@@ -99,13 +99,13 @@ const linkClass =
 
 {/* Menu: the page behind is locked (global.css), the links scroll, and Book / Call / WhatsApp stay pinned at the bottom. */}
 <dialog id="site-menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-linen p-0 text-ink backdrop:bg-transparent open:flex open:flex-col nav:hidden" aria-label="Menu">
-  <div class="flex h-16 shrink-0 items-center justify-between px-5">
+  <div class="flex h-16 shrink-0 items-center justify-between px-6">
     <a href={routes.home} aria-label={`${site.name} home`}><Logo size="mobile" class="w-[116px]" /></a>
     <button type="button" class="-mr-2 inline-flex size-11 items-center justify-center rounded-md" aria-label="Close menu" data-menu-close>
       <Icon name="x" size={24} />
     </button>
   </div>
-  <nav aria-label="Main" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-2">
+  <nav aria-label="Main" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-2">
     <ul>
       {mainNav.map((item, i) => (
         <>
@@ -118,7 +118,7 @@ const linkClass =
             <li>
               <details class="group border-b border-line">
                 <summary class="flex cursor-pointer list-none items-center justify-between py-[18px] text-h3 text-ink [&::-webkit-details-marker]:hidden">
-                  Conditions we treat
+                  Find a condition or service
                   <Icon name="chevron-down" size={20} class="transition-transform duration-200 group-open:rotate-180" />
                 </summary>
                 <ul class="flex flex-col pb-3">
@@ -138,8 +138,8 @@ const linkClass =
       </a>
     )}
   </nav>
-  <div class="flex shrink-0 flex-col gap-2.5 border-t border-line bg-linen px-5 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
-    <Button href={bookHref} block data-menu-close>Book an appointment</Button>
+  <div class="flex shrink-0 flex-col gap-2.5 border-t border-line bg-linen px-6 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+    <Button href={bookHref} block data-menu-close>{bookLabel.long}</Button>
     <div class="flex gap-2.5">
       <Button href={`tel:${site.phone.tel}`} variant="secondary" class="flex-1">Call</Button>
       <Button href={site.whatsapp.href} variant="secondary" class="flex-1">WhatsApp</Button>
