@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { copyFile, readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchRedirects } from './src/lib/sanity-loader.ts';
+import { fetchLastPublished, fetchRedirects } from './src/lib/sanity-loader.ts';
 
 const site = process.env.PUBLIC_SITE_URL ?? 'https://www.bharosamindcenter.com';
 
@@ -17,7 +17,8 @@ const NOINDEX_PREFIXES = ['/404'];
 
 /**
  * Sitemap <lastmod> from each page's own `article:modified_time` (article pages only). Accurate lastmod is what
- * makes Google re-crawl a revised article quickly; pages without a trustworthy date get none rather than a guess.
+ * makes Google re-crawl a revised page quickly; pages without a trustworthy date get none rather than a guess.
+ * Service, doctor and branch pages and the FAQ hub take their Sanity publish date instead (`published` below).
  * Runs in `astro:build:done` before the sitemap integration, which Astro runs next, in order.
  */
 /** @type {Map<string, string>} */
@@ -66,6 +67,9 @@ const sitemapAlias = {
  */
 const redirects = process.env.CONTENT_SOURCE === 'sanity' ? await fetchRedirects() : {};
 
+/** Last Sanity publish of each service, doctor and branch page and of the FAQ hub, for the sitemap <lastmod>. */
+const published = process.env.CONTENT_SOURCE === 'sanity' ? await fetchLastPublished() : {};
+
 export default defineConfig({
   site,
   trailingSlash: 'always',
@@ -82,7 +86,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => !NOINDEX_PREFIXES.some((p) => new URL(page).pathname.startsWith(p)),
       serialize: (item) => {
-        const date = lastmod.get(new URL(item.url).pathname);
+        const path = new URL(item.url).pathname;
+        const date = lastmod.get(path) ?? published[path];
         return date ? { ...item, lastmod: date } : item;
       },
     }),
