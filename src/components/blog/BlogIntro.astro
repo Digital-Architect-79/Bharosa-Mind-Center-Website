@@ -3,7 +3,6 @@
  * W-06 Intro (37:1173): breadcrumb, H1, lead and category chips (Web/ConcernChip look, 30:161).
  * Chips are plain links to static category pages (no JS); only categories that have published posts are shown.
  */
-import Breadcrumb from './Breadcrumb.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { routes } from '@/lib/site';
 import { categoryHref } from './posts';
@@ -23,13 +22,9 @@ const chips = [
   { label: 'All', href: routes.blog, selected: !current },
   ...categories.map((c) => ({ label: c, href: categoryHref(c), selected: c === current })),
 ];
-const crumbs = current
-  ? [{ label: 'Home', href: routes.home }, { label: 'Blog', href: routes.blog }, { label: current }]
-  : [{ label: 'Home', href: routes.home }, { label: 'Blog' }];
 ---
 <section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="blog-intro-title">
   <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
-    <Breadcrumb items={crumbs} />
     <h1 id="blog-intro-title" class="text-h1 text-ink">{title}</h1>
     {lead && <p class="max-w-[720px] text-body-l text-ink">{lead}</p>}
     <p class="max-w-[720px] text-body-l text-ink-2">

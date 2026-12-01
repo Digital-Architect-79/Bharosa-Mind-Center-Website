@@ -7,7 +7,6 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/blog/Breadcrumb.astro';
 import NewsCard from '@/components/news/NewsCard.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
@@ -73,7 +72,6 @@ const jsonLd = [
     <header class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-14">
       <div class="container-page">
         <div class="mx-auto flex max-w-[760px] flex-col items-start gap-4 lg:gap-5">
-          <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: 'News and media', href: routes.news }, { label: d.title }]} />
           <p class="flex items-center gap-2 text-eyebrow uppercase text-ink-2">
             <Icon name="calendar" size={16} />
             <time datetime={isoDay(d.date)}>{newsDate(d.date)}</time>{place}

@@ -7,12 +7,11 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
-import Breadcrumb from '@/components/services/Breadcrumb.astro';
 
 interface Props {
   /** Home › … › this page. The page passes the same trail to BaseLayout for the BreadcrumbList JSON-LD. */
   breadcrumb?: { name: string; href: string }[];
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lead: string;
   /** Short facts under the actions, e.g. { value: '2018', label: 'Founded in LB Nagar' }. */
@@ -25,13 +24,12 @@ interface Props {
   photoTall?: boolean;
 }
 
-const { breadcrumb, eyebrow, title, lead, facts = [], photoCaption, photo, photoTall = false } = Astro.props;
+const { eyebrow, title, lead, facts = [], photoCaption, photo, photoTall = false } = Astro.props;
 ---
 <section class="section-y bg-blueberry" aria-labelledby="hero-title">
   <div class="container-page flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,580px)_minmax(0,480px)] lg:items-center lg:gap-x-20">
     <div class="flex flex-col items-start gap-5 lg:gap-6">
-      {breadcrumb && <Breadcrumb items={breadcrumb} tone="inverse" />}
-      <p class="text-eyebrow whitespace-pre-wrap text-yellow">{eyebrow}</p>
+      {eyebrow && <p class="text-eyebrow whitespace-pre-wrap text-yellow">{eyebrow}</p>}
       <h1 id="hero-title" class="text-display text-inverse lg:text-wrap">{title}</h1>
       <p class="text-body-l text-inverse lg:max-w-[540px]">{lead}</p>
       {Astro.slots.has('default') && (

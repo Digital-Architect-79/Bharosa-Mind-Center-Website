@@ -82,17 +82,6 @@ const { keyPoints = [], references = [], primary, related = [], toc = [] } = Ast
         </nav>
       )}
 
-      <aside class="flex items-start gap-4 rounded-lg bg-danger-soft p-5 lg:p-6" aria-labelledby="urgent-title">
-        <Icon name="life-buoy" size={28} class="text-danger" />
-        <div class="flex flex-col gap-1.5">
-          <h2 id="urgent-title" class="text-h4 text-ink">If you are thinking about ending your life</h2>
-          <p class="text-body text-ink">
-            Call {site.crisisLine.name} on <a href={`tel:${site.crisisLine.tel}`} class="font-semibold underline underline-offset-2">{site.crisisLine.display}</a> now (free, 24×7), or go to the nearest emergency department. You can also call a friend or family member and ask them to stay with you.
-          </p>
-          <div class="pt-2"><a href={`tel:${site.crisisLine.tel}`} class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-pill bg-danger px-5 text-sm font-semibold text-inverse hover:brightness-110 sm:w-auto"><Icon name="phone" size={16} />Call {site.crisisLine.name} {site.crisisLine.display}</a></div>
-        </div>
-      </aside>
-
       <aside class="flex flex-col items-start gap-5 rounded-xl bg-blueberry px-6 py-6 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-8 lg:py-7" aria-labelledby="article-cta-title">
         <div class="flex flex-col gap-1">
           <h2 id="article-cta-title" class="text-h4 text-inverse">Talk to a psychiatrist in {site.branch}</h2>

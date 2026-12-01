@@ -6,7 +6,6 @@
  * (docs/website-launch-notes.md A5); the page itself never says "draft".
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/blog/Breadcrumb.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { legalNav, legalUpdatedOn, routes, site } from '@/lib/site';
 
@@ -28,7 +27,6 @@ const others = legalNav.filter((l) => l.href !== path && !l.href.includes('#'));
 <BaseLayout title={title} description={description} breadcrumb={[{ name: 'Home', href: routes.home }, { name: title, href: path }]}>
   <section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="legal-title">
     <div class="container-page flex flex-col items-start gap-4">
-      <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: title }]} />
       <h1 id="legal-title" class="text-h1 text-ink">{title}</h1>
       {intro && <p class="max-w-[720px] text-body-l text-ink-2">{intro}</p>}
       <p class="text-small text-ink-2">{site.name} · {site.legalLine} · Last updated {updated}</p>

@@ -5,10 +5,8 @@
  * the last-reviewed date and reading time (CLAUDE.md §10).
  */
 import { Image } from 'astro:assets';
-import Breadcrumb from './Breadcrumb.astro';
 import Icon from '@/components/ui/Icon.astro';
-import { routes } from '@/lib/site';
-import { categoryHref, formatDate, isoDate, isReviewed, reviewerLine, type Post, type Reviewer } from './posts';
+import { formatDate, isoDate, isReviewed, reviewerLine, type Post, type Reviewer } from './posts';
 
 interface Props { post: Post; reviewer?: Reviewer }
 const { post, reviewer } = Astro.props;
@@ -18,13 +16,6 @@ const byline = [d.author && `Written by ${d.author}`, reviewerLine(reviewer, pos
 <header class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-14">
   <div class="container-page">
     <div class="mx-auto flex max-w-[760px] flex-col items-start gap-4 lg:gap-5">
-      <Breadcrumb
-        items={[
-          { label: 'Home', href: routes.home },
-          { label: 'Blog', href: routes.blog },
-          { label: d.category, href: categoryHref(d.category) },
-        ]}
-      />
       <h1 class="text-h2 text-ink sm:text-h1">{d.title}</h1>
       <p class="text-body-l text-ink-2">{d.lead ?? d.excerpt}</p>
       <div class="flex items-center gap-4">

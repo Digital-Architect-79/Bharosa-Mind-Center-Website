@@ -8,8 +8,6 @@
  * shows only once approved, and FAQPage JSON-LD carries approved answers only.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Breadcrumb from '@/components/blog/Breadcrumb.astro';
-import CrisisBanner from '@/components/ui/CrisisBanner.astro';
 import FAQItem from '@/components/ui/FAQItem.astro';
 import FaqAnswer from '@/components/ui/FaqAnswer.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -41,7 +39,6 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
 >
   <section class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-12" aria-labelledby="faq-hub-title">
     <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
-      <Breadcrumb items={[{ label: 'Home', href: routes.home }, { label: 'Mental health FAQs' }]} />
       <h1 id="faq-hub-title" class="scroll-mt-28 text-h1 text-ink">Mental health questions and answers</h1>
       <p class="max-w-[760px] text-body-l text-ink-2">
         Short answers to {faqs.length} questions people ask {site.name} in {site.branch}, Hyderabad: booking and first visits,
@@ -70,7 +67,6 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
           ))}
         </ul>
       </nav>
-      <CrisisBanner class="mt-2 w-full" />
     </div>
   </section>
 

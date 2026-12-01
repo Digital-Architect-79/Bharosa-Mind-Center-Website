@@ -21,7 +21,6 @@ import News from '@/components/home/News.astro';
 import Faq from '@/components/home/Faq.astro';
 import Videos from '@/components/home/Videos.astro';
 import Blog from '@/components/home/Blog.astro';
-import Crisis from '@/components/home/Crisis.astro';
 import ClosingCta from '@/components/home/ClosingCta.astro';
 import { getCollection } from 'astro:content';
 import { faqPageJsonLd } from '@/lib/faq-hub';
@@ -55,6 +54,5 @@ const showDoctors = (await listedDoctors()).length > 1;
   {/* Videos, articles, the crisis line and the closing panel share one white background. */}
   <Videos />
   <Blog class="pt-0 lg:pt-0" />
-  <Crisis />
   <ClosingCta />
 </BaseLayout>

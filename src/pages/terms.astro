@@ -7,7 +7,6 @@ import LegalPage, { type LegalSection } from '@/components/contact/LegalPage.ast
 import { refundPolicy, routes, site } from '@/lib/site';
 
 const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
-const tel = (t: { tel: string; display: string }) => link(`tel:${t.tel}`, t.display);
 const h = refundPolicy.cancelNoticeHours;
 
 const sections: LegalSection[] = [
@@ -23,10 +22,6 @@ const sections: LegalSection[] = [
     id: 'emergencies',
     title: 'Not for emergencies',
     blocks: [
-      {
-        tone: 'danger',
-        note: `If you are in crisis, thinking about harming yourself, or someone is in danger, do not wait for a reply from this website. Call ${site.crisisLine.name} on ${tel(site.crisisLine)} (free, 24×7) or go to the nearest emergency department now. Bharosa LB Nagar has 24×7 emergency care: ${tel(site.lbNagarEmergency)}.`,
-      },
       'The front desk answers call-back requests, email and WhatsApp messages as soon as it can, but these are not an emergency service and must not be used in an emergency.',
     ],
   },

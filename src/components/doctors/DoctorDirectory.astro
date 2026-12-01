@@ -9,7 +9,6 @@
 import DoctorCard from '@/components/ui/DoctorCard.astro';
 import DoctorFeature from '@/components/ui/DoctorFeature.astro';
 import Icon from '@/components/ui/Icon.astro';
-import Breadcrumb from './Breadcrumb.astro';
 import { routes } from '@/lib/site';
 import { listedDoctors } from '@/lib/doctors';
 
@@ -32,7 +31,6 @@ const filters: { value: 'all' | Specialty; label: string }[] = [
 ---
 <section class="doctor-directory bg-linen" aria-labelledby="doctors-title">
   <div class="container-page flex flex-col items-start gap-5 pt-8 pb-8 lg:pt-12 lg:pb-10">
-    <Breadcrumb items={[{ name: 'Home', href: routes.home }, { name: 'Doctors', href: routes.doctors }]} />
     <h1 id="doctors-title" class="text-h1 text-ink">Doctors at Bharosa Mind Center</h1>
     <p class="max-w-[720px] text-body-l text-ink-2">
       Every doctor here also works with the wider Bharosa team, so your care continues if you ever need our hospital in LB Nagar.

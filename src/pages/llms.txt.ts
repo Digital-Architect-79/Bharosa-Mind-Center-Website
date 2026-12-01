@@ -22,7 +22,6 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     `> ${site.name} is a private mental health centre in ${site.branch}, ${site.address.city}, India: psychiatry, counselling and psychology, de-addiction, psychiatric day care and inpatient care, including detox. ${site.legalLine}. Bharosa's hospital in LB Nagar also provides inpatient care and 24×7 psychiatric emergency care.`,
     '',
-    `Urgent help: in a mental health crisis in India, call ${site.crisisLine.name} on ${site.crisisLine.display} (free, 24×7) or 112, or go to the nearest hospital emergency department. Bharosa LB Nagar 24×7: ${site.lbNagarEmergency.display}.`,
     '',
     `- Phone and WhatsApp: ${site.phone.display}`,
     `- Email: ${site.email}`,

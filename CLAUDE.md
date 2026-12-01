@@ -77,9 +77,10 @@ decisions log, which the owner holds. The rules that apply here are all in this 
    - No testimonials, ratings, reviews or star widgets.
    - No outcome promises ("cure", "guaranteed").
    - Doctor pages list facts only: degrees, registration, languages and availability.
-5. **The crisis line (Tele-MANAS 14416) stays visible** on the home page (`CrisisBanner.astro`), every service page,
-   every article, the FAQ hub and the contact page. Do not remove or hide it there. The footer no longer carries it
-   (owner, 2026-11-19, platform D-059).
+5. **No crisis-line boxes and no visible breadcrumbs** (owner, 2026-12-01, platform D-068). The Tele-MANAS banner,
+   the article and contact-page emergency boxes and the request-form line were removed on the owner's decision; do not
+   add them back without a new decision. Page headers show no breadcrumb and no label that only repeats the page name;
+   breadcrumb JSON-LD stays for search engines.
 6. **Medical text** (services, FAQs, articles) is approved by Dr. A. Uday Kiran.
    - Do not change its meaning, even when rewording.
    - Articles need `medicallyReviewedBy` and `reviewedOn`.
