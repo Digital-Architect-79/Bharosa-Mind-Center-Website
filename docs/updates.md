@@ -10,8 +10,17 @@ Network news (events, openings, press coverage, recognitions). Each item appears
 
 ## Where they live
 
-One Markdown file per item in `src/content/updates/`, photos in `src/assets/news/`. Kept in this repo only: not read
-from Sanity or hot-linked from another site, and the text never links out.
+In Sanity, under **News** (since 2026-12-01). Publish there and the site rebuilds by itself, live within a few
+minutes (`docs/sanity.md`); no pull request is needed. The fields match the list below. Photos are uploaded in the
+Studio; the build downloads them and serves them from this site. The text never links out.
+
+- **Page address:** the news page is `/news/<page address>/`. Changing it on a published item adds a redirect
+  from the old address automatically.
+- **Show on the site:** untick to hide an item everywhere without deleting it.
+
+`src/content/updates/` (one Markdown file per item, photos in `src/assets/news/`) is the fallback used when the
+site is built without Sanity, and the import source (`pnpm --dir studio import:markdown -- --only updates`). Editing
+those files does not change the live site. The front matter, for reference:
 
 ```md
 ---
@@ -33,8 +42,7 @@ show: true # false keeps the file but hides it everywhere
 The article text, in plain paragraphs (Markdown).
 ```
 
-File name: `YYYY-MM-DD-short-slug.md`. The part after the date is the page address (`/news/short-slug/`); do not
-rename a published file, or add a redirect if you do.
+File name: `YYYY-MM-DD-short-slug.md`; the date prefix is dropped from the page address.
 
 ## Rules (the build fails when one is broken)
 
@@ -47,8 +55,9 @@ rename a published file, or add a redirect if you do.
 # Home page "What's new" (highlights)
 
 The carousel on the home page (`src/components/home/WhatsNew.astro`) shows openings and programmes, each with a
-photo. One Markdown file per card in `src/content/highlights/`, kept in this repo only (not Sanity, not copied from
-Dr. Uday Kiran's or any other Bharosa site). The section is hidden while there are no entries.
+photo. Edited in Sanity under **What's new (home)** (since 2026-12-01); publish and the site rebuilds by itself. Never
+copied from Dr. Uday Kiran's or any other Bharosa site. The section is hidden while there are no entries.
+`src/content/highlights/` is the Markdown fallback and import source; editing it does not change the live site.
 
 ```md
 ---

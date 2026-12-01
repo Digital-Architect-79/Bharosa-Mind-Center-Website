@@ -14,8 +14,8 @@ decisions log, which the owner holds. The rules that apply here are all in this 
 
 - Astro 7, static output, `trailingSlash: 'always'`, Tailwind 4. Node 22 and pnpm 10.
 - **Content** is edited in **Sanity** (project `p5wugvm9`, dataset `production`; Studio in `studio/`) and read at
-  build time into the content collections `services`, `doctors`, `posts`, `branches`, `faqs` and `videos`
-  (`src/lib/sanity-loader.ts`, see `docs/sanity.md`). Their schemas are in `src/content.config.ts`, and every
+  build time into the content collections `services`, `doctors`, `posts`, `branches`, `faqs`, `videos`, `updates`
+  (news) and `highlights` (`src/lib/sanity-loader.ts`, see `docs/sanity.md`). Their schemas are in `src/content.config.ts`, and every
   Sanity document must pass them.
   - Sanity is build-time only: no Sanity SDK, API call or `cdn.sanity.io` image in the browser. Images are
     downloaded at build and served through Astro's `<Image>`.
