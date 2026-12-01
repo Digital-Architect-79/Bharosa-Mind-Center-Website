@@ -29,6 +29,7 @@ Plan* (90 days), adopted in decision **D-046** (`docs/decisions.md`).
 | ↳ KPI dashboard | 28 metrics under the plan's §17 KPIs, with source and cadence. Baselines and targets are blank | SEO lead; management sets targets |
 | ↳ Lists | Values behind the dropdowns | SEO lead |
 | `gbp-profile-draft.md` | Google Business Profile content to paste once the clinic opens: fields, description, services, attributes, photo shot list, review replies, review-request wording, post ideas | SEO lead; management and Dr. Uday Kiran approve |
+| `content-brief-2026-12-01.md` | Writing the SEO team can take on: new articles for thin categories, six title rewrites, pages for "Also offered" services, and the writing rules | Content writer drafts; Dr. Uday Kiran approves |
 | `community-engagement-rules.md` | Reddit and Quora rules: disclosure wording, what never to do, crisis escalation, logging | Off-page executive; SEO lead reviews |
 
 ### Roles (plan §18)
