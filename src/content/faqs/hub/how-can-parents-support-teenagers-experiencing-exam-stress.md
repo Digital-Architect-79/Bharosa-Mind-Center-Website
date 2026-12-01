@@ -12,4 +12,4 @@ reviewedOn: 2026-11-13
 ---
 Help them keep regular sleep, meals and short breaks, and focus your praise on effort rather than marks or rank. Avoid comparisons with others, keep the home calm, and let them know that their worth does not depend on one exam.
 
-Watch for signs that stress has become more than stress: hopelessness, withdrawal, panic attacks, not eating or sleeping, or talk of self-harm. If you see these, seek help promptly, and call {crisis} if there is any risk to their safety.
+Watch for signs that stress has become more than stress: hopelessness, withdrawal, panic attacks, not eating or sleeping, or talk of self-harm. If you see these, seek help promptly, and call 112 if there is any risk to their safety.

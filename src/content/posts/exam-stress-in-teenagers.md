@@ -19,12 +19,11 @@ keyPoints:
   - "Exam nerves that come and go, and ease after the exam, are normal."
   - "Watch for changes that last two weeks or more: poor sleep, not eating, withdrawing, constant crying or anger, or refusing to study or go to school."
   - "Listen without judging, keep routines steady, and separate your child's worth from their marks."
-  - "Talk of self-harm, hopelessness or wanting to die needs help the same day: call Tele-MANAS on 14416 or 112."
+  - "Talk of self-harm, hopelessness or wanting to die needs help the same day: call 112."
 references:
   - "World Health Organization. Mental health of adolescents: fact sheet. 2021."
   - "National Institute for Health and Care Excellence (NICE). Depression in children and young people: identification and management (NG134). 2019."
   - "Gururaj G, et al. National Mental Health Survey of India, 2015–16. NIMHANS, Bengaluru; 2016."
-  - "Ministry of Health and Family Welfare, Government of India. Tele-MANAS: National Tele Mental Health Programme, helpline 14416."
 ---
 A little worry before exams is normal, and it often helps young people focus. Exam stress becomes something more when it lasts for weeks, does not ease after the exams, and starts to affect sleep, eating, friendships or your child's sense of self-worth. At that point it may be anxiety or depression, and it is worth talking to a professional. If your child talks about self-harm or not wanting to live, get help the same day.
 
@@ -65,7 +64,7 @@ Get help the same day if your child:
 - seems confused, hears voices, or is not making sense
 - has stopped eating or drinking
 
-Stay with them. Remove anything they could use to harm themselves, as far as you can. Call **Tele-MANAS on 14416** (free, any hour), call **112**, or take them to the nearest hospital emergency department. Asking a young person directly whether they are thinking about suicide does not put the idea in their head. It shows you are ready to listen.
+Stay with them. Remove anything they could use to harm themselves, as far as you can. Call **112**, or take them to the nearest hospital emergency department. Asking a young person directly whether they are thinking about suicide does not put the idea in their head. It shows you are ready to listen.
 
 ## How parents can help at home
 

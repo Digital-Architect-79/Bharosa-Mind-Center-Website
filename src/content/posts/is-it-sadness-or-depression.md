@@ -20,7 +20,7 @@ keyPoints:
   - "Sadness usually eases within days and lifts when something good happens. Depression lasts two weeks or more."
   - "Depression often shows up in the body first: tiredness, poor sleep, aches and loss of appetite."
   - "It is a medical condition, not a weakness. Talking therapy, medicines or both can help."
-  - "If you have thoughts of ending your life, call Tele-MANAS on 14416 now. It is free and open at any hour."
+  - "If you have thoughts of ending your life, call 112 or go to the nearest emergency department now. It is free and open at any hour."
 references:
   - "World Health Organization. Depressive disorder (depression): fact sheet. 2023."
   - "Gautam S, Jain A, Gautam M, Vahia VN, Grover S. Clinical practice guidelines for the management of depression. Indian Journal of Psychiatry. 2017;59(Suppl 1):S34–S50."
@@ -49,7 +49,7 @@ Depression tends to stay. It colours most of the day, most days, even when thing
 
 **5. You feel worthless, guilty or hopeless, or think about death.** Thoughts like "I am a burden" or "everyone would be better off without me" are a sign to get help straight away.
 
-If you have thoughts of ending your life, please do not wait for an appointment. Call **Tele-MANAS on 14416** (free, any hour), call 112, or go to the nearest hospital emergency department.
+If you have thoughts of ending your life, please do not wait for an appointment. Call 112, or go to the nearest hospital emergency department.
 
 ## What to do next
 

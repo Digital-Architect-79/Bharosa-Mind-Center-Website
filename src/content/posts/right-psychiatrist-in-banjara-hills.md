@@ -27,7 +27,6 @@ references:
   - "Gautam S, Jain A, Gautam M, Vahia VN, Grover S. Clinical practice guidelines for the management of depression. Indian Journal of Psychiatry. 2017;59(Suppl 1):S34–S50."
   - "National Institute for Health and Care Excellence (NICE). Shared decision making (NG197). 2021."
   - "National Institute for Health and Care Excellence (NICE). Service user experience in adult mental health (CG136). 2011."
-  - "Ministry of Health and Family Welfare, Government of India. Tele-MANAS: National Tele Mental Health Programme, helpline 14416."
 seo:
   focusKeyword: "right psychiatrist in banjara hills"
   keywords: ["right psychiatrist for me", "psychiatrist near banjara hills", "good psychiatrist hyderabad", "second opinion psychiatrist", "child psychiatrist banjara hills"]
@@ -38,7 +37,7 @@ Looking for the right psychiatrist in Banjara Hills comes down to a simple quest
 
 This guide explains why star ratings and ranking lists say little, how to match a psychiatrist to the problem, and how to tell whether care is working.
 
-**If you or someone close to you is thinking about ending their life, do not wait to find a doctor. Call Tele-MANAS on 14416 (free, any hour), call 112, or go to the nearest hospital emergency department.**
+**If you or someone close to you is thinking about ending their life, do not wait to find a doctor. Call 112, or go to the nearest hospital emergency department.**
 
 ## Why no list can name the right psychiatrist in Banjara Hills for you
 

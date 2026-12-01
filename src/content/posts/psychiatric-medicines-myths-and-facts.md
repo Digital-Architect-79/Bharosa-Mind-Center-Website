@@ -87,6 +87,6 @@ Write the answers down, or bring a family member to help remember. If you would 
 
 Contact the doctor who prescribed your medicine if you have side effects that worry you, if symptoms get worse, or if you are thinking of stopping. If you have a rash with fever, severe stiffness, fainting, or any sudden serious reaction, go to the nearest hospital emergency department or call 112.
 
-If you have thoughts of ending your life, call Tele-MANAS on 14416 (free, any hour), call 112, or go to the nearest emergency department.
+If you have thoughts of ending your life, call 112, or go to the nearest emergency department.
 
 *This article is general information. It does not replace advice from the doctor who prescribed your medicine.*

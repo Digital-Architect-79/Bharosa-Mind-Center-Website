@@ -23,7 +23,7 @@ signs:
   - "Changes your family has noticed, such as withdrawing or unusual behaviour"
   - "Memory or behaviour changes in an older parent"
   - "A diagnosis or medicines you would like reviewed"
-  - "Thoughts that life is not worth living: call Tele-MANAS on 14416 now, do not wait for an appointment"
+  - "Thoughts that life is not worth living: call 112 now, do not wait for an appointment"
 treatmentsTitle: "What happens in a consultation"
 treatmentsLead: "A psychiatrist is a medical doctor who specialises in mental health. The first visit is a conversation, not a commitment to any treatment."
 treatments:

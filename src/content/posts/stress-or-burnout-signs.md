@@ -100,7 +100,7 @@ Consider seeing a doctor or psychologist if:
 
 A professional can check for depression, anxiety or a sleep disorder, look for physical causes such as thyroid problems or anaemia, and help you plan what to change. Help may include talking therapy, practical steps at work, and treatment for any underlying condition. You can read more about [help for stress and burnout at Bharosa Mind Center](/services/stress-and-burnout/).
 
-If you have thoughts that life is not worth living, do not wait. Call Tele-MANAS on 14416 (free, any hour), call 112, or go to the nearest hospital emergency department.
+If you have thoughts that life is not worth living, do not wait. Call 112, or go to the nearest hospital emergency department.
 
 ## A note for families
 

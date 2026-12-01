@@ -114,7 +114,7 @@ A half-day professional shoot at Banjara Hills covers photos 1–5. The other ce
 - **No trackers or third-party tools:** no outside scripts, chat widgets, map or YouTube embeds, or tracking pixels.
 - **Wording (NMC 2026):** no "best", "top" or "No. 1" claims, no testimonials or star ratings, and no promised
   results.
-- **Crisis line:** Tele-MANAS 14416 stays on every page.
+- **Crisis line:** removed from the website (owner, 2026-12-01, D-068).
 - **Medical text:** no changes without Dr. Uday Kiran's approval.
 - **Credits:** no agency or developer credit on the site.
 

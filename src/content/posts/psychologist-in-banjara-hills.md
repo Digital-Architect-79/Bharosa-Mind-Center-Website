@@ -28,7 +28,6 @@ references:
   - "National Institute for Health and Care Excellence (NICE). Generalised anxiety disorder and panic disorder in adults: management (CG113). 2011."
   - "National Institute for Health and Care Excellence (NICE). Obsessive-compulsive disorder and body dysmorphic disorder: treatment (CG31). 2005."
   - "Gautam S, Jain A, Gautam M, Vahia VN, Grover S. Clinical practice guidelines for the management of depression. Indian Journal of Psychiatry. 2017;59(Suppl 1):S34–S50."
-  - "Ministry of Health and Family Welfare, Government of India. Tele-MANAS: National Tele Mental Health Programme, helpline 14416."
 seo:
   focusKeyword: "psychologist in banjara hills"
   keywords: ["clinical psychologist banjara hills", "therapist in banjara hills", "counselling in banjara hills", "psychologist near jubilee hills", "cbt therapy hyderabad"]
@@ -39,7 +38,7 @@ A psychologist in Banjara Hills, or anywhere, helps you understand what is troub
 
 If your symptoms are severe, have lasted a long time, or you are not sure what is wrong, a psychiatrist is often the better first step.
 
-**If you are thinking about ending your life or harming yourself, do not wait for a therapy appointment. Call Tele-MANAS on 14416 (free, any hour), call 112, or go to the nearest hospital emergency department.**
+**If you are thinking about ending your life or harming yourself, do not wait for a therapy appointment. Call 112, or go to the nearest hospital emergency department.**
 
 ## What a psychologist in Banjara Hills can help with
 

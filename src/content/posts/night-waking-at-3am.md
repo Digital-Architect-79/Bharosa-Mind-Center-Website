@@ -71,6 +71,6 @@ For long-standing insomnia, the treatment with the strongest evidence is a struc
 - Low mood, constant worry or loss of interest along with poor sleep
 - Needing alcohol or pills to sleep
 
-A psychiatrist can look for causes such as depression, anxiety or sleep apnoea, and plan treatment with you. If poor sleep comes with thoughts of ending your life, call **Tele-MANAS on 14416** (free, any hour) or go to the nearest emergency department.
+A psychiatrist can look for causes such as depression, anxiety or sleep apnoea, and plan treatment with you. If poor sleep comes with thoughts of ending your life, go to the nearest emergency department or call 112.
 
 *This article is general information, not a diagnosis. Please speak to a doctor about your own sleep.*

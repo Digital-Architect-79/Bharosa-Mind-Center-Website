@@ -23,7 +23,6 @@ keyPoints:
   - "If they say no, keep the door open and stay in touch. If there is a risk to their safety, get help straight away."
 references:
   - "Government of India. The Mental Healthcare Act, 2017."
-  - "Ministry of Health and Family Welfare, Government of India. Tele-MANAS: National Tele Mental Health Programme, helpline 14416."
   - "World Health Organization. Depression: let's talk. World Health Day campaign materials. 2017."
   - "Gururaj G, et al. National Mental Health Survey of India, 2015–16. NIMHANS, Bengaluru; 2016."
 ---
@@ -55,7 +54,7 @@ It is common for people to refuse at first. Shame, fear of medicines, worry abou
 
 - **Don't force it or threaten.** Pressure usually makes people hold on to their refusal.
 - **Keep the door open.** "Okay. Can we talk about it again next week?" leaves room to come back to it.
-- **Suggest a smaller step.** A visit to the family doctor, a phone call to Tele-MANAS (14416), or reading about the condition together can feel less daunting.
+- **Suggest a smaller step.** A visit to the family doctor, or reading about the condition together, can feel less daunting.
 - **Stay connected.** Keep spending time with them and including them in family life. Isolation tends to make things worse.
 
 Remember that in India, under the Mental Healthcare Act, 2017, adults who are able to understand their choices have the right to make their own decisions about treatment. Patience and trust usually do more than pressure.
@@ -70,7 +69,7 @@ Get help straight away if the person:
 - has stopped eating or drinking
 - has severe withdrawal symptoms after stopping alcohol (shaking, confusion, fits)
 
-In these situations, do not leave them alone. Call **112**, call **Tele-MANAS on 14416** (free, any hour), or take them to the nearest hospital emergency department.
+In these situations, do not leave them alone. Call **112**, or take them to the nearest hospital emergency department.
 
 ## Look after yourself too
 

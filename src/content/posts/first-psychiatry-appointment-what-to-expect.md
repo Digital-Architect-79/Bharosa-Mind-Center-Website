@@ -24,7 +24,6 @@ references:
   - "Government of India. The Mental Healthcare Act, 2017."
   - "National Institute for Health and Care Excellence (NICE). Service user experience in adult mental health: improving the experience of care for people using adult NHS mental health services (CG136). 2011."
   - "Gautam S, Jain A, Gautam M, Vahia VN, Grover S. Clinical practice guidelines for the management of depression. Indian Journal of Psychiatry. 2017;59(Suppl 1):S34–S50."
-  - "Ministry of Health and Family Welfare, Government of India. Tele-MANAS: National Tele Mental Health Programme, helpline 14416."
 ---
 Your first psychiatry appointment is a private conversation with a doctor about what has been happening and how it affects your life. It usually takes about 45 minutes. You talk, the psychiatrist asks questions and explains what they think is going on, and together you agree what to do next. Nothing is decided without you.
 
@@ -92,7 +91,7 @@ If you would like to know more about how consultations work here, read about [a 
 
 Most care continues with follow-up visits. These are usually shorter. The psychiatrist checks how you are, asks about side effects if you are taking medicines, and adjusts the plan with you. Keep a note of changes between visits, and call the clinic if something worries you before your next appointment.
 
-If you feel worse, or have thoughts of ending your life, do not wait for the next appointment. Call Tele-MANAS on 14416 (free, any hour), call 112, or go to the nearest hospital emergency department.
+If you feel worse, or have thoughts of ending your life, do not wait for the next appointment. Call 112, or go to the nearest hospital emergency department.
 
 ## Common worries
 

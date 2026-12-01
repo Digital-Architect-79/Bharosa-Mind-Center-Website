@@ -25,7 +25,6 @@ const tokens: Record<string, string> = {
   insurance: esc(site.serviceFacts.insurance),
   referral: esc(site.serviceFacts.referral),
   grievance: link(routes.grievance, site.grievanceOfficer.name),
-  crisis: link(`tel:${site.crisisLine.tel}`, `${site.crisisLine.name} on ${site.crisisLine.display}`),
   lbNagar: link(`tel:${site.lbNagarEmergency.tel}`, site.lbNagarEmergency.display),
 };
 

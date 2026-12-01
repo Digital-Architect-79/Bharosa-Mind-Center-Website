@@ -100,6 +100,6 @@ Avoid starting sleeping pills or calming tablets on your own, or taking someone 
 
 ## When it is more than panic
 
-If panic comes with thoughts of ending your life, call Tele-MANAS on 14416 (free, any hour), call 112, or go to the nearest hospital emergency department.
+If panic comes with thoughts of ending your life, call 112, or go to the nearest hospital emergency department.
 
 *This article is general information, not a diagnosis. If you are worried about your symptoms, please speak to a doctor.*

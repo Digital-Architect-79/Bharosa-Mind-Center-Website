@@ -85,7 +85,7 @@ Because training varies a lot, it is reasonable to ask a counsellor about their 
 - you or someone else is at risk of harm
 - you have thoughts of ending your life
 
-In these situations, call Tele-MANAS on 14416 (free, any hour), call 112, or go to the nearest hospital emergency department.
+In these situations, call 112, or go to the nearest hospital emergency department.
 
 ## Working together
 

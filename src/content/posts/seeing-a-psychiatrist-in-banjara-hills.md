@@ -20,14 +20,13 @@ keyPoints:
   - "See a psychiatrist if low mood, worry, sleep problems or drinking last two weeks or more, or start to affect daily life."
   - "A psychiatrist is a medical doctor. They can check for physical causes, make a diagnosis and prescribe medicines when needed."
   - "Before you book, check registration, qualifications, language, time for the first visit, privacy, and what happens if more care is needed."
-  - "A clinic appointment is not for emergencies. Call 112 or Tele-MANAS on 14416, or go to the nearest hospital emergency department."
+  - "A clinic appointment is not for emergencies. Call 112, or go to the nearest hospital emergency department."
 references:
   - "Gururaj G, Varghese M, Benegal V, et al. National Mental Health Survey of India, 2015–16: Summary. National Institute of Mental Health and Neuro Sciences (NIMHANS), Bengaluru. 2016."
   - "Gautam S, Jain A, Gautam M, Vahia VN, Grover S. Clinical practice guidelines for the management of depression. Indian Journal of Psychiatry. 2017;59(Suppl 1):S34–S50."
   - "Government of India. The Mental Healthcare Act, 2017."
   - "Government of India. The National Medical Commission Act, 2019."
   - "National Institute for Health and Care Excellence (NICE). Alcohol-use disorders: diagnosis and management of physical complications (CG100). 2010."
-  - "Ministry of Health and Family Welfare, Government of India. Tele-MANAS: National Tele Mental Health Programme, helpline 14416."
 seo:
   focusKeyword: "psychiatrist in banjara hills"
   keywords: ["psychiatrist near banjara hills", "psychiatrist banjara hills", "psychiatrist near jubilee hills", "how to choose a psychiatrist in banjara hills", "psychiatry consultation hyderabad"]
@@ -36,7 +35,7 @@ seo:
 ---
 If low mood, worry, poor sleep, drinking or unusual experiences have lasted more than two weeks, or are affecting your work, studies or family life, it is a good time to see a psychiatrist in Banjara Hills or wherever you live. A psychiatrist is a medical doctor who specialises in mental health. You do not need a referral, and you do not have to wait until things are severe.
 
-**If you are thinking about ending your life or harming yourself, do not wait for an appointment. Call Tele-MANAS on 14416 (free, any hour), call 112, or go to the nearest hospital emergency department.**
+**If you are thinking about ending your life or harming yourself, do not wait for an appointment. Call 112, or go to the nearest hospital emergency department.**
 
 ## When to see a psychiatrist in Banjara Hills
 
@@ -99,7 +98,7 @@ A clinic appointment is not the right place for an emergency. Call 112 or go to 
 - has a seizure, severe shaking or hallucinations after stopping alcohol
 - has stopped eating and drinking, or has not slept at all for several days
 
-For urgent mental health support at any hour, call Tele-MANAS on 14416. Bharosa's [hospital in LB Nagar](/lb-nagar/) provides 24×7 psychiatric emergency care and inpatient treatment.
+ Bharosa's [hospital in LB Nagar](/lb-nagar/) provides 24×7 psychiatric emergency care and inpatient treatment.
 
 If you recognise yourself or someone close to you in this guide, you can [book a psychiatry consultation](/services/psychiatry-consultation/) by phone, WhatsApp or online. Starting treatment is always your decision.
 

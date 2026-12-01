@@ -44,7 +44,7 @@ keyword is missing, propose three (2–4 words a Hyderabad patient or parent wou
   Run `/blog factcheck` on the draft and drop anything it cannot match to its source.
 - Plain English for patients and families in India, short sentences, no jargon without a one-line explanation.
   Say "Bharosa Mind Center" at most once in the body. No sales copy.
-- If the topic touches self-harm, suicide or crisis, include early, in bold: Tele-MANAS 14416 (free, 24×7) and 112
+- If the topic touches self-harm, suicide or crisis, say early, in bold: call **112** or go to the nearest emergency department. No crisis-line boxes or helpline numbers (owner, 2026-12-01, D-068).
   for emergencies. For physical red-flag symptoms, the emergency line goes in the first paragraph, as in
   `src/content/posts/panic-attack-what-to-do.md`.
 - No FAQ section and no schema/JSON-LD in the file (the site generates its own). No embeds, iframes, HTML, inline

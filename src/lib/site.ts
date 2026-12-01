@@ -22,7 +22,6 @@ export const site = {
   /** Call-back promise on the request form (owner, 2026-11-28). The centre is open 24 hours. */
   callbackTime: 'usually within 2 hours',
   lbNagarEmergency: { display: '+91 95050 58886', tel: '+919505058886' },
-  crisisLine: { name: 'Tele-MANAS', display: '14416', tel: '14416' },
   address: {
     building: '82-120/120/31',
     locality: 'GS Nagar, Nandi Nagar',

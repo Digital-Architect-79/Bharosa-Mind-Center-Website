@@ -183,7 +183,7 @@ month (KPI dashboard).
   - No "best", "top", "leading" or "No. 1".
   - No testimonials, ratings or review counts on the website.
   - No promised outcomes, cures or timelines.
-- **Crisis line Tele-MANAS 14416** on every public page and in any crisis reply. Emergencies: 112.
+- **No crisis-line boxes or helpline numbers on the website** (owner, 2026-12-01, D-068). Emergencies: 112 or the nearest emergency department.
 - **No patient data anywhere** in the trackers, posts, listings or photos. Never confirm that someone is
   a patient.
 - **No new scripts, widgets or trackers on the website.** Ask the developer; CLAUDE.md §10 and §21 apply.

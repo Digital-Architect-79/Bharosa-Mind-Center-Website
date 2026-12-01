@@ -45,7 +45,7 @@ faqs:
   - q: "Can I come for therapy only?"
     a: "Yes. For milder depression, talking therapy such as CBT may be enough on its own. After the assessment, your psychiatrist will discuss whether therapy, medicines or both suit you."
   - q: "What if I am not getting better?"
-    a: "Tell us. We check the dose, side effects, sleep, alcohol and physical health first. Then we may change the dose or the medicine, add therapy, or suggest day care. If you have thoughts of ending your life, call Tele-MANAS on 14416 or go to the nearest emergency department."
+    a: "Tell us. We check the dose, side effects, sleep, alcohol and physical health first. Then we may change the dose or the medicine, add therapy, or suggest day care. If you have thoughts of ending your life, call 112 or go to the nearest emergency department."
 reviewedBy: dr-a-uday-kiran
 seoDescription: "Depression care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospitals."
 reviewedOn: 2026-11-13

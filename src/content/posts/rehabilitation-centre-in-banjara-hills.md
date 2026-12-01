@@ -26,7 +26,6 @@ references:
   - "National Institute for Health and Care Excellence (NICE). Alcohol-use disorders: diagnosis and management of physical complications (CG100). 2010."
   - "National Institute on Drug Abuse (NIDA). Principles of drug addiction treatment: a research-based guide. 3rd edition. 2018."
   - "Government of India. The Mental Healthcare Act, 2017."
-  - "Ministry of Health and Family Welfare, Government of India. Tele-MANAS: National Tele Mental Health Programme, helpline 14416."
 seo:
   focusKeyword: "rehabilitation centre in banjara hills"
   keywords: ["rehab centre near banjara hills", "de addiction centre banjara hills", "alcohol rehab hyderabad", "how to choose a rehab centre", "detox and rehabilitation"]
@@ -37,7 +36,7 @@ If you are looking for a rehabilitation centre in Banjara Hills for a family mem
 
 Some people need a short hospital stay. Many do well with outpatient care or day care while they live at home.
 
-**Do not stop heavy, daily drinking suddenly without medical advice. Shaking, confusion, seeing or hearing things, or a seizure after stopping alcohol is an emergency: call 112 or go to the nearest hospital emergency department. If someone talks about ending their life, call Tele-MANAS on 14416 (free, any hour).**
+**Do not stop heavy, daily drinking suddenly without medical advice. Shaking, confusion, seeing or hearing things, or a seizure after stopping alcohol is an emergency: call 112 or go to the nearest hospital emergency department. If someone talks about ending their life, call 112 or go to the nearest emergency department.**
 
 ## Detox, rehabilitation and ongoing support: what "rehab" means
 

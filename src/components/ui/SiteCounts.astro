@@ -45,7 +45,7 @@
       const named = a.dataset.metric;
       if (named) return named as Action;
       const href = a.getAttribute('href') ?? '';
-      // Clinic and branch lines only: short numbers (Tele-MANAS 14416, 112) are not counted.
+      // Clinic and branch lines only: short numbers such as 112 are not counted.
       if (href.startsWith('tel:')) return href.replace(/\D/g, '').length >= 10 ? 'call_click' : null;
       if (href.startsWith('mailto:')) return 'email_click';
       let u: URL;
