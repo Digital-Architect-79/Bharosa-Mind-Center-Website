@@ -39,7 +39,7 @@ export const catalogue: CatalogueGroup[] = [
     id: 'de-addiction',
     jumpLabel: label('de-addiction'),
     title: 'De-addiction',
-    about: 'Assessment, outpatient detox where safe, counselling and relapse prevention. Inpatient detox at LB Nagar.',
+    about: 'Assessment, inpatient and outpatient detox, counselling and relapse prevention, at Banjara Hills.',
     items: [
       { label: 'Alcohol and drugs', slug: 'alcohol-and-drugs' },
       { label: 'Alcohol', slug: 'alcohol-addiction' },

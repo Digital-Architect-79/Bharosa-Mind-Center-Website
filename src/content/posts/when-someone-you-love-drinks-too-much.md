@@ -83,7 +83,7 @@ When a person who drinks heavily and regularly stops or cuts down suddenly, thei
 - seeing or hearing things that are not there
 - a very fast heartbeat, high fever, or repeated vomiting
 
-**Call 112, or call Bharosa's hospital in LB Nagar, which is open 24×7, on +91 95050 58886.** Do not leave the person alone. Inpatient detoxification, with medical monitoring, is available at Bharosa LB Nagar. Bharosa Mind Center in Banjara Hills is an outpatient and day care centre and has no overnight beds.
+**Call 112, or call Bharosa's hospital in LB Nagar, which is open 24×7, on +91 95050 58886.** Do not leave the person alone. Inpatient detoxification, with medical monitoring, is available at Bharosa Mind Center, Banjara Hills, and at Bharosa LB Nagar.
 
 ## Where help comes from
 

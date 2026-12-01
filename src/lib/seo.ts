@@ -31,7 +31,7 @@ export function clinicJsonLd(siteUrl: URL, media?: { logo: string; image: string
     geo: { '@type': 'GeoCoordinates', latitude: a.geo.lat, longitude: a.geo.lng },
     openingHours: site.hours.schema,
     hasMap: site.mapsUrl,
-    description: `Outpatient psychiatry, psychology and psychiatric day care at ${fullAddress()}.`,
+    description: `Psychiatry, psychology, de-addiction, day care and inpatient care at ${fullAddress()}.`,
     ...(socialProfiles().length ? { sameAs: socialProfiles() } : {}),
   };
 }

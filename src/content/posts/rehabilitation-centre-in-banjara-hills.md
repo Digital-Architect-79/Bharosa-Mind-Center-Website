@@ -61,7 +61,7 @@ Not everyone needs to live in a centre. The level of care depends on how much th
 
 - **Long-stay residential care.** For some people who need a longer period away from their usual setting, such as at the [Kothapet residence](/kothapet/).
 
-Many people move between levels: a short hospital stay for detox is often followed by day care, then outpatient follow-up. Bharosa Mind Center in Banjara Hills is an outpatient and day care centre, with no overnight beds. When a stay is advised, the psychiatrist explains why and arranges it with you and your family.
+Many people move between levels: a short hospital stay for detox is often followed by day care, then outpatient follow-up. Bharosa Mind Center in Banjara Hills offers outpatient, day care and inpatient care, including beds for detox. When a stay is advised, the psychiatrist explains why and arranges it with you and your family.
 
 ## Questions to ask before you choose a rehabilitation centre in Banjara Hills
 
