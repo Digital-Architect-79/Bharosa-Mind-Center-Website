@@ -157,6 +157,30 @@ export function sanityLoader(collection: Collection): Loader {
  * Redirects edited in the Studio ("Redirect" documents), as Astro `redirects` config: { '/old/': '/new/' }.
  * Read by astro.config.mjs at build time. A full site URL in `to` is reduced to its path.
  */
+/**
+ * When the content of each Sanity-driven page was last published, as { '/services/depression/': ISO date }, for
+ * the sitemap <lastmod> (astro.config.mjs). Read by astro.config.mjs at build time.
+ * - A service, doctor or branch page gets its own document's `_updatedAt`.
+ * - The FAQ hub, which is built only from FAQ documents, gets the latest FAQ edit.
+ * Articles are not listed here: they keep the editor's own `updatedOn` (a meaningful revision, not every save).
+ * Paths mirror `routes.service`, `routes.doctor`, `routes.faqs` and the branch routes in src/lib/site.ts, which
+ * cannot be imported here (it reads `import.meta.env`). A path that is not built is never looked up.
+ */
+export async function fetchLastPublished(): Promise<Record<string, string>> {
+  const rows = await query<{ _type: string; slug?: string; updatedAt: string }[]>(
+    `*[_type in ["service", "doctor", "branch", "faq"]]{_type, "slug": slug.current, "updatedAt": _updatedAt}`,
+  );
+  const prefix: Record<string, string> = { service: '/services/', doctor: '/doctors/', branch: '/' };
+  const out: Record<string, string> = {};
+  let faqs = '';
+  for (const { _type, slug, updatedAt } of rows) {
+    if (_type === 'faq') faqs = updatedAt > faqs ? updatedAt : faqs;
+    else if (slug && prefix[_type]) out[`${prefix[_type]}${slug}/`] = updatedAt;
+  }
+  if (faqs) out['/mental-health-faqs/'] = faqs;
+  return out;
+}
+
 export async function fetchRedirects(): Promise<Record<string, string>> {
   const rows = await query<{ from?: string; to?: string }[]>(`*[_type == "redirect" && defined(from) && defined(to)]{from, to}`);
   const out: Record<string, string> = {};
