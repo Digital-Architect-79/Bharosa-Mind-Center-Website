@@ -6,7 +6,7 @@
 //   - every internal link resolves, including #fragments (a FAQ hub anchor that does not exist is a broken link)
 //   - no orphan pages: every page is linked from at least one other page
 //   - the sitemap lists exactly the indexable pages (noindex pages stay out)
-//   - every page except home has a visible breadcrumb and BreadcrumbList JSON-LD
+//   - every page except home has BreadcrumbList JSON-LD (no visible breadcrumb: owner, platform D-068)
 //   - redirects point at a real page (no chains, no 404) and stay out of the sitemap
 //   - JSON-LD parses and has no ratings or reviews (NMC 2026)
 //   - JavaScript per page under 50 KB gzipped (CLAUDE.md §10); the largest is reported
@@ -128,7 +128,6 @@ for (const [path, { html }] of pages) {
 
   // Breadcrumbs on every page but home and 404.
   if (path !== '/' && !is404(path)) {
-    if (!/aria-label="Breadcrumb"/.test(html)) err(path, 'no visible breadcrumb');
     if (!/"@type":"BreadcrumbList"/.test(html)) err(path, 'no BreadcrumbList JSON-LD');
   }
 
