@@ -1,6 +1,6 @@
 ---
 title: "Memory and ageing"
-h1: "Memory clinic in Banjara Hills"
+h1: "Memory and ageing care in Banjara Hills"
 summary: "Memory loss, dementia and mood changes in later life."
 lead: "Memory loss, dementia and mood changes in later life. Care at Bharosa Mind Center, Banjara Hills, starts with an unhurried consultation with a psychiatrist."
 icon: clock

@@ -113,7 +113,7 @@ const orgJsonLd = {
   ...(founder ? { founder: { '@type': 'Person', name: founder.data.name } } : {}),
   areaServed: { '@type': 'State', name: 'Telangana' },
   subOrganization: branches.map((b) => ({
-    '@type': b.id === 'lb-nagar' ? 'Hospital' : b.id === 'banjara-hills' ? 'MedicalClinic' : 'MedicalOrganization',
+    '@type': b.id === 'lb-nagar' || b.id === 'banjara-hills' ? 'Hospital' : 'MedicalOrganization',
     name: b.id === 'banjara-hills' ? `${site.name} · ${site.branch}` : `Bharosa ${b.data.name}`,
     url: new URL(b.data.href, siteUrl).href,
   })),

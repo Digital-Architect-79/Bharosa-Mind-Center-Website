@@ -16,7 +16,7 @@ const whatsapp = link(site.whatsapp.href, 'WhatsApp');
 
 const summary: { icon: IconName; title: string; text: string }[] = [
   { icon: 'calendar', title: `${h} hours or more before`, text: 'Cancel and get a full refund, or move to another time at no cost.' },
-  { icon: 'clock', title: `Less than ${h} hours, or missed`, text: 'No automatic refund. Contact the clinic and we will look at your case.' },
+  { icon: 'clock', title: `Less than ${h} hours, or missed`, text: 'No automatic refund. Contact the hospital and we will look at your case.' },
   { icon: 'shield-check', title: 'If we cancel', text: 'A full refund or a free new time: your choice.' },
 ];
 
@@ -40,7 +40,7 @@ const sections: LegalSection[] = [
     title: 'Cancelling an appointment',
     blocks: [
       `<strong>At least ${h} hours before your appointment:</strong> you get a full refund of the amount you paid. Nothing is deducted.`,
-      `<strong>Less than ${h} hours before, or if you do not come:</strong> there is no automatic refund, because the doctor’s time was kept for you. If something serious stopped you, such as illness or an emergency, contact the clinic and we will look at your case.`,
+      `<strong>Less than ${h} hours before, or if you do not come:</strong> there is no automatic refund, because the doctor’s time was kept for you. If something serious stopped you, such as illness or an emergency, contact the hospital and we will look at your case.`,
       `To cancel, use the link in your booking confirmation, or call or ${whatsapp} the front desk on ${phone} (${site.hours.short}). The ${h} hours are counted from when we receive your cancellation to the start time of the appointment.`,
     ],
   },
@@ -67,17 +67,17 @@ const sections: LegalSection[] = [
     ],
   },
   {
-    id: 'paid-at-clinic',
-    title: 'Fees paid at the clinic',
+    id: 'paid-at-hospital',
+    title: 'Fees paid at the hospital',
     blocks: [
-      'Consultation fees paid at the clinic follow the clinic’s refund process. Ask at the front desk: each refund needs a reason and the branch administrator’s approval, and you get a refund receipt. Refunds of payments made at the clinic are paid by the same method where possible.',
+      'Consultation fees paid at the hospital follow the hospital’s refund process. Ask at the front desk: each refund needs a reason and the branch administrator’s approval, and you get a refund receipt. Refunds of payments made at the hospital are paid by the same method where possible.',
     ],
   },
   {
     id: 'delivery',
     title: 'Delivery and shipping',
     blocks: [
-      `Services are delivered in person at the clinic, or by video or phone; nothing is shipped. An in-person appointment takes place at ${site.name}, ${site.address.street}, ${site.address.area}, Hyderabad, at the date and time in your booking confirmation.`,
+      `Services are delivered in person at the hospital, or by video or phone; nothing is shipped. An in-person appointment takes place at ${site.name}, ${site.address.street}, ${site.address.area}, Hyderabad, at the date and time in your booking confirmation.`,
     ],
   },
   {

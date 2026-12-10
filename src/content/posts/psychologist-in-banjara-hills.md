@@ -74,7 +74,7 @@ Different therapies suit different problems. A psychologist will suggest one aft
 - **Couples therapy.** Both partners attend to work on communication, conflict or trust. See [sexual and marital care](/services/sexual-and-marital/).
 - **Trauma-focused therapy.** For people affected by abuse, accidents, violence or loss. See [trauma and PTSD care](/services/trauma/).
 
-Not every clinic offers every therapy, so ask which approaches are available when you book.
+Not every mental health service offers every therapy, so ask which approaches are available when you book.
 
 ## What happens in therapy sessions
 

@@ -1,5 +1,5 @@
 /**
- * /llms.txt (llmstxt.org): a plain summary of the clinic for AI assistants and search (SEO plan §14, D-047).
+ * /llms.txt (llmstxt.org): a plain summary of the hospital for AI assistants and search (SEO plan §14, D-047).
  * Built from the same data as the pages (site.ts and the content collections), so it never says more than the site.
  * Open facts stay as [placeholders]; `check-placeholders` scans this file too.
  */

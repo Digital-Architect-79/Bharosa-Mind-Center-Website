@@ -96,6 +96,9 @@ decisions log, which the owner holds. The rules that apply here are all in this 
      on phrases repeated too often on one page; `scripts/check-placeholders.mjs` is the release check.
 8. **Copy:** plain English, short labels and no superlatives. Use the brand names "Bharosa Mind Center" and "A unit of
    Bharosa Neuro Psychiatry Hospitals", and the one logo lockup.
+   - **Bharosa Mind Center is a hospital, never a "clinic"** (owner, 2026-12-10, platform D-078): in page copy,
+     articles, FAQs, legal pages, alt text, structured data (`Hospital`, not `MedicalClinic`) and Sanity. The address
+     `/services/memory-clinic/` stays until a redirect is set up.
 9. **No vendor, agency or developer names anywhere** on the site: no "Designed by …", no credits, no comments
    naming a company.
 10. **No secrets.** Every `PUBLIC_` value ends up in the HTML. This repo needs no keys, and none may be added.

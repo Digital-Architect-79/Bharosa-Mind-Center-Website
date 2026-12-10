@@ -53,7 +53,7 @@ Every psychiatrist is trained across the full range of mental health problems. S
 
 - **Children and teenagers.** Look for a psychiatrist who regularly sees young people, and who involves parents and school where needed. Read more about [child and adolescent care](/services/child-and-adolescent/).
 - **Alcohol, drugs, gaming or betting.** Addiction care includes safe management of withdrawal, so ask about experience with [alcohol and drug problems](/services/alcohol-and-drugs/).
-- **Memory problems in older adults.** Memory changes need a careful check for physical causes, and support for the family. See the [memory clinic](/services/memory-clinic/).
+- **Memory problems in older adults.** Memory changes need a careful check for physical causes, and support for the family. See [memory and ageing care](/services/memory-clinic/).
 - **Pregnancy and after childbirth.** Some medicines need special care at this time, so tell the doctor if you are pregnant, planning a pregnancy or breastfeeding.
 - **Bipolar disorder, schizophrenia or severe depression.** These often need long-term follow-up and, at times, more support than a weekly visit, such as [psychiatric day care](/services/day-care/).
 
@@ -85,7 +85,7 @@ You can also ask for a second opinion at any stage. It is a normal part of care,
 
 ## Questions to ask when you call
 
-Start with the problem, not a label. When you call a clinic, ask:
+Start with the problem, not a label. When you call to book, ask:
 
 - Which doctor sees this kind of problem most often?
 - How long is the first appointment?

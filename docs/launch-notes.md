@@ -30,7 +30,7 @@ To see the current list: `ALLOW_PLACEHOLDERS=1 node scripts/check-placeholders.m
 | Consultation fee on the website | **done (D-049):** not printed; the site says the fee is shown when you book online, or the front desk tells you | `lib/site.ts` → `fees.howToKnow` |
 | Fee amounts for online booking | **set per doctor (D-051):** each doctor enters their own new-consultation and review fee on *My booking page* in the staff app (admin: *Online booking*). The desk charges the same fee. **Needed before booking opens:** each doctor's fees, hours and listing | staff app → My booking page / Online booking |
 | Free review window (days) | **done (D-051):** no free review; a review is a paid visit (window 0) | `settings.review.free_window_days` |
-| Pay at booking, or pay at the clinic? | **done:** pay online at booking (D-042, D-043) | — |
+| Pay at booking, or pay at the hospital? | **done:** pay online at booking (D-042, D-043) | — |
 | Online / phone consultations, insurance, referrals | **done (D-049):** all offered; FAQ answers updated | `lib/site.ts` → `serviceFacts` |
 
 ### A2b. Service-model facts used by the FAQ hub (D-047)
@@ -73,7 +73,7 @@ Other doctors: three placeholder files (`src/content/doctors/placeholder-*.md`) 
 | `src/assets/facility/consultation-office-1.png` | Home hero | not a photo of the branch (looks AI-generated) |
 | `src/assets/facility/day-care-ward-2.png` | Home day care band, day care hero | not a photo of the branch; shows beds and IV drips, which day care at Banjara Hills does not have |
 | `src/assets/facility/group-lounge-3.png` | Day care, "A typical day" | not a photo of the branch |
-| `src/assets/facility/clinic-office-4.png` | Network card, Bharosa Mind Center | not a photo of the branch |
+| `src/assets/facility/mind-center-office-4.png` | Network card, Bharosa Mind Center | not a photo of the branch |
 | `src/assets/branches/lb-nagar/entrance.webp` | LB Nagar hero, network card | an architect's 3D render, not a photo |
 
 The LB Nagar space photos, staff portraits, the building image and the book covers come from the hospital's own
