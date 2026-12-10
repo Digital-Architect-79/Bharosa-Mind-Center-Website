@@ -34,7 +34,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 
 1. CBT for insomnia, trauma-focused CBT, sex therapy and play therapy: which run at Banjara Hills?
 2. Admission and day care for bipolar disorder and schizophrenia at Banjara Hills.
-3. Memory clinic: are brain scans and blood tests done on site or arranged elsewhere?
+3. Memory and ageing care: are brain scans and blood tests done on site or arranged elsewhere?
 4. Is there a child psychiatrist, and is there an age range for the child and teen service?
 5. "No referral needed" and "Confidential" as hero facts on all 10 pages.
 6. Alcohol and drugs FAQ "Can someone come at night?": can the centre take people for psychiatric or addiction care at night?

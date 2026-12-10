@@ -28,7 +28,7 @@ Hyderabad. It is not a link-building channel. A good answer helps even if nobody
 
 1. **Read the community's rules.** Many subreddits ban self-promotion or links. Quora and every
    platform have their own policies. Where a rule is stricter than this document, follow the rule.
-2. **Check the fit.** The question must match something the clinic actually does (see the services in
+2. **Check the fit.** The question must match something the hospital actually does (see the services in
    the **Keyword map**) or be general mental-health information we have approved wording for.
 3. **Check for a crisis** (section 5). If the person may be in danger, follow section 5 first.
 4. **Check the source of what you will say.** Only use facts from the website, the approved FAQ answers
@@ -42,7 +42,7 @@ Hyderabad. It is not a link-building channel. A good answer helps even if nobody
 Put it at the **start** of the answer, not hidden at the end.
 
 **Team member (standard):**
-> Disclosure: I work with Bharosa Mind Center, a psychiatry clinic in Banjara Hills, Hyderabad. This is
+> Disclosure: I work with Bharosa Mind Center, a mental health hospital in Banjara Hills, Hyderabad. This is
 > general information, not medical advice.
 
 **Short form (comments, replies within a thread where you already disclosed):**

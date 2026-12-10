@@ -43,7 +43,7 @@ keyword is missing, propose three (2–4 words a Hyderabad patient or parent wou
   National Mental Health Survey, NIMH, or peer-reviewed journals. Year included. No numbers from blogs or news.
   Run `/blog factcheck` on the draft and drop anything it cannot match to its source.
 - Plain English for patients and families in India, short sentences, no jargon without a one-line explanation.
-  Say "Bharosa Mind Center" at most once in the body. No sales copy.
+  Say "Bharosa Mind Center" at most once in the body, and call it a hospital, never a "clinic" (D-078). No sales copy.
 - If the topic touches self-harm, suicide or crisis, say early, as plain text (no bold): call 112 or go to the
   nearest emergency department. No crisis-line boxes or helpline numbers (owner, 2026-12-01, D-068). For physical
   red-flag symptoms, the emergency line goes in the first paragraph, as in
