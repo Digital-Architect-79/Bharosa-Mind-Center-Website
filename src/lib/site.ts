@@ -10,8 +10,8 @@ export const BRANCH_BASE = '';
 export const site = {
   name: 'Bharosa Mind Center',
   branch: 'Banjara Hills',
-  legalLine: 'A unit of Bharosa Neuro Psychiatry Hospitals',
-  legalEntity: 'Bharosa Neuro Psychiatry Hospitals',
+  legalLine: 'A unit of Bharosa Neuro Psychiatry Hospital',
+  legalEntity: 'Bharosa Neuro Psychiatry Hospital',
   phone: { display: '+91 93918 51459', tel: '+919391851459' },
   /** Pre-filled message so the visitor need not type, and the desk sees the chat came from the website. */
   whatsapp: {

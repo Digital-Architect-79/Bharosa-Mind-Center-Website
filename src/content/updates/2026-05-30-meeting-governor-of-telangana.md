@@ -30,7 +30,7 @@ gallery:
   - image: ../../assets/news/governor-dr-uday-kiran.jpg
     alt: Dr. Uday Kiran at the meeting with the Governor of Telangana
 ---
-Dr. Uday Kiran, founder of Bharosa Neuro Psychiatry Hospitals, met the Governor of Telangana at Raj Bhavan to talk about mental health awareness, addiction recovery and access to healthcare.
+Dr. Uday Kiran, founder of Bharosa Neuro Psychiatry Hospital, met the Governor of Telangana at Raj Bhavan to talk about mental health awareness, addiction recovery and access to healthcare.
 
 He described Bharosa's work on mental health and addiction: treatment, rehabilitation, counselling and long-term recovery support. Over the past year, the Bharosa team has supported more than 2,000 patients.
 

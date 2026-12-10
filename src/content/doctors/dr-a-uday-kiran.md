@@ -6,7 +6,7 @@ shortName: "Dr. Uday Kiran"
 photo: "../../assets/doctors/dr-a-uday-kiran-portrait.png"
 photoAlt: "Dr. A. Uday Kiran in a white coat with a stethoscope, arms folded, smiling at the Bharosa reception"
 role: "Consultant Psychiatrist"
-headline: "Founder & CEO, Bharosa Neuro Psychiatry Hospitals · Consultant Psychiatrist"
+headline: "Founder & CEO, Bharosa Neuro Psychiatry Hospital · Consultant Psychiatrist"
 degrees:
   - "MBBS"
   - "MD (Psychiatry)"
@@ -40,7 +40,7 @@ journey:
   - { when: "2008–2014", title: "MBBS", text: "Kamineni Medical College" }
   - { when: "2014–2016", title: "Junior Residency, General Medicine" }
   - { when: "2016–2018", title: "Psychiatry and addiction care", text: "Clinical practice" }
-  - { when: "2018", title: "Founded Bharosa Neuro Psychiatry Hospitals", text: "LB Nagar, Hyderabad" }
+  - { when: "2018", title: "Founded Bharosa Neuro Psychiatry Hospital", text: "LB Nagar, Hyderabad" }
   - { when: "2022–2025", title: "MD (Psychiatry)", text: "Osmania Medical College" }
   - { when: "Certified", title: "Basic Course in Biomedical Research", text: "ICMR–National Institute of Epidemiology" }
 recognition:
@@ -60,6 +60,6 @@ quote:
   text: "Mental health care is not a privilege, it is a basic human necessity."
   attribution: "Dr. A. Uday Kiran, Founder, Bharosa"
 ---
-Dr. Uday Kiran trained in General Medicine before moving into psychiatry, and from 2016 worked in psychiatry and addiction care. In 2018 he founded Bharosa Neuro Psychiatry Hospitals in LB Nagar, Hyderabad. Bharosa now runs four centres: the NABH-accredited hospital in LB Nagar, long-stay care in Kothapet, Bharosa Eternal Home in Achampet, and the Mind Center in Banjara Hills.
+Dr. Uday Kiran trained in General Medicine before moving into psychiatry, and from 2016 worked in psychiatry and addiction care. In 2018 he founded Bharosa Neuro Psychiatry Hospital in LB Nagar, Hyderabad. Bharosa now runs four centres: the NABH-accredited hospital in LB Nagar, long-stay care in Kothapet, Bharosa Eternal Home in Achampet, and the Mind Center in Banjara Hills.
 
 At Banjara Hills he sees adults and families for outpatient psychiatry, and works with the centre’s psychologists on plans that combine medicine, therapy and family support.

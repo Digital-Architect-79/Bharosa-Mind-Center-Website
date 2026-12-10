@@ -47,6 +47,6 @@ faqs:
   - q: "What if I am not getting better?"
     a: "Tell us. We check the dose, side effects, sleep, alcohol and physical health first. Then we may change the dose or the medicine, add therapy, or suggest day care. If you have thoughts of ending your life, call 112 or go to the nearest emergency department."
 reviewedBy: dr-a-uday-kiran
-seoDescription: "Depression care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospitals."
+seoDescription: "Depression care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---
