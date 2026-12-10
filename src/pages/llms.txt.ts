@@ -54,7 +54,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Bharosa network',
     '',
-    `- [About Bharosa Neuro Psychiatry Hospitals](${url(routes.about)})`,
+    `- [About Bharosa Neuro Psychiatry Hospital](${url(routes.about)})`,
     `- [Bharosa Neuro Psychiatry Hospital, LB Nagar](${url(routes.lbNagar)}): inpatient care and 24×7 psychiatric emergency`,
     `- [Long-stay care, Kothapet](${url(routes.kothapet)})`,
     `- [Bharosa Eternal Home, Achampet](${url(routes.achampet)})`,

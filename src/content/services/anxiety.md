@@ -7,6 +7,6 @@ icon: activity
 department: psychiatry
 order: 20
 featured: true
-seoDescription: "Anxiety and panic care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospitals."
+seoDescription: "Anxiety and panic care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---

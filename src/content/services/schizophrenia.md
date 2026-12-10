@@ -8,6 +8,6 @@ department: psychiatry
 order: 50
 featured: true
 doctors: [dr-a-uday-kiran] # his practice areas (doctors/dr-a-uday-kiran.md focus)
-seoDescription: "Schizophrenia care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospitals."
+seoDescription: "Schizophrenia care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---

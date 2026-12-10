@@ -51,7 +51,7 @@ The same facts go into every other listing; the master copy is the **Citation ma
 ### Description (632 characters, limit 750)
 
 > Bharosa Mind Center is a psychiatry and psychology hospital in Banjara Hills, Hyderabad, and a
-> unit of Bharosa Neuro Psychiatry Hospitals. Adults, young people and families can see a psychiatrist by
+> unit of Bharosa Neuro Psychiatry Hospital. Adults, young people and families can see a psychiatrist by
 > appointment about depression, anxiety, stress, sleep problems, OCD, bipolar disorder, schizophrenia, and
 > alcohol, drug, gaming or betting habits. The hospital also offers counselling and therapy, child and
 > adolescent care, memory and ageing care, and psychiatric day care. When a hospital stay is needed, care is

@@ -22,7 +22,7 @@ To see the current list: `ALLOW_PLACEHOLDERS=1 node scripts/check-placeholders.m
 | Opening hours | **done:** open 24 hours, every day | `lib/site.ts` → `hours` |
 | Parking | **done:** parking available at the centre | `lib/site.ts` → `parking` |
 | Services at Banjara Hills | **done:** all services in the catalogue | `components/services/catalogue.ts` |
-| Social media links | **done (D-051):** Instagram, Facebook, YouTube and LinkedIn of Bharosa Neuro Psychiatry Hospitals, as linked from bharosahospitals.com (footer + `sameAs`) | `lib/site.ts` → `social` |
+| Social media links | **done (D-051):** Instagram, Facebook, YouTube and LinkedIn of Bharosa Neuro Psychiatry Hospital, as linked from bharosahospitals.com (footer + `sameAs`) | `lib/site.ts` → `social` |
 
 ### A2. Fees
 | Item | Shown as now | Where |

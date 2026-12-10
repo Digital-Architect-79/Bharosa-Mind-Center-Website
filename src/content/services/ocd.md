@@ -7,6 +7,6 @@ icon: repeat
 department: psychiatry
 order: 30
 featured: true
-seoDescription: "OCD care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospitals."
+seoDescription: "OCD care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---
