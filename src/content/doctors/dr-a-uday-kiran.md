@@ -2,9 +2,9 @@
 # W-05 Doctor profile (Figma 36:1073). Facts only (NMC 2026). Values in [brackets] are open decisions.
 name: "Dr. A. Uday Kiran"
 shortName: "Dr. Uday Kiran"
-# Real, consented photo, retouched (owner, 2026-11-13).
-photo: "../../assets/doctors/dr-a-uday-kiran-portrait.png"
-photoAlt: "Dr. A. Uday Kiran in a white coat with a stethoscope, arms folded, smiling at the Bharosa reception"
+# Real photo; replaced the retouched portrait (owner's update list, 2026-12-12).
+photo: "../../assets/doctors/dr-a-uday-kiran-with-book.jpg"
+photoAlt: "Dr. A. Uday Kiran in a dark suit, holding his book 100 Stories of Healing"
 role: "Consultant Psychiatrist"
 headline: "Founder & CEO, Bharosa Neuro Psychiatry Hospital · Consultant Psychiatrist"
 degrees:

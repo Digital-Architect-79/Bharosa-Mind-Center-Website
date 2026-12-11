@@ -41,9 +41,9 @@ const row = 'flex items-center justify-between gap-2 border-t border-line py-3.5
           <ul class="grid gap-x-6 md:grid-cols-2 lg:grid-cols-3">
             {g.items.filter((it) => it.slug).map((it) => (
               <li class="h-full">
-                <a href={href(it.slug!)} class:list={[row, 'group h-full hover:text-ink-2']}>
+                <a href={href(it.slug!)} class:list={[row, 'group h-full']}>
                   <span class="flex flex-col gap-0.5">
-                    <span>{it.label}</span>
+                    <span class="underline-offset-4 group-hover:underline">{it.label}</span>
                     {it.note && <span class="text-small font-normal text-ink-2">{it.note}</span>}
                   </span>
                   <Icon name="arrow-right" size={16} class="shrink-0 transition-transform group-hover:translate-x-0.5" />

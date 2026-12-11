@@ -9,6 +9,16 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import WaysToReach from '@/components/contact/WaysToReach.astro';
 import RequestForm from '@/components/contact/RequestForm.astro';
 import LocationCard from '@/components/ui/LocationCard.astro';
+import Heading from '@/components/network/Heading.astro';
+import PhotoGrid from '@/components/network/PhotoGrid.astro';
+import lobby from '@/assets/facility/lobby.jpg';
+import reception from '@/assets/facility/reception.jpg';
+import waitingArea from '@/assets/facility/waiting-area.jpg';
+import consultationRoom from '@/assets/facility/consultation-room-2.jpg';
+import counsellingRoom from '@/assets/facility/counselling-room-2.jpg';
+import therapyRoom from '@/assets/facility/therapy-room.jpg';
+import patientRoom from '@/assets/facility/patient-room.jpg';
+import treatmentRoom from '@/assets/facility/treatment-room.jpg';
 import Icon from '@/components/ui/Icon.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { bookingMode, routes, site } from '@/lib/site';
@@ -86,6 +96,32 @@ const beforeVisit = [
         variant="full"
         headingLevel="h2"
         class="rounded-2xl border border-line bg-surface p-6 shadow-card lg:p-8"
+      />
+    </div>
+  </section>
+
+  <section class="section-y bg-linen" aria-labelledby="inside-title">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
+      <Heading
+        id="inside-title"
+        eyebrow="Inside the hospital"
+        title={`${site.name}, ${site.branch}`}
+        lead="What you will see when you visit: a quiet lounge, private rooms for consultation and therapy, and rooms for care through the day."
+      />
+      <PhotoGrid
+        cols={4}
+        label={`Photos of ${site.name}, ${site.branch}`}
+        captions={[
+          `Waiting lounge with the ${site.name} sign`,
+          `Reception at ${site.name}`,
+          'Seating outside the consultation rooms',
+          'Consultation room',
+          'Counselling room',
+          'Therapy room',
+          'Patient room',
+          'Treatment room',
+        ]}
+        photos={[lobby, reception, waitingArea, consultationRoom, counsellingRoom, therapyRoom, patientRoom, treatmentRoom]}
       />
     </div>
   </section>
