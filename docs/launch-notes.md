@@ -59,7 +59,7 @@ Dr. A. Uday Kiran, specifically:
   the profile's journey years (MBBS 2008–2014, residency 2014–2016), which do not match the certificate.
 - [x] languages: English, Telugu, Hindi
 - [x] Banjara Hills consulting hours: every day, 10:00 am – 6:00 pm (owner, 2026-11-24)
-- [ ] portrait photo (consented)
+- [x] portrait photo: real photo with his book (owner update list, 2026-12-12; also set in Sanity)
 - [ ] signature image (for prescriptions, OP system)
 
 Other doctors: three placeholder files (`src/content/doctors/placeholder-*.md`) are kept but not shown
@@ -80,7 +80,7 @@ The LB Nagar space photos, staff portraits, the building image and the book cove
 gallery and sites; the owner confirmed consent (D-055). Replace the stand-in above when a real photo is available.
 28 pages show image placeholders. Needed, in order of impact:
 1. ~~Hero: a consultation room at Banjara Hills~~ (done, 2026-12-12)
-2. **Dr. A. Uday Kiran portrait**
+2. ~~Dr. A. Uday Kiran portrait~~ (done, 2026-12-12)
 3. ~~Day care room~~ (done, 2026-12-12)
 4. ~~Reception / waiting area~~ (done, 2026-12-12)
 5. Building exterior / entrance (helps people find it)
