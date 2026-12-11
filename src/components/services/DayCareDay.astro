@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import groupRoom from '@/assets/facility/group-lounge-3.png';
+import counsellingRoom from '@/assets/facility/counselling-room.jpg';
 /** W-03 A typical day (35:737): example timetable beside a photo slot. */
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
@@ -24,7 +24,7 @@ const day: { time: string; icon: IconName; title: string; text: string }[] = [
         title="Structure that helps you get back on your feet"
         lead="Times are an example. Your plan is built with you and reviewed every week."
       />
-      <Image src={groupRoom} alt="Group room at Bharosa Mind Center, Banjara Hills" width={1672} height={941} class="hidden h-[300px] w-full rounded-xl object-cover lg:block" />
+      <Image src={counsellingRoom} alt="Counselling room at Bharosa Mind Center, Banjara Hills" width={1100} height={600} fit="cover" position="center" class="hidden h-[300px] w-full rounded-xl object-cover lg:block" />
     </div>
     <ol class="flex flex-col lg:flex-1">
       {day.map((s) => (

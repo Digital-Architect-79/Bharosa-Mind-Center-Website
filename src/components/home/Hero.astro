@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import consultRoom from '@/assets/facility/consultation-office-1.png';
+import lobby from '@/assets/facility/lobby.jpg';
 /** W-01 Hero (76:2267) / M-01 Hero (77:639). */
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -22,6 +22,6 @@ import { bookLabel, routes, site } from '@/lib/site';
         <span>Or call <a href={`tel:${site.phone.tel}`} class="py-1.5 font-semibold text-ink lg:font-normal lg:text-ink-2">{site.phone.display}</a> · {site.hours.days}</span>
       </p>
     </div>
-    <Image src={consultRoom} alt="Consultation room at Bharosa Mind Center, Banjara Hills" width={1536} height={1024} widths={[400, 700, 1000, 1536]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
+    <Image src={lobby} alt="Waiting lounge at Bharosa Mind Center, Banjara Hills, with the Bharosa Mind Center sign" width={1440} height={1080} fit="cover" position="center" widths={[400, 700, 1000, 1440]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
   </div>
 </section>

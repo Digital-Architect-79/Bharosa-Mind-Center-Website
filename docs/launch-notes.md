@@ -67,23 +67,22 @@ Other doctors: three placeholder files (`src/content/doctors/placeholder-*.md`) 
 
 ### A4. Photos (real, consented only, never AI or stock: CLAUDE.md §10, §21)
 
-**Temporary stand-ins, approved by the owner on 2026-11-15 (D-055), to be replaced with real photographs:**
+**Banjara Hills (done, 2026-12-12):** the four AI stand-ins in `src/assets/facility/` were replaced with the owner's own
+photos of the center (home hero, day care band, day care hero and "A typical day", the network card) and a photo grid
+on the contact page. Photos were converted to JPG with location data removed.
+
+**Temporary stand-in still to replace, approved by the owner on 2026-11-15 (D-055):**
 | Image | Where it shows | Why it is temporary |
 |---|---|---|
-| `src/assets/facility/consultation-office-1.png` | Home hero | not a photo of the branch (looks AI-generated) |
-| `src/assets/facility/day-care-ward-2.png` | Home day care band, day care hero | not a photo of the branch; shows beds and IV drips, which day care at Banjara Hills does not have |
-| `src/assets/facility/group-lounge-3.png` | Day care, "A typical day" | not a photo of the branch |
-| `src/assets/facility/mind-center-office-4.png` | Network card, Bharosa Mind Center | not a photo of the branch |
 | `src/assets/branches/lb-nagar/entrance.webp` | LB Nagar hero, network card | an architect's 3D render, not a photo |
 
 The LB Nagar space photos, staff portraits, the building image and the book covers come from the hospital's own
-gallery and sites; the owner confirmed consent (D-055). Replace the five stand-ins above when the photo shoot is done
-(Banjara Hills: shot list below).
+gallery and sites; the owner confirmed consent (D-055). Replace the stand-in above when a real photo is available.
 28 pages show image placeholders. Needed, in order of impact:
-1. **Hero:** a consultation room at Banjara Hills (home page, first thing people see)
+1. ~~Hero: a consultation room at Banjara Hills~~ (done, 2026-12-12)
 2. **Dr. A. Uday Kiran portrait**
-3. Day care room
-4. Reception / waiting area
+3. ~~Day care room~~ (done, 2026-12-12)
+4. ~~Reception / waiting area~~ (done, 2026-12-12)
 5. Building exterior / entrance (helps people find it)
 6. Each other doctor's portrait (when confirmed)
 7. Network centres: LB Nagar hospital, Kothapet residence, Achampet (Eternal Home) grounds
