@@ -230,6 +230,7 @@ export const footerHelp = [
   { label: 'Our doctors', href: routes.doctors },
   { label: 'Guides and articles', href: routes.blog },
   { label: 'News and events', href: routes.news },
+  { label: 'Gallery', href: routes.gallery },
   { label: 'About Bharosa', href: routes.about },
 ] as const;
 
