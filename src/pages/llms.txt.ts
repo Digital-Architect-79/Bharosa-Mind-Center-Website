@@ -20,7 +20,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
   const lines = [
     `# ${site.name}, ${site.branch}`,
     '',
-    `> ${site.name} is a private mental health centre in ${site.branch}, ${site.address.city}, India: psychiatry, counselling and psychology, de-addiction, psychiatric day care and inpatient care, including detox. ${site.legalLine}. Bharosa's hospital in LB Nagar also provides inpatient care and 24×7 psychiatric emergency care.`,
+    `> ${site.name} is a private mental health centre in ${site.branch}, ${site.address.city}, India: psychiatry, counselling and psychology, de-addiction, psychiatric day care, inpatient care including detox, and 24-hour psychiatric emergency and acute care. ${site.legalLine}. Bharosa's hospital in LB Nagar also provides inpatient care and 24×7 psychiatric emergency care.`,
     '',
     '',
     `- Phone and WhatsApp: ${site.phone.display}`,
