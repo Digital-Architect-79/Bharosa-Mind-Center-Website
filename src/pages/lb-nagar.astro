@@ -28,6 +28,7 @@ import priyankaPhoto from '@/assets/team/dr-priyanka.webp';
 import madhuPhoto from '@/assets/team/dr-madhu-vamsi-ganduri.webp';
 import rajKumarPhoto from '@/assets/team/dr-raj-kumar.webp';
 import rajeshPhoto from '@/assets/team/dr-rajesh-kumar-r.webp';
+import gayathriPhoto from '@/assets/team/rapulu-gayathri.webp';
 
 const branch = await getEntry('branches', 'lb-nagar');
 if (!branch) throw new Error('Missing branches/lb-nagar.md');
@@ -42,13 +43,14 @@ const services = [
   { label: '10 am–4 pm', title: 'Daycare Schizophrenia Program', text: 'Structured day programme, Monday to Saturday' },
 ];
 
-// Doctors at LB Nagar (72:1917). Facts as shown in Figma; a role shows only once confirmed (CLIENT_INPUTS.md).
+// Doctors and psychologists at LB Nagar (72:1917). Facts as shown in Figma; a role shows only once confirmed (CLIENT_INPUTS.md).
 const team = [
   { name: 'Dr. B. Nikitha Reddy', photo: nikithaPhoto, role: 'Chief Psychiatrist · MBBS, MD (Psychiatry), IMH Visakhapatnam' },
   { name: 'Dr. Priyanka', photo: priyankaPhoto, role: '' },
   { name: 'Dr. Madhu Vamsi Ganduri', photo: madhuPhoto, role: '' },
   { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: '' },
   { name: 'Dr. Rajesh Kumar R', photo: rajeshPhoto, role: 'Anaesthetist, ECT' },
+  { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor) · M.A. Psychology' },
 ];
 
 const visit = [
@@ -140,8 +142,8 @@ const crumbs = [
 
   <section class="section-y bg-linen" aria-labelledby="team-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading id="team-title" eyebrow="Our team" title="Doctors at LB Nagar" />
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+      <Heading id="team-title" eyebrow="Our team" title="Doctors and psychologists at LB Nagar" />
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-6 lg:gap-6">
         {team.map((d) => (
           <li class="flex flex-col gap-2.5">
             {d.photo ? (
