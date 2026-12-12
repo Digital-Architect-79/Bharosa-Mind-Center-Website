@@ -27,7 +27,7 @@ const medicalReview = z.enum(['pending', 'approved']).default('pending');
 
 const services = defineCollection({
   loader: source('services'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(), // card + H1 noun, e.g. "Depression"
     h1: z.string(), // "Depression treatment in Banjara Hills"
     summary: z.string(), // card text
@@ -58,7 +58,10 @@ const services = defineCollection({
     reviewedOn: z.coerce.date().optional(),
     seoTitle: z.string().optional(),
     seoDescription: z.string(),
-  }),
+    // Hero photo. Used by the day care page (W-03); falls back to the bundled therapy room photo. Consented photo only.
+    heroImage: image().optional(),
+    heroImageAlt: z.string().optional(), // required with heroImage: describes the actual photo
+  }).refine((d) => !d.heroImage || !!d.heroImageAlt, { message: 'A hero photo needs heroImageAlt (meaningful alt text)' }),
 });
 
 const doctors = defineCollection({

@@ -35,7 +35,7 @@ const crumbs = [
   description={entry.data.seoDescription}
   jsonLd={[breadcrumbJsonLd(siteUrl, crumbs), ...faqPageJsonLd(faqs)]}
 >
-  <DayCareHero breadcrumb={crumbs} />
+  <DayCareHero breadcrumb={crumbs} image={entry.data.heroImage} imageAlt={entry.data.heroImageAlt} />
   <DayCareFit />
   <DayCareDay />
   <DayCareJoin />
