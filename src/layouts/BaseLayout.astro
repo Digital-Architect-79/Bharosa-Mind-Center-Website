@@ -4,6 +4,7 @@ import Header from '@/components/ui/Header.astro';
 import Footer from '@/components/ui/Footer.astro';
 import MobileActionBar from '@/components/ui/MobileActionBar.astro';
 import SiteCounts from '@/components/ui/SiteCounts.astro';
+import EmergencyCare from '@/components/home/EmergencyCare.astro';
 import { breadcrumbJsonLd, hospitalJsonLd } from '@/lib/seo';
 import { routes, site } from '@/lib/site';
 import { getImage } from 'astro:assets';
@@ -20,6 +21,8 @@ interface Props {
   hideActionBar?: boolean;
   /** Phone for the mobile Call / WhatsApp bar (network pages use the LB Nagar 24×7 line). */
   actionPhone?: { tel: string; display: string };
+  /** Leave out the emergency and acute care band above the footer (the home page shows its own near the top). */
+  hideEmergencyBand?: boolean;
   noindex?: boolean;
   ogImage?: string;
   /** Social share image details, when `ogImage` is set. */
@@ -31,7 +34,7 @@ interface Props {
   breadcrumb?: { name: string; href: string }[];
 }
 
-const { title, description, jsonLd = [], hideActionBar = false, actionPhone, noindex = false, article, breadcrumb } = Astro.props;
+const { title, description, jsonLd = [], hideActionBar = false, actionPhone, hideEmergencyBand = false, noindex = false, article, breadcrumb } = Astro.props;
 // Pages without their own share image (home, services, doctors, contact …) use the brand card: logo on Linen, 1200×630.
 const fallbackOg = Astro.props.ogImage ? undefined : await getImage({ src: shareCard, width: 1200, format: 'jpeg', quality: 85 });
 const ogImage = Astro.props.ogImage ?? fallbackOg?.src;
@@ -101,6 +104,7 @@ const structured = [...(hospitalPage ? [hospitalJsonLd(siteUrl, { logo: schemaLo
     <Header />
     <main id="main">
       <slot />
+      {!hideEmergencyBand && <EmergencyCare placement="page" phone={actionPhone} />}
     </main>
     <Footer />
     {!hideActionBar && <MobileActionBar phone={actionPhone} />}
