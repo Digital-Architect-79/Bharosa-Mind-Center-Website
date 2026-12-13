@@ -13,7 +13,8 @@ import PhotoGrid from '@/components/network/PhotoGrid.astro';
 import CtaBand from '@/components/network/CtaBand.astro';
 import { hospitalLine } from '@/components/network/contact';
 import Button from '@/components/ui/Button.astro';
-import Monogram from '@/components/ui/Monogram.astro';
+import TeamGrid from '@/components/network/TeamGrid.astro';
+import { lbNagarTeam } from '@/lib/lb-nagar-team';
 import MapCard from '@/components/network/MapCard.astro';
 import Network from '@/components/home/Network.astro';
 import { routes, site } from '@/lib/site';
@@ -22,17 +23,6 @@ import reception from '@/assets/branches/lb-nagar/reception.webp';
 import ward from '@/assets/branches/lb-nagar/ward.webp';
 import patientBays from '@/assets/branches/lb-nagar/patient-bays.webp';
 import consultationRoom from '@/assets/branches/lb-nagar/consultation-room.webp';
-import { Image } from 'astro:assets';
-import nikithaPhoto from '@/assets/team/dr-b-nikitha-reddy.webp';
-import priyankaPhoto from '@/assets/team/dr-priyanka.webp';
-import madhuPhoto from '@/assets/team/dr-madhu-vamsi-ganduri.webp';
-import rajKumarPhoto from '@/assets/team/dr-raj-kumar.webp';
-import anilPhoto from '@/assets/team/anil-kumar.webp';
-import rajeshPhoto from '@/assets/team/dr-rajesh-kumar-r.webp';
-import gayathriPhoto from '@/assets/team/rapulu-gayathri.webp';
-import raghutejaPhoto from '@/assets/team/dr-raghuteja.webp';
-import pavanPhoto from '@/assets/team/dr-pavan-chandanam.webp';
-import yaminiPhoto from '@/assets/team/ballepu-yamini.webp';
 
 const branch = await getEntry('branches', 'lb-nagar');
 if (!branch) throw new Error('Missing branches/lb-nagar.md');
@@ -47,19 +37,6 @@ const services = [
   { label: '10 am–4 pm', title: 'Daycare Schizophrenia Program', text: 'Structured day programme, Monday to Saturday' },
 ];
 
-// Doctors and psychologists at LB Nagar (72:1917). Roles and qualifications as listed on bharosahospitals.com (owner, 2026-12-13).
-const team = [
-  { name: 'Dr. B. Nikitha Reddy', photo: nikithaPhoto, role: 'Chief Psychiatrist', quals: 'MBBS, MD (Psychiatry), IMH Visakhapatnam, TSMC Reg. No. 12065' },
-  { name: 'Dr. Priyanka', photo: priyankaPhoto, role: 'Consultant Psychiatrist', quals: 'MBBS, MD (Psychiatry)' },
-  { name: 'Dr. Raghuteja', photo: raghutejaPhoto, role: 'Consultant General and Minimally Invasive Surgeon', quals: 'MBBS, DNB, FMAS' },
-  { name: 'Dr. Madhu Vamsi Ganduri', photo: madhuPhoto, role: 'Consultant Psychiatrist, Sexologist', quals: 'MBBS, MD (Psychiatry), DNB (Psychiatry), PGCAMH' },
-  { name: 'Dr. Pavan Chandanam', photo: pavanPhoto, role: 'Complex Trauma and Joint Replacement Surgeon', quals: 'MBBS, MS (Ortho)' },
-  { name: 'Dr. Rajesh Kumar R', photo: rajeshPhoto, role: 'Anaesthetist, ECT', quals: 'MBBS, DNB (Anaesthesia), IDCCM (Critical Care)' },
-  { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: 'Psychiatrist', quals: 'MBBS, MD (Psychiatry), TSMC Reg. No. TSMC/FMR/15622' },
-  { name: 'Anil Kumar', photo: anilPhoto, role: '', quals: '' },
-  { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology' },
-  { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology' },
-];
 
 const visit = [
   { label: 'Address', value: branch.data.address },
@@ -151,20 +128,7 @@ const crumbs = [
   <section class="section-y bg-linen" aria-labelledby="team-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <Heading id="team-title" eyebrow="Our team" title="Doctors and psychologists at LB Nagar" />
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
-        {team.map((d) => (
-          <li class="flex flex-col gap-2.5">
-            {d.photo ? (
-              <Image src={d.photo} alt={`Portrait of ${d.name}`} widths={[220, 440]} sizes="(min-width: 1024px) 220px, 45vw" class="block aspect-[220/260] w-full rounded-xl object-cover object-[50%_20%]" />
-            ) : (
-              <Monogram name={d.name} class="aspect-[220/260] w-full rounded-xl" />
-            )}
-            <h3 class="text-body font-semibold text-ink">{d.name}</h3>
-            {d.role && <p class="text-small text-ink-2">{d.role}</p>}
-            {d.quals && <p class="text-small text-ink-2">{d.quals}</p>}
-          </li>
-        ))}
-      </ul>
+      <TeamGrid team={lbNagarTeam} />
     </div>
   </section>
 

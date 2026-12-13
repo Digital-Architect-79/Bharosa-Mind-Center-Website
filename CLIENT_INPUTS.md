@@ -14,8 +14,8 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 4 | Achampet: distance from Hyderabad; room types; outdoor spaces; wellbeing programme; nursing model; family stays | `src/pages/achampet.astro` (`facts`, set `confirmed: true` per item) |
 | 5 | LB Nagar: NABH certificate number | `src/pages/lb-nagar.astro`, hero facts |
 | 6 | LB Nagar: roles of Dr. Priyanka, Dr. Madhu Vamsi Ganduri and Dr. Raj Kumar | `src/pages/lb-nagar.astro`, `team` |
-| 7 | Dr. Anusha's exact title | `src/pages/about.astro`, `leaders` |
-| 8 | Headshots for the leadership team (Dr. A. Uday Kiran, Dr. Anusha) | `src/pages/about.astro` (monogram shows until then) |
+| 7 | ~~Dr. Anusha's exact title~~ (not needed: removed from About, owner 2026-12-13) | — |
+| 8 | Headshot for the leadership team (Dr. A. Uday Kiran) | `src/pages/about.astro` (monogram shows until then) |
 
 ## Needed for planned improvements
 

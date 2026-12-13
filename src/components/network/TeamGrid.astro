@@ -1,0 +1,26 @@
+---
+/** Team cards (photo, name, role, qualifications), as on the LB Nagar page (72:1917). */
+import { Image } from 'astro:assets';
+import Monogram from '@/components/ui/Monogram.astro';
+import type { TeamMember } from '@/lib/lb-nagar-team';
+
+interface Props {
+  team: TeamMember[];
+  label?: string;
+}
+const { team, label } = Astro.props;
+---
+<ul class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-6" aria-label={label}>
+  {team.map((d) => (
+    <li class="flex flex-col gap-2.5">
+      {d.photo ? (
+        <Image src={d.photo} alt={`Portrait of ${d.name}`} widths={[220, 440]} sizes="(min-width: 1024px) 220px, 45vw" class="block aspect-[220/260] w-full rounded-xl object-cover object-[50%_20%]" />
+      ) : (
+        <Monogram name={d.name} class="aspect-[220/260] w-full rounded-xl" />
+      )}
+      <h3 class="text-body font-semibold text-ink">{d.name}</h3>
+      {d.role && <p class="text-small text-ink-2">{d.role}</p>}
+      {d.quals && <p class="text-small text-ink-2">{d.quals}</p>}
+    </li>
+  ))}
+</ul>
