@@ -5,6 +5,7 @@ export const pagePath: Record<string, (slug: string) => string> = {
   post: (s) => `/blog/${s}/`,
   service: (s) => `/services/${s}/`,
   doctor: (s) => `/doctors/${s}/`,
+  update: (s) => `/news/${s}/`,
 }
 
 /**

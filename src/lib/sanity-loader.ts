@@ -30,6 +30,8 @@ export const sanityTypes = {
   branches: 'branch',
   faqs: 'faq',
   videos: 'video',
+  updates: 'update',
+  highlights: 'highlight',
 } as const;
 
 type Collection = keyof typeof sanityTypes;

@@ -16,7 +16,7 @@ CSP and rule 1 are unchanged.
 | Switch | `CONTENT_SOURCE` | `sanity` loads from Sanity. Unset loads the Markdown in `src/content/`. CI sets `sanity`. |
 | Medical review gate | `scripts/check-placeholders.mjs` | With `CONTENT_SOURCE=sanity` it reads the review state the loader wrote to `.astro/sanity/review-*.json`. |
 | Import | `studio/scripts/import-markdown.ts` | Copies `src/content/` into the dataset. Safe to re-run: it replaces documents, it does not duplicate them. |
-| Exception: updates | `src/content/updates/` | Network news on the About page is Markdown in the repo only, in both modes. Not in Sanity (`docs/updates.md`). |
+| News and "What's new" | Studio: "News", "What's new (home)" | Network news (`updates`) and the home carousel (`highlights`) are in Sanity like the rest since 2026-12-01 (`docs/updates.md`). |
 
 Every document still goes through the same collection schema as before. A Sanity document that breaks the schema
 (for example a cover with no alt text) fails the build, so nothing broken gets published.
@@ -101,7 +101,8 @@ Sanity (manage → API → Webhooks):
 
 - URL: `https://api.github.com/repos/<owner>/<repo>/dispatches`
 - Method `POST`, dataset `production`, trigger on create, update and delete, filter
-  `_type in ["service","doctor","post","faq","branch","video","redirect"]`, drafts off.
+  `_type in ["service","doctor","post","faq","branch","video","update","highlight","redirect"]`, drafts off.
+  (`update` and `highlight` were added on 2026-12-01; without them, publishing news does not rebuild the site.)
 - Headers: `Accept: application/vnd.github+json` and `Authorization: Bearer <token>`, where the token is a
   fine-grained GitHub token for this repo only, with "Contents: read and write". It is stored in Sanity, never
   in this repo.

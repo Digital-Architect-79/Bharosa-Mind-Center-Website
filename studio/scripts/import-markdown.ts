@@ -4,6 +4,7 @@
  *
  *   pnpm import:markdown            # dry run: prints what would be written
  *   pnpm import:markdown -- --write # writes to the dataset
+ *   pnpm import:markdown -- --only updates,highlights --write # only these folders; other documents are untouched
  *
  * Runs through `sanity exec --with-user-token`, so it uses your own Sanity login. No token is stored anywhere.
  */
@@ -16,10 +17,13 @@ import {parse} from 'yaml'
 
 const CONTENT = fileURLToPath(new URL('../../src/content/', import.meta.url))
 const write = process.argv.includes('--write')
+const onlyArg = process.argv[process.argv.indexOf('--only') + 1]
+const only = process.argv.includes('--only') ? new Set(onlyArg?.split(',')) : undefined
 const client = getCliClient({apiVersion: '2025-02-19'})
 
 type Ref = {field: string; to: string; many?: boolean}
-type Config = {type: string; refs?: Ref[]; images?: string[]}
+/** `slug` turns the file name into the page address, e.g. "2026-10-19-bathukamma" → "bathukamma". */
+type Config = {type: string; refs?: Ref[]; images?: string[]; slug?: (file: string) => string}
 
 /** Which frontmatter fields are references or images. Everything else is copied as is. */
 const collections: Record<string, Config> = {
@@ -43,6 +47,10 @@ const collections: Record<string, Config> = {
   branches: {type: 'branch'},
   faqs: {type: 'faq', refs: [{field: 'reviewedBy', to: 'doctor'}]},
   videos: {type: 'video', refs: [{field: 'speaker', to: 'doctor'}], images: ['cover']},
+  // News: the file's date prefix is not part of the URL (/news/<slug>/), so it is not part of the page address.
+  updates: {type: 'update', images: ['photo', 'cardPhoto', 'gallery[].image'], slug: (f) => f.replace(/^\d{4}-\d{2}-\d{2}-/, '')},
+  // Highlights: the number prefix only ordered the files; `order` does that in Sanity.
+  highlights: {type: 'highlight', images: ['photo'], slug: (f) => f.replace(/^\d+-/, '')},
 }
 
 /** Stable document id for a type and slug. Slugs may contain "/" (faqs/hub/...), which ids may not. */
@@ -89,13 +97,15 @@ async function uploadImage(file: string): Promise<{_type: 'image'; asset: {_type
 async function main() {
   const docs: Record<string, unknown>[] = []
   for (const [dir, cfg] of Object.entries(collections)) {
+    if (only && !only.has(dir)) continue
     for (const file of await mdFiles(join(CONTENT, dir))) {
       const text = await readFile(file, 'utf8')
       const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/)
       if (!m) throw new Error(`No front matter: ${file}`)
       const data = (parse(m[1]) ?? {}) as Record<string, any>
       const body = m[2].trim()
-      const slug = relative(join(CONTENT, dir), file).replace(/\.md$/, '').split('\\').join('/')
+      const name = relative(join(CONTENT, dir), file).replace(/\.md$/, '').split('\\').join('/')
+      const slug = cfg.slug ? cfg.slug(name) : name
 
       for (const r of cfg.refs ?? []) {
         const v = data[r.field]

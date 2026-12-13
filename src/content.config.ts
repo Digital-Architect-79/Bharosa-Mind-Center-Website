@@ -226,9 +226,9 @@ const videos = defineCollection({
 });
 
 /**
- * Updates: network news (events, openings, press, recognitions). Kept as Markdown in this repo only, in
- * src/content/updates/ (never read from Sanity at runtime or hot-linked from another site), and added on request by
- * whoever maintains the repo (docs/updates.md). Shown as "News and events" on the home page, as "News and updates"
+ * Updates: network news (events, openings, press, recognitions). Edited in Sanity ("News"), read at build time
+ * like every other collection; src/content/updates/ is the Markdown fallback (docs/updates.md). Never hot-linked
+ * from another site. Shown as "News and events" on the home page, as "News and updates"
  * on the About page, and as /news/ with one page per item (the Markdown body is the article).
  * Photos are real, consented photos in src/assets/news/ (CLAUDE.md rule 3). No links in the text, and the NMC wording
  * rules apply (rule 4). The checks below fail the build when an entry breaks them.
@@ -245,7 +245,7 @@ const updateText = (max: number) =>
     .refine((t) => !BANNED_UPDATE_WORDS.test(t), { message: 'NMC wording (rule 4): no superlatives, outcome promises or "expert/excellence" claims' });
 
 const updates = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/updates' }),
+  loader: source('updates'),
   schema: ({ image }) =>
     z
       .object({
@@ -275,12 +275,13 @@ const updates = defineCollection({
 /**
  * Highlights: the home page "What's new" carousel (src/components/home/WhatsNew.astro, docs/updates.md). Openings,
  * programmes and similar news from across the network, each with an optional real, consented photo (CLAUDE.md rule 3)
- * in src/assets/highlights/ and an optional link to a page on THIS site (a `routes` key, never another site).
- * Kept in this repo only. Same NMC wording rules as updates: no poster slogans, superlatives or outcome promises.
+ * and an optional link to a page on THIS site (a `routes` key, never another site). Edited in Sanity
+ * ("What's new (home)"); src/content/highlights/ is the Markdown fallback. Same NMC wording rules as updates: no
+ * poster slogans, superlatives or outcome promises.
  */
 const HIGHLIGHT_LINKS = ['lbNagar', 'kothapet', 'achampet', 'dayCare', 'services', 'contact', 'about'] as const;
 const highlights = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/highlights' }),
+  loader: source('highlights'),
   schema: ({ image }) =>
     z
       .object({
