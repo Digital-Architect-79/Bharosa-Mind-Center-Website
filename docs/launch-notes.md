@@ -97,7 +97,7 @@ Photos of patients are not used.
 | Privacy notice (DPDP) | **approved by the owner, 2026-11-13 (D-050)** (DPDP Act 2023 + Rules 2025, MHCA 2017) | `src/pages/privacy.astro` |
 | Terms of use | **approved by the owner, 2026-11-13 (D-050)** | `src/pages/terms.astro` |
 | Refund & cancellation policy (Razorpay check; includes "nothing is shipped") | **approved by the owner, 2026-11-13 (D-050)**. 24-hour notice and 5–7 working days are in `refundPolicy` | `src/pages/refund-cancellation.astro`, `lib/site.ts` |
-| Grievance officer: name, email, phone | **done (D-050):** Arjun Raj, Grievance Officer, grievance@bharosamindcenter.com, +91 93918 51459. Mailbox created at Hostinger (owner, 2026-11-24) | `lib/site.ts` → `grievanceOfficer` + `settings.compliance.grievance_officer` |
+| Grievance officer: name, email, phone | **done (D-050):** Grievance Officer, grievance@bharosamindcenter.com, +91 93918 51459. Mailbox created at Hostinger (owner, 2026-11-24). No person named since 2026-12-13 (owner) | `lib/site.ts` → `grievanceOfficer` + `settings.compliance.grievance_officer` |
 | Clinical establishment registration no. | not shown. (The Form 20 drug licence sent on 2026-11-24 is Bharosa Pharmacy, Kharmanghat, not this registration and not Banjara Hills: not used.) | footer / about (CLAUDE.md §20) |
 | GSTIN, pharmacy licence numbers | not on the website; needed for OP invoices | `settings` |
 
