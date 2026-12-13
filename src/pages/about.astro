@@ -12,10 +12,9 @@ import Network from '@/components/home/Network.astro';
 import Updates from '@/components/about/Updates.astro';
 import { routes, site } from '@/lib/site';
 import { socialProfiles } from '@/lib/seo';
-import bharosaBuilding from '@/assets/brand/bharosa-hospital-building.png';
-import alishaPhoto from '@/assets/team/alisha-baniya.webp';
+import buildingRender from '@/assets/brand/bharosa-hospital-building-render.webp';
+import brandMark from '@/assets/brand/mark.png';
 import abhilashPhoto from '@/assets/team/m-abhilash-reddy.webp';
-import hymavathiPhoto from '@/assets/team/paila-hymavathi.webp';
 import founderPhoto from '@/assets/doctors/dr-a-uday-kiran-with-book.jpg';
 import peaceOfMindCover from '@/assets/books/peace-of-mind-formula.jpg';
 import storiesOfHealingCover from '@/assets/books/100-stories-of-healing.jpg';
@@ -45,10 +44,7 @@ const principles = [
 // Leadership (72:1652). A person links to their profile when they are in the doctors collection.
 const leaders: { name: string; role: string; photo?: ImageMetadata }[] = [
   { name: 'Dr. A. Uday Kiran', role: 'Founder & CEO' },
-  { name: 'Alisha Baniya', role: 'Vice President', photo: alishaPhoto },
   { name: 'M. Abhilash Reddy', role: 'Operations Manager', photo: abhilashPhoto },
-  { name: 'Paila Hymavathi', role: 'Manager, Bharosa Mind Center · B.Pharm, Vagdevi College of Pharmacy, Gurazala', photo: hymavathiPhoto },
-  { name: 'Dr. Anusha', role: '' }, // title to confirm (CLIENT_INPUTS.md)
 ];
 const leadership = leaders.map((p) => {
   const doc = doctors.find((d) => d.data.listed && d.data.name === p.name);
@@ -152,9 +148,30 @@ const crumbs = [
       { value: 'NABH', label: 'accredited hospital' },
     ]}
     photoCaption="Bharosa Neuro Psychiatry Hospital building with the Bharosa logo"
-    photo={bharosaBuilding}
     photoTall
-  />
+  >
+    <div slot="media" class="flex w-full min-w-0 flex-col items-center justify-center gap-8 rounded-2xl border border-inverse-2/15 bg-inverse/5 px-6 py-10 lg:h-[600px] lg:gap-10 lg:px-10">
+      <figure class="flex flex-col items-center gap-3">
+        <Image
+          src={buildingRender}
+          alt="Bharosa Neuro Psychiatry Hospital building, LB Nagar (architect's drawing)"
+          widths={[240, 478]}
+          sizes="240px"
+          loading="eager"
+          fetchpriority="high"
+          class="block h-auto w-[200px] rounded-xl shadow-lg lg:w-[240px]"
+        />
+      </figure>
+      <div class="flex items-center gap-4">
+        <Image src={brandMark} alt="Bharosa logo" width={72} height={72} class="size-14 shrink-0 lg:size-[72px]" />
+        <div class="flex flex-col gap-1">
+          <p class="font-heading text-h2 leading-none font-semibold tracking-wide text-inverse">BHAROSA</p>
+          <p class="text-body-l leading-tight text-inverse">Neuro Psychiatry Hospitals</p>
+          <p class="text-small font-semibold tracking-[0.12em] text-yellow uppercase">Your partner in change</p>
+        </div>
+      </div>
+    </div>
+  </PageHero>
 
   <section class="section-y bg-linen" aria-labelledby="story-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
