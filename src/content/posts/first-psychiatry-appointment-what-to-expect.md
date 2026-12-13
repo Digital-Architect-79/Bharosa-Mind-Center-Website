@@ -47,7 +47,7 @@ At Bharosa Mind Center in Banjara Hills, you can book by calling or sending a Wh
 
 You do not need to prepare a perfect story. It helps to think about when things started, what has changed in your sleep, appetite, energy, work or relationships, and what you have already tried. If you drink alcohol or use other substances, be ready to talk about it honestly. It changes how some treatments work, and the doctor needs to know.
 
-## At the clinic
+## At the hospital
 
 ### Registration
 
@@ -89,7 +89,7 @@ If you would like to know more about how consultations work here, read about [a 
 
 ## After the first visit
 
-Most care continues with follow-up visits. These are usually shorter. The psychiatrist checks how you are, asks about side effects if you are taking medicines, and adjusts the plan with you. Keep a note of changes between visits, and call the clinic if something worries you before your next appointment.
+Most care continues with follow-up visits. These are usually shorter. The psychiatrist checks how you are, asks about side effects if you are taking medicines, and adjusts the plan with you. Keep a note of changes between visits, and call the hospital if something worries you before your next appointment.
 
 If you feel worse, or have thoughts of ending your life, do not wait for the next appointment. Call 112, or go to the nearest hospital emergency department.
 

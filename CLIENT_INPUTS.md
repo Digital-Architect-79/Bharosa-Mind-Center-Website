@@ -14,8 +14,8 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 4 | Achampet: distance from Hyderabad; room types; outdoor spaces; wellbeing programme; nursing model; family stays | `src/pages/achampet.astro` (`facts`, set `confirmed: true` per item) |
 | 5 | LB Nagar: NABH certificate number | `src/pages/lb-nagar.astro`, hero facts |
 | 6 | LB Nagar: roles of Dr. Priyanka, Dr. Madhu Vamsi Ganduri and Dr. Raj Kumar | `src/pages/lb-nagar.astro`, `team` |
-| 7 | Dr. Anusha's exact title | `src/pages/about.astro`, `leaders` |
-| 8 | Headshots for the leadership team (Dr. A. Uday Kiran, Dr. Anusha) | `src/pages/about.astro` (monogram shows until then) |
+| 7 | ~~Dr. Anusha's exact title~~ (not needed: removed from About, owner 2026-12-13) | — |
+| 8 | Headshot for the leadership team (Dr. A. Uday Kiran) | `src/pages/about.astro` (monogram shows until then) |
 
 ## Needed for planned improvements
 
@@ -34,7 +34,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 
 1. CBT for insomnia, trauma-focused CBT, sex therapy and play therapy: which run at Banjara Hills?
 2. Admission and day care for bipolar disorder and schizophrenia at Banjara Hills.
-3. Memory clinic: are brain scans and blood tests done on site or arranged elsewhere?
+3. Memory and ageing care: are brain scans and blood tests done on site or arranged elsewhere?
 4. Is there a child psychiatrist, and is there an age range for the child and teen service?
 5. "No referral needed" and "Confidential" as hero facts on all 10 pages.
 6. Alcohol and drugs FAQ "Can someone come at night?": can the centre take people for psychiatric or addiction care at night?

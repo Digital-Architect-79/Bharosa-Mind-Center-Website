@@ -13,7 +13,7 @@ import ProfileAbout from '@/components/doctors/ProfileAbout.astro';
 import ProfileJourney from '@/components/doctors/ProfileJourney.astro';
 import ProfileRecognition from '@/components/doctors/ProfileRecognition.astro';
 import ProfileQuote from '@/components/doctors/ProfileQuote.astro';
-import { breadcrumbJsonLd, clinicJsonLd } from '@/lib/seo';
+import { breadcrumbJsonLd, hospitalJsonLd } from '@/lib/seo';
 import { routes, site } from '@/lib/site';
 
 export const getStaticPaths = (async () => {
@@ -47,9 +47,9 @@ const physicianJsonLd =
         url,
         jobTitle: d.role,
         medicalSpecialty: 'Psychiatric',
-        worksFor: { '@id': new URL(`${routes.home}#clinic`, siteUrl).href },
-        // Google treats Physician as a LocalBusiness, which needs an address: the practice address (the clinic).
-        address: clinicJsonLd(siteUrl).address,
+        worksFor: { '@id': new URL(`${routes.home}#hospital`, siteUrl).href },
+        // Google treats Physician as a LocalBusiness, which needs an address: the practice address (the hospital).
+        address: hospitalJsonLd(siteUrl).address,
         telephone: site.phone.tel,
         ...(languages.length ? { knowsLanguage: languages } : {}),
         ...(d.registration && !unconfirmed(d.registration) ? { identifier: d.registration } : {}),

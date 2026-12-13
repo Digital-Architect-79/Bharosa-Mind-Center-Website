@@ -8,14 +8,14 @@ import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import { site } from '@/lib/site';
 
 const items: { icon: IconName; parts: string[]; sep?: string }[] = [
-  { icon: 'shield-check', parts: ['A unit of', 'Bharosa Neuro Psychiatry Hospitals'] },
+  { icon: 'shield-check', parts: ['A unit of NABH-accredited', 'Bharosa Neuro Psychiatry Hospital'] },
   { icon: 'users', parts: ['Led by Dr. A. Uday Kiran,', 'MD (Psychiatry)'] },
   { icon: 'lock', parts: ['Private rooms and', 'confidential records'] },
   { icon: 'clock', parts: site.hours.short.split(', '), sep: ', ' },
   { icon: 'map-pin', parts: [site.address.street, site.address.area], sep: ', ' },
 ];
 ---
-<section class="border-y border-line bg-surface py-6 lg:py-7" aria-label="About this clinic">
+<section class="border-y border-line bg-surface py-6 lg:py-7" aria-label="About this hospital">
   <ul class="container-page grid gap-3 sm:grid-cols-2 lg:flex lg:items-center lg:justify-between lg:gap-6">
     {items.map((it) => (
       <li class="flex items-center gap-3">

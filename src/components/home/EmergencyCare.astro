@@ -1,0 +1,47 @@
+---
+/**
+ * Emergency and acute care band (user request, 2026-12-13). Psychiatric emergency and acute care are available at
+ * Banjara Hills as well as at the LB Nagar hospital.
+ * - `home`: on the home page, right under the trust strip.
+ * - `page`: on every other page, just above the footer (BaseLayout). Calls the page's own action phone, so the
+ *   LB Nagar, Kothapet and Achampet pages call the LB Nagar hospital line.
+ * Facts only (CLAUDE.md rule 4): no outcome promises. This is the hospital's own service, not a crisis-line box (rule 5).
+ */
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes, site } from '@/lib/site';
+
+interface Props {
+  placement?: 'home' | 'page';
+  phone?: { tel: string; display: string };
+}
+const { placement = 'home', phone = site.phone } = Astro.props;
+const home = placement === 'home';
+---
+<section class:list={['bg-surface', home ? 'pt-8 pb-4 lg:pt-12 lg:pb-6' : 'py-10 lg:py-14']} aria-labelledby="emergency-title">
+  <div class="container-page">
+    <div class="flex flex-col gap-6 rounded-xl border border-yellow bg-yellow-soft p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:rounded-2xl lg:px-10 lg:py-8">
+      <div class="flex flex-col gap-2 lg:max-w-[720px]">
+        <p class="flex items-center gap-2 text-eyebrow text-ink">
+          <Icon name="life-buoy" size={18} />Emergency and acute care
+        </p>
+        {home ? (
+          <>
+            <h2 id="emergency-title" class="text-h3 text-ink">Psychiatric emergency and acute care, here at Banjara Hills too</h2>
+            <p class="text-body text-ink-2">
+              {site.hours.short}. Walk in or call us. Acute care also runs at our <a href={routes.lbNagar} class="underline underline-offset-4 hover:text-ink">LB Nagar hospital</a>.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2 id="emergency-title" class="text-h3 text-ink">Psychiatric emergency and acute care, 24 hours</h2>
+            <p class="text-body text-ink-2">
+              At {site.name}, {site.branch}, and at our <a href={routes.lbNagar} class="underline underline-offset-4 hover:text-ink">LB Nagar hospital</a>. Walk in or call us, any time.
+            </p>
+          </>
+        )}
+      </div>
+      <Button href={`tel:${phone.tel}`} icon="phone" class="w-full shrink-0 lg:w-auto">Call {phone.display}</Button>
+    </div>
+  </div>
+</section>

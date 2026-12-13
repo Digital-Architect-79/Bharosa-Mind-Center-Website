@@ -20,7 +20,7 @@ keyPoints:
   - "See a psychiatrist if low mood, worry, sleep problems or drinking last two weeks or more, or start to affect daily life."
   - "A psychiatrist is a medical doctor. They can check for physical causes, make a diagnosis and prescribe medicines when needed."
   - "Before you book, check registration, qualifications, language, time for the first visit, privacy, and what happens if more care is needed."
-  - "A clinic appointment is not for emergencies. Call 112, or go to the nearest hospital emergency department."
+  - "An outpatient appointment is not for emergencies. Call 112, or go to the nearest hospital emergency department."
 references:
   - "Gururaj G, Varghese M, Benegal V, et al. National Mental Health Survey of India, 2015–16: Summary. National Institute of Mental Health and Neuro Sciences (NIMHANS), Bengaluru. 2016."
   - "Gautam S, Jain A, Gautam M, Vahia VN, Grover S. Clinical practice guidelines for the management of depression. Indian Journal of Psychiatry. 2017;59(Suppl 1):S34–S50."
@@ -76,9 +76,9 @@ A clinical psychologist is trained in assessment and talking therapies, such as 
 
 5. **Privacy and consent.** Under the Mental Healthcare Act, 2017, you have a right to confidentiality. A psychiatrist should explain who can see your records, and ask you before sharing details with your family, except where the law allows it to keep someone safe.
 
-6. **What happens if you need more care.** Most people are treated as outpatients. Some need more support for a while, such as [psychiatric day care](/services/day-care/) or a stay in hospital. Ask whether the clinic can arrange this, and where.
+6. **What happens if you need more care.** Most people are treated as outpatients. Some need more support for a while, such as [psychiatric day care](/services/day-care/) or a stay in hospital. Ask whether the hospital can arrange this, and where.
 
-Fees are a fair question too. A clinic should be able to tell you the consultation fee before you pay.
+Fees are a fair question too. You should be told the consultation fee before you pay.
 
 ## Before your visit
 
@@ -91,7 +91,7 @@ For the visit itself, step by step, read [what happens at your first psychiatry 
 
 ## If it cannot wait
 
-A clinic appointment is not the right place for an emergency. Call 112 or go to the nearest hospital emergency department if someone:
+An outpatient appointment is not the right place for an emergency. Call 112 or go to the nearest hospital emergency department if someone:
 
 - has tried to harm themselves, or says they plan to
 - is confused, very agitated or not making sense

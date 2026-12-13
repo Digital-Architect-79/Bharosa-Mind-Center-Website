@@ -1,11 +1,22 @@
 ---
 import { Image } from 'astro:assets';
-import dayCareRoom from '@/assets/facility/day-care-ward-2.png';
-/** W-03 Hero (35:672): blueberry band, breadcrumb, display headline, one accent action, photo slot. */
+import type { ImageMetadata } from 'astro';
+import therapyRoom from '@/assets/facility/therapy-room.jpg';
+/**
+ * W-03 Hero (35:672): blueberry band, breadcrumb, display headline, one accent action, photo slot.
+ * The photo comes from the day care service entry's `heroImage` (Sanity "Hero photo"); the therapy room photo is the fallback.
+ */
 import Button from '@/components/ui/Button.astro';
 import { bookLabel, routes } from '@/lib/site';
 
-interface Props { breadcrumb: { name: string; href: string }[] }
+interface Props {
+  breadcrumb: { name: string; href: string }[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+}
+const { image, imageAlt } = Astro.props;
+const photo = image && imageAlt ? image : therapyRoom;
+const photoAlt = image && imageAlt ? imageAlt : 'Therapy room with a sofa and armchair at Bharosa Mind Center, Banjara Hills';
 ---
 <section class="bg-blueberry pt-6 pb-12 lg:pt-16 lg:pb-20" aria-labelledby="daycare-title">
   <div class="container-page flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
@@ -16,6 +27,6 @@ interface Props { breadcrumb: { name: string; href: string }[] }
       </p>
       <Button href={routes.bookType('day_care_assessment')} variant="accent" class="w-full sm:w-auto">{bookLabel.assessment}</Button>
     </div>
-    <Image src={dayCareRoom} alt="Day care room at Bharosa Mind Center, Banjara Hills" width={1672} height={941} loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
+    <Image src={photo} alt={photoAlt} width={1440} height={1080} fit="cover" position="center" widths={[400, 700, 1000, 1440]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
   </div>
 </section>

@@ -1,0 +1,249 @@
+---
+/**
+ * /gallery/ "Gallery": every photo the site already uses, in one place, grouped by centre and topic.
+ * Photos only from src/assets/ (real, consented, CLAUDE.md rule 3). Design renders are labelled as renders.
+ * Not included: logos (src/assets/brand/), article illustrations (src/assets/blog/) and video stills (src/assets/videos/).
+ * Alt text is the same text the photo carries on its own page. No lightbox, so the page ships no JavaScript.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes, site } from '@/lib/site';
+
+import lobby from '@/assets/facility/lobby.jpg';
+import reception from '@/assets/facility/reception.jpg';
+import waitingArea from '@/assets/facility/waiting-area.jpg';
+import consultationRoom from '@/assets/facility/consultation-room.jpg';
+import consultationRoom2 from '@/assets/facility/consultation-room-2.jpg';
+import counsellingRoom from '@/assets/facility/counselling-room.jpg';
+import counsellingRoom2 from '@/assets/facility/counselling-room-2.jpg';
+import therapyRoom from '@/assets/facility/therapy-room.jpg';
+import therapyCorner from '@/assets/facility/therapy-corner.jpg';
+import patientRoom from '@/assets/facility/patient-room.jpg';
+import treatmentRoom from '@/assets/facility/treatment-room.jpg';
+
+import lbEntrance from '@/assets/branches/lb-nagar/entrance.webp';
+import lbReception from '@/assets/branches/lb-nagar/reception.webp';
+import lbWard from '@/assets/branches/lb-nagar/ward.webp';
+import lbPatientBays from '@/assets/branches/lb-nagar/patient-bays.webp';
+import lbConsultationRoom from '@/assets/branches/lb-nagar/consultation-room.webp';
+import rooftop from '@/assets/highlights/rooftop-wellness-zone.jpg';
+
+import kothapetBuilding from '@/assets/branches/kothapet/building.webp';
+import achLounge from '@/assets/branches/achampet/lounge.webp';
+import achPrivateRoom from '@/assets/branches/achampet/private-room.webp';
+import achDining from '@/assets/branches/achampet/dining.webp';
+import achRoom from '@/assets/branches/achampet/room.webp';
+import achRecreation from '@/assets/branches/achampet/recreation-room.webp';
+import achHallway from '@/assets/branches/achampet/hallway.webp';
+
+import founder from '@/assets/doctors/dr-a-uday-kiran-with-book.jpg';
+import abhilash from '@/assets/team/m-abhilash-reddy.webp';
+import nikitha from '@/assets/team/dr-b-nikitha-reddy.webp';
+import priyanka from '@/assets/team/dr-priyanka.webp';
+import madhu from '@/assets/team/dr-madhu-vamsi-ganduri.webp';
+import rajKumar from '@/assets/team/dr-raj-kumar.webp';
+import rajesh from '@/assets/team/dr-rajesh-kumar-r.webp';
+
+import timesAward from '@/assets/news/times-health-award-2026.jpg';
+import timesTrophy from '@/assets/news/times-health-award-2026-trophy.jpg';
+import timesAndhraPrabha from '@/assets/news/times-health-award-2026-andhra-prabha.jpg';
+import hybiz from '@/assets/news/hybiz-award.jpg';
+import vaidyaSree from '@/assets/honours/vaidya-sree-award-2026.webp';
+import apjKalam from '@/assets/honours/apj-kalam-award-ceremony.webp';
+import icmr from '@/assets/honours/icmr-nie-certification.webp';
+import govMeeting from '@/assets/news/governor-meeting.webp';
+import govDiscussion from '@/assets/news/governor-discussion.jpg';
+import govBookHandover from '@/assets/news/governor-book-handover.jpg';
+import govReading from '@/assets/news/governor-reading-book.jpg';
+import govWithDr from '@/assets/news/governor-with-dr-uday-kiran.jpg';
+import govWithBook from '@/assets/news/governor-with-book.jpg';
+import govOfficial from '@/assets/news/governor-official-meeting.jpg';
+import govDrUday from '@/assets/news/governor-dr-uday-kiran.jpg';
+import bathukammaTeam from '@/assets/news/bathukamma-team.jpg';
+import bathukammaStaff from '@/assets/news/bathukamma-staff.jpg';
+import achPressMeet from '@/assets/news/achampet-press-meet.jpg';
+import achVaartha from '@/assets/news/achampet-vaartha.jpg';
+import achUdyama from '@/assets/news/achampet-udyama-bharat.jpg';
+import bharosaApp from '@/assets/highlights/bharosa-app.jpg';
+import peaceOfMind from '@/assets/books/peace-of-mind-formula.jpg';
+import storiesOfHealing from '@/assets/books/100-stories-of-healing.jpg';
+
+interface Photo {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+}
+interface Group {
+  id: string;
+  title: string;
+  lead: string;
+  link?: { label: string; href: string };
+  photos: Photo[];
+}
+
+const mc = `${site.name}, ${site.branch}`;
+
+const groups: Group[] = [
+  {
+    id: 'banjara-hills',
+    title: mc,
+    lead: 'Our outpatient and day-care hospital.',
+    link: { label: 'Contact and visit', href: routes.contact },
+    photos: [
+      { src: lobby, alt: `Waiting lounge at ${mc}, with the ${site.name} sign`, caption: 'Waiting lounge' },
+      { src: reception, alt: `Reception at ${mc}`, caption: 'Reception' },
+      { src: waitingArea, alt: `Seating outside the consultation rooms at ${mc}`, caption: 'Seating outside the consultation rooms' },
+      { src: consultationRoom, alt: `Consultation room at ${mc}`, caption: 'Consultation room' },
+      { src: consultationRoom2, alt: `Second consultation room at ${mc}`, caption: 'Consultation room' },
+      { src: counsellingRoom, alt: `Counselling room at ${mc}`, caption: 'Counselling room' },
+      { src: counsellingRoom2, alt: `Second counselling room at ${mc}`, caption: 'Counselling room' },
+      { src: therapyRoom, alt: `Therapy room at ${mc}`, caption: 'Therapy room' },
+      { src: therapyCorner, alt: `Therapy corner with an armchair at ${mc}`, caption: 'Therapy corner' },
+      { src: patientRoom, alt: `Patient room at ${mc}`, caption: 'Patient room' },
+      { src: treatmentRoom, alt: `Treatment room at ${mc}`, caption: 'Treatment room' },
+    ],
+  },
+  {
+    id: 'lb-nagar',
+    title: 'Bharosa Neuro Psychiatry Hospital, LB Nagar',
+    lead: 'Our inpatient hospital, with 24×7 psychiatric emergency care.',
+    link: { label: 'About the LB Nagar hospital', href: routes.lbNagar },
+    photos: [
+      { src: lbEntrance, alt: 'Entrance of Bharosa Neuro Psychiatry Hospital, LB Nagar', caption: 'Entrance' },
+      { src: lbReception, alt: 'Reception at the LB Nagar hospital', caption: 'Reception' },
+      { src: lbWard, alt: 'Inpatient ward at the LB Nagar hospital', caption: 'Inpatient ward' },
+      { src: lbPatientBays, alt: 'Curtained patient bays at the LB Nagar hospital', caption: 'Patient bays' },
+      { src: lbConsultationRoom, alt: 'Consultation room at the LB Nagar hospital', caption: 'Consultation room' },
+      { src: rooftop, alt: 'Open-air rooftop with a lawn, exercise equipment, yoga mats and a shaded seating area', caption: 'Rooftop wellness zone' },
+    ],
+  },
+  {
+    id: 'kothapet-achampet',
+    title: 'Kothapet and Achampet',
+    lead: 'Design renders of our Kothapet building and of Bharosa Eternal Home, Achampet.',
+    link: { label: 'About Bharosa Eternal Home', href: routes.achampet },
+    photos: [
+      { src: kothapetBuilding, alt: 'Design render of the Bharosa building at Kothapet', caption: 'Design render: the Kothapet building' },
+      { src: achLounge, alt: 'Design render of the common lounge at Bharosa Eternal Home, Achampet', caption: 'Design render: common lounge' },
+      { src: achPrivateRoom, alt: 'Design render of a private room at Bharosa Eternal Home, Achampet', caption: 'Design render: private room' },
+      { src: achDining, alt: 'Design render of the dining area at Bharosa Eternal Home, Achampet', caption: 'Design render: dining area' },
+      { src: achRoom, alt: 'Design render of a single room at Bharosa Eternal Home, Achampet', caption: 'Design render: single room' },
+      { src: achRecreation, alt: 'Design render of the recreation room at Bharosa Eternal Home, Achampet', caption: 'Design render: recreation room' },
+      { src: achHallway, alt: 'Design render of the hallway and storage at Bharosa Eternal Home, Achampet', caption: 'Design render: hallway and storage' },
+    ],
+  },
+  {
+    id: 'team',
+    title: 'Our team',
+    lead: 'Doctors and staff across the Bharosa network.',
+    link: { label: 'Meet our doctors', href: routes.doctors },
+    photos: [
+      { src: founder, alt: 'Dr. A. Uday Kiran in his office at Bharosa, holding his book 100 Stories of Healing', caption: 'Dr. A. Uday Kiran, Founder & CEO' },
+      { src: abhilash, alt: 'Portrait of M. Abhilash Reddy', caption: 'M. Abhilash Reddy, Operations Manager' },
+      { src: nikitha, alt: 'Portrait of Dr. B. Nikitha Reddy', caption: 'Dr. B. Nikitha Reddy' },
+      { src: priyanka, alt: 'Portrait of Dr. Priyanka', caption: 'Dr. Priyanka' },
+      { src: madhu, alt: 'Portrait of Dr. Madhu Vamsi Ganduri', caption: 'Dr. Madhu Vamsi Ganduri' },
+      { src: rajKumar, alt: 'Portrait of Dr. Raj Kumar', caption: 'Dr. Raj Kumar' },
+      { src: rajesh, alt: 'Portrait of Dr. Rajesh Kumar R', caption: 'Dr. Rajesh Kumar R' },
+    ],
+  },
+  {
+    id: 'events',
+    title: 'Events and recognition',
+    lead: 'Awards, events and press coverage from across the Bharosa network.',
+    link: { label: 'News and media', href: routes.news },
+    photos: [
+      { src: timesAward, alt: 'Dr. A. Uday Kiran on stage receiving the trophy and certificate for Bharosa Neuro Psychiatry Hospital at The Times of India health awards, Telangana and AP 2026', caption: 'The Times of India health awards 2026' },
+      { src: timesTrophy, alt: 'Dr. A. Uday Kiran holding the trophy and framed certificate in neuropsychiatry from The Times of India', caption: 'The trophy and certificate in neuropsychiatry' },
+      { src: timesAndhraPrabha, alt: 'Andhra Prabha newspaper clipping in Telugu reporting The Times of India award to Bharosa hospital, with a photo of Dr. A. Uday Kiran receiving it', caption: 'Andhra Prabha, 29 November 2026' },
+      { src: hybiz, alt: 'HYBIZ TV Healthcare Awards 2026 poster with Dr. Uday Kiran and the award trophy', caption: 'HYBIZ TV Healthcare Awards 2026' },
+      { src: vaidyaSree, alt: 'Vaidya Sree Award 2026 graphic with the award medal and Dr. A. Uday Kiran', caption: 'Vaidya Sree Award 2026' },
+      { src: apjKalam, alt: 'Dr. Uday Kiran on stage receiving the Dr. APJ Abdul Kalam Award', caption: 'Dr. APJ Abdul Kalam Award' },
+      { src: icmr, alt: 'ICMR–National Institute of Epidemiology certificate for the Basic Course in Biomedical Research, awarded to A. Uday Kiran', caption: 'ICMR–NIE certificate' },
+      { src: govMeeting, alt: 'Poster of Dr. Uday Kiran presenting the book 100 Stories of Healing to the Governor of Telangana at Raj Bhavan', caption: 'Launch of "100 Stories of Healing" at Raj Bhavan' },
+      { src: govDiscussion, alt: 'Dr. Uday Kiran in discussion with the Governor of Telangana at Raj Bhavan, Hyderabad', caption: 'With the Governor of Telangana, Raj Bhavan' },
+      { src: govBookHandover, alt: 'Dr. Uday Kiran presenting 100 Stories of Healing to the Governor of Telangana', caption: 'Presenting "100 Stories of Healing" to the Governor' },
+      { src: govReading, alt: 'The Governor of Telangana reading 100 Stories of Healing', caption: 'The Governor with "100 Stories of Healing"' },
+      { src: govWithDr, alt: 'Dr. Uday Kiran with the Governor of Telangana at Raj Bhavan', caption: 'Dr. Uday Kiran with the Governor of Telangana' },
+      { src: govWithBook, alt: 'The Governor of Telangana holding a copy of 100 Stories of Healing', caption: 'The Governor with the book' },
+      { src: govOfficial, alt: 'Official meeting with the Governor of Telangana at Raj Bhavan', caption: 'The meeting at Raj Bhavan' },
+      { src: govDrUday, alt: 'Dr. Uday Kiran at the meeting with the Governor of Telangana', caption: 'At the meeting with the Governor' },
+      { src: bathukammaTeam, alt: 'Dr. Uday Kiran with the Bharosa Hospitals team in traditional attire holding Bathukamma flower arrangements', caption: 'Bathukamma celebrations' },
+      { src: bathukammaStaff, alt: 'Women staff of Bharosa Hospitals in sarees and half-sarees holding Bathukamma', caption: 'The Bharosa team at Bathukamma' },
+      { src: achPressMeet, alt: 'Dr. Uday Kiran with press reporters and community leaders at Bharosa Eternal Home, Achampet', caption: 'Press meet, Achampet' },
+      { src: achVaartha, alt: 'Vaartha newspaper clipping about the press meet at Bharosa Eternal Home, Achampet', caption: 'Vaartha, 12 October 2026' },
+      { src: achUdyama, alt: "Udyama Bharat newspaper clipping about Dr. Uday Kiran's press meet in Achampet", caption: 'Udyama Bharat' },
+      { src: bharosaApp, alt: 'Bharosa app poster with Dr. Uday Kiran holding a phone showing the app, and a list of what the app offers', caption: 'The Bharosa app' },
+      { src: peaceOfMind, alt: 'Cover of Peace of Mind Formula by Dr. A. Uday Kiran', caption: 'Peace of Mind Formula' },
+      { src: storiesOfHealing, alt: 'Cover of 100 Stories of Healing by Dr. A. Uday Kiran', caption: '100 Stories of Healing' },
+    ],
+  },
+];
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const jsonLd = [
+  breadcrumbJsonLd(siteUrl, [
+    { name: 'Home', href: routes.home },
+    { name: 'Gallery', href: routes.gallery },
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Gallery',
+    url: new URL(routes.gallery, siteUrl).href,
+    publisher: { '@type': 'MedicalOrganization', name: site.legalEntity },
+  },
+];
+---
+<BaseLayout
+  title="Gallery: photos from Bharosa · Bharosa Mind Center"
+  description="Photos of Bharosa Mind Center, Banjara Hills, and the LB Nagar hospital, our team, and events and recognitions from across the Bharosa network."
+  jsonLd={jsonLd}
+>
+  <header class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-14">
+    <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
+      <h1 class="text-h1 text-ink">Gallery</h1>
+      <p class="max-w-[720px] text-body-l text-ink-2">
+        Our centres, our team, and events from across the Bharosa network.
+      </p>
+      <nav aria-label="Gallery sections">
+        <ul class="flex flex-wrap gap-x-5 gap-y-2 text-body text-ink">
+          {groups.map((g) => (
+            <li><a href={`#${g.id}`} class="underline underline-offset-4 hover:text-ink-2">{g.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  {groups.map((g, gi) => (
+    <section id={g.id} class:list={['pt-10 pb-14 lg:pt-14 lg:pb-20', gi % 2 === 0 ? 'bg-surface' : 'bg-linen']} aria-labelledby={`${g.id}-title`}>
+      <div class="container-page flex flex-col gap-6 lg:gap-8">
+        <div class="flex flex-col items-start gap-2">
+          <h2 id={`${g.id}-title`} class="text-h2 text-ink">{g.title}</h2>
+          <p class="text-body text-ink-2">{g.lead}</p>
+          {g.link && <a href={g.link.href} class="text-body text-ink underline underline-offset-4 hover:text-ink-2">{g.link.label}</a>}
+        </div>
+        <ul class="columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4 lg:gap-6">
+          {g.photos.map((p, i) => (
+            <li class="mb-3 break-inside-avoid md:mb-4 lg:mb-6">
+              <figure class="flex flex-col gap-2">
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  widths={[320, 640]}
+                  sizes="(min-width: 1024px) 282px, (min-width: 768px) 33vw, 50vw"
+                  loading={gi === 0 && i < 4 ? 'eager' : 'lazy'}
+                  class="block h-auto w-full rounded-xl"
+                />
+                <figcaption class="text-small text-ink-2">{p.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

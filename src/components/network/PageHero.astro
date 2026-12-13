@@ -2,6 +2,7 @@
 /**
  * Network page hero (W-09 72:1592, W-10 72:1849, W-11 72:2130, W-12 76:2322).
  * Blueberry band: yellow eyebrow, display H1, lead, optional actions (default slot), fact strip, photo slot.
+ * A `media` slot replaces the photo with custom content (About: building and brand panel).
  * No mobile frame in Figma: copy stacks above the photo, like the home hero.
  */
 import type { ImageMetadata } from 'astro';
@@ -48,7 +49,9 @@ const { eyebrow, title, lead, facts = [], photoCaption, photo, photoTall = false
         </ul>
       )}
     </div>
-    {photo ? (
+    {Astro.slots.has('media') ? (
+      <slot name="media" />
+    ) : photo ? (
       <Image
         src={photo}
         alt={photoCaption}

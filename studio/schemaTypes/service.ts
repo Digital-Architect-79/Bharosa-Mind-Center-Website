@@ -24,6 +24,15 @@ export const service = defineType({
     defineField({name: 'department', title: 'Department', type: 'string', group: 'main', options: {list: departments}, validation: (r) => r.required()}),
     {...orderField, group: 'main'},
     defineField({name: 'featured', title: 'Show on home grid', type: 'boolean', group: 'main', initialValue: false}),
+    defineField({
+      name: 'heroImage', title: 'Hero photo', group: 'main', type: 'image', options: {hotspot: true},
+      description: 'Real, consented photo only. Shown on the day care page hero; other service pages do not use it yet.',
+    }),
+    defineField({
+      name: 'heroImageAlt', title: 'Hero photo alt text', type: 'string', group: 'main',
+      description: 'Describe what the photo shows. Say "hospital", never "clinic".',
+      validation: (r) => r.custom((v, ctx) => ((ctx.document as {heroImage?: {asset?: unknown}})?.heroImage?.asset && !v ? 'Alt text is required with a hero photo' : true)),
+    }),
     defineField({name: 'eyebrow', title: 'Hero eyebrow', type: 'string', group: 'main', initialValue: 'Condition'}),
     defineField({
       name: 'facts', title: 'Hero facts', group: 'main', type: 'array',

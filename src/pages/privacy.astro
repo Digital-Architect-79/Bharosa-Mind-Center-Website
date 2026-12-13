@@ -32,8 +32,8 @@ const sections: LegalSection[] = [
           '<strong>Payments:</strong> the amount, status and reference number of your payment. Card, UPI and bank details are entered with a licensed payment gateway and never reach us.',
           '<strong>Technical data:</strong> our servers keep short security logs (such as IP address, browser type and time of request) to protect the service. This website uses no advertising or analytics trackers and sets no cookies. It counts page views and taps on its call, WhatsApp, booking, directions and email links as daily totals for each page, together with the name of the website a visit came from (for example a search engine). These counts are not linked to you and hold no personal data. If your browser sends a Do Not Track or Global Privacy Control signal, nothing is counted.',
           '<strong>Videos:</strong> the home page shows short videos from our YouTube channel. Nothing from YouTube loads until you tap a video to play it. When you do, the video is played by YouTube (Google) in its privacy-enhanced mode: YouTube receives your IP address and may store data in your browser, under Google’s own privacy policy. If you do not tap a video, nothing is shared with YouTube.',
-          '<strong>Video and phone consultations:</strong> the contact details needed to connect you with the doctor, and the clinical record the doctor makes, just as for a visit at the clinic.',
-          '<strong>At the clinic:</strong> when you register for care we collect the details needed to treat you (for example contact details, photo for your record, and your clinical record). These are explained again, with a consent form, at registration.',
+          '<strong>Video and phone consultations:</strong> the contact details needed to connect you with the doctor, and the clinical record the doctor makes, just as for a visit at the hospital.',
+          '<strong>At the hospital:</strong> when you register for care we collect the details needed to treat you (for example contact details, photo for your record, and your clinical record). These are explained again, with a consent form, at registration.',
         ],
       },
     ],
@@ -48,7 +48,7 @@ const sections: LegalSection[] = [
           'to book, confirm, change or cancel your appointment and send you reminders;',
           'to verify that the mobile number belongs to you;',
           'to take payments and make refunds;',
-          'to provide your care at the clinic and keep the medical records the law requires;',
+          'to provide your care at the hospital and keep the medical records the law requires;',
           'to keep our systems secure and prevent misuse; and',
           'to meet our legal duties, for example under tax, accounting and medical record laws.',
         ],
@@ -60,7 +60,7 @@ const sections: LegalSection[] = [
     id: 'consent',
     title: 'Your consent, and withdrawing it',
     blocks: [
-      'We process your personal data with your consent, which you give by ticking the consent box when you send a call-back request, make a booking or register at the clinic. Each consent request tells you what will be collected and why. In some cases the law allows us to process data without consent, for example to respond to a medical emergency or to comply with a legal duty (section 7 of the DPDP Act).',
+      'We process your personal data with your consent, which you give by ticking the consent box when you send a call-back request, make a booking or register at the hospital. Each consent request tells you what will be collected and why. In some cases the law allows us to process data without consent, for example to respond to a medical emergency or to comply with a legal duty (section 7 of the DPDP Act).',
       `You can withdraw your consent at any time, as easily as you gave it: tell the front desk, or write to the Grievance Officer (section 10). After you withdraw, we stop processing the data for that purpose within a reasonable time. Withdrawal does not affect what was done before it, and we may still have to keep records that the law requires (section 6). If you withdraw consent we need to provide a service, such as an appointment, we may not be able to provide that service.`,
     ],
   },
@@ -138,7 +138,6 @@ const sections: LegalSection[] = [
       'For questions, requests about your rights, or complaints about how we handle personal data, contact our Grievance Officer:',
       {
         list: [
-          `<strong>Name:</strong> ${g.name}, ${g.designation}`,
           `<strong>Email:</strong> ${link(`mailto:${g.email}`, g.email)}`,
           `<strong>Phone:</strong> ${link(`tel:${g.phone.replace(/\s/g, '')}`, g.phone)}`,
           `<strong>Address:</strong> ${site.name}, ${fullAddress()}`,

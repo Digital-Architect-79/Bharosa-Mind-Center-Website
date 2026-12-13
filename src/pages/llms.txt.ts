@@ -1,5 +1,5 @@
 /**
- * /llms.txt (llmstxt.org): a plain summary of the clinic for AI assistants and search (SEO plan §14, D-047).
+ * /llms.txt (llmstxt.org): a plain summary of the hospital for AI assistants and search (SEO plan §14, D-047).
  * Built from the same data as the pages (site.ts and the content collections), so it never says more than the site.
  * Open facts stay as [placeholders]; `check-placeholders` scans this file too.
  */
@@ -20,7 +20,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
   const lines = [
     `# ${site.name}, ${site.branch}`,
     '',
-    `> ${site.name} is a private mental health centre in ${site.branch}, ${site.address.city}, India: psychiatry, counselling and psychology, de-addiction, psychiatric day care and inpatient care, including detox. ${site.legalLine}. Bharosa's hospital in LB Nagar also provides inpatient care and 24×7 psychiatric emergency care.`,
+    `> ${site.name} is a private mental health centre in ${site.branch}, ${site.address.city}, India: psychiatry, counselling and psychology, de-addiction, psychiatric day care, inpatient care including detox, and 24-hour psychiatric emergency and acute care. ${site.legalLine}. Bharosa's hospital in LB Nagar also provides inpatient care and 24×7 psychiatric emergency care.`,
     '',
     '',
     `- Phone and WhatsApp: ${site.phone.display}`,
@@ -54,7 +54,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Bharosa network',
     '',
-    `- [About Bharosa Neuro Psychiatry Hospitals](${url(routes.about)})`,
+    `- [About Bharosa Neuro Psychiatry Hospital](${url(routes.about)})`,
     `- [Bharosa Neuro Psychiatry Hospital, LB Nagar](${url(routes.lbNagar)}): inpatient care and 24×7 psychiatric emergency`,
     `- [Long-stay care, Kothapet](${url(routes.kothapet)})`,
     `- [Bharosa Eternal Home, Achampet](${url(routes.achampet)})`,

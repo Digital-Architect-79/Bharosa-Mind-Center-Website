@@ -6,12 +6,12 @@ Plan* (90 days), adopted in decision **D-046** (`docs/decisions.md`).
 **Where things stand:**
 - The website is built but is still a hidden preview. `bharosamindcenter.com` still points at a parking
   page.
-- The clinic building is under construction.
+- The hospital building is under construction.
 - Confirmed 2026-11-13 (D-049): the address (82-120/120/31, Road No. 14, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad 500034), map pin, 24-hour opening
   every day, parking, and that all services run here. Fees are not published (shown at online booking). Still
   open: the opening date and the doctor list (only Dr. A. Uday Kiran is confirmed). The Citation master sheet in
   `seo-trackers.xlsx` still shows the old "to confirm" values; use the facts above.
-- **Nothing may show the clinic as open, or guess any of these facts, until management confirms them.**
+- **Nothing may show the hospital as open, or guess any of these facts, until management confirms them.**
 
 ## Files
 
@@ -28,7 +28,7 @@ Plan* (90 days), adopted in decision **D-046** (`docs/decisions.md`).
 | ↳ Blog calendar | 24 article ideas, 2 a week for weeks 1–12 after launch | Content writer; clinical reviewer |
 | ↳ KPI dashboard | 28 metrics under the plan's §17 KPIs, with source and cadence. Baselines and targets are blank | SEO lead; management sets targets |
 | ↳ Lists | Values behind the dropdowns | SEO lead |
-| `gbp-profile-draft.md` | Google Business Profile content to paste once the clinic opens: fields, description, services, attributes, photo shot list, review replies, review-request wording, post ideas | SEO lead; management and Dr. Uday Kiran approve |
+| `gbp-profile-draft.md` | Google Business Profile content to paste once the hospital opens: fields, description, services, attributes, photo shot list, review replies, review-request wording, post ideas | SEO lead; management and Dr. Uday Kiran approve |
 | `content-brief-2026-12-01.md` | Writing the SEO team can take on: new articles for thin categories, six title rewrites, pages for "Also offered" services, and the writing rules | Content writer drafts; Dr. Uday Kiran approves |
 | `community-engagement-rules.md` | Reddit and Quora rules: disclosure wording, what never to do, crisis escalation, logging | Off-page executive; SEO lead reviews |
 
@@ -59,7 +59,7 @@ anything is published.
 | Count | What it is | Exact? |
 |---|---|---|
 | Page views | A page was opened | Lower bound* |
-| Call taps | A tap on a clinic or branch phone link (not the crisis line) | Lower bound* |
+| Call taps | A tap on a hospital or branch phone link (not the crisis line) | Lower bound* |
 | WhatsApp taps | A tap on a WhatsApp link | Lower bound* |
 | Book taps | A tap on a Book link | Lower bound* |
 | Directions taps / Email taps | A tap on a Google Maps link / an email link | Lower bound* |
@@ -103,7 +103,7 @@ month (KPI dashboard).
 - [x] [dev] FAQ hub `/mental-health-faqs/` **in place** (D-047): all 100 questions, tracker anchors, every answer
   drafted and linked to its mapped page. All `pending`: answers are published only after clinical approval.
 - [x] [dev] Breadcrumbs (visible + BreadcrumbList) on every page except home, including the new pages and the hub.
-- [x] [dev] Structured data: MedicalClinic, Physician, Organization, BreadcrumbList, and FAQPage for approved answers
+- [x] [dev] Structured data: Hospital, Physician, Organization, BreadcrumbList, and FAQPage for approved answers
   only (none yet). Checked at build: parses, no ratings or reviews. `sameAs` waits for real profile URLs.
 - [x] [dev] `robots.txt` and XML sitemap **in place**; noindex pages (only 404) are left out, and the build
   fails if the sitemap and noindex tags disagree. The preview is noindex until launch.

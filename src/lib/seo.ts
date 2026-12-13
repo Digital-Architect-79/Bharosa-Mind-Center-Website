@@ -4,15 +4,15 @@ import { fullAddress, routes, site } from './site';
 export const socialProfiles = () => site.social.map((s) => s.href).filter((h): h is string => !!h);
 
 /**
- * schema.org MedicalClinic for the Banjara Hills branch, on every page. Facts only (NMC 2026: no ratings, reviews
+ * schema.org Hospital for the Banjara Hills branch, on every page. Facts only (NMC 2026: no ratings, reviews
  * or claims), and only what the page footer and location card also show: name, phone, email, address, hours, map.
  */
-export function clinicJsonLd(siteUrl: URL, media?: { logo: string; image: string }) {
+export function hospitalJsonLd(siteUrl: URL, media?: { logo: string; image: string }) {
   const a = site.address;
   return {
     '@context': 'https://schema.org',
-    '@type': 'MedicalClinic',
-    '@id': new URL(`${routes.home}#clinic`, siteUrl).href,
+    '@type': 'Hospital',
+    '@id': new URL(`${routes.home}#hospital`, siteUrl).href,
     name: `${site.name} · ${site.branch}`,
     url: new URL(routes.home, siteUrl).href,
     ...(media && { logo: new URL(media.logo, siteUrl).href, image: new URL(media.image, siteUrl).href }),
@@ -31,7 +31,7 @@ export function clinicJsonLd(siteUrl: URL, media?: { logo: string; image: string
     geo: { '@type': 'GeoCoordinates', latitude: a.geo.lat, longitude: a.geo.lng },
     openingHours: site.hours.schema,
     hasMap: site.mapsUrl,
-    description: `Psychiatry, psychology, de-addiction, day care and inpatient care at ${fullAddress()}.`,
+    description: `Psychiatry, psychology, de-addiction, day care, inpatient care, and emergency and acute care at ${fullAddress()}.`,
     ...(socialProfiles().length ? { sameAs: socialProfiles() } : {}),
   };
 }

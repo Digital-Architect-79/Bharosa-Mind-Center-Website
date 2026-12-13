@@ -12,8 +12,8 @@ import Network from '@/components/home/Network.astro';
 import Updates from '@/components/about/Updates.astro';
 import { routes, site } from '@/lib/site';
 import { socialProfiles } from '@/lib/seo';
-import bharosaBuilding from '@/assets/brand/bharosa-hospital-building.png';
-import alishaPhoto from '@/assets/team/alisha-baniya.webp';
+import buildingRender from '@/assets/brand/bharosa-hospital-building-render.webp';
+import brandMark from '@/assets/brand/mark.png';
 import abhilashPhoto from '@/assets/team/m-abhilash-reddy.webp';
 import founderPhoto from '@/assets/doctors/dr-a-uday-kiran-with-book.jpg';
 import peaceOfMindCover from '@/assets/books/peace-of-mind-formula.jpg';
@@ -44,9 +44,7 @@ const principles = [
 // Leadership (72:1652). A person links to their profile when they are in the doctors collection.
 const leaders: { name: string; role: string; photo?: ImageMetadata }[] = [
   { name: 'Dr. A. Uday Kiran', role: 'Founder & CEO' },
-  { name: 'Alisha Baniya', role: 'Vice President', photo: alishaPhoto },
   { name: 'M. Abhilash Reddy', role: 'Operations Manager', photo: abhilashPhoto },
-  { name: 'Dr. Anusha', role: '' }, // title to confirm (CLIENT_INPUTS.md)
 ];
 const leadership = leaders.map((p) => {
   const doc = doctors.find((d) => d.data.listed && d.data.name === p.name);
@@ -59,8 +57,8 @@ const outlets = ['Suman TV', 'Prime9', 'Signature Studios', 'Vaartha', 'Udyama B
 // Honours: the network's own. The founder's own recognition is listed in the founder section above.
 const founderDoc = doctors.find((d) => d.data.isFounder);
 const honours = [
-  { title: 'The Times of India health awards, Telangana & AP 2026', text: 'Bharosa Neuro Psychiatry Hospitals, recognised in neuropsychiatry at Park Hyatt, Hyderabad', href: routes.newsItem('times-health-award-neuropsychiatry') },
-  { title: 'HYBIZ TV Healthcare Awards 2026', text: '6th edition. Bharosa Neuro Psychiatry Hospitals, for mental health and de-addiction care', href: routes.newsItem('hybiz-tv-healthcare-awards') },
+  { title: 'The Times of India health awards, Telangana & AP 2026', text: 'Bharosa Neuro Psychiatry Hospital, recognised in neuropsychiatry at Park Hyatt, Hyderabad', href: routes.newsItem('times-health-award-neuropsychiatry') },
+  { title: 'HYBIZ TV Healthcare Awards 2026', text: '6th edition. Bharosa Neuro Psychiatry Hospital, for mental health and de-addiction care', href: routes.newsItem('hybiz-tv-healthcare-awards') },
 ];
 
 const founder = founderDoc;
@@ -113,7 +111,7 @@ const orgJsonLd = {
   ...(founder ? { founder: { '@type': 'Person', name: founder.data.name } } : {}),
   areaServed: { '@type': 'State', name: 'Telangana' },
   subOrganization: branches.map((b) => ({
-    '@type': b.id === 'lb-nagar' ? 'Hospital' : b.id === 'banjara-hills' ? 'MedicalClinic' : 'MedicalOrganization',
+    '@type': b.id === 'lb-nagar' || b.id === 'banjara-hills' ? 'Hospital' : 'MedicalOrganization',
     name: b.id === 'banjara-hills' ? `${site.name} · ${site.branch}` : `Bharosa ${b.data.name}`,
     url: new URL(b.data.href, siteUrl).href,
   })),
@@ -125,8 +123,8 @@ const crumbs = [
 ];
 ---
 <BaseLayout
-  title="About Bharosa Neuro Psychiatry Hospitals"
-  description="Bharosa Neuro Psychiatry Hospitals has cared for people with mental illness and addiction in Telangana since 2018. Four centres, led by Dr. A. Uday Kiran."
+  title="About Bharosa Neuro Psychiatry Hospital"
+  description="Bharosa Neuro Psychiatry Hospital has cared for people with mental illness and addiction in Telangana since 2018. Four centres, led by Dr. A. Uday Kiran."
   jsonLd={[
     orgJsonLd,
     ...books.map((b) => ({
@@ -143,16 +141,37 @@ const crumbs = [
   <PageHero
     breadcrumb={crumbs}
     title="About Bharosa"
-    lead="Since 2018, Bharosa Neuro Psychiatry Hospitals has cared for people living with mental illness and addiction across Telangana. Four centres, one team, founded and led by Dr. A. Uday Kiran."
+    lead="Since 2018, Bharosa Neuro Psychiatry Hospital has cared for people living with mental illness and addiction across Telangana. Four centres, one team, founded and led by Dr. A. Uday Kiran."
     facts={[
       { value: '2018', label: 'Founded in LB Nagar' },
       { value: '4', label: 'centres in Telangana' },
       { value: 'NABH', label: 'accredited hospital' },
     ]}
-    photoCaption="Bharosa Neuro Psychiatry Hospitals building with the Bharosa logo"
-    photo={bharosaBuilding}
+    photoCaption="Bharosa Neuro Psychiatry Hospital building with the Bharosa logo"
     photoTall
-  />
+  >
+    <div slot="media" class="flex w-full min-w-0 flex-col items-center justify-center gap-8 rounded-2xl border border-inverse-2/15 bg-inverse/5 px-6 py-10 lg:h-[600px] lg:gap-10 lg:px-10">
+      <figure class="flex flex-col items-center gap-3">
+        <Image
+          src={buildingRender}
+          alt="Bharosa Neuro Psychiatry Hospital building, LB Nagar (architect's drawing)"
+          widths={[240, 478]}
+          sizes="240px"
+          loading="eager"
+          fetchpriority="high"
+          class="block h-auto w-[200px] rounded-xl shadow-lg lg:w-[240px]"
+        />
+      </figure>
+      <div class="flex items-center gap-4">
+        <Image src={brandMark} alt="Bharosa logo" width={72} height={72} class="size-14 shrink-0 lg:size-[72px]" />
+        <div class="flex flex-col gap-1">
+          <p class="font-heading text-h2 leading-none font-semibold tracking-wide text-inverse">BHAROSA</p>
+          <p class="text-body-l leading-tight text-inverse">Neuro Psychiatry Hospitals</p>
+          <p class="text-small font-semibold tracking-[0.12em] text-yellow uppercase">Your partner in change</p>
+        </div>
+      </div>
+    </div>
+  </PageHero>
 
   <section class="section-y bg-linen" aria-labelledby="story-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
@@ -179,7 +198,7 @@ const crumbs = [
             class="aspect-[4/5] w-full rounded-xl object-cover shadow-card lg:sticky lg:top-28"
           />
           <div class="flex flex-col items-start gap-6">
-            <Heading id="founder-title" eyebrow="Our founder" title={founder.data.name} lead="Founder & CEO, Bharosa Neuro Psychiatry Hospitals. MBBS, MD (Psychiatry)" />
+            <Heading id="founder-title" eyebrow="Our founder" title={founder.data.name} lead="Founder & CEO, Bharosa Neuro Psychiatry Hospital. MBBS, MD (Psychiatry)" />
             <div class="flex max-w-[680px] flex-col gap-4">
               {founderStory.map((p) => <p class="text-body-l text-ink">{p}</p>)}
             </div>

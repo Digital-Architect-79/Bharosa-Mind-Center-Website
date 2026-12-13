@@ -10,8 +10,8 @@ export const BRANCH_BASE = '';
 export const site = {
   name: 'Bharosa Mind Center',
   branch: 'Banjara Hills',
-  legalLine: 'A unit of Bharosa Neuro Psychiatry Hospitals',
-  legalEntity: 'Bharosa Neuro Psychiatry Hospitals',
+  legalLine: 'A unit of Bharosa Neuro Psychiatry Hospital',
+  legalEntity: 'Bharosa Neuro Psychiatry Hospital',
   phone: { display: '+91 93918 51459', tel: '+919391851459' },
   /** Pre-filled message so the visitor need not type, and the desk sees the chat came from the website. */
   whatsapp: {
@@ -66,9 +66,8 @@ export const site = {
     { label: 'YouTube', href: 'https://www.youtube.com/@BharosaNeuroPsychiatryHospital' as string | null },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/bharosa-neuo-psychiatry-hospitals/' as string | null },
   ],
-  /** DPDP grievance officer (CLAUDE.md §13), named by the owner on 2026-11-13 (D-050). */
+  /** DPDP grievance officer (CLAUDE.md §13, D-050). No person is named (owner, 2026-12-13): the role, email and phone only. */
   grievanceOfficer: {
-    name: 'Arjun Raj',
     designation: 'Grievance Officer',
     email: 'grievance@bharosamindcenter.com',
     phone: '+91 93918 51459',
@@ -87,7 +86,7 @@ export const refundPolicy = {
 } as const;
 
 /** When the legal pages were last changed (shown as "Last updated"). */
-export const legalUpdatedOn = new Date('2026-11-13');
+export const legalUpdatedOn = new Date('2026-12-13');
 
 /**
  * Build-time booking switch (CLAUDE.md §10), `PUBLIC_BOOKING_MODE`:
@@ -146,6 +145,8 @@ export const routes = {
   /** News and events from across the network (src/content/updates/). */
   news: '/news/',
   newsItem: (slug: string) => `/news/${slug}/`,
+  /** Photos from across the Bharosa network (src/pages/gallery.astro). */
+  gallery: '/gallery/',
   lbNagar: '/lb-nagar/',
   kothapet: '/kothapet/',
   achampet: '/achampet/',
@@ -174,6 +175,7 @@ export const mainNav = [
   { label: 'About Bharosa', href: routes.about },
   { label: 'Dr. A. Uday Kiran', mobileLabel: 'Dr. A. Uday Kiran, founder', href: routes.aboutSection('founder-title') },
   { label: 'News and media', href: routes.news },
+  { label: 'Gallery', href: routes.gallery },
   { label: 'Contact', mobileLabel: 'Contact and visit', href: routes.contact },
 ] as const;
 
@@ -201,6 +203,7 @@ export const desktopNav = [
       { label: 'Books and recognition', note: 'Published works and awards', href: routes.aboutSection('books-title') },
       { label: 'Our centres', note: 'Four centres in Telangana', href: routes.aboutSection('network-title') },
       { label: 'News and media', note: 'Events and press coverage', href: routes.news },
+      { label: 'Gallery', note: 'Photos from our centres and events', href: routes.gallery },
     ],
   },
   { label: 'Contact', href: routes.contact },
@@ -226,6 +229,7 @@ export const footerHelp = [
   { label: 'Our doctors', href: routes.doctors },
   { label: 'Guides and articles', href: routes.blog },
   { label: 'News and events', href: routes.news },
+  { label: 'Gallery', href: routes.gallery },
   { label: 'About Bharosa', href: routes.about },
 ] as const;
 
@@ -233,7 +237,7 @@ export const footerHelp = [
  * Footer descriptor (SEO plan §8): brand, location and only the services actually offered, in one line.
  * Not a keyword list.
  */
-export const footerDescriptor = `${site.name}, ${site.branch}, ${site.address.city} – psychiatry, counselling and mental health support.`;
+export const footerDescriptor = `${site.name}, ${site.branch}, ${site.address.city} – psychiatry, counselling, emergency and acute care, and mental health support.`;
 
 export const network = [
   { label: 'Mind Center, Banjara Hills', href: routes.home },

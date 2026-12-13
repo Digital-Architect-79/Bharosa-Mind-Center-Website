@@ -22,7 +22,7 @@ To see the current list: `ALLOW_PLACEHOLDERS=1 node scripts/check-placeholders.m
 | Opening hours | **done:** open 24 hours, every day | `lib/site.ts` → `hours` |
 | Parking | **done:** parking available at the centre | `lib/site.ts` → `parking` |
 | Services at Banjara Hills | **done:** all services in the catalogue | `components/services/catalogue.ts` |
-| Social media links | **done (D-051):** Instagram, Facebook, YouTube and LinkedIn of Bharosa Neuro Psychiatry Hospitals, as linked from bharosahospitals.com (footer + `sameAs`) | `lib/site.ts` → `social` |
+| Social media links | **done (D-051):** Instagram, Facebook, YouTube and LinkedIn of Bharosa Neuro Psychiatry Hospital, as linked from bharosahospitals.com (footer + `sameAs`) | `lib/site.ts` → `social` |
 
 ### A2. Fees
 | Item | Shown as now | Where |
@@ -30,7 +30,7 @@ To see the current list: `ALLOW_PLACEHOLDERS=1 node scripts/check-placeholders.m
 | Consultation fee on the website | **done (D-049):** not printed; the site says the fee is shown when you book online, or the front desk tells you | `lib/site.ts` → `fees.howToKnow` |
 | Fee amounts for online booking | **set per doctor (D-051):** each doctor enters their own new-consultation and review fee on *My booking page* in the staff app (admin: *Online booking*). The desk charges the same fee. **Needed before booking opens:** each doctor's fees, hours and listing | staff app → My booking page / Online booking |
 | Free review window (days) | **done (D-051):** no free review; a review is a paid visit (window 0) | `settings.review.free_window_days` |
-| Pay at booking, or pay at the clinic? | **done:** pay online at booking (D-042, D-043) | — |
+| Pay at booking, or pay at the hospital? | **done:** pay online at booking (D-042, D-043) | — |
 | Online / phone consultations, insurance, referrals | **done (D-049):** all offered; FAQ answers updated | `lib/site.ts` → `serviceFacts` |
 
 ### A2b. Service-model facts used by the FAQ hub (D-047)
@@ -59,7 +59,7 @@ Dr. A. Uday Kiran, specifically:
   the profile's journey years (MBBS 2008–2014, residency 2014–2016), which do not match the certificate.
 - [x] languages: English, Telugu, Hindi
 - [x] Banjara Hills consulting hours: every day, 10:00 am – 6:00 pm (owner, 2026-11-24)
-- [ ] portrait photo (consented)
+- [x] portrait photo: real photo with his book (owner update list, 2026-12-12; also set in Sanity)
 - [ ] signature image (for prescriptions, OP system)
 
 Other doctors: three placeholder files (`src/content/doctors/placeholder-*.md`) are kept but not shown
@@ -67,23 +67,22 @@ Other doctors: three placeholder files (`src/content/doctors/placeholder-*.md`) 
 
 ### A4. Photos (real, consented only, never AI or stock: CLAUDE.md §10, §21)
 
-**Temporary stand-ins, approved by the owner on 2026-11-15 (D-055), to be replaced with real photographs:**
+**Banjara Hills (done, 2026-12-12):** the four AI stand-ins in `src/assets/facility/` were replaced with the owner's own
+photos of the center (home hero, day care band, day care hero and "A typical day", the network card) and a photo grid
+on the contact page. Photos were converted to JPG with location data removed.
+
+**Temporary stand-in still to replace, approved by the owner on 2026-11-15 (D-055):**
 | Image | Where it shows | Why it is temporary |
 |---|---|---|
-| `src/assets/facility/consultation-office-1.png` | Home hero | not a photo of the branch (looks AI-generated) |
-| `src/assets/facility/day-care-ward-2.png` | Home day care band, day care hero | not a photo of the branch; shows beds and IV drips, which day care at Banjara Hills does not have |
-| `src/assets/facility/group-lounge-3.png` | Day care, "A typical day" | not a photo of the branch |
-| `src/assets/facility/clinic-office-4.png` | Network card, Bharosa Mind Center | not a photo of the branch |
 | `src/assets/branches/lb-nagar/entrance.webp` | LB Nagar hero, network card | an architect's 3D render, not a photo |
 
 The LB Nagar space photos, staff portraits, the building image and the book covers come from the hospital's own
-gallery and sites; the owner confirmed consent (D-055). Replace the five stand-ins above when the photo shoot is done
-(Banjara Hills: shot list below).
+gallery and sites; the owner confirmed consent (D-055). Replace the stand-in above when a real photo is available.
 28 pages show image placeholders. Needed, in order of impact:
-1. **Hero:** a consultation room at Banjara Hills (home page, first thing people see)
-2. **Dr. A. Uday Kiran portrait**
-3. Day care room
-4. Reception / waiting area
+1. ~~Hero: a consultation room at Banjara Hills~~ (done, 2026-12-12)
+2. ~~Dr. A. Uday Kiran portrait~~ (done, 2026-12-12)
+3. ~~Day care room~~ (done, 2026-12-12)
+4. ~~Reception / waiting area~~ (done, 2026-12-12)
 5. Building exterior / entrance (helps people find it)
 6. Each other doctor's portrait (when confirmed)
 7. Network centres: LB Nagar hospital, Kothapet residence, Achampet (Eternal Home) grounds
@@ -98,7 +97,7 @@ Photos of patients are not used.
 | Privacy notice (DPDP) | **approved by the owner, 2026-11-13 (D-050)** (DPDP Act 2023 + Rules 2025, MHCA 2017) | `src/pages/privacy.astro` |
 | Terms of use | **approved by the owner, 2026-11-13 (D-050)** | `src/pages/terms.astro` |
 | Refund & cancellation policy (Razorpay check; includes "nothing is shipped") | **approved by the owner, 2026-11-13 (D-050)**. 24-hour notice and 5–7 working days are in `refundPolicy` | `src/pages/refund-cancellation.astro`, `lib/site.ts` |
-| Grievance officer: name, email, phone | **done (D-050):** Arjun Raj, Grievance Officer, grievance@bharosamindcenter.com, +91 93918 51459. Mailbox created at Hostinger (owner, 2026-11-24) | `lib/site.ts` → `grievanceOfficer` + `settings.compliance.grievance_officer` |
+| Grievance officer: name, email, phone | **done (D-050):** Grievance Officer, grievance@bharosamindcenter.com, +91 93918 51459. Mailbox created at Hostinger (owner, 2026-11-24). No person named since 2026-12-13 (owner) | `lib/site.ts` → `grievanceOfficer` + `settings.compliance.grievance_officer` |
 | Clinical establishment registration no. | not shown. (The Form 20 drug licence sent on 2026-11-24 is Bharosa Pharmacy, Kharmanghat, not this registration and not Banjara Hills: not used.) | footer / about (CLAUDE.md §20) |
 | GSTIN, pharmacy licence numbers | not on the website; needed for OP invoices | `settings` |
 

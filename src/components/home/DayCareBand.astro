@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import dayCareRoom from '@/assets/facility/day-care-ward-2.png';
+import therapyCorner from '@/assets/facility/therapy-corner.jpg';
 /** W-01 Day care band (32:267) / M-01 Day care (40:178). */
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
@@ -30,7 +30,7 @@ const points = [
         </ul>
         <Button href={routes.dayCare} variant="accent" class="mt-1 w-full lg:w-auto lg:self-start">Explore day care</Button>
       </div>
-      <Image src={dayCareRoom} alt="Day care room at Bharosa Mind Center, Banjara Hills" width={1672} height={941} class="hidden h-[440px] w-[480px] shrink-0 rounded-xl object-cover object-[30%_50%] lg:block" />
+      <Image src={therapyCorner} alt="Therapy corner with an armchair at Bharosa Mind Center, Banjara Hills" width={960} height={880} fit="cover" position="center" class="hidden h-[440px] w-[480px] shrink-0 rounded-xl object-cover lg:block" />
     </div>
   </div>
 </section>

@@ -1,6 +1,6 @@
 # Google Business Profile: draft content for Bharosa Mind Center
 
-Status: draft, 2026-11-12. **Do not create or publish this profile yet.** The clinic building is under
+Status: draft, 2026-11-12. **Do not create or publish this profile yet.** The hospital building is under
 construction, and the address, map pin, hours and opening date are still open decisions. Each value in
 `[square brackets]` must be confirmed by management before it goes into the profile.
 
@@ -24,7 +24,7 @@ The same facts go into every other listing; the master copy is the **Citation ma
    its signboard. Plan for it once signage is up.
 5. **Opening date.** Google lets a business that opens within about 90 days create a profile with a future
    opening date. The profile then shows the date rather than "Open". Check Google's current help page
-   before you rely on this. If the opening date is further away, wait. **Never show the clinic as open
+   before you rely on this. If the opening date is further away, wait. **Never show the hospital as open
    before it opens.** If the date slips, update it straight away.
 6. **The website field** waits until the site is live on `bharosamindcenter.com`. The developer will
    confirm whether the final form is `https://bharosamindcenter.com/` or `https://www.bharosamindcenter.com/`.
@@ -36,25 +36,25 @@ The same facts go into every other listing; the master copy is the **Citation ma
 | Field | Value | Status |
 |---|---|---|
 | Business name | **Bharosa Mind Center** (exactly; no keywords, area or claims added) | Approved |
-| Primary category | Mental health clinic | To confirm (check the exact name in Google's category list) |
+| Primary category | Psychiatric hospital | To confirm (check the exact name in Google's category list) |
 | Secondary categories | Psychiatrist; Mental health service | To confirm |
 | Secondary, only if true at Banjara Hills | Psychologist (clinical psychologists on staff); Addiction treatment center (outpatient de-addiction); Child psychiatrist (a child psychiatrist on staff); Counselor; Marriage counselor | Add each only when confirmed |
 | Address | 82-120/120/31, Road No. 14, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad, Telangana 500034 (pin 17.419961, 78.433759) | Approved |
-| Service area | Leave empty (patients visit the clinic) | — |
+| Service area | Leave empty (patients visit the hospital) | — |
 | Phone | +91 93918 51459 | Approved |
 | Website | `https://bharosamindcenter.com/` (form to confirm at launch) | After launch |
 | Appointment link | `https://bharosamindcenter.com/contact/#request` (call-back request; changes when online booking opens) | After launch |
 | Hours | Open 24 hours, every day | Approved |
-| Holiday hours | Add for every public holiday the clinic closes | Ongoing |
+| Holiday hours | Add for every public holiday the hospital closes | Ongoing |
 | Opening date | `[to confirm]` | To confirm |
 
 ### Description (632 characters, limit 750)
 
-> Bharosa Mind Center is an outpatient psychiatry and psychology clinic in Banjara Hills, Hyderabad, and a
-> unit of Bharosa Neuro Psychiatry Hospitals. Adults, young people and families can see a psychiatrist by
+> Bharosa Mind Center is a psychiatry and psychology hospital in Banjara Hills, Hyderabad, and a
+> unit of Bharosa Neuro Psychiatry Hospital. Adults, young people and families can see a psychiatrist by
 > appointment about depression, anxiety, stress, sleep problems, OCD, bipolar disorder, schizophrenia, and
-> alcohol, drug, gaming or betting habits. The clinic also offers counselling and therapy, child and
-> adolescent care, a memory clinic and psychiatric day care. When a hospital stay is needed, care is
+> alcohol, drug, gaming or betting habits. The hospital also offers counselling and therapy, child and
+> adolescent care, memory and ageing care, and psychiatric day care. When a hospital stay is needed, care is
 > arranged with the Bharosa hospital at LB Nagar. In a mental health crisis, call Tele-MANAS on 14416
 > (free, 24x7) or 112.
 
@@ -88,7 +88,7 @@ confirmed, and never add a discount.
 | Alcohol and drugs (de-addiction) | Outpatient assessment and treatment for alcohol, cannabis, opioid and tobacco use. Inpatient care is at Bharosa LB Nagar. | `/services/alcohol-and-drugs/` |
 | Gaming and betting | Help with gaming, betting, gambling and phone-use habits. | `/services/gaming-and-betting/` |
 | Child and adolescent mental health | Care for children and teenagers, with parents involved. *(Confirm the clinician first.)* | `/services/child-and-adolescent/` |
-| Memory clinic | Assessment of memory loss, dementia and mood changes in later life. *(Confirm scope.)* | `/services/memory-clinic/` |
+| Memory and ageing care | Assessment of memory loss, dementia and mood changes in later life. *(Confirm scope.)* | `/services/memory-clinic/` |
 | Sexual and marital health | Confidential care for sexual concerns, and couples therapy. | `/services/sexual-and-marital/` |
 | Counselling and therapy | Talking therapies with clinical psychologists. *(Name only the therapies offered.)* | `/services/counselling-and-therapy/` |
 | Second opinion | A review of your records and current treatment with a psychiatrist. | `/services/second-opinion/` |
@@ -108,7 +108,7 @@ Tick an attribute only after checking it at the finished building. Leave anythin
 | Appointment required / appointments recommended | Management confirms walk-ins are or are not seen |
 | Wheelchair-accessible entrance, lift, toilet, parking | Checked on site |
 | Online appointments / online care | Only if tele-consultation is offered (open decision) |
-| Payments: cash, cards, UPI | The clinic accepts cash, card on the existing POS and UPI QR (OP system design); confirm at opening |
+| Payments: cash, cards, UPI | The hospital accepts cash, card on the existing POS and UPI QR (OP system design); confirm at opening |
 | Parking (on-site, street, paid) | Parking details are confirmed (website still shows `[confirm]`) |
 | Language assistance | Doctors' languages are confirmed |
 
@@ -199,7 +199,7 @@ When it is cleared:
 - **No incentives** of any kind: no discounts, gifts or priority appointments.
 - **No scripts or suggested wording.** Never ask people to mention diagnoses, medicines, treatment
   details or a doctor's name.
-- **No review stations.** Don't hand people a clinic tablet or phone, and staff never review their own
+- **No review stations.** Don't hand people a hospital tablet or phone, and staff never review their own
   workplace.
 - **Ask at the front desk or on the receipt, never in the consulting room,** and never when someone is
   distressed.
