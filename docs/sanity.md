@@ -100,9 +100,11 @@ The workflow listens for a `repository_dispatch` event of type `sanity-publish`.
 Sanity (manage → API → Webhooks):
 
 - URL: `https://api.github.com/repos/<owner>/<repo>/dispatches`
-- Method `POST`, dataset `production`, trigger on create, update and delete, filter
-  `_type in ["service","doctor","post","faq","branch","video","update","highlight","redirect"]`, drafts off.
-  (`update` and `highlight` were added on 2026-12-01; without them, publishing news does not rebuild the site.)
+- Method `POST`, dataset `production`, trigger on create, update and delete, drafts off.
+- Filter: **none**, so every published document type rebuilds the site, news (`update`) and "What's new" (`highlight`)
+  included (checked 2026-12-13). If a filter is ever added, it must list
+  `_type in ["service","doctor","post","faq","branch","video","update","highlight","redirect"]`, or publishing
+  the missing types stops rebuilding the site.
 - Headers: `Accept: application/vnd.github+json` and `Authorization: Bearer <token>`, where the token is a
   fine-grained GitHub token for this repo only, with "Contents: read and write". It is stored in Sanity, never
   in this repo.
