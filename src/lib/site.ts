@@ -238,7 +238,7 @@ export const footerHelp = [
  * Footer descriptor (SEO plan §8): brand, location and only the services actually offered, in one line.
  * Not a keyword list.
  */
-export const footerDescriptor = `${site.name}, ${site.branch}, ${site.address.city} – psychiatry, counselling and mental health support.`;
+export const footerDescriptor = `${site.name}, ${site.branch}, ${site.address.city} – psychiatry, counselling, emergency and acute care, and mental health support.`;
 
 export const network = [
   { label: 'Mind Center, Banjara Hills', href: routes.home },

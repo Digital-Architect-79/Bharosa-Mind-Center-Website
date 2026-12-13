@@ -31,7 +31,7 @@ export function hospitalJsonLd(siteUrl: URL, media?: { logo: string; image: stri
     geo: { '@type': 'GeoCoordinates', latitude: a.geo.lat, longitude: a.geo.lng },
     openingHours: site.hours.schema,
     hasMap: site.mapsUrl,
-    description: `Psychiatry, psychology, de-addiction, day care and inpatient care at ${fullAddress()}.`,
+    description: `Psychiatry, psychology, de-addiction, day care, inpatient care, and emergency and acute care at ${fullAddress()}.`,
     ...(socialProfiles().length ? { sameAs: socialProfiles() } : {}),
   };
 }
