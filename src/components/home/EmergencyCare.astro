@@ -18,30 +18,38 @@ interface Props {
 const { placement = 'home', phone = site.phone } = Astro.props;
 const home = placement === 'home';
 ---
-<section class:list={['bg-surface', home ? 'pt-8 pb-4 lg:pt-12 lg:pb-6' : 'py-10 lg:py-14']} aria-labelledby="emergency-title">
+{!home ? (
+  // Every other page: a slim strip just above the footer. As a second rounded box it stacked under each page's own
+  // closing call to action and read as two CTAs in a row (site review 2026-12-13). Same facts, same phone.
+  <section class="border-t border-yellow bg-yellow-soft" aria-labelledby="emergency-title">
+    <div class="container-page flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between md:gap-10 lg:py-6">
+      <div class="flex items-start gap-3">
+        <Icon name="life-buoy" size={22} class="mt-0.5 shrink-0 text-ink" />
+        <div class="flex flex-col gap-0.5">
+          <h2 id="emergency-title" class="text-body font-semibold text-ink">Psychiatric emergency and acute care, 24 hours</h2>
+          <p class="text-small text-ink-2">
+            At {site.name}, {site.branch}, and at our <a href={routes.lbNagar} class="underline underline-offset-4 hover:text-ink">LB&nbsp;Nagar hospital</a>. Walk in or call us, any time.
+          </p>
+        </div>
+      </div>
+      <Button href={`tel:${phone.tel}`} icon="phone" size="md" variant="secondary" class="w-full shrink-0 md:w-auto">Call {phone.display}</Button>
+    </div>
+  </section>
+) : (
+<section class="bg-surface pt-8 pb-4 lg:pt-12 lg:pb-6" aria-labelledby="emergency-title">
   <div class="container-page">
     <div class="flex flex-col gap-6 rounded-xl border border-yellow bg-yellow-soft p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:rounded-2xl lg:px-10 lg:py-8">
       <div class="flex flex-col gap-2 lg:max-w-[720px]">
         <p class="flex items-center gap-2 text-eyebrow text-ink">
           <Icon name="life-buoy" size={18} />Emergency and acute care
         </p>
-        {home ? (
-          <>
-            <h2 id="emergency-title" class="text-h3 text-ink">Psychiatric emergency and acute care, here at Banjara Hills too</h2>
-            <p class="text-body text-ink-2">
-              {site.hours.short}. Walk in or call us. Acute care also runs at our <a href={routes.lbNagar} class="underline underline-offset-4 hover:text-ink">LB Nagar hospital</a>.
-            </p>
-          </>
-        ) : (
-          <>
-            <h2 id="emergency-title" class="text-h3 text-ink">Psychiatric emergency and acute care, 24 hours</h2>
-            <p class="text-body text-ink-2">
-              At {site.name}, {site.branch}, and at our <a href={routes.lbNagar} class="underline underline-offset-4 hover:text-ink">LB Nagar hospital</a>. Walk in or call us, any time.
-            </p>
-          </>
-        )}
+        <h2 id="emergency-title" class="text-h3 text-ink">Psychiatric emergency and acute care, here at Banjara Hills too</h2>
+        <p class="text-body text-ink-2">
+          {site.hours.short}. Walk in or call us. Acute care also runs at our <a href={routes.lbNagar} class="underline underline-offset-4 hover:text-ink">LB&nbsp;Nagar hospital</a>.
+        </p>
       </div>
       <Button href={`tel:${phone.tel}`} icon="phone" class="w-full shrink-0 lg:w-auto">Call {phone.display}</Button>
     </div>
   </div>
 </section>
+)}

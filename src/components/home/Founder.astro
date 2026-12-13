@@ -10,6 +10,7 @@ import { Image } from 'astro:assets';
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
 import { bookLabel, routes } from '@/lib/site';
+import { keepName } from '@/lib/text';
 
 const founder = await getEntry('doctors', 'dr-a-uday-kiran');
 if (!founder) throw new Error('Missing doctor dr-a-uday-kiran');
@@ -54,7 +55,7 @@ const credentials = [
               class="size-24 shrink-0 rounded-xl object-cover object-[50%_15%] md:hidden"
             />
           )}
-          <h2 id="founder-title" class="text-h1 text-inverse">{d.name}</h2>
+          <h2 id="founder-title" class="text-h1 text-inverse">{keepName(d.name)}</h2>
         </div>
         <p class="text-body-l text-inverse-2 max-md:line-clamp-3">
           Dr. Uday Kiran started Bharosa in LB Nagar in 2018 with one aim: ethical, evidence-based psychiatric and de-addiction care that every family can reach. Bharosa now cares for people across four centres in Telangana.

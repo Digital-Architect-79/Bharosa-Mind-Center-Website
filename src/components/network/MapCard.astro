@@ -1,7 +1,8 @@
 ---
 /**
- * Map slot: a neutral drawn map (inline SVG, no map service or embed, CLAUDE.md rule 1) with the address and a plain
- * link that opens the place in Google Maps.
+ * Location card: the address and a plain link that opens the place in Google Maps (no map service or embed,
+ * CLAUDE.md rule 1). The drawn road map it used to show read as an unfinished placeholder (site review 2026-12-13),
+ * so the card now shows only what is real: the pin, the name, the address and the link.
  */
 import Icon from '@/components/ui/Icon.astro';
 
@@ -12,30 +13,16 @@ const { title, address, href, class: className } = Astro.props;
   href={href}
   target="_blank"
   rel="noopener"
-  class:list={['group relative flex overflow-hidden rounded-xl bg-linen-deep text-ink focus-visible:outline-2 focus-visible:outline-blueberry', className]}
+  class:list={['group flex flex-col justify-between gap-6 rounded-xl border border-line bg-linen-deep p-6 text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-blueberry lg:p-8', className]}
 >
-  <svg class="absolute inset-0 h-full w-full text-line-strong" viewBox="0 0 620 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g fill="none" stroke="currentColor" stroke-linecap="round">
-      <path d="M-20 250 C 120 210, 220 300, 360 240 S 560 170, 660 210" stroke-width="18" opacity="0.55" />
-      <path d="M140 -20 L 210 380" stroke-width="12" opacity="0.5" />
-      <path d="M430 -20 C 400 120, 470 220, 440 380" stroke-width="10" opacity="0.45" />
-      <path d="M-20 90 L 660 130" stroke-width="7" opacity="0.4" />
-      <path d="M-20 320 L 660 300" stroke-width="5" opacity="0.35" />
-      <path d="M300 -20 L 320 380" stroke-width="4" opacity="0.3" />
-      <path d="M520 -20 L 560 380" stroke-width="4" opacity="0.3" />
-    </g>
-  </svg>
-  <span class="absolute left-1/2 top-[42%] flex -translate-x-1/2 -translate-y-full flex-col items-center" aria-hidden="true">
-    <span class="flex size-14 items-center justify-center rounded-full bg-blueberry text-yellow shadow-card transition-transform group-hover:-translate-y-1">
-      <Icon name="map-pin" size={28} />
-    </span>
-    <span class="h-3 w-0.5 bg-blueberry"></span>
+  <span class="flex size-14 items-center justify-center rounded-full bg-blueberry text-yellow shadow-card" aria-hidden="true">
+    <Icon name="map-pin" size={28} />
   </span>
-  <span class="relative mt-auto flex w-full flex-col gap-1 bg-surface/95 px-5 py-4 lg:px-6">
-    <span class="text-body font-semibold">{title}</span>
-    <span class="text-small text-ink-2">{address}</span>
-    <span class="mt-1 inline-flex items-center gap-1.5 text-small font-semibold underline underline-offset-2 group-hover:decoration-2">
-      Open in Google Maps<Icon name="arrow-right" size={16} />
+  <span class="flex flex-col gap-2">
+    <span class="text-h3">{title}</span>
+    <span class="text-body text-ink-2">{address}</span>
+    <span class="mt-2 inline-flex items-center gap-1.5 text-body font-semibold underline underline-offset-4 group-hover:decoration-2">
+      Open in Google Maps<Icon name="arrow-right" size={18} />
     </span>
   </span>
 </a>

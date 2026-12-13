@@ -8,6 +8,8 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import RenderBadge from '@/components/ui/RenderBadge.astro';
+import { isRender } from '@/lib/text';
 
 interface Props {
   /** Home › … › this page. The page passes the same trail to BaseLayout for the BreadcrumbList JSON-LD. */
@@ -34,7 +36,7 @@ const { eyebrow, title, lead, facts = [], photoCaption, photo, photoTall = false
       <h1 id="hero-title" class="text-display text-inverse lg:text-wrap">{title}</h1>
       <p class="text-body-l text-inverse lg:max-w-[540px]">{lead}</p>
       {Astro.slots.has('default') && (
-        <div class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
+        <div class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4" data-hero-cta>
           <slot />
         </div>
       )}
@@ -52,15 +54,18 @@ const { eyebrow, title, lead, facts = [], photoCaption, photo, photoTall = false
     {Astro.slots.has('media') ? (
       <slot name="media" />
     ) : photo ? (
-      <Image
-        src={photo}
-        alt={photoCaption}
-        widths={[480, 960, 1280]}
-        sizes="(min-width: 1024px) 480px, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        class:list={['block h-[260px] w-full min-w-0 rounded-2xl object-cover', photoTall ? 'lg:h-[600px]' : 'lg:h-[560px]']}
-      />
+      <div class="relative min-w-0">
+        <Image
+          src={photo}
+          alt={photoCaption}
+          widths={[480, 960, 1280]}
+          sizes="(min-width: 1024px) 480px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class:list={['block h-[260px] w-full min-w-0 rounded-2xl object-cover', photoTall ? 'lg:h-[600px]' : 'lg:h-[560px]']}
+        />
+        {isRender(photoCaption) && <RenderBadge class="bottom-4 left-4" />}
+      </div>
     ) : (
       <ImagePlaceholder
         caption={photoCaption}

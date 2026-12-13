@@ -5,6 +5,7 @@
  * registration, languages, areas of focus. No ratings, reviews or claims. Grids return when more doctors are listed.
  */
 import type { CollectionEntry } from 'astro:content';
+import { keepName } from '@/lib/text';
 import { Image } from 'astro:assets';
 import Icon, { type IconName } from './Icon.astro';
 import Button from './Button.astro';
@@ -50,7 +51,7 @@ const facts: { icon: IconName; label: string; text: string }[] = [
 
   <div class="flex flex-col items-start gap-5 p-6 md:p-8 lg:p-12">
     <div class="flex flex-col gap-2">
-      <H id={`doctor-${doctor.id}`} class="text-h2 text-ink">{d.name}</H>
+      <H id={`doctor-${doctor.id}`} class="text-h2 text-ink">{keepName(d.name)}</H>
       <p class="text-body-l text-ink-2">{d.headline ?? `${d.isFounder ? 'Founder · ' : ''}${d.role}`}</p>
     </div>
 
