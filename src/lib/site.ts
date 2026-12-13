@@ -66,9 +66,8 @@ export const site = {
     { label: 'YouTube', href: 'https://www.youtube.com/@BharosaNeuroPsychiatryHospital' as string | null },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/company/bharosa-neuo-psychiatry-hospitals/' as string | null },
   ],
-  /** DPDP grievance officer (CLAUDE.md §13), named by the owner on 2026-11-13 (D-050). */
+  /** DPDP grievance officer (CLAUDE.md §13, D-050). No person is named (owner, 2026-12-13): the role, email and phone only. */
   grievanceOfficer: {
-    name: 'Arjun Raj',
     designation: 'Grievance Officer',
     email: 'grievance@bharosamindcenter.com',
     phone: '+91 93918 51459',
@@ -87,7 +86,7 @@ export const refundPolicy = {
 } as const;
 
 /** When the legal pages were last changed (shown as "Last updated"). */
-export const legalUpdatedOn = new Date('2026-11-13');
+export const legalUpdatedOn = new Date('2026-12-13');
 
 /**
  * Build-time booking switch (CLAUDE.md §10), `PUBLIC_BOOKING_MODE`:

@@ -138,7 +138,6 @@ const sections: LegalSection[] = [
       'For questions, requests about your rights, or complaints about how we handle personal data, contact our Grievance Officer:',
       {
         list: [
-          `<strong>Name:</strong> ${g.name}, ${g.designation}`,
           `<strong>Email:</strong> ${link(`mailto:${g.email}`, g.email)}`,
           `<strong>Phone:</strong> ${link(`tel:${g.phone.replace(/\s/g, '')}`, g.phone)}`,
           `<strong>Address:</strong> ${site.name}, ${fullAddress()}`,
