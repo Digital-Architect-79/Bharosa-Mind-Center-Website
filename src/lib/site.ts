@@ -146,6 +146,8 @@ export const routes = {
   /** News and events from across the network (src/content/updates/). */
   news: '/news/',
   newsItem: (slug: string) => `/news/${slug}/`,
+  /** Photos from across the Bharosa network (src/pages/gallery.astro). */
+  gallery: '/gallery/',
   lbNagar: '/lb-nagar/',
   kothapet: '/kothapet/',
   achampet: '/achampet/',
@@ -174,6 +176,7 @@ export const mainNav = [
   { label: 'About Bharosa', href: routes.about },
   { label: 'Dr. A. Uday Kiran', mobileLabel: 'Dr. A. Uday Kiran, founder', href: routes.aboutSection('founder-title') },
   { label: 'News and media', href: routes.news },
+  { label: 'Gallery', href: routes.gallery },
   { label: 'Contact', mobileLabel: 'Contact and visit', href: routes.contact },
 ] as const;
 
@@ -201,6 +204,7 @@ export const desktopNav = [
       { label: 'Books and recognition', note: 'Published works and awards', href: routes.aboutSection('books-title') },
       { label: 'Our centres', note: 'Four centres in Telangana', href: routes.aboutSection('network-title') },
       { label: 'News and media', note: 'Events and press coverage', href: routes.news },
+      { label: 'Gallery', note: 'Photos from our centres and events', href: routes.gallery },
     ],
   },
   { label: 'Contact', href: routes.contact },
@@ -226,6 +230,7 @@ export const footerHelp = [
   { label: 'Our doctors', href: routes.doctors },
   { label: 'Guides and articles', href: routes.blog },
   { label: 'News and events', href: routes.news },
+  { label: 'Gallery', href: routes.gallery },
   { label: 'About Bharosa', href: routes.about },
 ] as const;
 
