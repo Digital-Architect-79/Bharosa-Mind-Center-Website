@@ -16,6 +16,7 @@ const STATIC_PATHS = new Set([
   '/blog/',
   '/contact/',
   '/doctors/',
+  '/gallery/',
   '/kothapet/',
   '/lb-nagar/',
   '/mental-health-faqs/',

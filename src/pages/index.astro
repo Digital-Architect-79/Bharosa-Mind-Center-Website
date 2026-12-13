@@ -7,6 +7,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
 import TrustStrip from '@/components/home/TrustStrip.astro';
+import EmergencyCare from '@/components/home/EmergencyCare.astro';
 import ConcernFinder from '@/components/home/ConcernFinder.astro';
 import Services from '@/components/home/Services.astro';
 import DayCareBand from '@/components/home/DayCareBand.astro';
@@ -31,12 +32,14 @@ const faqJsonLd = faqPageJsonLd(faqs);
 const showDoctors = (await listedDoctors()).length > 1;
 ---
 <BaseLayout
+  hideEmergencyBand
   title="Psychiatrist in Banjara Hills, Hyderabad · Bharosa Mind Center"
   jsonLd={faqJsonLd}
-  description="Psychiatry, psychology, de-addiction, day care and inpatient care on Road No. 14, Banjara Hills, Hyderabad. A unit of Bharosa Neuro Psychiatry Hospital."
+  description="Psychiatry, psychology, de-addiction, day care, inpatient care, and emergency and acute care on Road No. 14, Banjara Hills, Hyderabad. Open 24 hours."
 >
   <Hero />
   <TrustStrip />
+  <EmergencyCare />
   <ConcernFinder />
   <Services />
   <DayCareBand />

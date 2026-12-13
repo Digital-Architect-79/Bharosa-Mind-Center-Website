@@ -29,6 +29,10 @@ import madhuPhoto from '@/assets/team/dr-madhu-vamsi-ganduri.webp';
 import rajKumarPhoto from '@/assets/team/dr-raj-kumar.webp';
 import anilPhoto from '@/assets/team/anil-kumar.webp';
 import rajeshPhoto from '@/assets/team/dr-rajesh-kumar-r.webp';
+import gayathriPhoto from '@/assets/team/rapulu-gayathri.webp';
+import raghutejaPhoto from '@/assets/team/dr-raghuteja.webp';
+import pavanPhoto from '@/assets/team/dr-pavan-chandanam.webp';
+import yaminiPhoto from '@/assets/team/ballepu-yamini.webp';
 
 const branch = await getEntry('branches', 'lb-nagar');
 if (!branch) throw new Error('Missing branches/lb-nagar.md');
@@ -43,14 +47,17 @@ const services = [
   { label: '10 am–4 pm', title: 'Daycare Schizophrenia Program', text: 'Structured day programme, Monday to Saturday' },
 ];
 
-// Doctors at LB Nagar (72:1917). Facts as shown in Figma; a role shows only once confirmed (CLIENT_INPUTS.md).
+// Doctors and psychologists at LB Nagar (72:1917). Roles and qualifications as listed on bharosahospitals.com (owner, 2026-12-13).
 const team = [
-  { name: 'Dr. B. Nikitha Reddy', photo: nikithaPhoto, role: 'Chief Psychiatrist · MBBS, MD (Psychiatry), IMH Visakhapatnam' },
-  { name: 'Dr. Priyanka', photo: priyankaPhoto, role: '' },
-  { name: 'Dr. Madhu Vamsi Ganduri', photo: madhuPhoto, role: '' },
-  { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: '' },
-  { name: 'Anil Kumar', photo: anilPhoto, role: '' },
-  { name: 'Dr. Rajesh Kumar R', photo: rajeshPhoto, role: 'Anaesthetist, ECT' },
+  { name: 'Dr. B. Nikitha Reddy', photo: nikithaPhoto, role: 'Chief Psychiatrist', quals: 'MBBS, MD (Psychiatry), IMH Visakhapatnam, TSMC Reg. No. 12065' },
+  { name: 'Dr. Priyanka', photo: priyankaPhoto, role: 'Consultant Psychiatrist', quals: 'MBBS, MD (Psychiatry)' },
+  { name: 'Dr. Raghuteja', photo: raghutejaPhoto, role: 'Consultant General and Minimally Invasive Surgeon', quals: 'MBBS, DNB, FMAS' },
+  { name: 'Dr. Madhu Vamsi Ganduri', photo: madhuPhoto, role: 'Consultant Psychiatrist, Sexologist', quals: 'MBBS, MD (Psychiatry), DNB (Psychiatry), PGCAMH' },
+  { name: 'Dr. Pavan Chandanam', photo: pavanPhoto, role: 'Complex Trauma and Joint Replacement Surgeon', quals: 'MBBS, MS (Ortho)' },
+  { name: 'Dr. Rajesh Kumar R', photo: rajeshPhoto, role: 'Anaesthetist, ECT', quals: 'MBBS, DNB (Anaesthesia), IDCCM (Critical Care)' },
+  { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: 'Psychiatrist', quals: 'MBBS, MD (Psychiatry), TSMC Reg. No. TSMC/FMR/15622' },
+  { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology' },
+  { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology' },
 ];
 
 const visit = [
@@ -88,7 +95,7 @@ const crumbs = [
   { name: 'Hospital, LB Nagar', href: routes.lbNagar },
 ];
 ---
-<BaseLayout actionPhone={site.lbNagarEmergency}
+<BaseLayout actionPhone={site.lbNagarEmergency} hideEmergencyBand
   title="Bharosa Neuro Psychiatry Hospital, LB Nagar"
   description={`NABH-accredited psychiatric hospital in Karmanghat, LB Nagar, Hyderabad: inpatient care, 24×7 psychiatric emergency, de-addiction and ECT. Call ${hospitalLine.display}.`}
   jsonLd={[hospitalJsonLd]}
@@ -142,7 +149,7 @@ const crumbs = [
 
   <section class="section-y bg-linen" aria-labelledby="team-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading id="team-title" eyebrow="Our team" title="Doctors at LB Nagar" />
+      <Heading id="team-title" eyebrow="Our team" title="Doctors and psychologists at LB Nagar" />
       <ul class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-5 lg:gap-6">
         {team.map((d) => (
           <li class="flex flex-col gap-2.5">
@@ -153,6 +160,7 @@ const crumbs = [
             )}
             <h3 class="text-body font-semibold text-ink">{d.name}</h3>
             {d.role && <p class="text-small text-ink-2">{d.role}</p>}
+            {d.quals && <p class="text-small text-ink-2">{d.quals}</p>}
           </li>
         ))}
       </ul>
