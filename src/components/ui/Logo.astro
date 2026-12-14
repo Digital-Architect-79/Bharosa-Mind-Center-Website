@@ -1,16 +1,17 @@
 ---
 /**
- * Figma Web/Logo (Brand/MindCenterLogo, Horizontal). OnDark on blueberry backgrounds.
- * Rebuilt with a transparent background from the Figma logo sprite + un-matted MIND CENTER text (scripted).
- * Replace with the official vector file once supplied (docs/decisions.md D-008).
+ * Figma Web/Logo = Brand/MindCenterLogo, Horizontal (45:88 OnLight, 45:93 OnDark). OnDark on blueberry backgrounds.
+ * Rendered from the Figma component (2026-12-15): the official butterfly + BHAROSA artwork with MIND CENTER outlined
+ * in Chillax, width-matched to BHAROSA. Transparent PNG at 4× (OnLight 1444×320, OnDark 1452×320, the OnDark frame's
+ * blueberry padding left out). Replace with the official vector file once supplied (docs/decisions.md D-008).
  */
 import { Image } from 'astro:assets';
 import onLight from '@/assets/brand/logo-onlight.png';
 import onDark from '@/assets/brand/logo-ondark.png';
 interface Props { tone?: 'onLight' | 'onDark'; size?: 'header' | 'mobile' | 'footer'; class?: string; eager?: boolean }
 const { tone = 'onLight', size = 'header', class: className, eager = false } = Astro.props;
-// CSS sizes from Figma Web/Logo: 187×53 (header, footer); 116×33 (mobile bar). Source art is 567×160, transparent.
-const dims = size === 'mobile' ? { w: 116, h: 33 } : { w: 187, h: 53 };
+// Sizes from Figma: Web/Header · Desktop 238×53, Web/Header · Mobile 186×41, Web/Footer 215×48 (OnDark art).
+const dims = { header: { w: 239, h: 53 }, mobile: { w: 185, h: 41 }, footer: { w: 218, h: 48 } }[size];
 ---
 <Image
   src={tone === 'onDark' ? onDark : onLight}
