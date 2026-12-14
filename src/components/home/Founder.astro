@@ -9,8 +9,9 @@ import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
-import { bookLabel, routes } from '@/lib/site';
+import { bookLabel, routes, site } from '@/lib/site';
 import { keepName } from '@/lib/text';
+import { lbNagarTeam } from '@/lib/lb-nagar-team';
 
 const founder = await getEntry('doctors', 'dr-a-uday-kiran');
 if (!founder) throw new Error('Missing doctor dr-a-uday-kiran');
@@ -24,6 +25,13 @@ const credentials = [
   ...(d.languages.length ? [`Speaks ${d.languages.join(', ')}`] : []),
 ];
 
+// "Our doctors" row and the accreditation strip (client change list, 2026-12-15). Doctors with a photo, from the LB Nagar
+// team list. The strip shows confirmed facts only: licence and registration numbers wait on the client (CLIENT_INPUTS.md).
+const doctors = lbNagarTeam.filter((m) => m.name.startsWith('Dr.') && m.photo);
+const accreditation = [
+  { icon: 'shield-check', text: 'NABH-accredited hospital in LB Nagar' },
+  { icon: 'award', text: site.legalLine },
+] as const;
 ---
 <section class="section-y bg-blueberry" aria-labelledby="founder-title">
   <div class="container-page flex flex-col gap-12 lg:gap-20">
@@ -72,6 +80,32 @@ const credentials = [
           <Button href={routes.doctor(founder.id)} variant="ghost-inverse" iconAfter="arrow-right">View full profile</Button>
         </div>
       </div>
+    </div>
+
+    <div class="flex flex-col gap-6 border-t border-inverse/10 pt-8 lg:pt-10">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <div class="flex flex-col gap-1">
+          <h3 class="text-h3 text-inverse">Our doctors</h3>
+          <p class="text-body text-inverse-2">Psychiatrists and doctors at our LB&nbsp;Nagar hospital, who care for you if you ever need a hospital stay.</p>
+        </div>
+        <a href={routes.doctors} class="group inline-flex shrink-0 items-center gap-1.5 text-body font-semibold text-yellow">
+          <span class="underline-offset-4 group-hover:underline">Meet all our doctors</span><Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+      <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-6">
+        {doctors.map((m) => (
+          <li class="flex flex-col gap-2">
+            {m.photo && <Image src={m.photo} alt={`Portrait of ${m.name}`} widths={[200, 400]} sizes="(min-width: 1024px) 180px, 45vw" class="aspect-[220/260] w-full rounded-xl object-cover object-top" />}
+            <span class="text-body font-semibold text-inverse">{keepName(m.name)}</span>
+            {m.role && <span class="-mt-1 text-small text-inverse-2">{m.role}</span>}
+          </li>
+        ))}
+      </ul>
+      <ul class="flex flex-col gap-3 rounded-xl bg-raised px-5 py-4 sm:flex-row sm:flex-wrap sm:gap-x-8" aria-label="Licences and accreditation">
+        {accreditation.map((a) => (
+          <li class="flex items-center gap-2 text-small font-semibold text-inverse"><Icon name={a.icon} size={18} class="text-yellow" />{a.text}</li>
+        ))}
+      </ul>
     </div>
 
     {/* His quote is on /about/ only; awards and certifications follow in "Honours and recognition" (Honours.astro). */}

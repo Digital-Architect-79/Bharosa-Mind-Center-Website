@@ -1,0 +1,49 @@
+---
+/**
+ * Home: the Bharosa Card (client change list, 2026-12-15). Copy as supplied by the client. A drawn card stands in for a
+ * photo of the real card (neutral graphic, CLAUDE.md rule 3). The button opens WhatsApp with a pre-filled question.
+ */
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import Logo from '@/components/ui/Logo.astro';
+import { site } from '@/lib/site';
+
+const points: { icon: IconName; text: string }[] = [
+  { icon: 'chat', text: 'Digital prescriptions on WhatsApp' },
+  { icon: 'bell', text: 'Medicine and follow-up reminders' },
+  { icon: 'file-text', text: 'Digital patient records' },
+  { icon: 'clock', text: 'Faster check-in' },
+];
+const askHref = `https://wa.me/${site.whatsapp.display.replace(/\D/g, '')}?text=${encodeURIComponent("Hi, I'd like to know about the Bharosa Card (website)")}`;
+---
+<section id="bharosa-card" class="scroll-mt-20 bg-surface pb-12 nav:scroll-mt-24 lg:pb-24" aria-labelledby="bharosa-card-title">
+  <div class="container-page">
+  <div class="grid gap-10 rounded-xl bg-linen p-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-20 lg:rounded-2xl lg:p-16">
+    <div class="flex flex-col items-start gap-5">
+      <p class="flex items-center gap-2 text-eyebrow text-ink-2"><Icon name="credit-card" size={18} />The Bharosa Card</p>
+      <h2 id="bharosa-card-title" class="text-h1 text-ink lg:max-w-[600px]">Spend more time with your doctor, not waiting in queues.</h2>
+      <p class="text-body-l text-ink-2">The Bharosa Card makes every visit simple and paperless.</p>
+      <ul class="grid w-full gap-3 sm:grid-cols-2">
+        {points.map((p) => (
+          <li class="flex items-center gap-3 rounded-xl border border-line bg-surface p-4 text-body font-semibold text-ink">
+            <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-yellow-soft"><Icon name={p.icon} size={18} /></span>{p.text}
+          </li>
+        ))}
+      </ul>
+      <Button href={askHref} class="mt-1 w-full sm:w-auto">Get your Bharosa Card</Button>
+    </div>
+    <div aria-hidden="true" class="mx-auto w-full max-w-[420px]">
+      <div class="flex aspect-[1.586/1] w-full flex-col justify-between rounded-2xl bg-blueberry p-7 shadow-card">
+        <Logo tone="onDark" size="footer" class="w-[170px]" />
+        <div class="flex items-end justify-between">
+          <div class="flex flex-col gap-1">
+            <span class="text-eyebrow text-yellow">Bharosa Card</span>
+            <span class="text-small text-inverse-2">{site.name}, {site.branch}</span>
+          </div>
+          <span class="flex size-11 items-center justify-center rounded-pill bg-yellow text-ink"><Icon name="credit-card" size={20} /></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>

@@ -30,6 +30,7 @@ const headCls = 'text-eyebrow text-yellow';
             <a class={linkCls} href={site.mapsUrl} rel="noopener" target="_blank">{site.address.street}, {site.address.area}</a>
             <span class="text-small">{site.address.city} {site.address.postalCode}</span>
             <span class="text-small">{site.hours.short}</span>
+            <span class="text-small">{site.hours.staff}</span>
             <a class={linkCls} href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
             {/* Breaks only after the @, never inside the domain (site review 2026-12-13). */}
             <a class={linkCls} href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</a>

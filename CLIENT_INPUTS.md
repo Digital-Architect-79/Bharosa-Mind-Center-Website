@@ -37,6 +37,13 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 22 | Council registration of Dr. Uday Kiran's MD (Psychiatry), and the correct years for his MBBS and residency | The site shows "MD (Psychiatry)" on the home page, his profile and every reviewer line; the certificate on file lists MBBS only (launch notes A3). His profile timeline still shows MBBS 2008–2014 and residency 2014–2016 |
 | 23 | Dr. Uday Kiran's approval of the page-specific text for 37 service pages (short facts, treatment cards, plans, signs, FAQs and "Who you will see") | `docs/review-service-pages-2026-12-14.md`. The text waits in Sanity as unpublished drafts without a review date; on approval set "Reviewed on" and "Reviewed by" on each page, then publish |
 | 24 | Role, degrees and registration number for Dr. Akhil Manne and Dr. Prathima (both on the site with name and photo, owner 2026-12-14), and a real photo of Dr. B. Nikitha Reddy (her corridor portrait looks AI-made: the stethoscope does not make physical sense) | LB Nagar team (`src/lib/lb-nagar-team.ts`); a missing field renders as nothing |
+| 25 | Licence, NABH certificate and registration numbers (client change list 2026-12-15, items 5 and 15) | Home founder section "Licences and accreditation" strip (`src/components/home/Founder.astro`) and the footer. Only "NABH-accredited hospital in LB Nagar" and the legal line show until the numbers arrive |
+| 26 | Emergency admission steps (item 2) | Home emergency section (`src/components/home/EmergencyCare.astro`). Pickup areas Banjara Hills, Miyapur and Madhapur are shown; the steps are not |
+| 27 | Cashless treatment: which insurers or TPAs, and for which care (item 12) | Home FAQ. The approved insurance answer shows; a cashless answer is added once these details arrive |
+| 28 | Bharosa Card: how to get one, any fee, and where the button should go (item 4) | Home "Bharosa Card" section. The button opens WhatsApp for now |
+| 29 | Real photos of Kothapet and Eternal Home, Achampet, and of day care group sessions and activity areas (items 10 and Day Care) | Home network cards keep the labelled renders; the day care hero slideshow uses Banjara Hills room photos |
+| 30 | Internship details: who can apply, duration, any fee or stipend, certificate, and who reviews applications (item 18) | `/internship/`. Applications go to the Mind Center WhatsApp number |
+| 31 | Dr. A. Uday Kiran's approval of the three new assessment lines: IQ assessment, Personality assessment, Personality development (item 7) | Home "Counselling and assessments" (`src/components/home/Assessments.astro`) |
 
 ## Facts the service page drafts rely on (please confirm with Dr. Uday Kiran)
 
