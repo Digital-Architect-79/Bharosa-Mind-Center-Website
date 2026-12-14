@@ -55,6 +55,7 @@ export const service = defineType({
     defineField({name: 'related', title: 'Often goes with', type: 'array', of: [{type: 'reference', to: [{type: 'service'}]}], group: 'sections'}),
     defineField({name: 'doctors', title: 'Doctors who treat this', type: 'array', of: [{type: 'reference', to: [{type: 'doctor'}]}], group: 'sections'}),
     defineField({name: 'doctorsTitle', title: 'Doctors: title', type: 'string', group: 'sections'}),
+    defineField({name: 'whoYouSee', title: 'Who you will see', description: 'One or two sentences in the side box: who the patient sees for this service. Empty: a general sentence.', type: 'text', rows: 2, group: 'sections'}),
     defineField({name: 'faqTitle', title: 'FAQ title', type: 'string', group: 'faq'}),
     defineField({
       name: 'faqs', title: 'FAQs', description: 'Answers starting with "[" are awaiting review and stay out of structured data.', group: 'faq', type: 'array',

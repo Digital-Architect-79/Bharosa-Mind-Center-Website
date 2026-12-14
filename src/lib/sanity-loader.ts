@@ -44,13 +44,24 @@ const ASSETS = join(CACHE, 'assets');
 /** Build-only secret for a private dataset. Never a PUBLIC_ variable (rule 10). */
 const token = () => process.env.SANITY_READ_TOKEN || undefined;
 
+/**
+ * `published` for every real build. SANITY_PERSPECTIVE=drafts (with a token) previews unpublished Studio edits on a
+ * local build, e.g. text waiting for medical review. Refused in CI, so a deploy can never carry drafts.
+ */
+const perspective = () => {
+  if (process.env.SANITY_PERSPECTIVE !== 'drafts') return 'published';
+  if (process.env.CI) throw new Error('SANITY_PERSPECTIVE=drafts is for local previews only, never in CI.');
+  if (!token()) throw new Error('SANITY_PERSPECTIVE=drafts needs SANITY_READ_TOKEN.');
+  return 'drafts';
+};
+
 async function query<T>(groq: string, params: Record<string, unknown> = {}): Promise<T> {
   const { projectId, dataset, apiVersion } = sanityConfig;
   const host = token() ? 'api.sanity.io' : 'apicdn.sanity.io';
   const url = new URL(`https://${projectId}.${host}/${apiVersion}/data/query/${dataset}`);
   url.searchParams.set('query', groq);
   for (const [k, v] of Object.entries(params)) url.searchParams.set(`$${k}`, JSON.stringify(v));
-  url.searchParams.set('perspective', 'published');
+  url.searchParams.set('perspective', perspective());
   const res = await fetch(url, { headers: token() ? { Authorization: `Bearer ${token()}` } : {} });
   if (!res.ok) throw new Error(`Sanity query failed (${res.status}): ${await res.text()}`);
   return ((await res.json()) as { result: T }).result;

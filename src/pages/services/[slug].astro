@@ -59,7 +59,7 @@ const structuredFaqs = d.reviewedOn ? faqJsonLd(d.faqs) : [];
   <ServiceHero service={service} breadcrumb={crumbs} urgent={URGENT_SERVICES.has(service.id)} />
   <ServiceContent service={service} />
   {d.faqs.length > 0 ? (
-    <FaqSection title={faqTitle} lead="Common questions about this service. Ask anything else on WhatsApp.">
+    <FaqSection title={faqTitle} lead="If your question is not answered here, ask us on WhatsApp or when you call.">
       {d.faqs.map((f, i) => (
         <FAQItem id={`faq-${i + 1}`} question={f.q} open={i === 0}>{f.a}</FAQItem>
       ))}
