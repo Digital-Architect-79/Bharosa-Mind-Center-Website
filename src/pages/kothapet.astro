@@ -4,7 +4,6 @@
  * Beds, visiting schedule and daily routine are open decisions (CLAUDE.md §20) and stay visible placeholders.
  * Figma uses the Bharosa hospital line (+91 95050 58886) for this centre; it has no number of its own yet.
  */
-import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/network/PageHero.astro';
 import Heading from '@/components/network/Heading.astro';
@@ -73,22 +72,9 @@ const crumbs = [
     </div>
   </section>
 
-  <section class="section-y bg-linen" aria-labelledby="spaces-title">
-    <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading id="spaces-title" eyebrow="Spaces" title="Rooms and shared spaces" />
-      {/* Room, dining, common area and garden photos to add when supplied (PhotoGrid, cols={4}). */}
-      <figure class="flex flex-col gap-3">
-        <Image
-          src={kothapetBuilding}
-          alt="Design render of the Bharosa building at Kothapet"
-          widths={[640, 1280, 1920]}
-          sizes="(min-width: 1280px) 1200px, 100vw"
-          class="aspect-[16/9] h-auto w-full rounded-xl object-cover shadow-card"
-        />
-        <figcaption class="text-small text-ink-2">Design render of the Bharosa building at Kothapet. Photos of the rooms and shared spaces will follow.</figcaption>
-      </figure>
-    </div>
-  </section>
+  {/* Rooms and shared spaces: hidden until real photos (or room renders) of Kothapet are supplied. It only repeated
+      the hero render with "photos will follow" (site review 2026-12-13). Add a PhotoGrid (cols={4}) here when they arrive. */}
+
 
   <Network current="kothapet" title="Four centres, one team" lead="" size="h1" background="linen" />
 

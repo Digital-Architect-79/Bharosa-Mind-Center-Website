@@ -12,8 +12,8 @@ import Network from '@/components/home/Network.astro';
 import Updates from '@/components/about/Updates.astro';
 import { routes, site } from '@/lib/site';
 import { socialProfiles } from '@/lib/seo';
-import buildingRender from '@/assets/brand/bharosa-hospital-building-render.webp';
-import brandMark from '@/assets/brand/mark.png';
+import { keepName } from '@/lib/text';
+import lobbyPhoto from '@/assets/facility/lobby.jpg';
 import abhilashPhoto from '@/assets/team/m-abhilash-reddy.webp';
 import founderPhoto from '@/assets/doctors/dr-a-uday-kiran-with-book.jpg';
 import peaceOfMindCover from '@/assets/books/peace-of-mind-formula.jpg';
@@ -28,7 +28,7 @@ const branches = (await getCollection('branches')).sort((a, b) => a.data.order -
 // Our story (72:1607). An unconfirmed year shows no label (CLIENT_INPUTS.md).
 const story = [
   { label: '2018', title: 'Bharosa Neuro Psychiatry Hospital opens', text: 'Karmanghat, LB Nagar' },
-  { label: '', title: 'Long-stay care opens in Kothapet' },
+  { label: '', title: 'Long-stay care opens in Kothapet', text: 'Kothapet, Hyderabad' },
   { label: 'May 2026', title: '100 Stories of Healing presented to the Governor of Telangana', text: 'Recovery stories in four languages' },
   { label: 'Oct 2026', title: 'Bharosa Eternal Home announced', text: 'Achampet' },
   { label: '2026', title: `${site.name} opens`, text: `${site.address.street}, ${site.address.area}` },
@@ -54,13 +54,7 @@ const leadership = leaders.map((p) => {
 // In the media (72:1772).
 const outlets = ['Suman TV', 'Prime9', 'Signature Studios', 'Vaartha', 'Udyama Bharat', 'Andhra Prabha'];
 
-// Honours: the network's own. The founder's own recognition is listed in the founder section above.
 const founderDoc = doctors.find((d) => d.data.isFounder);
-const honours = [
-  { title: 'The Times of India health awards, Telangana & AP 2026', text: 'Bharosa Neuro Psychiatry Hospital, recognised in neuropsychiatry at Park Hyatt, Hyderabad', href: routes.newsItem('times-health-award-neuropsychiatry') },
-  { title: 'HYBIZ TV Healthcare Awards 2026', text: '6th edition. Bharosa Neuro Psychiatry Hospital, for mental health and de-addiction care', href: routes.newsItem('hybiz-tv-healthcare-awards') },
-];
-
 const founder = founderDoc;
 
 // Our founder: story (plain-language summary of his own account), journey from his doctor entry, books, recognition.
@@ -71,7 +65,6 @@ const founderStory = [
 ];
 const founderQuote =
   'I chose psychiatry not because it was the path of least resistance, but because it was the path that mattered most, to the people the medical system often leaves behind.';
-const journey = (founderDoc?.data.journey ?? []).map((j) => ({ label: j.when, title: j.title, text: j.text }));
 const books = [
   {
     title: 'Peace of Mind Formula',
@@ -90,7 +83,21 @@ const books = [
     hrefLabel: 'Read about the book launch',
   },
 ];
+// Recognition, shown once on this page: the network's awards first, then the founder's own (site review 2026-12-13:
+// the same awards were listed three times).
 const recognition = [
+  {
+    title: 'The Times of India health awards, Telangana & AP 2026',
+    text: 'Bharosa Neuro Psychiatry Hospital, recognised in neuropsychiatry at Park Hyatt, Hyderabad',
+    icon: 'award' as const,
+    href: routes.newsItem('times-health-award-neuropsychiatry'),
+  },
+  {
+    title: 'HYBIZ TV Healthcare Awards 2026',
+    text: '6th edition. Bharosa Neuro Psychiatry Hospital, for mental health and de-addiction care',
+    icon: 'award' as const,
+    href: routes.newsItem('hybiz-tv-healthcare-awards'),
+  },
   { title: 'Dr. APJ Abdul Kalam Award', text: 'Excellence in Mental Health & Psychiatry', icon: 'award' as const },
   { title: '16th Vaidya Sree Award, 2026', text: 'Presented by the Mother Foundation', icon: 'award' as const },
   {
@@ -138,40 +145,21 @@ const crumbs = [
   ]}
   breadcrumb={crumbs}
 >
+  {/* Real photo of the Mind Center (CLAUDE.md rule 3), not the low-resolution drawing with a second logo lockup
+      and the plural "Hospitals" (rules 8, D-080; site review 2026-12-13). */}
   <PageHero
     breadcrumb={crumbs}
     title="About Bharosa"
-    lead="Since 2018, Bharosa Neuro Psychiatry Hospital has cared for people living with mental illness and addiction across Telangana. Four centres, one team, founded and led by Dr. A. Uday Kiran."
+    lead={`Since 2018, Bharosa Neuro Psychiatry Hospital has cared for people living with mental illness and addiction across Telangana. Four centres, one team, founded and led by ${keepName('Dr. A. Uday Kiran')}.`}
     facts={[
       { value: '2018', label: 'Founded in LB Nagar' },
       { value: '4', label: 'centres in Telangana' },
-      { value: 'NABH', label: 'accredited hospital' },
+      { value: 'NABH', label: 'accredited hospital in LB Nagar' },
     ]}
-    photoCaption="Bharosa Neuro Psychiatry Hospital building with the Bharosa logo"
+    photoCaption={`Waiting lounge at ${site.name}, ${site.branch}, with the ${site.name} sign`}
+    photo={lobbyPhoto}
     photoTall
-  >
-    <div slot="media" class="flex w-full min-w-0 flex-col items-center justify-center gap-8 rounded-2xl border border-inverse-2/15 bg-inverse/5 px-6 py-10 lg:h-[600px] lg:gap-10 lg:px-10">
-      <figure class="flex flex-col items-center gap-3">
-        <Image
-          src={buildingRender}
-          alt="Bharosa Neuro Psychiatry Hospital building, LB Nagar (architect's drawing)"
-          widths={[240, 478]}
-          sizes="240px"
-          loading="eager"
-          fetchpriority="high"
-          class="block h-auto w-[200px] rounded-xl shadow-lg lg:w-[240px]"
-        />
-      </figure>
-      <div class="flex items-center gap-4">
-        <Image src={brandMark} alt="Bharosa logo" width={72} height={72} class="size-14 shrink-0 lg:size-[72px]" />
-        <div class="flex flex-col gap-1">
-          <p class="font-heading text-h2 leading-none font-semibold tracking-wide text-inverse">BHAROSA</p>
-          <p class="text-body-l leading-tight text-inverse">Neuro Psychiatry Hospitals</p>
-          <p class="text-small font-semibold tracking-[0.12em] text-yellow uppercase">Your partner in change</p>
-        </div>
-      </div>
-    </div>
-  </PageHero>
+  />
 
   <section class="section-y bg-linen" aria-labelledby="story-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
@@ -198,7 +186,7 @@ const crumbs = [
             class="aspect-[4/5] w-full rounded-xl object-cover shadow-card lg:sticky lg:top-28"
           />
           <div class="flex flex-col items-start gap-6">
-            <Heading id="founder-title" eyebrow="Our founder" title={founder.data.name} lead="Founder & CEO, Bharosa Neuro Psychiatry Hospital. MBBS, MD (Psychiatry)" />
+            <Heading id="founder-title" eyebrow="Our founder" title={keepName(founder.data.name)} lead="Founder & CEO, Bharosa Neuro Psychiatry Hospital. MBBS, MD (Psychiatry)" />
             <div class="flex max-w-[680px] flex-col gap-4">
               {founderStory.map((p) => <p class="text-body-l text-ink">{p}</p>)}
             </div>
@@ -206,16 +194,10 @@ const crumbs = [
               <blockquote class="text-h4 text-ink"><p>“{founderQuote}”</p></blockquote>
               <figcaption class="text-small text-ink-2">{founder.data.name}</figcaption>
             </figure>
-            <Button href={routes.doctor(founder.id)} variant="secondary">View his doctor profile</Button>
+            {/* His training and career timeline is on his doctor profile, not repeated here. */}
+            <Button href={routes.doctor(founder.id)} variant="secondary">His training and career</Button>
           </div>
         </div>
-
-        {journey.length > 0 && (
-          <div class="flex flex-col gap-6">
-            <h3 id="journey-title" class="text-h2 text-ink">His journey</h3>
-            <Rows rows={journey} ordered />
-          </div>
-        )}
       </div>
     </section>
   )}
@@ -248,7 +230,7 @@ const crumbs = [
 
       <div class="flex flex-col gap-6 border-t border-line-strong pt-8 lg:pt-12">
         <h3 id="recognition-title" class="text-h2 text-ink">Recognition</h3>
-        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-labelledby="recognition-title">
+        <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-labelledby="recognition-title">
           {recognition.map((r) => (
             <li class="relative flex flex-col gap-3 rounded-xl bg-surface p-6">
               <span class="flex size-11 items-center justify-center rounded-full bg-yellow-soft text-ink" aria-hidden="true">
@@ -288,7 +270,7 @@ const crumbs = [
   <section class="section-y bg-linen" aria-labelledby="leadership-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <Heading id="leadership-title" eyebrow="Leadership" title="The people who run Bharosa" />
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6">
+      <ul class="grid max-w-[588px] grid-cols-2 gap-x-4 gap-y-8 lg:gap-6">
         {leadership.map((p) => (
           <li class="flex flex-col gap-3">
             {p.photo ? (
@@ -314,19 +296,6 @@ const crumbs = [
       <ul class="flex flex-wrap gap-x-10 gap-y-3 lg:gap-x-14">
         {outlets.map((o) => <li class="text-h3 text-ink-2">{o}</li>)}
       </ul>
-      {honours.length > 0 && (
-        <div class="flex flex-col gap-6 border-t border-line pt-8 lg:pt-12">
-          <h3 id="honours-title" class="text-eyebrow text-ink-2">Honours</h3>
-          <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" aria-labelledby="honours-title">
-            {honours.map((h) => (
-              <li class="flex flex-col gap-1 border-l-4 border-l-yellow pl-4">
-                <p class="text-h4 text-ink">{h.href ? <a href={h.href} class="hover:underline hover:underline-offset-2">{h.title}</a> : h.title}</p>
-                <p class="text-small text-ink-2">{h.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   </section>
 

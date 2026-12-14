@@ -10,15 +10,17 @@ interface Props { breadcrumb: { name: string; href: string }[] }
     <p class="text-body-l text-ink-2 lg:max-w-[760px]">
       Every department of Bharosa Neuro Psychiatry Hospital is offered on Road No. 14, Banjara Hills, including admission for detox and acute care.
     </p>
-    <nav aria-label="Departments" class="mt-2 w-full overflow-x-auto rounded-lg border border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <ul class="flex min-w-max lg:min-w-0">
+    {/* Phones: the departments wrap as chips, so none is hidden off-screen (site review 2026-12-13). Desktop: one
+        segmented bar, as in Figma. */}
+    <nav aria-label="Departments" class="mt-2 w-full lg:overflow-hidden lg:rounded-lg lg:border lg:border-line">
+      <ul class="flex flex-wrap gap-2 lg:flex-nowrap lg:gap-0">
         {catalogue.map((g, i) => (
-          <li class:list={['flex-1', i > 0 && 'border-l border-line']}>
+          <li class:list={['lg:flex-1', i > 0 && 'lg:border-l lg:border-line']}>
             <a
               href={`#${g.id}`}
               class:list={[
-                'block px-5 py-3 text-center text-small font-semibold whitespace-nowrap transition-colors lg:px-2',
-                i === 0 ? 'bg-blueberry text-inverse' : 'text-ink hover:bg-subtle',
+                'block rounded-pill border px-4 py-2 text-center text-small font-semibold whitespace-nowrap transition-colors lg:rounded-none lg:border-0 lg:px-2 lg:py-3',
+                i === 0 ? 'border-blueberry bg-blueberry text-inverse' : 'border-line text-ink hover:bg-subtle',
               ]}
             >{g.jumpLabel}</a>
           </li>

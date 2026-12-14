@@ -16,7 +16,6 @@ import Network from '@/components/home/Network.astro';
 import lounge from '@/assets/branches/achampet/lounge.webp';
 import privateRoom from '@/assets/branches/achampet/private-room.webp';
 import dining from '@/assets/branches/achampet/dining.webp';
-import room from '@/assets/branches/achampet/room.webp';
 import recreationRoom from '@/assets/branches/achampet/recreation-room.webp';
 import hallway from '@/assets/branches/achampet/hallway.webp';
 import { routes, site } from '@/lib/site';
@@ -71,17 +70,17 @@ const crumbs = [
         title="A first look at Eternal Home"
         lead="Design renders of the rooms and shared spaces. Photos of the finished property will follow."
       />
+      {/* The common lounge is the hero image above, so it is not repeated here (site review 2026-12-13). */}
       <PhotoGrid
+        cols={4}
         label="Photos of Bharosa Eternal Home"
         captions={[
-          'Design render: common lounge',
           'Design render: private room',
           'Design render: dining area',
-          'Design render: single room',
           'Design render: recreation room',
           'Design render: hallway and storage',
         ]}
-        photos={[lounge, privateRoom, dining, room, recreationRoom, hallway]}
+        photos={[privateRoom, dining, recreationRoom, hallway]}
       />
     </div>
   </section>

@@ -3,6 +3,8 @@
  * /gallery/ "Gallery": every photo the site already uses, in one place, grouped by centre and topic.
  * Photos only from src/assets/ (real, consented, CLAUDE.md rule 3). Design renders are labelled as renders.
  * Not included: logos (src/assets/brand/), article illustrations (src/assets/blog/) and video stills (src/assets/videos/).
+ * Photographs only (site review 2026-12-13): no posters, adverts, certificates, newspaper clippings or book covers, and
+ * no near-identical shots of the same moment. Renders carry "Design render" in the caption.
  * Alt text is the same text the photo carries on its own page. No lightbox, so the page ships no JavaScript.
  */
 import type { ImageMetadata } from 'astro';
@@ -48,27 +50,12 @@ import rajesh from '@/assets/team/dr-rajesh-kumar-r.webp';
 
 import timesAward from '@/assets/news/times-health-award-2026.jpg';
 import timesTrophy from '@/assets/news/times-health-award-2026-trophy.jpg';
-import timesAndhraPrabha from '@/assets/news/times-health-award-2026-andhra-prabha.jpg';
-import hybiz from '@/assets/news/hybiz-award.jpg';
-import vaidyaSree from '@/assets/honours/vaidya-sree-award-2026.webp';
 import apjKalam from '@/assets/honours/apj-kalam-award-ceremony.webp';
-import icmr from '@/assets/honours/icmr-nie-certification.webp';
-import govMeeting from '@/assets/news/governor-meeting.webp';
 import govDiscussion from '@/assets/news/governor-discussion.jpg';
 import govBookHandover from '@/assets/news/governor-book-handover.jpg';
-import govReading from '@/assets/news/governor-reading-book.jpg';
-import govWithDr from '@/assets/news/governor-with-dr-uday-kiran.jpg';
-import govWithBook from '@/assets/news/governor-with-book.jpg';
-import govOfficial from '@/assets/news/governor-official-meeting.jpg';
-import govDrUday from '@/assets/news/governor-dr-uday-kiran.jpg';
 import bathukammaTeam from '@/assets/news/bathukamma-team.jpg';
 import bathukammaStaff from '@/assets/news/bathukamma-staff.jpg';
 import achPressMeet from '@/assets/news/achampet-press-meet.jpg';
-import achVaartha from '@/assets/news/achampet-vaartha.jpg';
-import achUdyama from '@/assets/news/achampet-udyama-bharat.jpg';
-import bharosaApp from '@/assets/highlights/bharosa-app.jpg';
-import peaceOfMind from '@/assets/books/peace-of-mind-formula.jpg';
-import storiesOfHealing from '@/assets/books/100-stories-of-healing.jpg';
 
 interface Photo {
   src: ImageMetadata;
@@ -111,10 +98,10 @@ const groups: Group[] = [
     lead: 'Our inpatient hospital, with 24×7 psychiatric emergency care.',
     link: { label: 'About the LB Nagar hospital', href: routes.lbNagar },
     photos: [
-      { src: lbEntrance, alt: 'Entrance of Bharosa Neuro Psychiatry Hospital, LB Nagar', caption: 'Entrance' },
-      { src: lbReception, alt: 'Reception at the LB Nagar hospital', caption: 'Reception' },
+      { src: lbEntrance, alt: 'Design render of the entrance of Bharosa Neuro Psychiatry Hospital, LB Nagar', caption: 'Design render: entrance' },
+      { src: lbReception, alt: 'Design render of the reception at the LB Nagar hospital', caption: 'Design render: reception' },
       { src: lbWard, alt: 'Inpatient ward at the LB Nagar hospital', caption: 'Inpatient ward' },
-      { src: lbPatientBays, alt: 'Curtained patient bays at the LB Nagar hospital', caption: 'Patient bays' },
+      { src: lbPatientBays, alt: 'Design render of the curtained patient bays at the LB Nagar hospital', caption: 'Design render: patient bays' },
       { src: lbConsultationRoom, alt: 'Consultation room at the LB Nagar hospital', caption: 'Consultation room' },
       { src: rooftop, alt: 'Open-air rooftop with a lawn, exercise equipment, yoga mats and a shaded seating area', caption: 'Rooftop wellness zone' },
     ],
@@ -152,32 +139,17 @@ const groups: Group[] = [
   {
     id: 'events',
     title: 'Events and recognition',
-    lead: 'Awards, events and press coverage from across the Bharosa network.',
+    lead: 'Award ceremonies and events from across the Bharosa network. Press coverage and award details are on the News page.',
     link: { label: 'News and media', href: routes.news },
     photos: [
       { src: timesAward, alt: 'Dr. A. Uday Kiran on stage receiving the trophy and certificate for Bharosa Neuro Psychiatry Hospital at The Times of India health awards, Telangana and AP 2026', caption: 'The Times of India health awards 2026' },
       { src: timesTrophy, alt: 'Dr. A. Uday Kiran holding the trophy and framed certificate in neuropsychiatry from The Times of India', caption: 'The trophy and certificate in neuropsychiatry' },
-      { src: timesAndhraPrabha, alt: 'Andhra Prabha newspaper clipping in Telugu reporting The Times of India award to Bharosa hospital, with a photo of Dr. A. Uday Kiran receiving it', caption: 'Andhra Prabha, 29 November 2026' },
-      { src: hybiz, alt: 'HYBIZ TV Healthcare Awards 2026 poster with Dr. Uday Kiran and the award trophy', caption: 'HYBIZ TV Healthcare Awards 2026' },
-      { src: vaidyaSree, alt: 'Vaidya Sree Award 2026 graphic with the award medal and Dr. A. Uday Kiran', caption: 'Vaidya Sree Award 2026' },
       { src: apjKalam, alt: 'Dr. Uday Kiran on stage receiving the Dr. APJ Abdul Kalam Award', caption: 'Dr. APJ Abdul Kalam Award' },
-      { src: icmr, alt: 'ICMR–National Institute of Epidemiology certificate for the Basic Course in Biomedical Research, awarded to A. Uday Kiran', caption: 'ICMR–NIE certificate' },
-      { src: govMeeting, alt: 'Poster of Dr. Uday Kiran presenting the book 100 Stories of Healing to the Governor of Telangana at Raj Bhavan', caption: 'Launch of "100 Stories of Healing" at Raj Bhavan' },
       { src: govDiscussion, alt: 'Dr. Uday Kiran in discussion with the Governor of Telangana at Raj Bhavan, Hyderabad', caption: 'With the Governor of Telangana, Raj Bhavan' },
       { src: govBookHandover, alt: 'Dr. Uday Kiran presenting 100 Stories of Healing to the Governor of Telangana', caption: 'Presenting "100 Stories of Healing" to the Governor' },
-      { src: govReading, alt: 'The Governor of Telangana reading 100 Stories of Healing', caption: 'The Governor with "100 Stories of Healing"' },
-      { src: govWithDr, alt: 'Dr. Uday Kiran with the Governor of Telangana at Raj Bhavan', caption: 'Dr. Uday Kiran with the Governor of Telangana' },
-      { src: govWithBook, alt: 'The Governor of Telangana holding a copy of 100 Stories of Healing', caption: 'The Governor with the book' },
-      { src: govOfficial, alt: 'Official meeting with the Governor of Telangana at Raj Bhavan', caption: 'The meeting at Raj Bhavan' },
-      { src: govDrUday, alt: 'Dr. Uday Kiran at the meeting with the Governor of Telangana', caption: 'At the meeting with the Governor' },
       { src: bathukammaTeam, alt: 'Dr. Uday Kiran with the Bharosa Hospitals team in traditional attire holding Bathukamma flower arrangements', caption: 'Bathukamma celebrations' },
       { src: bathukammaStaff, alt: 'Women staff of Bharosa Hospitals in sarees and half-sarees holding Bathukamma', caption: 'The Bharosa team at Bathukamma' },
       { src: achPressMeet, alt: 'Dr. Uday Kiran with press reporters and community leaders at Bharosa Eternal Home, Achampet', caption: 'Press meet, Achampet' },
-      { src: achVaartha, alt: 'Vaartha newspaper clipping about the press meet at Bharosa Eternal Home, Achampet', caption: 'Vaartha, 12 October 2026' },
-      { src: achUdyama, alt: "Udyama Bharat newspaper clipping about Dr. Uday Kiran's press meet in Achampet", caption: 'Udyama Bharat' },
-      { src: bharosaApp, alt: 'Bharosa app poster with Dr. Uday Kiran holding a phone showing the app, and a list of what the app offers', caption: 'The Bharosa app' },
-      { src: peaceOfMind, alt: 'Cover of Peace of Mind Formula by Dr. A. Uday Kiran', caption: 'Peace of Mind Formula' },
-      { src: storiesOfHealing, alt: 'Cover of 100 Stories of Healing by Dr. A. Uday Kiran', caption: '100 Stories of Healing' },
     ],
   },
 ];

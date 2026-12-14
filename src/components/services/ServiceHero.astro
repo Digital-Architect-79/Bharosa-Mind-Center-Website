@@ -32,7 +32,7 @@ const reviewerLine = reviewer
       <h1 id="service-title" class="text-h1 text-ink lg:max-w-[736px]">{d.h1}</h1>
       <p class="text-body-l text-ink-2 lg:max-w-[700px]">{d.lead}</p>
       {/* Phones and tablets: the booking card sits below the fold, so the first screen gets its own Book / Call row. */}
-      <div class="flex w-full gap-2.5 lg:hidden">
+      <div class="flex w-full gap-2.5 lg:hidden" data-hero-cta>
         {urgent ? (
           <Button href={`tel:${site.phone.tel}`} icon="phone" class="flex-1">Call {site.phone.display}</Button>
         ) : (

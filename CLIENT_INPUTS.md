@@ -29,6 +29,12 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 14 | Grievance officer: response time (name and email are set, D-050) | A short "we reply within …" line on the grievance block |
 | 15 | Whether Telugu and Hindi versions are wanted | Language switcher |
 | 16 | Medical sign-off on the new text for 10 service pages | `docs/review-thin-service-pages-2026-12-01.md`; the text waits as Sanity drafts |
+| 17 | TSMC registration numbers for Dr. Priyanka, Dr. Raghuteja, Dr. Madhu Vamsi Ganduri, Dr. Pavan Chandanam and Dr. Rajesh Kumar R | LB Nagar team cards on `/lb-nagar/` and `/doctors/` (`src/lib/lb-nagar-team.ts`). Doctor listings show registration (rule 4); only two of seven do today |
+| 18 | A current, real photo of Dr. Raj Kumar, and real, matching portraits of the LB Nagar team (one backdrop, one crop) | The photo supplied on 2026-12-12 carried a Google Gemini watermark and was the same face as Anil Kumar's; Dr. Raj Kumar's earlier hospital photo is back until then (site review 2026-12-13) |
+| 19 | Real photos of the LB Nagar entrance, reception and patient bays, and of the Kothapet rooms and shared spaces | These LB Nagar images are renders, now labelled "Design render". Kothapet "Rooms and shared spaces" is hidden until photos arrive |
+| 20 | Dr. Uday Kiran's approval of the revised FAQ answer "How can I contact the centre about appointments?" | The published answer says the centre is not an emergency service, which contradicts the emergency band on every page. The revised answer waits in Sanity as a draft marked pending; publish it with Medical review set to Approved after he signs off |
+| 21 | Dr. Uday Kiran's confirmation of the 28 Nov 2026 review date on the newer service pages (ECT, ketamine therapy, snake venom and others), and reviewer lines for the core service pages that show none (anxiety, bipolar, schizophrenia, sleep, trauma, day care, memory and ageing …) | Service pages: the reviewer line appears only with `reviewedBy` and `reviewedOn` set in Sanity |
+| 22 | Council registration of Dr. Uday Kiran's MD (Psychiatry), and the correct years for his MBBS and residency | The site shows "MD (Psychiatry)" on the home page, his profile and every reviewer line; the certificate on file lists MBBS only (launch notes A3). His profile timeline still shows MBBS 2008–2014 and residency 2014–2016 |
 
 ## Facts the service page drafts rely on (please confirm with Dr. Uday Kiran)
 

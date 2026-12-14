@@ -5,6 +5,7 @@
  * Mobile: breadcrumb, portrait, facts, booking card. Facts only (NMC 2026).
  */
 import type { CollectionEntry } from 'astro:content';
+import { keepName } from '@/lib/text';
 import { Image } from 'astro:assets';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
@@ -29,9 +30,9 @@ const facts: { icon: IconName; text: string; label: string }[] = [
 ];
 ---
 <section class="bg-linen" aria-labelledby="doctor-name">
-  <div class="container-page grid gap-y-5 pt-8 pb-12 md:grid-cols-[240px_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-4 lg:pt-10 lg:pb-16 xl:grid-cols-[320px_minmax(0,1fr)_400px] xl:gap-x-12">
+  <div class="container-page grid gap-y-5 pt-8 pb-12 md:grid-cols-[240px_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-4 lg:pt-10 lg:pb-16 xl:grid-cols-[280px_minmax(0,1fr)_360px] xl:gap-x-12">
 
-    <div class="w-full max-w-[320px] md:col-start-1 md:row-span-2 md:row-start-1">
+    <div class="w-full md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-[320px]">
       {d.photo ? (
         <Image src={d.photo} alt={d.photoAlt ?? `Portrait of ${d.name}`} width={640} height={800} widths={[320, 480, 640]} sizes="(min-width: 1280px) 320px, (min-width: 768px) 240px, 320px" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full rounded-xl object-cover object-[50%_15%]" />
       ) : (
@@ -40,7 +41,7 @@ const facts: { icon: IconName; text: string; label: string }[] = [
     </div>
 
     <div class="flex min-w-0 flex-col items-start gap-4 md:col-start-2">
-      <h1 id="doctor-name" class="text-h1 text-ink">{d.name}</h1>
+      <h1 id="doctor-name" class="text-h1 text-ink">{keepName(d.name)}</h1>
       <p class="text-body-l text-ink-2">{d.headline ?? d.role}</p>
       {d.focus.length > 0 && (
         <ul class="flex flex-wrap gap-2" aria-label="Areas of focus">
@@ -53,7 +54,7 @@ const facts: { icon: IconName; text: string; label: string }[] = [
         {facts.map((f) => (
           <div class="flex items-start gap-2.5">
             <dt class="mt-1"><Icon name={f.icon} size={18} /><span class="sr-only">{f.label}</span></dt>
-            <dd class="text-body text-ink">{f.text}</dd>
+            <dd class="text-body text-ink">{keepName(f.text)}</dd>
           </div>
         ))}
       </dl>
