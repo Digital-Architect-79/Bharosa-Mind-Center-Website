@@ -10,12 +10,8 @@ import anilReddyPhoto from '@/assets/team/dr-j-anil-reddy.webp';
 import gayathriPhoto from '@/assets/team/rapulu-gayathri.webp';
 import raghutejaPhoto from '@/assets/team/dr-raghuteja.webp';
 import yaminiPhoto from '@/assets/team/ballepu-yamini.webp';
-// New doctors (owner, 2026-12-14): photos supplied, names and details still to come. Local review only; do not publish
-// with the bracketed placeholders.
-import newPhoto1 from '@/assets/team/lb-nagar-new-1.webp';
-import newPhoto3 from '@/assets/team/lb-nagar-new-3.webp';
-import newPhoto4 from '@/assets/team/lb-nagar-new-4.webp';
-import newPhoto5 from '@/assets/team/lb-nagar-new-5.webp';
+// Four more doctors wait for their names and details (CLIENT_INPUTS 24). Their framed photos are in commit e258d78
+// (src/assets/team/lb-nagar-new-*.webp); add the cards back once the details arrive. No bracketed placeholders (rule 7).
 
 export interface TeamMember {
   name: string;
@@ -40,10 +36,6 @@ export const lbNagarTeam: TeamMember[] = [
   // Details from the hospital and Dr. Anil Reddy (2026-12-14). His "expert" wording is stated as plain facts (NMC: no
   // claims). Years of experience and registration number to be confirmed (CLIENT_INPUTS 17).
   { name: 'Dr. J. Anil Reddy', photo: anilReddyPhoto, role: 'Duty Medical Officer', quals: 'MBBS', experience: 'ICU and HDU experience; trained in ACLS and BLS' },
-  { name: '[Name: photo 1]', photo: newPhoto1, role: '[Role]', quals: '[Degrees, Reg. No.]' },
-  { name: '[Name: photo 3]', photo: newPhoto3, role: '[Role]', quals: '[Degrees, Reg. No.]' },
-  { name: '[Name: photo 4]', photo: newPhoto4, role: '[Role]', quals: '[Degrees, Reg. No.]' },
-  { name: '[Name: photo 5]', photo: newPhoto5, role: '[Role]', quals: '[Degrees, Reg. No.]' },
   { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
   { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
 ];
