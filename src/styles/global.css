@@ -137,6 +137,8 @@
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   /* Mobile menu open: the page behind it does not scroll. */
   html:has(#site-menu[open]) { overflow: hidden; }
+  /* Same while the photo viewer is open (components/ui/Lightbox.astro). */
+  html:has(dialog[data-lightbox-dialog][open]) { overflow: hidden; }
   body {
     background: var(--brand-linen);
     color: var(--text-primary);

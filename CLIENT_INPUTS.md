@@ -24,7 +24,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 9 | Consultation fees (first visit, follow-up, online), therapy and day care fees; insurance and TPA status | Fee on the booking card and a fees page. Today the site says "We confirm the fee when we call you back". |
 | 10 | Official award names (e.g. "Excellence in Psychiatry & Mental Health Care" vs "Excellence in Mental Health & Psychiatry"); press coverage links and logo files | One awards list for home and About; a press logo strip |
 | 11 | Profiles for every doctor and psychologist who consults at Banjara Hills (name, role, degrees, registration, languages, conditions, photo) | Doctors directory and "Who you will see" on service pages |
-| 12 | Photos of the Banjara Hills centre: entrance, reception, consult rooms, day care room, therapy room | Home hero, contact page, service pages |
+| 12 | ~~Photos of the Banjara Hills centre: reception, consult rooms, day care room, therapy room~~ (37 received 2026-12-14; 21 are on the Gallery page, room by room). Still missing: the building and its entrance from the street, and full-size originals (the 2026-12-14 set are WhatsApp copies, 1280–1600 px) | Gallery, home, contact page, service pages |
 | 13 | Nearest metro station, landmarks and parking details | Contact page |
 | 14 | Grievance officer: response time (name and email are set, D-050) | A short "we reply within …" line on the grievance block |
 | 15 | Whether Telugu and Hindi versions are wanted | Language switcher |

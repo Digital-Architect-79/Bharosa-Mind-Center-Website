@@ -1,29 +1,43 @@
 ---
 /**
- * /gallery/ "Gallery": every photo the site already uses, in one place, grouped by centre and topic.
+ * /gallery/ "Gallery". Leads with Bharosa Mind Center, Banjara Hills, room by room (owner, 2026-12-14: every photo of
+ * the centre), then the rest of the Bharosa network: LB Nagar, Kothapet and Achampet, the team, events.
  * Photos only from src/assets/ (real, consented, CLAUDE.md rule 3). Design renders are labelled as renders.
  * Not included: logos (src/assets/brand/), article illustrations (src/assets/blog/) and video stills (src/assets/videos/).
  * Photographs only (site review 2026-12-13): no posters, adverts, certificates, newspaper clippings or book covers, and
- * no near-identical shots of the same moment. Renders carry "Design render" in the caption.
- * Alt text is the same text the photo carries on its own page. No lightbox, so the page ships no JavaScript.
+ * no near-identical shots of the same moment. Press clippings belong on the News page and About.
+ * Every photo opens larger in the photo viewer (components/ui/Lightbox.astro); without JavaScript the link opens the
+ * larger photo itself. The Mind Center photos browse as one walk-through; each other section browses on its own.
  */
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import LightboxPhoto from '@/components/ui/LightboxPhoto.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { routes, site } from '@/lib/site';
+import { keepName } from '@/lib/text';
 
+import loungeSignWall from '@/assets/facility/lounge-sign-wall.jpg';
+import loungeSeating from '@/assets/facility/lounge-seating.jpg';
 import lobby from '@/assets/facility/lobby.jpg';
+import loungeSofa from '@/assets/facility/lounge-sofa.jpg';
 import reception from '@/assets/facility/reception.jpg';
+import receptionDesk from '@/assets/facility/reception-desk.jpg';
 import waitingArea from '@/assets/facility/waiting-area.jpg';
+import corridorSeating from '@/assets/facility/corridor-seating.jpg';
+import corridor from '@/assets/facility/corridor.jpg';
 import consultationRoom from '@/assets/facility/consultation-room.jpg';
+import consultationSitting from '@/assets/facility/consultation-room-sitting-area.jpg';
+import consultationSitting2 from '@/assets/facility/consultation-room-sitting-area-2.jpg';
 import consultationRoom2 from '@/assets/facility/consultation-room-2.jpg';
-import counsellingRoom from '@/assets/facility/counselling-room.jpg';
-import counsellingRoom2 from '@/assets/facility/counselling-room-2.jpg';
 import therapyRoom from '@/assets/facility/therapy-room.jpg';
 import therapyCorner from '@/assets/facility/therapy-corner.jpg';
+import counsellingRoom from '@/assets/facility/counselling-room.jpg';
+import counsellingRoom2 from '@/assets/facility/counselling-room-2.jpg';
 import patientRoom from '@/assets/facility/patient-room.jpg';
+import patientRoom2 from '@/assets/facility/patient-room-2.jpg';
 import treatmentRoom from '@/assets/facility/treatment-room.jpg';
+import treatmentRoom2 from '@/assets/facility/treatment-room-2.jpg';
 
 import lbEntrance from '@/assets/branches/lb-nagar/entrance.webp';
 import lbReception from '@/assets/branches/lb-nagar/reception.webp';
@@ -58,6 +72,11 @@ interface Photo {
   alt: string;
   caption: string;
 }
+interface Room {
+  id: string;
+  title: string;
+  photos: Photo[];
+}
 interface Group {
   id: string;
   title: string;
@@ -68,26 +87,57 @@ interface Group {
 
 const mc = `${site.name}, ${site.branch}`;
 
-const groups: Group[] = [
+/** Bharosa Mind Center, in the order a visitor walks through it. The first photo of the first room is shown large. */
+const rooms: Room[] = [
   {
-    id: 'banjara-hills',
-    title: mc,
-    lead: 'Our outpatient and day-care hospital.',
-    link: { label: 'Contact and visit', href: routes.contact },
+    id: 'reception',
+    title: 'Reception and waiting lounge',
     photos: [
-      { src: lobby, alt: `Waiting lounge at ${mc}, with the ${site.name} sign`, caption: 'Waiting lounge' },
+      { src: loungeSignWall, alt: `Waiting lounge at ${mc}: sofas and tables in front of the lit ${site.name} sign, under a ceiling of hanging yellow tubes`, caption: 'Waiting lounge' },
+      { src: loungeSeating, alt: `Sofas and a row of chairs in the waiting lounge at ${mc}`, caption: 'Sofas and chairs in the lounge' },
+      { src: lobby, alt: `Waiting lounge at ${mc}, with the ${site.name} sign`, caption: 'The lounge and its seating' },
       { src: reception, alt: `Reception at ${mc}`, caption: 'Reception' },
+      { src: receptionDesk, alt: `Reception desk at ${mc}`, caption: 'Reception desk' },
+      { src: loungeSofa, alt: `Sofa and coffee tables in front of the ${site.name} sign`, caption: 'Lounge seating' },
+      { src: corridorSeating, alt: `View from the waiting lounge to the seating outside the consultation rooms at ${mc}`, caption: 'From the lounge to the consultation rooms' },
       { src: waitingArea, alt: `Seating outside the consultation rooms at ${mc}`, caption: 'Seating outside the consultation rooms' },
-      { src: consultationRoom, alt: `Consultation room at ${mc}`, caption: 'Consultation room' },
-      { src: consultationRoom2, alt: `Second consultation room at ${mc}`, caption: 'Consultation room' },
-      { src: counsellingRoom, alt: `Counselling room at ${mc}`, caption: 'Counselling room' },
-      { src: counsellingRoom2, alt: `Second counselling room at ${mc}`, caption: 'Counselling room' },
-      { src: therapyRoom, alt: `Therapy room at ${mc}`, caption: 'Therapy room' },
-      { src: therapyCorner, alt: `Therapy corner with an armchair at ${mc}`, caption: 'Therapy corner' },
-      { src: patientRoom, alt: `Patient room at ${mc}`, caption: 'Patient room' },
-      { src: treatmentRoom, alt: `Treatment room at ${mc}`, caption: 'Treatment room' },
+      { src: corridor, alt: `Corridor leading from the waiting lounge at ${mc}`, caption: 'Corridor' },
     ],
   },
+  {
+    id: 'consultation',
+    title: 'Consultation rooms',
+    photos: [
+      { src: consultationRoom, alt: `Consultation room at ${mc}`, caption: 'Consultation room' },
+      { src: consultationSitting, alt: `Consultation room at ${mc} with a desk and a sitting area with sofas`, caption: 'Consultation room with a sitting area' },
+      { src: consultationSitting2, alt: `Sofas in the sitting area of a consultation room at ${mc}, below the Bharosa logo`, caption: 'The sitting area' },
+      { src: consultationRoom2, alt: `Second consultation room at ${mc}`, caption: 'Consultation room' },
+    ],
+  },
+  {
+    id: 'therapy',
+    title: 'Counselling and therapy rooms',
+    photos: [
+      { src: therapyRoom, alt: `Therapy room at ${mc}`, caption: 'Therapy room' },
+      { src: therapyCorner, alt: `Therapy corner with an armchair at ${mc}`, caption: 'Therapy corner' },
+      { src: counsellingRoom, alt: `Counselling room at ${mc}`, caption: 'Counselling room' },
+      { src: counsellingRoom2, alt: `Second counselling room at ${mc}`, caption: 'Counselling room' },
+    ],
+  },
+  {
+    id: 'patient-rooms',
+    title: 'Patient and treatment rooms',
+    photos: [
+      { src: patientRoom, alt: `Patient room at ${mc}`, caption: 'Patient room' },
+      { src: patientRoom2, alt: `Patient room at ${mc} with a bed and a chair`, caption: 'Patient room' },
+      { src: treatmentRoom, alt: `Treatment room at ${mc}`, caption: 'Treatment room' },
+      { src: treatmentRoom2, alt: `Treatment room at ${mc} with a hospital bed and a drip stand`, caption: 'Treatment room' },
+    ],
+  },
+];
+const mcPhotoCount = rooms.reduce((n, r) => n + r.photos.length, 0);
+
+const groups: Group[] = [
   {
     id: 'lb-nagar',
     title: 'Bharosa Neuro Psychiatry Hospital, LB Nagar',
@@ -124,7 +174,7 @@ const groups: Group[] = [
     link: { label: 'Meet our doctors', href: routes.doctors },
     photos: [
       { src: founder, alt: 'Dr. A. Uday Kiran in his office at Bharosa, holding his book 100 Stories of Healing', caption: 'Dr. A. Uday Kiran, Founder & CEO' },
-      { src: abhilash, alt: 'Portrait of M. Abhilash Reddy', caption: 'M. Abhilash Reddy, Operations Manager' },
+      { src: abhilash, alt: 'Portrait of M. Abhilash Reddy', caption: 'M. Abhilash Reddy, General Manager' },
       { src: rajKumar, alt: 'Portrait of Dr. Raj Kumar', caption: 'Dr. Raj Kumar' },
     ],
   },
@@ -146,6 +196,9 @@ const groups: Group[] = [
   },
 ];
 
+const sections = [{ id: 'banjara-hills', title: site.name }, ...groups.map((g) => ({ id: g.id, title: g.title.replace(/^Bharosa Neuro Psychiatry Hospital, /, '') }))];
+const chip = 'inline-flex min-h-10 items-center rounded-pill border border-line-strong bg-surface px-4 text-small font-medium text-ink transition-colors hover:border-ink';
+
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const jsonLd = [
   breadcrumbJsonLd(siteUrl, [
@@ -163,27 +216,76 @@ const jsonLd = [
 ---
 <BaseLayout
   title="Gallery: photos from Bharosa · Bharosa Mind Center"
-  description="Photos of Bharosa Mind Center, Banjara Hills, and the LB Nagar hospital, our team, and events and recognitions from across the Bharosa network."
+  description="Inside Bharosa Mind Center, Banjara Hills: the reception and lounge, consultation, counselling, therapy and patient rooms. Plus our other centres, team and events."
   jsonLd={jsonLd}
 >
   <header class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-14">
     <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
       <h1 class="text-h1 text-ink">Gallery</h1>
       <p class="max-w-[720px] text-body-l text-ink-2">
-        Our centres, our team, and events from across the Bharosa network.
+        A look inside {site.name} in {site.branch}, and photos from our other centres, our team and our events. Tap a photo to see it larger.
       </p>
-      <nav aria-label="Gallery sections">
-        <ul class="flex flex-wrap gap-x-5 gap-y-2 text-body text-ink">
-          {groups.map((g) => (
-            <li><a href={`#${g.id}`} class="underline underline-offset-4 hover:text-ink-2">{g.title}</a></li>
-          ))}
+      <nav aria-label="Gallery sections" class="pt-1">
+        <ul class="flex flex-wrap gap-2">
+          {sections.map((s) => <li><a href={`#${s.id}`} class={chip}>{s.title}</a></li>)}
         </ul>
       </nav>
     </div>
   </header>
 
+  <section id="banjara-hills" class="bg-surface pt-10 pb-14 lg:pt-14 lg:pb-20" aria-labelledby="banjara-hills-title" data-lightbox-group>
+    <div class="container-page flex flex-col gap-10 lg:gap-14">
+      <div class="flex flex-col gap-5">
+        <div class="flex max-w-[720px] flex-col items-start gap-2">
+          <h2 id="banjara-hills-title" class="text-h2 text-ink">{mc}</h2>
+          <p class="text-body text-ink-2">
+            {keepName(`Our outpatient and day-care hospital on ${site.address.street}. ${mcPhotoCount} photos, from the reception to the patient rooms.`)}
+          </p>
+          <a href={routes.contact} class="text-body text-ink underline underline-offset-4 hover:text-ink-2">Contact and visit</a>
+        </div>
+        <nav aria-label={`Rooms at ${site.name}`}>
+          <ul class="flex flex-wrap gap-2">
+            {rooms.map((r) => <li><a href={`#${r.id}`} class={chip}>{r.title}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+
+      {rooms.map((room, ri) => (
+        <section id={room.id} aria-labelledby={`${room.id}-title`} class="flex flex-col gap-4 lg:gap-6">
+          <div class="flex items-baseline justify-between gap-4 border-t border-line pt-5 lg:pt-6">
+            <h3 id={`${room.id}-title`} class="text-h3 text-ink">{room.title}</h3>
+            <p class="shrink-0 text-small text-muted">{room.photos.length} photos</p>
+          </div>
+          <ul class="grid grid-cols-2 gap-x-3 gap-y-5 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-8">
+            {room.photos.map((p, i) => {
+              const feature = ri === 0 && i === 0;
+              return (
+                <li class:list={[feature && 'col-span-2 md:row-span-2']}>
+                  <figure class="flex h-full flex-col gap-2">
+                    <div class:list={['aspect-[3/4]', feature && 'md:aspect-auto md:min-h-0 md:flex-1']}>
+                      <LightboxPhoto
+                        src={p.src}
+                        alt={p.alt}
+                        caption={p.caption}
+                        fill
+                        widths={feature ? [480, 960, 1200] : [320, 640]}
+                        sizes={feature ? '(min-width: 1024px) 588px, (min-width: 768px) 66vw, 100vw' : '(min-width: 1024px) 282px, (min-width: 768px) 33vw, 50vw'}
+                        loading={ri === 0 && i < 5 ? 'eager' : 'lazy'}
+                      />
+                    </div>
+                    <figcaption class="text-small text-ink-2">{p.caption}</figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
   {groups.map((g, gi) => (
-    <section id={g.id} class:list={['pt-10 pb-14 lg:pt-14 lg:pb-20', gi % 2 === 0 ? 'bg-surface' : 'bg-linen']} aria-labelledby={`${g.id}-title`}>
+    <section id={g.id} class:list={['pt-10 pb-14 lg:pt-14 lg:pb-20', gi % 2 === 0 ? 'bg-linen' : 'bg-surface']} aria-labelledby={`${g.id}-title`} data-lightbox-group>
       <div class="container-page flex flex-col gap-6 lg:gap-8">
         <div class="flex flex-col items-start gap-2">
           <h2 id={`${g.id}-title`} class="text-h2 text-ink">{g.title}</h2>
@@ -191,16 +293,15 @@ const jsonLd = [
           {g.link && <a href={g.link.href} class="text-body text-ink underline underline-offset-4 hover:text-ink-2">{g.link.label}</a>}
         </div>
         <ul class="columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4 lg:gap-6">
-          {g.photos.map((p, i) => (
+          {g.photos.map((p) => (
             <li class="mb-3 break-inside-avoid md:mb-4 lg:mb-6">
               <figure class="flex flex-col gap-2">
-                <Image
+                <LightboxPhoto
                   src={p.src}
                   alt={p.alt}
+                  caption={p.caption}
                   widths={[320, 640]}
                   sizes="(min-width: 1024px) 282px, (min-width: 768px) 33vw, 50vw"
-                  loading={gi === 0 && i < 4 ? 'eager' : 'lazy'}
-                  class="block h-auto w-full rounded-xl"
                 />
                 <figcaption class="text-small text-ink-2">{p.caption}</figcaption>
               </figure>
@@ -210,4 +311,6 @@ const jsonLd = [
       </div>
     </section>
   ))}
+
+  <Lightbox />
 </BaseLayout>

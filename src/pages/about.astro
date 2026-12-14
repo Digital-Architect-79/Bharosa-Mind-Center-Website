@@ -18,8 +18,11 @@ import abhilashPhoto from '@/assets/team/m-abhilash-reddy.webp';
 import founderPhoto from '@/assets/doctors/dr-a-uday-kiran-with-book.jpg';
 import peaceOfMindCover from '@/assets/books/peace-of-mind-formula.jpg';
 import storiesOfHealingCover from '@/assets/books/100-stories-of-healing.jpg';
+import timesProfilingClip from '@/assets/news/times-health-excellence-profiling-2026.jpg';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import LightboxPhoto from '@/components/ui/LightboxPhoto.astro';
 
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
 const doctors = await getCollection('doctors');
@@ -44,15 +47,20 @@ const principles = [
 // Leadership (72:1652). A person links to their profile when they are in the doctors collection.
 const leaders: { name: string; role: string; photo?: ImageMetadata }[] = [
   { name: 'Dr. A. Uday Kiran', role: 'Founder & CEO' },
-  { name: 'M. Abhilash Reddy', role: 'Operations Manager', photo: abhilashPhoto },
+  { name: 'M. Abhilash Reddy', role: 'General Manager', photo: abhilashPhoto },
 ];
 const leadership = leaders.map((p) => {
   const doc = doctors.find((d) => d.data.listed && d.data.name === p.name);
   return { ...p, href: doc ? routes.doctor(doc.id) : undefined, photo: doc?.data.photo ?? p.photo, photoAlt: doc?.data.photoAlt };
 });
 
-// In the media (72:1772).
+// In the media (72:1772). The clipping is the Bharosa article only, cropped from the page (owner, 2026-12-14).
 const outlets = ['Suman TV', 'Prime9', 'Signature Studios', 'Vaartha', 'Udyama Bharat', 'Andhra Prabha'];
+const clipping = {
+  src: timesProfilingClip,
+  alt: 'Newspaper article titled "Mental Health is as Important as Physical Health: Bharosa’s Focus on Awareness and Care", with a photo of Dr. A. Uday Kiran',
+  caption: 'Times Health Excellence Profiling: “Mental Health is as Important as Physical Health: Bharosa’s Focus on Awareness and Care”',
+};
 
 const founderDoc = doctors.find((d) => d.data.isFounder);
 const founder = founderDoc;
@@ -290,14 +298,28 @@ const crumbs = [
 
   <Network current={null} title="Four centres, one team" lead="" size="h1" background="linen" />
 
-  <section class="section-y bg-page" aria-labelledby="media-title">
-    <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading id="media-title" eyebrow="In the media" title="Bharosa in the news" />
-      <ul class="flex flex-wrap gap-x-10 gap-y-3 lg:gap-x-14">
-        {outlets.map((o) => <li class="text-h3 text-ink-2">{o}</li>)}
-      </ul>
+  <section class="section-y bg-page" aria-labelledby="media-title" data-lightbox-group>
+    <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_520px] lg:items-center lg:gap-16">
+      <div class="flex flex-col gap-8 lg:gap-12">
+        <Heading id="media-title" eyebrow="In the media" title="Bharosa in the news" />
+        <ul class="flex flex-wrap gap-x-10 gap-y-3 lg:gap-x-14">
+          {outlets.map((o) => <li class="text-h3 text-ink-2">{o}</li>)}
+        </ul>
+      </div>
+      <figure class="flex flex-col gap-3">
+        <LightboxPhoto
+          src={clipping.src}
+          alt={clipping.alt}
+          caption={clipping.caption}
+          widths={[520, 702]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          class="border border-line"
+        />
+        <figcaption class="text-small text-ink-2">{clipping.caption}</figcaption>
+      </figure>
     </div>
   </section>
 
   <Updates />
+  <Lightbox />
 </BaseLayout>
