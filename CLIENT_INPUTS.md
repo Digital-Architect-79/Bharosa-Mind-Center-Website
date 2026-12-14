@@ -13,7 +13,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 3 | Kothapet: number of beds; family visit schedule; the daily routine | `src/pages/kothapet.astro`, hero facts and "A day at Kothapet" |
 | 4 | Achampet: distance from Hyderabad; room types; outdoor spaces; wellbeing programme; nursing model; family stays | `src/pages/achampet.astro` (`facts`, set `confirmed: true` per item) |
 | 5 | LB Nagar: NABH certificate number | `src/pages/lb-nagar.astro`, hero facts |
-| 6 | LB Nagar: roles of Dr. Priyanka, Dr. Madhu Vamsi Ganduri and Dr. Raj Kumar | `src/pages/lb-nagar.astro`, `team` |
+| 6 | ~~LB Nagar: roles of Dr. Priyanka, Dr. Madhu Vamsi Ganduri and Dr. Raj Kumar~~ (Dr. Raj Kumar's role is set; the other two were removed from the site, owner 2026-12-14) | — |
 | 7 | ~~Dr. Anusha's exact title~~ (not needed: removed from About, owner 2026-12-13) | — |
 | 8 | Headshot for the leadership team (Dr. A. Uday Kiran) | `src/pages/about.astro` (monogram shows until then) |
 
@@ -29,7 +29,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 14 | Grievance officer: response time (name and email are set, D-050) | A short "we reply within …" line on the grievance block |
 | 15 | Whether Telugu and Hindi versions are wanted | Language switcher |
 | 16 | Medical sign-off on the new text for 10 service pages | `docs/review-thin-service-pages-2026-12-01.md`; the text waits as Sanity drafts |
-| 17 | TSMC registration numbers for Dr. Priyanka, Dr. Raghuteja, Dr. Madhu Vamsi Ganduri, Dr. Pavan Chandanam and Dr. Rajesh Kumar R | LB Nagar team cards on `/lb-nagar/` and `/doctors/` (`src/lib/lb-nagar-team.ts`). Doctor listings show registration (rule 4); only two of seven do today |
+| 17 | TSMC registration number for Dr. Raghuteja | LB Nagar team cards on `/lb-nagar/` and `/doctors/` (`src/lib/lb-nagar-team.ts`). Doctor listings show registration (rule 4); Dr. Raj Kumar's is shown. Dr. B. Nikitha Reddy, Dr. Priyanka, Dr. Madhu Vamsi Ganduri, Dr. Pavan Chandanam and Dr. Rajesh Kumar R were removed from the site (owner, 2026-12-14) |
 | 18 | A current, real photo of Dr. Raj Kumar, and real, matching portraits of the LB Nagar team (one backdrop, one crop) | The photo supplied on 2026-12-12 carried a Google Gemini watermark and was the same face as Anil Kumar's; Dr. Raj Kumar's earlier hospital photo is back until then (site review 2026-12-13) |
 | 19 | Real photos of the LB Nagar entrance, reception and patient bays, and of the Kothapet rooms and shared spaces | These LB Nagar images are renders, now labelled "Design render". Kothapet "Rooms and shared spaces" is hidden until photos arrive |
 | 20 | Dr. Uday Kiran's approval of the revised FAQ answer "How can I contact the centre about appointments?" | The published answer says the centre is not an emergency service, which contradicts the emergency band on every page. The revised answer waits in Sanity as a draft marked pending; publish it with Medical review set to Approved after he signs off |
