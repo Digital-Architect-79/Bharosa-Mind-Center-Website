@@ -21,6 +21,12 @@ const { team, label } = Astro.props;
       <h3 class="text-body font-semibold text-ink">{d.name}</h3>
       {d.role && <p class="text-small text-ink-2">{d.role}</p>}
       {d.quals && <p class="text-small text-ink-2">{d.quals}</p>}
+      {d.experience && <p class="text-small text-ink-2">{d.experience}</p>}
+      {d.paper && (
+        <a href={d.paper.href} target="_blank" rel="noopener" class="text-small text-ink underline underline-offset-4 hover:text-ink-2">
+          {d.paper.label}<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )}
     </li>
   ))}
 </ul>

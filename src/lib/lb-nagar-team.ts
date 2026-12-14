@@ -22,7 +22,17 @@ export interface TeamMember {
   photo?: ImageMetadata;
   role: string;
   quals: string;
+  /** Experience, in the person's own words (owner, 2026-12-14). */
+  experience?: string;
+  /** A published paper: shown as a link under the card. */
+  paper?: { label: string; href: string };
 }
+
+// Ballepu Yamini and R. Gayathri co-authored this paper with Dr. Ayesha Anjum (IJFMR, Volume 6, Issue 3, 20 May 2024).
+const visualProcessingPaper = {
+  label: 'Co-author: research paper, IJFMR (2024)',
+  href: 'https://doi.org/10.36948/ijfmr.2024.v06i03.20755',
+};
 
 export const lbNagarTeam: TeamMember[] = [
   { name: 'Dr. Raghuteja', photo: raghutejaPhoto, role: 'Consultant General and Minimally Invasive Surgeon', quals: 'MBBS, DNB, FMAS' },
@@ -32,6 +42,6 @@ export const lbNagarTeam: TeamMember[] = [
   { name: '[Name: photo 4]', photo: newPhoto4, role: '[Role]', quals: '[Degrees, Reg. No.]' },
   { name: '[Name: photo 5]', photo: newPhoto5, role: '[Role]', quals: '[Degrees, Reg. No.]' },
   { name: 'Anil Kumar', photo: anilPhoto, role: '', quals: '' },
-  { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology' },
-  { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology' },
+  { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
+  { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
 ];
