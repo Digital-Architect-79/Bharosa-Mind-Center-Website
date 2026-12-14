@@ -16,6 +16,7 @@ import { keepName } from '@/lib/text';
 // The lounge photo without most of its dark ceiling (owner, 2026-12-14); the gallery keeps the whole photo.
 import lobbyPhoto from '@/assets/facility/lobby-lower.jpg';
 import abhilashPhoto from '@/assets/team/m-abhilash-reddy.webp';
+import pushpaPhoto from '@/assets/team/pushpa-gangani.webp';
 import founderPhoto from '@/assets/doctors/dr-a-uday-kiran-with-book.jpg';
 import peaceOfMindCover from '@/assets/books/peace-of-mind-formula.jpg';
 import storiesOfHealingCover from '@/assets/books/100-stories-of-healing.jpg';
@@ -46,8 +47,15 @@ const principles = [
 ];
 
 // Leadership (72:1652). A person links to their profile when they are in the doctors collection.
-const leaders: { name: string; role: string; photo?: ImageMetadata }[] = [
+// `about`: background in plain facts (owner, 2026-12-14); awards and personal statements are left out (rule 8).
+const leaders: { name: string; role: string; photo?: ImageMetadata; about?: string }[] = [
   { name: 'Dr. A. Uday Kiran', role: 'Founder & CEO' },
+  {
+    name: 'Pushpa Gangani',
+    role: 'Chief Operating Officer',
+    photo: pushpaPhoto,
+    about: 'MBA in Human Resource Management. Over 7 years in hospital administration and operations.',
+  },
   { name: 'M. Abhilash Reddy', role: 'General Manager', photo: abhilashPhoto },
 ];
 const leadership = leaders.map((p) => {
@@ -279,7 +287,7 @@ const crumbs = [
   <section class="section-y bg-linen" aria-labelledby="leadership-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <Heading id="leadership-title" eyebrow="Leadership" title="The people who run Bharosa" />
-      <ul class="grid max-w-[588px] grid-cols-2 gap-x-4 gap-y-8 lg:gap-6">
+      <ul class="grid max-w-[894px] grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3 lg:gap-6">
         {leadership.map((p) => (
           <li class="flex flex-col gap-3">
             {p.photo ? (
@@ -291,6 +299,7 @@ const crumbs = [
               {p.href ? <a href={p.href} class="hover:underline hover:underline-offset-2">{p.name}</a> : p.name}
             </h3>
             {p.role && <p class="text-small text-ink-2">{p.role}</p>}
+            {p.about && <p class="text-small text-ink-2">{p.about}</p>}
           </li>
         ))}
       </ul>
