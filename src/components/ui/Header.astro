@@ -26,7 +26,8 @@ const linkClass =
 <header class="site-header sticky top-0 z-40 border-b border-line bg-linen">
   <div class="container-page flex h-16 items-center justify-between gap-6 nav:h-[84px]">
     <a href={routes.home} class="shrink-0" aria-label={`${site.name} home`}>
-      <Logo eager size="header" class="w-[116px] nav:w-[150px] xl:w-[187px]" />
+      {/* Widths: Figma mobile 186; desktop as wide as the nav allows without wrapping a label (220 at ≥1280; Figma 238). */}
+      <Logo eager size="header" class="w-[185px] nav:w-[150px] xl:w-[220px]" />
     </a>
 
     <nav aria-label="Main" class="hidden nav:block">
@@ -100,7 +101,7 @@ const linkClass =
 {/* Menu: the page behind is locked (global.css), the links scroll, and Book / Call / WhatsApp stay pinned at the bottom. */}
 <dialog id="site-menu" class="m-0 h-dvh max-h-none w-full max-w-none bg-linen p-0 text-ink backdrop:bg-transparent open:flex open:flex-col nav:hidden" aria-label="Menu">
   <div class="flex h-16 shrink-0 items-center justify-between px-6">
-    <a href={routes.home} aria-label={`${site.name} home`}><Logo size="mobile" class="w-[116px]" /></a>
+    <a href={routes.home} aria-label={`${site.name} home`}><Logo size="mobile" class="w-[185px]" /></a>
     <button type="button" class="-mr-2 inline-flex size-11 items-center justify-center rounded-md" aria-label="Close menu" data-menu-close>
       <Icon name="x" size={24} />
     </button>
