@@ -21,7 +21,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 
 | # | What | Why |
 |---|---|---|
-| 9 | Consultation fees (first visit, follow-up, online), therapy and day care fees; insurance and TPA status | Fee on the booking card and a fees page. Today the site says "We confirm the fee when we call you back". |
+| 9 | ~~Consultation fees~~ (decided, owner 2026-12-15: **no prices on the website**, as on other hospitals' sites; fees are shown only in the booking flow, and on the call-back until online booking opens). Still: insurance and TPA status | A line on insurance once confirmed. Booking cards keep saying "We confirm the fee when we call you back" (live booking: "The fee is shown before you pay"). |
 | 10 | Official award names (e.g. "Excellence in Psychiatry & Mental Health Care" vs "Excellence in Mental Health & Psychiatry"); press coverage links and logo files | One awards list for home and About; a press logo strip |
 | 11 | Profiles for every doctor and psychologist who consults at Banjara Hills (name, role, degrees, registration, languages, conditions, photo) | Doctors directory and "Who you will see" on service pages |
 | 12 | ~~Photos of the Banjara Hills centre: reception, consult rooms, day care room, therapy room~~ (37 received 2026-12-14; 21 are on the Gallery page, room by room). Still missing: the building and its entrance from the street, and full-size originals (the 2026-12-14 set are WhatsApp copies, 1280–1600 px) | Gallery, home, contact page, service pages |
@@ -37,6 +37,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 22 | Council registration of Dr. Uday Kiran's MD (Psychiatry), and the correct years for his MBBS and residency | The site shows "MD (Psychiatry)" on the home page, his profile and every reviewer line; the certificate on file lists MBBS only (launch notes A3). His profile timeline still shows MBBS 2008–2014 and residency 2014–2016 |
 | 23 | Dr. Uday Kiran's approval of the page-specific text for 37 service pages (short facts, treatment cards, plans, signs, FAQs and "Who you will see") | `docs/review-service-pages-2026-12-14.md`. The text waits in Sanity as unpublished drafts without a review date; on approval set "Reviewed on" and "Reviewed by" on each page, then publish |
 | 24 | Role, degrees and registration number for Dr. Akhil Manne and Dr. Prathima (both on the site with name and photo, owner 2026-12-14), and a real photo of Dr. B. Nikitha Reddy (her corridor portrait looks AI-made: the stethoscope does not make physical sense) | LB Nagar team (`src/lib/lb-nagar-team.ts`); a missing field renders as nothing |
+| 25 | Bela Monica Murmu (W-14, `/doctors/bela-monica-murmu/`): a consented portrait (her initials show until then), and Dr. Uday Kiran's approval of her areas of focus, therapies, assessments and questions | `docs/review-bela-monica-murmu-2026-12-15.md`. Those four sections wait in her Sanity draft; on approval publish the draft. Her facts, about text, hours, timeline and quote are published |
 
 ## Facts the service page drafts rely on (please confirm with Dr. Uday Kiran)
 

@@ -6,10 +6,10 @@ interface Props {
   doctor: CollectionEntry<'doctors'>;
 }
 
-const { quote } = Astro.props.doctor.data;
+const { quote, name } = Astro.props.doctor.data;
 ---
 {quote && (
-  <section class="bg-blueberry py-16 lg:py-28" aria-label="In the doctor's words">
+  <section class="bg-blueberry py-16 lg:py-28" aria-label={`In ${name}’s words`}>
     <figure class="container-page flex flex-col items-center gap-5 text-center">
       <blockquote class="max-w-[960px] text-display text-inverse">
         <p>“{quote.text}”</p>

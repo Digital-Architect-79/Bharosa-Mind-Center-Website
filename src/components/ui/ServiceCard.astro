@@ -1,16 +1,24 @@
 ---
-/** Figma Web/ServiceCard — links to /services/<slug>/. */
+/**
+ * Figma Web/ServiceCard — links to /services/<slug>/. Without `href` it is a plain card (a profile's areas of focus,
+ * W-14), with the same look and no hover state.
+ */
 import Icon, { type IconName } from './Icon.astro';
-interface Props { icon: IconName; title: string; description: string; href: string; class?: string }
+interface Props { icon: IconName; title: string; description: string; href?: string; class?: string }
 const { icon, title, description, href, class: className } = Astro.props;
+const Tag = href ? 'a' : 'div';
 ---
-<a
+<Tag
   href={href}
-  class:list={['group flex flex-col gap-4 rounded-xl border border-line bg-surface p-7 transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-card', className]}
+  class:list={[
+    'flex flex-col gap-4 rounded-xl border border-line bg-surface p-7',
+    href && 'group transition-[border-color,box-shadow] duration-150 hover:border-line-strong hover:shadow-card',
+    className,
+  ]}
 >
   <span class="flex size-[52px] items-center justify-center rounded-pill bg-yellow-soft text-ink">
     <Icon name={icon} size={24} />
   </span>
   <h3 class="text-h4 text-ink">{title}</h3>
   <p class="text-small text-ink-2">{description}</p>
-</a>
+</Tag>

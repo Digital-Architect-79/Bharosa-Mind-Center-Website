@@ -1,8 +1,10 @@
 ---
 /**
- * W-05 Doctor profile · /doctors/[slug]/ (Figma 36:1073, Dr. A. Uday Kiran).
+ * W-05 Doctor profile · /doctors/[slug]/ (Figma 36:1073, Dr. A. Uday Kiran), extended by W-14 Psychologist profile
+ * (Figma 246:2474, Bela Monica Murmu): areas of focus, therapies, assessments and questions.
  * One page per Banjara Hills entry in the `doctors` collection. Each section renders only when its data exists,
  * so placeholder doctors show just the profile block. Facts only (NMC 2026): no ratings, reviews or claims.
+ * No prices on the website (owner, 2026-12-15): fees appear only in the booking flow.
  */
 import type { GetStaticPaths } from 'astro';
 import type { CollectionEntry } from 'astro:content';
@@ -13,6 +15,11 @@ import ProfileAbout from '@/components/doctors/ProfileAbout.astro';
 import ProfileJourney from '@/components/doctors/ProfileJourney.astro';
 import ProfileRecognition from '@/components/doctors/ProfileRecognition.astro';
 import ProfileQuote from '@/components/doctors/ProfileQuote.astro';
+import ProfileFocus from '@/components/doctors/ProfileFocus.astro';
+import ProfileTherapies from '@/components/doctors/ProfileTherapies.astro';
+import ProfileAssessments from '@/components/doctors/ProfileAssessments.astro';
+import ProfileFaq from '@/components/doctors/ProfileFaq.astro';
+import { faqJsonLd } from '@/components/services/faq';
 import { breadcrumbJsonLd, hospitalJsonLd } from '@/lib/seo';
 import { routes, site } from '@/lib/site';
 
@@ -34,27 +41,34 @@ const isPlaceholder = unconfirmed(d.name);
 const displayName = isPlaceholder ? d.role : d.name;
 const url = new URL(routes.doctor(doctor.id), siteUrl).href;
 
-// Physician JSON-LD: confirmed facts only; nothing for placeholder doctors or non-physicians.
+// Physician JSON-LD for doctors, Person JSON-LD for other clinicians (psychologists): confirmed facts only, nothing
+// for placeholder entries.
 const isPhysician = d.degrees.some((g) => /^(MBBS|MD|DNB|DPM)\b/.test(g));
 const languages = d.languages.filter((l) => !unconfirmed(l));
-const physicianJsonLd =
-  !isPlaceholder && isPhysician
+const shared = {
+  '@context': 'https://schema.org',
+  '@id': `${url}#doctor`,
+  name: d.name,
+  url,
+  jobTitle: d.role,
+  worksFor: { '@id': new URL(`${routes.home}#hospital`, siteUrl).href },
+  ...(languages.length ? { knowsLanguage: languages } : {}),
+  ...(d.registration && !unconfirmed(d.registration) ? { identifier: d.registration } : {}),
+};
+const personJsonLd = isPlaceholder
+  ? []
+  : isPhysician
     ? [{
-        '@context': 'https://schema.org',
+        ...shared,
         '@type': ['Physician', 'Person'],
-        '@id': `${url}#doctor`,
-        name: d.name,
-        url,
-        jobTitle: d.role,
         medicalSpecialty: 'Psychiatric',
-        worksFor: { '@id': new URL(`${routes.home}#hospital`, siteUrl).href },
         // Google treats Physician as a LocalBusiness, which needs an address: the practice address (the hospital).
         address: hospitalJsonLd(siteUrl).address,
         telephone: site.phone.tel,
-        ...(languages.length ? { knowsLanguage: languages } : {}),
-        ...(d.registration && !unconfirmed(d.registration) ? { identifier: d.registration } : {}),
       }]
-    : [];
+    : [{ ...shared, '@type': 'Person' }];
+// The profile's own questions (W-14). They are published only once medically approved (rule 6).
+const profileFaqJsonLd = faqJsonLd(d.faqs);
 
 const crumbs = [
   { name: 'Home', href: routes.home },
@@ -70,10 +84,14 @@ const description = `${displayName}, ${d.role} at ${site.name}, Banjara Hills, H
   languages.length ? ` Languages: ${languages.join(', ')}.` : ''
 }`;
 ---
-<BaseLayout title={title} description={description} jsonLd={[...physicianJsonLd, breadcrumbJsonLd(siteUrl, crumbs)]} noindex={isPlaceholder}>
+<BaseLayout title={title} description={description} jsonLd={[...personJsonLd, ...profileFaqJsonLd, breadcrumbJsonLd(siteUrl, crumbs)]} noindex={isPlaceholder}>
   <ProfileHero doctor={doctor} />
   <ProfileAbout doctor={doctor} />
   <ProfileJourney doctor={doctor} />
   <ProfileRecognition doctor={doctor} />
+  <ProfileFocus doctor={doctor} />
+  <ProfileTherapies doctor={doctor} />
+  <ProfileAssessments doctor={doctor} />
+  <ProfileFaq doctor={doctor} />
   <ProfileQuote doctor={doctor} />
 </BaseLayout>

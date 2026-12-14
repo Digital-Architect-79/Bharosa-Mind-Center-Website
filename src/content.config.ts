@@ -25,6 +25,12 @@ const source = (collection: keyof typeof sanityTypes) =>
  */
 const medicalReview = z.enum(['pending', 'approved']).default('pending');
 
+/** Icons a profile's focus card may use (W-14). Each is a name in src/components/ui/Icon.astro. */
+const PROFILE_ICONS = [
+  'activity', 'repeat', 'heart', 'leaf', 'life-buoy', 'users', 'user', 'smile', 'lightbulb', 'sun', 'moon',
+  'cloud-rain', 'sparkle', 'home',
+] as const;
+
 const services = defineCollection({
   loader: source('services'),
   schema: ({ image }) => z.object({
@@ -109,6 +115,19 @@ const doctors = defineCollection({
         .array(z.object({ title: z.string(), text: z.string(), cover: image().optional(), coverAlt: z.string().optional() }))
         .default([]),
       quote: z.object({ text: z.string(), attribution: z.string() }).optional(),
+      journeyTitle: z.string().optional(), // default "Training and milestones"; W-14 uses "Training and experience"
+      /** Section titles: "What she helps with", "Therapies she offers". Without it the titles use no pronoun. */
+      pronoun: z.enum(['she', 'he']).optional(),
+      // ---- W-14 psychologist profile (Figma 246:2474). All optional; each section renders only when filled. ----
+      // Medical text (rule 6): keep these in a Sanity draft until Dr. A. Uday Kiran approves them, then publish.
+      focusAreas: z
+        .array(z.object({ icon: z.enum(PROFILE_ICONS), title: z.string(), text: z.string() }))
+        .default([]),
+      focusLead: z.string().optional(), // one line under "What she helps with"
+      therapies: z.array(z.object({ name: z.string(), text: z.string() })).default([]),
+      /** Assessments offered, without prices: fees are shown in the booking flow only (owner, 2026-12-15). */
+      assessments: z.array(z.object({ name: z.string(), tools: z.string().optional() })).default([]),
+      faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     }),
 });
 
