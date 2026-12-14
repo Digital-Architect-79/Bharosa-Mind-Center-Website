@@ -10,8 +10,9 @@ import anilReddyPhoto from '@/assets/team/dr-j-anil-reddy.webp';
 import gayathriPhoto from '@/assets/team/rapulu-gayathri.webp';
 import raghutejaPhoto from '@/assets/team/dr-raghuteja.webp';
 import yaminiPhoto from '@/assets/team/ballepu-yamini.webp';
-// Four more doctors wait for their names and details (CLIENT_INPUTS 24). Their framed photos are in commit e258d78
-// (src/assets/team/lb-nagar-new-*.webp); add the cards back once the details arrive. No bracketed placeholders (rule 7).
+import akhilMannePhoto from '@/assets/team/dr-akhil-manne.webp';
+// Dr. Raj Kumar's photo is his current one (owner, 2026-12-14). Two more doctors wait for their names and details
+// (CLIENT_INPUTS 24); their framed photos are in commit e258d78 (lb-nagar-new-1 and -4). No bracketed placeholders.
 
 export interface TeamMember {
   name: string;
@@ -36,6 +37,8 @@ export const lbNagarTeam: TeamMember[] = [
   // Details from the hospital and Dr. Anil Reddy (2026-12-14). His "expert" wording is stated as plain facts (NMC: no
   // claims). Years of experience and registration number to be confirmed (CLIENT_INPUTS 17).
   { name: 'Dr. J. Anil Reddy', photo: anilReddyPhoto, role: 'Duty Medical Officer', quals: 'MBBS', experience: 'ICU and HDU experience; trained in ACLS and BLS' },
+  // Name and photo from the owner (2026-12-14); role, degrees and registration to come (CLIENT_INPUTS 24).
+  { name: 'Dr. Akhil Manne', photo: akhilMannePhoto, role: '', quals: '' },
   { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
   { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
 ];
