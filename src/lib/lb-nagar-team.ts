@@ -10,6 +10,12 @@ import anilPhoto from '@/assets/team/anil-kumar.webp';
 import gayathriPhoto from '@/assets/team/rapulu-gayathri.webp';
 import raghutejaPhoto from '@/assets/team/dr-raghuteja.webp';
 import yaminiPhoto from '@/assets/team/ballepu-yamini.webp';
+// New doctors (owner, 2026-12-14): photos supplied, names and details still to come. Local review only; do not publish
+// with the bracketed placeholders.
+import newPhoto1 from '@/assets/team/lb-nagar-new-1.webp';
+import newPhoto3 from '@/assets/team/lb-nagar-new-3.webp';
+import newPhoto4 from '@/assets/team/lb-nagar-new-4.webp';
+import newPhoto5 from '@/assets/team/lb-nagar-new-5.webp';
 
 export interface TeamMember {
   name: string;
@@ -21,6 +27,10 @@ export interface TeamMember {
 export const lbNagarTeam: TeamMember[] = [
   { name: 'Dr. Raghuteja', photo: raghutejaPhoto, role: 'Consultant General and Minimally Invasive Surgeon', quals: 'MBBS, DNB, FMAS' },
   { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: 'Psychiatrist', quals: 'MBBS, MD (Psychiatry), TSMC Reg. No. TSMC/FMR/15622' },
+  { name: '[Name: photo 1]', photo: newPhoto1, role: '[Role]', quals: '[Degrees, Reg. No.]' },
+  { name: '[Name: photo 3]', photo: newPhoto3, role: '[Role]', quals: '[Degrees, Reg. No.]' },
+  { name: '[Name: photo 4]', photo: newPhoto4, role: '[Role]', quals: '[Degrees, Reg. No.]' },
+  { name: '[Name: photo 5]', photo: newPhoto5, role: '[Role]', quals: '[Degrees, Reg. No.]' },
   { name: 'Anil Kumar', photo: anilPhoto, role: '', quals: '' },
   { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology' },
   { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology' },
