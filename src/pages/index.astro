@@ -3,6 +3,7 @@
  * W-01 Home · / (Figma 32:5) — M-01 on mobile (40:5).
  * Shortened from 16 sections to 11 (C8, docs/launch-notes.md): privacy is explained once (Experience), the founder
  * section introduces the doctor while he is the only one listed, and the closing panel carries the address.
+ * "Inside the centre" (photos of the Banjara Hills rooms) added after the first-visit steps (owner, 2026-12-14).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
@@ -13,6 +14,7 @@ import Services from '@/components/home/Services.astro';
 import DayCareBand from '@/components/home/DayCareBand.astro';
 import Experience from '@/components/home/Experience.astro';
 import FirstVisit from '@/components/home/FirstVisit.astro';
+import InsideCentre from '@/components/home/InsideCentre.astro';
 import Founder from '@/components/home/Founder.astro';
 import Honours from '@/components/home/Honours.astro';
 import Doctors from '@/components/home/Doctors.astro';
@@ -45,6 +47,7 @@ const showDoctors = (await listedDoctors()).length > 1;
   <DayCareBand />
   <Experience />
   <FirstVisit />
+  <InsideCentre />
   <Founder />
   <Honours />
   {showDoctors && <Doctors />}

@@ -6,7 +6,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import rajKumarPhoto from '@/assets/team/dr-raj-kumar.webp';
-import anilPhoto from '@/assets/team/anil-kumar.webp';
+import anilReddyPhoto from '@/assets/team/dr-j-anil-reddy.webp';
 import gayathriPhoto from '@/assets/team/rapulu-gayathri.webp';
 import raghutejaPhoto from '@/assets/team/dr-raghuteja.webp';
 import yaminiPhoto from '@/assets/team/ballepu-yamini.webp';
@@ -37,11 +37,13 @@ const visualProcessingPaper = {
 export const lbNagarTeam: TeamMember[] = [
   { name: 'Dr. Raghuteja', photo: raghutejaPhoto, role: 'Consultant General and Minimally Invasive Surgeon', quals: 'MBBS, DNB, FMAS' },
   { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: 'Psychiatrist', quals: 'MBBS, MD (Psychiatry), TSMC Reg. No. TSMC/FMR/15622' },
+  // Details from the hospital and Dr. Anil Reddy (2026-12-14). His "expert" wording is stated as plain facts (NMC: no
+  // claims). Years of experience and registration number to be confirmed (CLIENT_INPUTS 17).
+  { name: 'Dr. J. Anil Reddy', photo: anilReddyPhoto, role: 'Duty Medical Officer', quals: 'MBBS', experience: 'ICU and HDU experience; trained in ACLS and BLS' },
   { name: '[Name: photo 1]', photo: newPhoto1, role: '[Role]', quals: '[Degrees, Reg. No.]' },
   { name: '[Name: photo 3]', photo: newPhoto3, role: '[Role]', quals: '[Degrees, Reg. No.]' },
   { name: '[Name: photo 4]', photo: newPhoto4, role: '[Role]', quals: '[Degrees, Reg. No.]' },
   { name: '[Name: photo 5]', photo: newPhoto5, role: '[Role]', quals: '[Degrees, Reg. No.]' },
-  { name: 'Anil Kumar', photo: anilPhoto, role: '', quals: '' },
   { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
   { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
 ];

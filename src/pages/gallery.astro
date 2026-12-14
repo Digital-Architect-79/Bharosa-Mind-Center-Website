@@ -5,7 +5,8 @@
  * Photos only from src/assets/ (real, consented, CLAUDE.md rule 3). Design renders are labelled as renders.
  * Not included: logos (src/assets/brand/), article illustrations (src/assets/blog/) and video stills (src/assets/videos/).
  * Photographs only (site review 2026-12-13): no posters, adverts, certificates, newspaper clippings or book covers, and
- * no near-identical shots of the same moment. Press clippings belong on the News page and About.
+ * no near-identical shots of the same moment. One exception, at the owner's request (2026-12-14): the Times Health
+ * Excellence Profiling feature, under Events and recognition (also on About and the home page).
  * Every photo opens larger in the photo viewer (components/ui/Lightbox.astro); without JavaScript the link opens the
  * larger photo itself. The Mind Center photos browse as one walk-through; each other section browses on its own.
  */
@@ -58,6 +59,7 @@ import founder from '@/assets/doctors/dr-a-uday-kiran-with-book.jpg';
 import abhilash from '@/assets/team/m-abhilash-reddy.webp';
 import rajKumar from '@/assets/team/dr-raj-kumar.webp';
 
+import timesProfilingClip from '@/assets/news/times-health-excellence-profiling-2026.jpg';
 import timesAward from '@/assets/news/times-health-award-2026.jpg';
 import timesTrophy from '@/assets/news/times-health-award-2026-trophy.jpg';
 import apjKalam from '@/assets/honours/apj-kalam-award-ceremony.webp';
@@ -184,6 +186,7 @@ const groups: Group[] = [
     lead: 'Award ceremonies and events from across the Bharosa network. Press coverage and award details are on the News page.',
     link: { label: 'News and media', href: routes.news },
     photos: [
+      { src: timesProfilingClip, alt: 'Newspaper article titled "Mental Health is as Important as Physical Health: Bharosa’s Focus on Awareness and Care", with a photo of Dr. A. Uday Kiran', caption: 'Times Health Excellence Profiling: feature on Bharosa' },
       { src: timesAward, alt: 'Dr. A. Uday Kiran on stage receiving the trophy and certificate for Bharosa Neuro Psychiatry Hospital at The Times of India health awards, Telangana and AP 2026', caption: 'The Times of India health awards 2026' },
       { src: timesTrophy, alt: 'Dr. A. Uday Kiran holding the trophy and framed certificate in neuropsychiatry from The Times of India', caption: 'The trophy and certificate in neuropsychiatry' },
       { src: apjKalam, alt: 'Dr. Uday Kiran on stage receiving the Dr. APJ Abdul Kalam Award', caption: 'Dr. APJ Abdul Kalam Award' },

@@ -1,0 +1,67 @@
+---
+/**
+ * Home: "Inside the centre" (owner, 2026-12-14). Five real photos of Bharosa Mind Center, one per kind of room, from
+ * the reception to day care, with a link to the full walk-through on the Gallery page. Each photo opens larger in the
+ * photo viewer. The waiting lounge is left out here: the hero already shows it.
+ */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import LightboxPhoto from '@/components/ui/LightboxPhoto.astro';
+import { routes, site } from '@/lib/site';
+import { keepName } from '@/lib/text';
+import consultationSitting from '@/assets/facility/consultation-room-sitting-area.jpg';
+import reception from '@/assets/facility/reception.jpg';
+import therapyRoom from '@/assets/facility/therapy-room.jpg';
+import therapyCorner from '@/assets/facility/therapy-corner.jpg';
+import patientRoom from '@/assets/facility/patient-room.jpg';
+
+const mc = `${site.name}, ${site.branch}`;
+const photos = [
+  { src: consultationSitting, alt: `Consultation room at ${mc} with a desk and a sitting area with sofas`, caption: 'Consultation room' },
+  { src: reception, alt: `Reception at ${mc}`, caption: 'Reception' },
+  { src: therapyRoom, alt: `Therapy room at ${mc}`, caption: 'Therapy room' },
+  { src: therapyCorner, alt: `Therapy corner with an armchair at ${mc}`, caption: 'Therapy corner' },
+  { src: patientRoom, alt: `Patient room at ${mc}`, caption: 'Patient room' },
+];
+const galleryHref = `${routes.gallery}#banjara-hills`;
+const link = 'inline-flex items-center gap-1.5 text-body font-semibold text-ink underline underline-offset-4 hover:no-underline';
+---
+<section class="section-y bg-linen" aria-labelledby="inside-centre-title" data-lightbox-group>
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+      <SectionHeader
+        id="inside-centre-title"
+        eyebrow="Inside the centre"
+        title={`A look inside ${site.name}`}
+        lead={keepName(`Private rooms for consultation, counselling and therapy, and rooms for care through the day, on ${site.address.street}, ${site.branch}.`)}
+      />
+      <a href={galleryHref} class:list={[link, 'max-lg:hidden shrink-0']}>See all photos<Icon name="arrow-right" size={16} /></a>
+    </div>
+
+    <ul class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:grid-rows-2 lg:gap-6">
+      {photos.map((p, i) => {
+        const feature = i === 0;
+        return (
+          <li class:list={['relative', feature ? 'col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto' : 'aspect-square']}>
+            <LightboxPhoto
+              src={p.src}
+              alt={p.alt}
+              caption={p.caption}
+              fill
+              widths={feature ? [480, 960, 1200] : [320, 640]}
+              sizes={feature ? '(min-width: 1024px) 588px, 100vw' : '(min-width: 1024px) 282px, 50vw'}
+              class={feature ? 'lg:absolute lg:inset-0' : undefined}
+            />
+            <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 rounded-pill bg-surface/90 px-3 py-1 text-small font-medium text-ink">
+              {p.caption}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+
+    <a href={galleryHref} class:list={[link, 'self-start lg:hidden']}>See all photos of the centre<Icon name="arrow-right" size={16} /></a>
+  </div>
+  <Lightbox />
+</section>
