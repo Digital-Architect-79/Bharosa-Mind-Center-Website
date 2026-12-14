@@ -5,6 +5,7 @@ import hybizAward from '@/assets/news/hybiz-award.jpg';
 import apjKalamCeremony from '@/assets/honours/apj-kalam-award-ceremony.webp';
 import vaidyaSree from '@/assets/honours/vaidya-sree-award-2026.webp';
 import governorMeeting from '@/assets/news/governor-meeting.webp';
+import timesProfilingClip from '@/assets/news/times-health-excellence-profiling-2026.jpg';
 import icmrCertificate from '@/assets/honours/icmr-nie-certification.webp';
 
 /**
@@ -32,6 +33,16 @@ export const honours: Honour[] = [
     image: timesHealthAward,
     alt: 'Dr. A. Uday Kiran on stage receiving the trophy and certificate for Bharosa at The Times of India health awards 2026',
     href: routes.newsItem('times-health-award-neuropsychiatry'),
+  },
+  {
+    // Press feature, not an award (owner, 2026-12-14). The date is not on the clipping, so none is shown.
+    title: 'Featured in Times Health Excellence Profiling',
+    by: '“Mental Health is as Important as Physical Health: Bharosa’s Focus on Awareness and Care”',
+    who: 'Bharosa',
+    image: timesProfilingClip,
+    alt: 'Newspaper article titled "Mental Health is as Important as Physical Health: Bharosa’s Focus on Awareness and Care", with a photo of Dr. A. Uday Kiran',
+    fit: 'contain',
+    href: `${routes.about}#media-title`,
   },
   {
     title: 'HYBIZ TV Healthcare Awards 2026',

@@ -51,6 +51,7 @@ const services = defineCollection({
     related: z.array(reference('services')).default([]), // "Often goes with" chips
     doctors: z.array(reference('doctors')).default([]), // "Doctors who treat …" sidebar
     doctorsTitle: z.string().optional(), // default "Doctors who treat <title>"
+    whoYouSee: z.string().optional(), // sidebar: who the patient sees for this service (owner, 2026-12-14); has a generic default
     faqTitle: z.string().optional(),
     // Answers starting with "[" are awaiting review: shown as-is, left out of FAQPage JSON-LD.
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),

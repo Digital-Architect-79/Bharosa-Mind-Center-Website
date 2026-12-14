@@ -22,6 +22,7 @@ import { bookLabel, routes, site } from '@/lib/site';
         <span>Or call <a href={`tel:${site.phone.tel}`} class="py-1.5 font-semibold text-ink lg:font-normal lg:text-ink-2">{site.phone.display}</a> · {site.hours.days}</span>
       </p>
     </div>
-    <Image src={lobby} alt="Waiting lounge at Bharosa Mind Center, Banjara Hills, with the Bharosa Mind Center sign" width={1440} height={1080} fit="cover" position="center" widths={[400, 700, 1000, 1440]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover lg:h-[460px] lg:min-w-0 lg:flex-1" />
+    {/* Cropped from the bottom: the top of the lounge photo is mostly dark ceiling (owner, 2026-12-14). */}
+    <Image src={lobby} alt="Waiting lounge at Bharosa Mind Center, Banjara Hills, with the Bharosa Mind Center sign" width={1440} height={1080} fit="cover" position="bottom" widths={[400, 700, 1000, 1440]} sizes="(min-width: 1024px) 50vw, 100vw" loading="eager" fetchpriority="high" class="h-[260px] w-full rounded-xl object-cover object-bottom lg:h-[460px] lg:min-w-0 lg:flex-1" />
   </div>
 </section>

@@ -42,7 +42,8 @@ const h2 = 'text-h2 text-ink';
           <section class="flex flex-col gap-4 lg:gap-5" aria-labelledby="treat-title">
             <h2 id="treat-title" class={h2}>{d.treatmentsTitle ?? `How we treat ${noun}`}</h2>
             {d.treatmentsLead && <p class="text-body-l text-ink-2">{d.treatmentsLead}</p>}
-            <ul class="grid gap-4 md:grid-cols-3">
+            {/* Two columns for 2 or 4 cards, three otherwise, so no card sits alone on a row. */}
+            <ul class:list={['grid gap-4', d.treatments.length % 2 === 0 && d.treatments.length <= 4 ? 'md:grid-cols-2' : 'md:grid-cols-3']}>
               {d.treatments.map((t) => (
                 <li class="flex items-center gap-3.5 rounded-xl bg-linen p-4 md:flex-col md:items-start md:gap-3 md:p-6">
                   <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-surface text-ink md:size-11">
@@ -105,13 +106,14 @@ const h2 = 'text-h2 text-ink';
       {doctors.length === 0 && (
         <section class="flex flex-col gap-3 rounded-xl bg-linen p-6" aria-labelledby="doctors-title">
           <h2 id="doctors-title" class="text-h4 text-ink">Who you will see</h2>
-          <p class="text-small text-ink-2">Your first appointment is with a psychiatrist at Banjara Hills, who brings in a psychologist when therapy will help.</p>
+          <p class="text-small text-ink-2">{d.whoYouSee ?? 'Your first appointment is with a psychiatrist at Banjara Hills, who brings in a psychologist when therapy will help.'}</p>
           <a href={routes.doctors} class="inline-flex items-center gap-1.5 text-small font-semibold text-ink underline underline-offset-2">Meet our doctors<Icon name="arrow-right" size={16} /></a>
         </section>
       )}
       {doctors.length > 0 && (
         <section class="flex flex-col gap-4 rounded-xl bg-linen p-6" aria-labelledby="doctors-title">
           <h2 id="doctors-title" class="text-h4 text-ink">{d.doctorsTitle ?? `Doctors who treat ${noun}`}</h2>
+          {d.whoYouSee && <p class="text-small text-ink-2">{d.whoYouSee}</p>}
           <ul class="flex flex-col gap-4">
             {doctors.map((doc) => (
               <li class="flex items-center gap-3">

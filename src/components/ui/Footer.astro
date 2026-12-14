@@ -50,7 +50,8 @@ const headCls = 'text-eyebrow text-yellow';
         </ul>
       </nav>
       <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-        <p>© {year} {site.legalEntity}. {site.name} is {site.legalLine.charAt(0).toLowerCase()}{site.legalLine.slice(1)}.</p>
+        {/* The "A unit of …" line is under the logo above, so the hospital's name appears once here (owner, 2026-12-14). */}
+        <p>© {year} {site.legalEntity}.</p>
         <ul class="-mx-3 flex flex-wrap font-semibold text-inverse" aria-label="Bharosa on social media">
           {site.social.map((s) => (
             <li>{s.href ? <a href={s.href} rel="noopener" target="_blank" class="inline-flex min-h-11 items-center px-3 hover:text-yellow">{s.label}</a> : <span class="inline-flex min-h-11 items-center px-3">{s.label}</span>}</li>

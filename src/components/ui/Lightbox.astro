@@ -1,0 +1,37 @@
+---
+/**
+ * The photo viewer: one per page, opened by any LightboxPhoto on it (src/scripts/lightbox.ts).
+ * A native modal <dialog>: Esc closes it and the page behind cannot be reached while it is open.
+ */
+import Icon from '@/components/ui/Icon.astro';
+
+const button = 'grid size-11 shrink-0 place-items-center rounded-pill bg-inverse/10 text-inverse transition-colors hover:bg-inverse/20';
+---
+<dialog
+  data-lightbox-dialog
+  aria-label="Photo viewer"
+  class="m-0 size-full max-h-none max-w-none border-0 bg-transparent p-0 text-inverse backdrop:bg-[rgb(23_42_63/0.97)]"
+>
+  <div class="flex h-full flex-col">
+    <div class="flex items-center justify-between gap-4 px-4 pt-4 lg:px-8 lg:pt-6">
+      <p data-lightbox-count class="text-small text-inverse-2" aria-live="polite"></p>
+      <button type="button" data-lightbox-close class={button} aria-label="Close photo viewer">
+        <Icon name="x" size={22} />
+      </button>
+    </div>
+    <div data-lightbox-stage class="relative flex min-h-0 flex-1 items-center justify-center px-4 py-4 lg:px-24">
+      <button type="button" data-lightbox-prev class:list={[button, 'absolute left-3 z-10 max-lg:bottom-3 lg:left-8']} aria-label="Previous photo">
+        <Icon name="arrow-left" size={22} />
+      </button>
+      {/* The <img> is added by the script when a photo opens, so the page never carries an image without alt text. */}
+      <button type="button" data-lightbox-next class:list={[button, 'absolute right-3 z-10 max-lg:bottom-3 lg:right-8']} aria-label="Next photo">
+        <Icon name="arrow-right" size={22} />
+      </button>
+    </div>
+    <p data-lightbox-caption class="min-h-14 px-16 pb-6 text-center text-body text-inverse lg:pb-8"></p>
+  </div>
+</dialog>
+
+<script>
+  import '@/scripts/lightbox';
+</script>

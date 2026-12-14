@@ -28,7 +28,10 @@ loader was added, both builds gave the same HTML on all 51 pages, apart from has
 
 1. Open the Studio (`pnpm --dir studio dev` → http://localhost:3333, or the hosted Studio once it is deployed with
    `pnpm --dir studio deploy`).
-2. Edit and **Publish**. Drafts are never built.
+2. Edit and **Publish**. Drafts are never built for the live site.
+   - To preview unpublished drafts on your own machine (for example text waiting for medical review), build with
+     `CONTENT_SOURCE=sanity SANITY_PERSPECTIVE=drafts SANITY_READ_TOKEN=<a read token> pnpm build`, then
+     `pnpm preview`. The build refuses this in CI, so a deploy never carries drafts.
 3. Publishing triggers a rebuild of the live site (see "Rebuild on publish" below), live within a few minutes.
 
 Rules 3, 4, 6 and 7 apply in the Studio exactly as they do in Markdown:
