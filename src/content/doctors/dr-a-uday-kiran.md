@@ -32,9 +32,9 @@ bookable: true
 listed: true
 consultLine: "Psychiatry consultation. We confirm the fee when we call you back."
 aboutLead: "He started Bharosa so families would not have to travel far, or wait long, for good psychiatric care."
-# Confirmed by the owner, 2026-11-13.
+# Confirmed by the owner, 2026-12-15 (was 10:00 am – 6:00 pm).
 schedule:
-  - { day: "Every day", time: "10:00 am – 6:00 pm" }
+  - { day: "Every day", time: "9:00 am – 5:00 pm" }
 scheduleConfirmed: true
 journey:
   - { when: "2008–2014", title: "MBBS", text: "Kamineni Medical College" }

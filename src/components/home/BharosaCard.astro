@@ -2,12 +2,17 @@
 /**
  * Home: the Bharosa Card (client change list, 2026-12-15). Copy as supplied by the client, except that "on WhatsApp" and
  * "medicine" are left out of the first two points: the privacy notice says our messages never contain a medicine. Change
- * the notice first if they come back. A drawn card stands in for a
- * photo of the real card (neutral graphic, CLAUDE.md rule 3). The button opens WhatsApp with a pre-filled question.
+ * the notice first if they come back. The button opens WhatsApp with a pre-filled question.
+ *
+ * The card is the approved print artwork (Figma "17 Patient card · print", 171:189 front and 171:201 back; owner,
+ * 2026-12-15). The back is a sample: BMC 0000 0000 is never issued, and its QR holds the same number. Never show an
+ * issued number here, as the front desk can open a record from it.
  */
+import { Image } from 'astro:assets';
+import cardFront from '@/assets/card/bharosa-card-front.png';
+import cardBack from '@/assets/card/bharosa-card-back-sample.png';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
-import Logo from '@/components/ui/Logo.astro';
 import { site } from '@/lib/site';
 
 const points: { icon: IconName; text: string }[] = [
@@ -34,17 +39,22 @@ const askHref = `https://wa.me/${site.whatsapp.display.replace(/\D/g, '')}?text=
       </ul>
       <Button href={askHref} class="mt-1 w-full sm:w-auto">Get your Bharosa Card</Button>
     </div>
-    <div aria-hidden="true" class="mx-auto w-full max-w-[420px]">
-      <div class="flex aspect-[1.586/1] w-full flex-col justify-between rounded-2xl bg-blueberry p-7 shadow-card">
-        <Logo tone="onDark" size="footer" class="w-[170px]" />
-        <div class="flex items-end justify-between">
-          <div class="flex flex-col gap-1">
-            <span class="text-eyebrow text-yellow">Bharosa Card</span>
-            <span class="text-small text-inverse-2">{site.name}, {site.branch}</span>
-          </div>
-          <span class="flex size-11 items-center justify-center rounded-pill bg-yellow text-ink"><Icon name="credit-card" size={20} /></span>
-        </div>
-      </div>
+    {/* Back tilted behind, front on top. The panel gives the ivory card an edge to stand out from. */}
+    <div class="mx-auto flex w-full max-w-[440px] items-center justify-center overflow-hidden rounded-2xl bg-blueberry px-4 py-10 sm:px-6 lg:py-12">
+      <Image
+        src={cardFront}
+        alt="Front of the Bharosa Card: an ivory card with the Bharosa butterfly and the Bharosa Mind Center name"
+        widths={[200, 400, 600]}
+        sizes="200px"
+        class="relative z-10 w-[46%] max-w-[200px] -rotate-6 drop-shadow-xl"
+      />
+      <Image
+        src={cardBack}
+        alt="Back of a sample Bharosa Card, with a QR code and the card number"
+        widths={[200, 400, 600]}
+        sizes="200px"
+        class="-ml-6 w-[46%] max-w-[200px] translate-y-3 rotate-6 drop-shadow-xl"
+      />
     </div>
   </div>
   </div>
