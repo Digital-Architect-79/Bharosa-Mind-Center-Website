@@ -30,7 +30,7 @@ decisions log, which the owner holds. The rules that apply here are all in this 
   `src/styles/global.css`, which come from Figma page "10 Web · Foundations". Do not invent new ones.
 - **Design source:** Figma file `KRsPNEqaoBxmYBPx343tti`.
   - "10 Web · Foundations": tokens, components and the "Read me · Website handoff" frame.
-  - "11 Web · Desktop": frames W-01 to W-13.
+  - "11 Web · Desktop": frames W-01 to W-14 (W-14: psychologist profile, built on the doctor profile page).
   - "13 Web · Mobile": frames M-01 to M-06.
   - Do not use the images on page "15 Art direction".
 

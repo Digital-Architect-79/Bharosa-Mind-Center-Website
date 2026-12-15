@@ -22,7 +22,9 @@ const single = doctors.length === 1 ? doctors[0] : undefined;
         id="doctors-title"
         eyebrow="Our team"
         title="Meet the doctors at Banjara Hills"
-        lead="Dr. A. Uday Kiran consults at Banjara Hills every day."
+        lead={single
+          ? 'Dr. A. Uday Kiran consults at Banjara Hills every day.'
+          : 'Psychiatry and clinical psychology in one place, so therapy and medicine can be planned together.'}
       />
       {!single && <Button href={routes.doctors} variant="secondary" class="max-lg:hidden">All doctors</Button>}
     </div>

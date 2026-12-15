@@ -1,0 +1,32 @@
+---
+/**
+ * W-14 Therapies (Figma 247:2658): title on the left, one row per therapy on the right.
+ * From `therapies`. Renders nothing when empty. Medical text: published only after review (rule 6).
+ */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  doctor: CollectionEntry<'doctors'>;
+}
+
+const { therapies, pronoun } = Astro.props.doctor.data;
+---
+{therapies.length > 0 && (
+  <section class="section-y bg-page" aria-labelledby="therapies-title">
+    <div class="container-page flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,360fr)_minmax(0,760fr)] lg:gap-20">
+      <div class="flex flex-col items-start gap-4">
+        <p class="text-eyebrow text-ink-2">Psychotherapy</p>
+        <h2 id="therapies-title" class="text-h2 text-ink">{pronoun ? `Therapies ${pronoun} offers` : 'Therapies offered'}</h2>
+        <p class="text-body text-ink-2">Each plan is built around your goals and reviewed as therapy progresses.</p>
+      </div>
+      <dl class="flex flex-col">
+        {therapies.map((t) => (
+          <div class="flex flex-col gap-1 border-t border-line py-5 md:grid md:grid-cols-[280px_minmax(0,1fr)] md:gap-10">
+            <dt class="text-body font-semibold text-ink">{t.name}</dt>
+            <dd class="text-body text-ink-2">{t.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+)}

@@ -1,6 +1,12 @@
 import {defineField, defineType} from 'sanity'
 import {bodyField, imageField, orderField, slugField, stringList} from './shared'
 
+/** Same list as PROFILE_ICONS in src/content.config.ts (names in src/components/ui/Icon.astro). */
+const PROFILE_ICONS = [
+  'activity', 'repeat', 'heart', 'leaf', 'life-buoy', 'users', 'user', 'smile', 'lightbulb', 'sun', 'moon',
+  'cloud-rain', 'sparkle', 'home',
+] as const
+
 /**
  * Doctor (W-04, W-05). Mirrors `doctors` in src/content.config.ts. Facts only (NMC): degrees, registration,
  * languages, availability. Never invent a value: a missing field renders as nothing.
@@ -13,6 +19,7 @@ export const doctor = defineType({
     {name: 'main', title: 'Main', default: true},
     {name: 'profile', title: 'Profile page'},
     {name: 'schedule', title: 'Schedule'},
+    {name: 'care', title: 'Care & questions (medical text)'},
   ],
   fields: [
     defineField({name: 'name', title: 'Name', type: 'string', group: 'main', validation: (r) => r.required()}),
@@ -67,7 +74,43 @@ export const doctor = defineType({
       ]}],
     }),
     defineField({name: 'quote', title: 'Quote', group: 'profile', type: 'object', fields: [{name: 'text', type: 'text', rows: 3}, {name: 'attribution', type: 'string'}]}),
+    defineField({name: 'journeyTitle', title: 'Journey: title', description: 'Default "Training and milestones"', type: 'string', group: 'profile'}),
+    defineField({
+      name: 'pronoun', title: 'Pronoun for section titles', description: '"What she helps with". Leave empty for titles without a pronoun.',
+      type: 'string', group: 'profile', options: {list: ['she', 'he']},
+    }),
     {...bodyField, group: 'profile'},
+    // W-14 psychologist profile (Figma 246:2474). Medical text: publish only after Dr. A. Uday Kiran approves it.
+    defineField({
+      name: 'focusAreas', title: 'Areas of focus (cards)', group: 'care', type: 'array',
+      of: [{type: 'object', fields: [
+        {name: 'icon', type: 'string', options: {list: [...PROFILE_ICONS]}, validation: (r) => r.required()},
+        {name: 'title', type: 'string', validation: (r) => r.required()},
+        {name: 'text', type: 'text', rows: 2, validation: (r) => r.required()},
+      ], preview: {select: {title: 'title', subtitle: 'text'}}}],
+    }),
+    defineField({name: 'focusLead', title: 'Areas of focus: lead', type: 'text', rows: 2, group: 'care'}),
+    defineField({
+      name: 'therapies', title: 'Therapies offered', group: 'care', type: 'array',
+      of: [{type: 'object', fields: [
+        {name: 'name', type: 'string', validation: (r) => r.required()},
+        {name: 'text', type: 'text', rows: 2, validation: (r) => r.required()},
+      ], preview: {select: {title: 'name', subtitle: 'text'}}}],
+    }),
+    defineField({
+      name: 'assessments', title: 'Assessments offered', description: 'No prices: fees are shown in the booking flow only.', group: 'care', type: 'array',
+      of: [{type: 'object', fields: [
+        {name: 'name', type: 'string', validation: (r) => r.required()},
+        {name: 'tools', title: 'Tests used', type: 'string'},
+      ], preview: {select: {title: 'name', subtitle: 'tools'}}}],
+    }),
+    defineField({
+      name: 'faqs', title: 'Questions (FAQ)', group: 'care', type: 'array',
+      of: [{type: 'object', fields: [
+        {name: 'q', title: 'Question', type: 'string', validation: (r) => r.required()},
+        {name: 'a', title: 'Answer', type: 'text', rows: 3, validation: (r) => r.required()},
+      ], preview: {select: {title: 'q', subtitle: 'a'}}}],
+    }),
   ],
   orderings: [{title: 'Order', name: 'order', by: [{field: 'order', direction: 'asc'}]}],
   preview: {select: {title: 'name', subtitle: 'role', media: 'photo'}},

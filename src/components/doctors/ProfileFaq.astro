@@ -1,0 +1,32 @@
+---
+/**
+ * W-14 FAQ (Figma 247:2745): title on the left, Web/FAQItem list on the right, the first one open.
+ * From `faqs`; the page adds FAQPage JSON-LD for the same items. Renders nothing when empty.
+ * Medical text: published only after review (rule 6).
+ */
+import type { CollectionEntry } from 'astro:content';
+import FAQItem from '@/components/ui/FAQItem.astro';
+
+interface Props {
+  doctor: CollectionEntry<'doctors'>;
+}
+
+const { faqs } = Astro.props.doctor.data;
+---
+{faqs.length > 0 && (
+  <section class="section-y bg-surface" aria-labelledby="profile-faq-title">
+    <div class="container-page flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,360fr)_minmax(0,760fr)] lg:gap-20">
+      <div class="flex flex-col items-start gap-4">
+        <p class="text-eyebrow text-ink-2">Questions</p>
+        <h2 id="profile-faq-title" class="text-h2 text-ink">Before your first session</h2>
+      </div>
+      <div class="flex flex-col">
+        {faqs.map((f, i) => (
+          <FAQItem question={f.q} open={i === 0}>
+            <p>{f.a}</p>
+          </FAQItem>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

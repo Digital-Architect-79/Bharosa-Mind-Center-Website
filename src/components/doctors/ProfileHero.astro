@@ -3,12 +3,15 @@
  * W-05 Profile (Figma 36:1095): portrait · facts · booking card.
  * Desktop (≥1280): three columns as in Figma. md–xl: portrait + facts, booking card below.
  * Mobile: breadcrumb, portrait, facts, booking card. Facts only (NMC 2026).
+ * A listed person without a consented photo yet shows their initials (as on the About and LB Nagar team cards), so
+ * the live page carries no placeholder; placeholder entries keep the visible photo slot.
  */
 import type { CollectionEntry } from 'astro:content';
 import { keepName } from '@/lib/text';
 import { Image } from 'astro:assets';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Monogram from '@/components/ui/Monogram.astro';
 import BookingCard from './BookingCard.astro';
 
 interface Props {
@@ -35,8 +38,10 @@ const facts: { icon: IconName; text: string; label: string }[] = [
     <div class="w-full md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-[320px]">
       {d.photo ? (
         <Image src={d.photo} alt={d.photoAlt ?? `Portrait of ${d.name}`} width={640} height={800} widths={[320, 480, 640]} sizes="(min-width: 1280px) 320px, (min-width: 768px) 240px, 320px" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full rounded-xl object-cover object-[50%_15%]" />
+      ) : isPlaceholder ? (
+        <ImagePlaceholder caption="Portrait · doctor" class="aspect-[4/5] w-full" />
       ) : (
-        <ImagePlaceholder caption={`Portrait · ${isPlaceholder ? 'doctor' : d.name}`} class="aspect-[4/5] w-full" />
+        <Monogram name={d.name} class="aspect-[4/5] w-full rounded-xl" />
       )}
     </div>
 
