@@ -102,18 +102,42 @@ const requestForm = `${BRANCH_BASE}/contact/#request`;
 const liveBooking = bookingMode === 'live' && bookingOrigin !== '';
 
 /**
+ * Doctors who can be booked online now, by page slug: `PUBLIC_BOOKING_DOCTORS`, comma-separated. Their own page, cards
+ * and buttons open online booking even in `request` mode, so booking can open one doctor at a time while day care,
+ * counselling and the other doctors keep the request form. Empty: every doctor follows `PUBLIC_BOOKING_MODE`.
+ */
+const onlineDoctors = ((import.meta.env.PUBLIC_BOOKING_DOCTORS as string | undefined) ?? '')
+  .split(',')
+  .map((d) => d.trim())
+  .filter(Boolean);
+export const booksOnline = (slug: string): boolean =>
+  bookingOrigin !== '' && (onlineDoctors.length > 0 ? onlineDoctors.includes(slug) : liveBooking);
+
+/** The doctor whose page this is, or null. */
+const doctorOnPage = (pathname: string): string | null => pathname.match(/\/doctors\/([a-z0-9-]+)\/$/)?.[1] ?? null;
+
+/**
  * Button wording: "Book" only once online booking is live; until then every button opens the call-back form and
  * says "Request" (site audit 2026-12-01: the site promised online booking it did not have).
  */
-export const bookLabel = {
-  long: liveBooking ? 'Book an appointment' : 'Request an appointment',
+const buttonWords = (live: boolean) => ({
+  long: live ? 'Book an appointment' : 'Request an appointment',
   /** Header button: short enough to fit beside the nav from 1000 px. */
-  header: liveBooking ? 'Book appointment' : 'Request appointment',
-  short: liveBooking ? 'Book' : 'Request',
+  header: live ? 'Book appointment' : 'Request appointment',
+  short: live ? 'Book' : 'Request',
+});
+export const bookLabel = {
+  ...buttonWords(liveBooking),
   first: liveBooking ? 'Book a first consultation' : 'Request a first consultation',
   assessment: liveBooking ? 'Book an assessment' : 'Request an assessment',
   live: liveBooking,
 } as const;
+/** The same words for one doctor, and for the header and phone bar of a page (a doctor's page speaks for that doctor). */
+export const bookLabelFor = (slug: string) => buttonWords(booksOnline(slug));
+export const bookLabelOn = (pathname: string) => {
+  const doctor = doctorOnPage(pathname);
+  return doctor ? bookLabelFor(doctor) : buttonWords(liveBooking);
+};
 
 /** Online booking for one appointment type (keys from the `booking.appointment_types` setting). */
 const bookType = (type: 'new_consultation' | 'follow_up' | 'day_care_assessment') =>
@@ -123,7 +147,7 @@ const bookType = (type: 'new_consultation' | 'follow_up' | 'day_care_assessment'
  * Online booking with one doctor. Their page slug is also their link name in the booking system (platform D-092); a
  * doctor who is not bookable online yet gets a note there, never another doctor without being told.
  */
-const bookDoctor = (slug: string) => (liveBooking ? `${bookingOrigin}/book?doctor=${slug}` : requestForm);
+const bookDoctor = (slug: string) => (booksOnline(slug) ? `${bookingOrigin}/book?doctor=${slug}` : requestForm);
 
 export const routes = {
   home: `${BRANCH_BASE}/`,
@@ -144,15 +168,15 @@ export const routes = {
   book: liveBooking ? `${bookingOrigin}/book` : requestForm,
   bookType,
   bookDoctor,
-  /** One doctor's free times for an appointment type (public JSON from the booking site). Used in `live` mode only. */
+  /** One doctor's free times for an appointment type (public JSON from the booking site). Used for doctors who book online. */
   slotsApi: (slug: string, type: string) => `${bookingOrigin}/api/slots?doctor=${slug}&type=${type}`,
   /** On the home page in `request` mode, Book scrolls to the call-back form on the page instead of leaving it. */
   bookOnHome: liveBooking ? `${bookingOrigin}/book` : '#callback',
-  bookDoctorOnHome: (slug: string) => (liveBooking ? bookDoctor(slug) : '#callback'),
+  bookDoctorOnHome: (slug: string) => (booksOnline(slug) ? bookDoctor(slug) : '#callback'),
   /** Book in the header and the phone bar: on the home page its own form, on a doctor's page that doctor. */
   bookFrom: (pathname: string): string => {
     if (pathname === `${BRANCH_BASE}/`) return routes.bookOnHome;
-    const doctor = pathname.match(/\/doctors\/([a-z0-9-]+)\/$/)?.[1];
+    const doctor = doctorOnPage(pathname);
     return doctor ? bookDoctor(doctor) : routes.book;
   },
   /** Always the call-back request form, whatever the booking mode. */

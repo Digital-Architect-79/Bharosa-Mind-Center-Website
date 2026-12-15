@@ -9,7 +9,7 @@ import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
-import { bookLabel, routes, site } from '@/lib/site';
+import { bookLabel, booksOnline, routes, site } from '@/lib/site';
 import { keepName } from '@/lib/text';
 import { lbNagarTeam } from '@/lib/lb-nagar-team';
 
@@ -76,7 +76,7 @@ const accreditation = [
           ))}
         </ul>
         <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row sm:flex-wrap">
-          <Button href={routes.bookDoctorOnHome(founder.id)} variant="accent">{bookLabel.live ? `Book with ${d.shortName ?? d.name}` : bookLabel.long}</Button>
+          <Button href={routes.bookDoctorOnHome(founder.id)} variant="accent">{booksOnline(founder.id) ? `Book with ${d.shortName ?? d.name}` : bookLabel.long}</Button>
           <Button href={routes.doctor(founder.id)} variant="ghost-inverse" iconAfter="arrow-right">View full profile</Button>
         </div>
       </div>

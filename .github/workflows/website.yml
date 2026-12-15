@@ -25,6 +25,9 @@ env:
   PUBLIC_SITE_URL: https://www.bharosamindcenter.com
   PUBLIC_BOOKING_API_URL: https://book.bharosamindcenter.com
   PUBLIC_BOOKING_MODE: request
+  # Doctors who can be booked online now, by page slug (owner, 2026-12-15). Remove a name to send their buttons back to
+  # the request form. Everything else follows PUBLIC_BOOKING_MODE.
+  PUBLIC_BOOKING_DOCTORS: dr-a-uday-kiran
   # Before launch the site is a hidden preview and placeholders are allowed. At launch the owner sets this to '0',
   # so a build with any [placeholder] text left fails instead of publishing.
   ALLOW_PLACEHOLDERS: '1'

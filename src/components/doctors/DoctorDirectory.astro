@@ -74,6 +74,7 @@ const filters: { value: 'all' | Specialty; label: string }[] = [
               photoAlt={d.data.photoAlt}
               photoCaption={`Portrait: ${d.data.name}`}
               profileHref={routes.doctor(d.id)}
+              slug={d.id}
               bookHref={d.data.bookable ? routes.bookDoctor(d.id) : undefined}
             />
           </li>

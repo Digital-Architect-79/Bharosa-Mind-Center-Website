@@ -4,7 +4,7 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Button from './Button.astro';
 import { getCollection } from 'astro:content';
-import { bookLabel, desktopNav, mainNav, routes, site } from '@/lib/site';
+import { bookLabelOn, desktopNav, mainNav, routes, site } from '@/lib/site';
 
 interface Props { current?: string }
 const { current = Astro.url.pathname } = Astro.props;
@@ -15,6 +15,7 @@ const activeHref = mainNav
   .sort((a, b) => b.length - a.length)[0];
 const isCurrent = (href: string) => href === activeHref;
 const bookHref = routes.bookFrom(current);
+const bookLabel = bookLabelOn(current);
 // Mobile menu "Find a condition or service": every service page except day care (it has its own row).
 const conditions = (await getCollection('services'))
   .filter((s) => s.id !== 'day-care')
