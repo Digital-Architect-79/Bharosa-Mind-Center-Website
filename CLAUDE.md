@@ -28,6 +28,7 @@ decisions log, which the owner holds. The rules that apply here are all in this 
   image files from `src/assets/brand/`.
 - **Colours:** Bharosa Yellow `#FFC933`, Linen `#FFFAF0`, Blue Berry `#172A3F`. Use only the tokens in
   `src/styles/global.css`, which come from Figma page "10 Web · Foundations". Do not invent new ones.
+  - One exception (owner, 2026-12-15): `--whatsapp-green` `#25D366`, for the floating WhatsApp button only, with a dark icon.
 - **Design source:** Figma file `KRsPNEqaoBxmYBPx343tti`.
   - "10 Web · Foundations": tokens, components and the "Read me · Website handoff" frame.
   - "11 Web · Desktop": frames W-01 to W-14 (W-14: psychologist profile, built on the doctor profile page).

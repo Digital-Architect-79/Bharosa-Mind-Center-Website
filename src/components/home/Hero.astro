@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import lobby from '@/assets/facility/lobby.jpg';
-/** W-01 Hero (76:2267) / M-01 Hero (77:639). */
+/**
+ * W-01 Hero (76:2267) / M-01 Hero (77:639). The two buttons are now a name and phone call-back form (owner,
+ * 2026-12-15); WhatsApp is the floating button on every page. When online booking is live, a Book button joins it.
+ */
+import RequestForm from '@/components/contact/RequestForm.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { bookLabel, routes, site } from '@/lib/site';
@@ -13,9 +17,15 @@ import { bookLabel, routes, site } from '@/lib/site';
       <p class="text-body-l text-ink-2 lg:max-w-[560px]">
         Every service of Bharosa Neuro Psychiatry Hospital, from psychiatry and therapy to de-addiction, day care, and emergency and acute care, at one private centre on Road No.&nbsp;14.
       </p>
-      <div class="flex flex-col gap-3 sm:flex-row sm:gap-4" data-hero-cta>
-        <Button href={routes.bookOnHome}>{bookLabel.long}</Button>
-        <Button href={site.whatsapp.href} variant="secondary">Chat on WhatsApp</Button>
+      <div class="flex flex-col items-start gap-4" data-hero-cta>
+        {bookLabel.live && <Button href={routes.book}>{bookLabel.long}</Button>}
+        <RequestForm
+          id="hero-callback"
+          source="home"
+          variant="inline"
+          lead={`Leave your number and we call you, ${site.callbackTime}.`}
+          class="w-full rounded-xl border border-line bg-surface p-5 shadow-card lg:p-6"
+        />
       </div>
       <p class="flex items-center gap-2 text-small text-ink-2">
         <Icon name="phone" size={18} />

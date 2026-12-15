@@ -25,7 +25,8 @@ const link = 'group inline-flex items-center gap-1.5 text-body font-semibold tex
               ? `Book a time online, or leave your number and we call you back, ${site.callbackTime}.`
               : `Leave your number and we call you back, ${site.callbackTime}. Or call or WhatsApp us now.`}
           </p>
-          <Button href={routes.bookOnHome} class="w-full sm:w-auto">{live ? 'Book an appointment' : 'Request an appointment'}</Button>
+          {/* data-no-popup: the form is right beside this button, so it goes there instead of opening the pop-up. */}
+          <Button href={routes.bookOnHome} data-no-popup class="w-full sm:w-auto">{live ? 'Book an appointment' : 'Request an appointment'}</Button>
         </div>
 
         <div class="flex w-full flex-col gap-3 border-t border-ink/15 pt-6">

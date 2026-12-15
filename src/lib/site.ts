@@ -86,7 +86,7 @@ export const refundPolicy = {
 } as const;
 
 /** When the legal pages were last changed (shown as "Last updated"). */
-export const legalUpdatedOn = new Date('2026-12-13');
+export const legalUpdatedOn = new Date('2026-12-15');
 
 /**
  * Build-time booking switch (CLAUDE.md §10), `PUBLIC_BOOKING_MODE`:

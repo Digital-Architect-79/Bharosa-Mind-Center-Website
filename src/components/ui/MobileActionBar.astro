@@ -1,6 +1,7 @@
 ---
 /**
- * Figma Web/MobileActionBar: sticky Call · WhatsApp · Book. Hidden on desktop.
+ * Figma Web/MobileActionBar: sticky Call · Book. Hidden on desktop. WhatsApp moved out of the bar into the floating
+ * button (WhatsAppButton.astro), which sits just above it (owner, 2026-12-15).
  * It slides up only once the page's own hero buttons (`data-hero-cta`) have scrolled off screen, so the first screen
  * does not show the same three actions twice or cover the hero photo (site review 2026-12-13). On a page without hero
  * buttons it appears straight away. Hidden, it is `inert`, so its buttons cannot be reached by keyboard.
@@ -9,19 +10,17 @@ import Button from './Button.astro';
 import { bookLabel, routes, site } from '@/lib/site';
 
 interface Props {
-  /** Number for Call / WhatsApp. Defaults to the Banjara Hills line. */
+  /** Number for Call. Defaults to the Banjara Hills line. */
   phone?: { tel: string; display: string };
 }
 const { phone = site.phone } = Astro.props;
-const waHref = phone.tel === site.phone.tel ? site.whatsapp.href : `https://wa.me/${phone.tel.replace(/\D/g, '')}`;
 ---
 <div
   data-action-bar
   inert
-  class="fixed inset-x-0 bottom-0 z-30 flex translate-y-full gap-2 border-t border-line bg-surface px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] transition-transform duration-300 ease-out data-shown:translate-y-0 motion-reduce:transition-none md:hidden"
+  class="peer/bar fixed inset-x-0 bottom-0 z-30 flex translate-y-full gap-2 border-t border-line bg-surface px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] transition-transform duration-300 ease-out data-shown:translate-y-0 motion-reduce:transition-none md:hidden"
 >
   <Button href={`tel:${phone.tel}`} variant="secondary" size="md" class="flex-1">Call</Button>
-  <Button href={waHref} variant="secondary" size="md" class="flex-1">WhatsApp</Button>
   <Button href={Astro.url.pathname === routes.home ? routes.bookOnHome : routes.book} size="md" class="flex-1">{bookLabel.short}</Button>
 </div>
 

@@ -34,6 +34,9 @@
   --status-danger: #c0392b;
   --status-danger-soft: #fbe7e5;
   --status-info: #2563a6;
+  /* WhatsApp's own green, for the floating WhatsApp button only (owner, 2026-12-15). Use a dark icon on it: white
+     is too faint (1.98:1), blueberry is clear (7.36:1). */
+  --whatsapp-green: #25d366;
   /* radius */
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -72,6 +75,7 @@
   --color-danger: var(--status-danger);
   --color-danger-soft: var(--status-danger-soft);
   --color-info: var(--status-info);
+  --color-whatsapp: var(--whatsapp-green);
 
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -139,6 +143,8 @@
   html:has(#site-menu[open]) { overflow: hidden; }
   /* Same while the photo viewer is open (components/ui/Lightbox.astro). */
   html:has(dialog[data-lightbox-dialog][open]) { overflow: hidden; }
+  /* And while the call-back pop-up is open (components/contact/CallbackDialog.astro). */
+  html:has(dialog[data-callback-dialog][open]) { overflow: hidden; }
   body {
     background: var(--brand-linen);
     color: var(--text-primary);
