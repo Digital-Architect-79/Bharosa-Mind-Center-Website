@@ -94,7 +94,7 @@ export const legalUpdatedOn = new Date('2026-12-15');
  * Build-time booking switch (CLAUDE.md §10), `PUBLIC_BOOKING_MODE`:
  * - `request` (default, Phase 1): every Book link goes to the call-back request form on the contact page.
  * - `live` (Phase 2): Book links go to the booking pages in apps/patient (`${PUBLIC_BOOKING_API_URL}/book`).
- * The call-back form itself is unchanged in both modes. No JavaScript is added either way.
+ * The call-back form itself is unchanged in both modes. `live` adds one small script, on doctor pages only (NextTimes).
  */
 export const bookingMode: 'request' | 'live' = import.meta.env.PUBLIC_BOOKING_MODE === 'live' ? 'live' : 'request';
 const bookingOrigin = ((import.meta.env.PUBLIC_BOOKING_API_URL as string | undefined) ?? '').replace(/\/$/, '');
@@ -119,6 +119,12 @@ export const bookLabel = {
 const bookType = (type: 'new_consultation' | 'follow_up' | 'day_care_assessment') =>
   liveBooking ? `${bookingOrigin}/book?type=${type}` : requestForm;
 
+/**
+ * Online booking with one doctor. Their page slug is also their link name in the booking system (platform D-092); a
+ * doctor who is not bookable online yet gets a note there, never another doctor without being told.
+ */
+const bookDoctor = (slug: string) => (liveBooking ? `${bookingOrigin}/book?doctor=${slug}` : requestForm);
+
 export const routes = {
   home: `${BRANCH_BASE}/`,
   services: `${BRANCH_BASE}/services/`,
@@ -137,8 +143,18 @@ export const routes = {
   /** `request` mode: the request form on the contact page. `live` mode: the booking pages (BK-01). */
   book: liveBooking ? `${bookingOrigin}/book` : requestForm,
   bookType,
+  bookDoctor,
+  /** One doctor's free times for an appointment type (public JSON from the booking site). Used in `live` mode only. */
+  slotsApi: (slug: string, type: string) => `${bookingOrigin}/api/slots?doctor=${slug}&type=${type}`,
   /** On the home page in `request` mode, Book scrolls to the call-back form on the page instead of leaving it. */
   bookOnHome: liveBooking ? `${bookingOrigin}/book` : '#callback',
+  bookDoctorOnHome: (slug: string) => (liveBooking ? bookDoctor(slug) : '#callback'),
+  /** Book in the header and the phone bar: on the home page its own form, on a doctor's page that doctor. */
+  bookFrom: (pathname: string): string => {
+    if (pathname === `${BRANCH_BASE}/`) return routes.bookOnHome;
+    const doctor = pathname.match(/\/doctors\/([a-z0-9-]+)\/$/)?.[1];
+    return doctor ? bookDoctor(doctor) : routes.book;
+  },
   /** Always the call-back request form, whatever the booking mode. */
   requestCallback: requestForm,
   about: '/about/',

@@ -14,7 +14,7 @@ const activeHref = mainNav
   .filter((href) => !href.includes('#') && href !== routes.home && current.startsWith(href))
   .sort((a, b) => b.length - a.length)[0];
 const isCurrent = (href: string) => href === activeHref;
-const bookHref = current === routes.home ? routes.bookOnHome : routes.book;
+const bookHref = routes.bookFrom(current);
 // Mobile menu "Find a condition or service": every service page except day care (it has its own row).
 const conditions = (await getCollection('services'))
   .filter((s) => s.id !== 'day-care')

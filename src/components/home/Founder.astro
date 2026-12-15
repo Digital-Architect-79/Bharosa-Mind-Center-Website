@@ -76,7 +76,7 @@ const accreditation = [
           ))}
         </ul>
         <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row sm:flex-wrap">
-          <Button href={routes.bookOnHome} variant="accent">{bookLabel.live ? `Book with ${d.shortName ?? d.name}` : bookLabel.long}</Button>
+          <Button href={routes.bookDoctorOnHome(founder.id)} variant="accent">{bookLabel.live ? `Book with ${d.shortName ?? d.name}` : bookLabel.long}</Button>
           <Button href={routes.doctor(founder.id)} variant="ghost-inverse" iconAfter="arrow-right">View full profile</Button>
         </div>
       </div>

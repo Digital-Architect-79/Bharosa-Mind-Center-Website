@@ -1,24 +1,27 @@
 ---
 /**
- * W-05 Web/BookingWidget slot (31:298) — Phase 1 stand-in.
- * Live slots arrive in Phase 2 (CLAUDE.md §9–10). Until then the card keeps the widget's frame and heading,
- * shows no invented days or times, and sends people to the request form (D-007), phone or WhatsApp.
+ * W-05 Web/BookingWidget slot (31:298).
+ * `request` mode: the widget's frame and heading, no invented days or times, and the request form (D-007), phone or
+ * WhatsApp. `live` mode: this doctor's next free times (NextTimes) and booking with this doctor chosen (D-092).
  */
 import Button from '@/components/ui/Button.astro';
-import { bookingMode, routes, site } from '@/lib/site';
+import { bookLabel, routes, site } from '@/lib/site';
+import NextTimes from './NextTimes.astro';
 
 // Live booking (D-051): Book goes to the booking site, where each doctor's own fee is shown before paying.
-const live = bookingMode === 'live';
+const live = bookLabel.live;
 
 interface Props {
-  /** e.g. "Psychiatry · 30 minutes · ₹[FEE]". Omitted when not set for this doctor. */
+  /** e.g. "Psychiatry consultation. We confirm the fee when we call you back." Request mode only: it is about the call back. */
   consultLine?: string;
   /** Used in the button's accessible name. */
   doctorName: string;
+  /** The doctor's page slug. */
+  slug: string;
   class?: string;
 }
 
-const { consultLine, doctorName, class: className } = Astro.props;
+const { consultLine, doctorName, slug, class: className } = Astro.props;
 ---
 <aside
   class:list={['flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 shadow-card lg:p-7', className]}
@@ -26,15 +29,16 @@ const { consultLine, doctorName, class: className } = Astro.props;
 >
   <div class="flex flex-col gap-1">
     <h2 id="booking-title" class="text-h3 text-ink">{live ? 'Book a consultation' : 'Request an appointment'}</h2>
-    {consultLine && <p class="text-small text-ink-2">{consultLine}</p>}
+    {consultLine && !live && <p class="text-small text-ink-2">{consultLine}</p>}
   </div>
   <p class="text-body text-ink">
     {live
       ? 'Choose a day and time online. The fee is shown before you pay.'
       : `Send a request with a day and time that suit you. We call you back, ${site.callbackTime}, to confirm.`}
   </p>
-  <Button href={routes.book} block aria-label={live ? `Book an appointment with ${doctorName}` : `Request an appointment with ${doctorName}`}>
-    {live ? 'Book appointment' : 'Request an appointment'}
+  {live && <NextTimes slug={slug} doctorName={doctorName} />}
+  <Button href={routes.bookDoctor(slug)} block aria-label={live ? `Book an appointment with ${doctorName}` : `Request an appointment with ${doctorName}`}>
+    {live ? 'Book an appointment' : 'Request an appointment'}
   </Button>
   <div class="flex gap-2">
     <Button href={`tel:${site.phone.tel}`} variant="secondary" size="md" icon="phone" class="flex-1">Call</Button>

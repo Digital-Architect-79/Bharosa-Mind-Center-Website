@@ -1,0 +1,81 @@
+---
+/**
+ * This doctor's next free times, each a link that opens the booking page on that time (platform D-092). Rendered only
+ * while online booking is live. The times come from the hospital's own booking site (`/api/slots`, public scheduling
+ * data only), so the CSP already allows it. No fee here: the booking page shows it before payment.
+ * The space for the list is reserved and the first line is true on its own, so nothing jumps and the block still makes
+ * sense without JavaScript or when the booking site does not answer.
+ */
+import { routes } from '@/lib/site';
+
+interface Props {
+  /** The doctor's page slug, which is also their link name in the booking system. */
+  slug: string;
+  doctorName: string;
+}
+
+const { slug, doctorName } = Astro.props;
+const TYPE = 'new_consultation';
+---
+<section
+  class="flex min-h-[170px] flex-col gap-2"
+  aria-labelledby="next-times-title"
+  data-next-times={routes.slotsApi(slug, TYPE)}
+  data-book={`${routes.bookDoctor(slug)}&type=${TYPE}`}
+  data-slug={slug}
+  data-doctor={doctorName}
+>
+  <h3 id="next-times-title" class="text-small font-semibold text-ink">Next free times</h3>
+  <p data-note class="text-small text-ink-2">See every free day and time on the booking page.</p>
+  <ul data-list class="hidden grid-cols-2 gap-2"></ul>
+  <template>
+    <li>
+      <a class="flex min-h-14 flex-col justify-center rounded-md border border-line-strong bg-surface px-3 py-2 text-ink hover:bg-yellow-soft">
+        <span data-day class="text-small text-ink-2"></span>
+        <span data-time class="text-body font-semibold"></span>
+      </a>
+    </li>
+  </template>
+</section>
+
+<script>
+  import { type ApiSlot, nextTimes } from '@/lib/next-times';
+
+  type Answer = { ok: boolean; data?: { doctors: { slug: string | null }[]; slots: ApiSlot[] } };
+
+  async function fill(box: HTMLElement): Promise<void> {
+    const { nextTimes: api, book, slug, doctor } = box.dataset;
+    const note = box.querySelector<HTMLElement>('[data-note]');
+    const list = box.querySelector<HTMLElement>('[data-list]');
+    const row = box.querySelector('template');
+    if (!api || !book || !note || !list || !row) return;
+    const res = await fetch(api, { credentials: 'omit', signal: AbortSignal.timeout(8000) });
+    const body = (await res.json()) as Answer;
+    if (!res.ok || !body.ok || !body.data) return;
+    if (!body.data.doctors.some((d) => d.slug === slug)) {
+      note.textContent = 'Online times are not open for this doctor yet. Please call or WhatsApp us to book.';
+      return;
+    }
+    const times = nextTimes(body.data.slots);
+    if (times.length === 0) {
+      note.textContent = 'No free times online in the next two weeks. Please call or WhatsApp us and we will find one.';
+      return;
+    }
+    for (const t of times) {
+      const li = row.content.cloneNode(true) as DocumentFragment;
+      const a = li.querySelector('a')!;
+      a.href = `${book}&day=${t.date}&slot=${encodeURIComponent(t.slotId)}`;
+      a.setAttribute('aria-label', `${t.spoken}, book with ${doctor}`);
+      li.querySelector('[data-day]')!.textContent = t.day;
+      li.querySelector('[data-time]')!.textContent = t.time;
+      list.append(li);
+    }
+    note.classList.add('hidden');
+    list.classList.replace('hidden', 'grid');
+  }
+
+  for (const box of document.querySelectorAll<HTMLElement>('[data-next-times]')) {
+    // The booking site did not answer: the note stays, and the button below still opens the booking page.
+    fill(box).catch(() => undefined);
+  }
+</script>
