@@ -1,0 +1,41 @@
+---
+/**
+ * Home: counselling and psychological assessments, after "Conditions we treat" (client change list, 2026-12-15).
+ * The counselling line is the approved service summary. The other three descriptions were approved by Dr. A. Uday Kiran (confirmed by the owner, 2026-12-15; CLAUDE.md rule 6).
+ * Counselling links to its service page; the others have no page yet, so they open WhatsApp with a pre-filled question.
+ */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import { routes, site } from '@/lib/site';
+
+const ask = (topic: string) =>
+  `https://wa.me/${site.whatsapp.display.replace(/\D/g, '')}?text=${encodeURIComponent(`Hi, I'd like to ask about ${topic} (website)`)}`;
+const cards: { icon: IconName; title: string; body: string; href: string; link: string }[] = [
+  { icon: 'chat', title: 'Counselling', body: 'Talking therapies with clinical psychologists, one to one, as a couple or as a family.', href: routes.counselling, link: 'About counselling' },
+  { icon: 'lightbulb', title: 'IQ assessment', body: 'Standard tests of reasoning, memory and learning, for children and adults, explained by a psychologist.', href: ask('an IQ assessment'), link: 'Ask about it' },
+  { icon: 'user', title: 'Personality assessment', body: 'Standard questionnaires and an interview that describe how you think, feel and relate to others.', href: ask('a personality assessment'), link: 'Ask about it' },
+  { icon: 'sparkle', title: 'Personality development', body: 'Sessions that build confidence, communication and everyday coping skills, one step at a time.', href: ask('personality development'), link: 'Ask about it' },
+];
+---
+<section class="bg-surface pb-12 lg:pb-24" aria-labelledby="assessments-title">
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <SectionHeader
+      id="assessments-title"
+      eyebrow="Counselling and assessments"
+      title="Talk it through, or understand yourself better"
+      lead="Psychologists at Bharosa Mind Center offer counselling and standard psychological assessments."
+    />
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      {cards.map((c) => (
+        <li class="flex flex-col items-start gap-3 rounded-xl border border-line bg-linen p-6">
+          <span class="flex size-11 items-center justify-center rounded-pill bg-yellow-soft text-ink"><Icon name={c.icon} size={20} /></span>
+          <h3 class="text-h4 text-ink">{c.title}</h3>
+          <p class="flex-1 text-body text-ink-2">{c.body}</p>
+          <a href={c.href} class="group inline-flex items-center gap-1.5 text-body font-semibold text-ink">
+            <span class="decoration-yellow decoration-2 underline-offset-4 group-hover:underline">{c.link}</span><Icon name="arrow-right" size={18} class="transition-transform duration-200 group-hover:translate-x-1" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

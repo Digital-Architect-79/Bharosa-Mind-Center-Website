@@ -28,6 +28,7 @@ decisions log, which the owner holds. The rules that apply here are all in this 
   image files from `src/assets/brand/`.
 - **Colours:** Bharosa Yellow `#FFC933`, Linen `#FFFAF0`, Blue Berry `#172A3F`. Use only the tokens in
   `src/styles/global.css`, which come from Figma page "10 Web · Foundations". Do not invent new ones.
+  - One exception (owner, 2026-12-15): `--whatsapp-green` `#25D366`, for the floating WhatsApp button only, with a dark icon.
 - **Design source:** Figma file `KRsPNEqaoBxmYBPx343tti`.
   - "10 Web · Foundations": tokens, components and the "Read me · Website handoff" frame.
   - "11 Web · Desktop": frames W-01 to W-14 (W-14: psychologist profile, built on the doctor profile page).
@@ -81,6 +82,8 @@ decisions log, which the owner holds. The rules that apply here are all in this 
    the article and contact-page emergency boxes and the request-form line were removed on the owner's decision; do not
    add them back without a new decision. Page headers show no breadcrumb and no label that only repeats the page name;
    breadcrumb JSON-LD stays for search engines.
+   - Exceptions, on the home page only (owner, 2026-12-15, client change list): "In an emergency, call …" with the Mind
+     Center's own number above the call-back form, and "If a life is in immediate danger, call 112." in the emergency section.
 6. **Medical text** (services, FAQs, articles) is approved by Dr. A. Uday Kiran.
    - Do not change its meaning, even when rewording.
    - Articles need `medicallyReviewedBy` and `reviewedOn`.

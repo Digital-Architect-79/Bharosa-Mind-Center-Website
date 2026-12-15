@@ -31,10 +31,10 @@ const linkClass =
     </a>
 
     <nav aria-label="Main" class="hidden nav:block">
-      <ul class="flex items-center gap-5 whitespace-nowrap text-small font-semibold text-ink xl:gap-9">
+      <ul class="flex items-center gap-5 whitespace-nowrap text-small font-semibold text-ink xl:gap-6 2xl:gap-9">
         {desktopNav.map((item) =>
           'children' in item ? (
-            <li class="group relative" data-nav-group>
+            <li class="group relative shrink-0 whitespace-nowrap" data-nav-group>
               <button
                 type="button"
                 class:list={[linkClass, 'inline-flex items-center gap-1']}
@@ -67,8 +67,15 @@ const linkClass =
               </div>
             </li>
           ) : (
-            <li>
-              <a href={item.href} class={linkClass} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+            <li class="shrink-0 whitespace-nowrap">
+              {'emphasis' in item ? (
+                // Emergency (client change list, 2026-12-15): red, with an icon, so it is found first.
+                <a href={item.href} class="inline-flex items-center gap-1.5 py-2 text-danger hover:underline hover:underline-offset-4">
+                  <Icon name="life-buoy" size={16} />{item.label}
+                </a>
+              ) : (
+                <a href={item.href} class={linkClass} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+              )}
             </li>
           ),
         )}
@@ -79,7 +86,7 @@ const linkClass =
       {/* Icon only from 1280 px; the number shows from 1440 px, on one line, so it never wraps next to the nav. */}
       <a
         href={`tel:${site.phone.tel}`}
-        class="hidden min-h-10 items-center gap-2 whitespace-nowrap text-small font-semibold text-ink xl:flex"
+        class="hidden min-h-10 items-center gap-2 whitespace-nowrap text-small font-semibold text-ink 2xl:flex"
         aria-label={`Call ${site.phone.display}`}
       >
         <Icon name="phone" size={18} /><span class="hidden min-[1440px]:inline">{site.phone.display}</span>
@@ -108,14 +115,15 @@ const linkClass =
   </div>
   <nav aria-label="Main" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-2">
     <ul>
-      {mainNav.map((item, i) => (
+      {mainNav.map((item) => (
         <>
           <li>
-            <a href={item.href} class="flex items-center border-b border-line py-[18px] text-h3 text-ink" data-menu-close>
+            <a href={item.href} class:list={['flex items-center gap-2 border-b border-line py-[18px] text-h3', 'emphasis' in item ? 'text-danger' : 'text-ink']} data-menu-close>
+              {'emphasis' in item && <Icon name="life-buoy" size={22} />}
               {'mobileLabel' in item ? item.mobileLabel : item.label}
             </a>
           </li>
-          {i === 0 && (
+          {item.href === routes.services && (
             <li>
               <details class="group border-b border-line">
                 <summary class="flex cursor-pointer list-none items-center justify-between py-[18px] text-h3 text-ink [&::-webkit-details-marker]:hidden">

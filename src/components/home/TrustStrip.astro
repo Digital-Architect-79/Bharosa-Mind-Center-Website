@@ -5,7 +5,9 @@
  * parts sit on separate lines so they wrap at a natural point.
  */
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
-import { site } from '@/lib/site';
+import { network, site } from '@/lib/site';
+import { lbNagarTeam } from '@/lib/lb-nagar-team';
+import { listedDoctors } from '@/lib/doctors';
 
 const items: { icon: IconName; parts: string[]; sep?: string }[] = [
   // The legal line stays exact (CLAUDE.md rule 8). NABH belongs to the LB Nagar hospital, so it is named there and the
@@ -15,6 +17,22 @@ const items: { icon: IconName; parts: string[]; sep?: string }[] = [
   { icon: 'lock', parts: ['Private rooms and', 'confidential records'] },
   { icon: 'clock', parts: site.hours.short.split(', '), sep: ', ' },
   { icon: 'map-pin', parts: [site.address.street, site.address.area], sep: ', ' },
+];
+
+/**
+ * Counters (client change list, 2026-12-15). Patients: confirmed by the owner (2026-12-15). Years count from 2018, when
+ * Bharosa opened in LB Nagar. Centres and doctors are counted from the site's own lists, so they stay true. "Doctors"
+ * counts medical doctors only, not the psychologists on the same lists.
+ * No success rates or outcome figures (CLAUDE.md rule 4).
+ */
+const doctorNames = new Set(
+  [...(await listedDoctors()).map((d) => d.data.name), ...lbNagarTeam.map((m) => m.name)].filter((n) => n.startsWith('Dr.')),
+);
+const counters = [
+  { value: '10,000+', label: 'Patients cared for' },
+  { value: `${new Date().getFullYear() - 2018}+`, label: 'Years of care, since 2018' },
+  { value: String(network.length), label: 'Centres in Telangana' },
+  { value: String(doctorNames.size), label: 'Doctors' },
 ];
 ---
 <section class="border-y border-line bg-surface py-6 lg:py-7" aria-label="About this hospital">
@@ -27,6 +45,14 @@ const items: { icon: IconName; parts: string[]; sep?: string }[] = [
         <span class="text-small font-semibold text-ink">
           {it.parts.map((p, i) => <>{i > 0 && (it.sep ? <span class="lg:hidden">{it.sep}</span> : ' ')}<span class="lg:block">{p}</span></>)}
         </span>
+      </li>
+    ))}
+  </ul>
+  <ul class="container-page mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6 md:grid-cols-4 lg:mt-7 lg:pt-7" aria-label="Bharosa in numbers">
+    {counters.map((c) => (
+      <li class="flex flex-col gap-1">
+        <span class="font-heading text-h2 text-ink">{c.value}</span>
+        <span class="text-small text-ink-2">{c.label}</span>
       </li>
     ))}
   </ul>

@@ -3,6 +3,9 @@ import '@/styles/global.css';
 import Header from '@/components/ui/Header.astro';
 import Footer from '@/components/ui/Footer.astro';
 import MobileActionBar from '@/components/ui/MobileActionBar.astro';
+import WhatsAppButton from '@/components/ui/WhatsAppButton.astro';
+import CallbackDialog from '@/components/contact/CallbackDialog.astro';
+import CallbackCard from '@/components/contact/CallbackCard.astro';
 import SiteCounts from '@/components/ui/SiteCounts.astro';
 import EmergencyCare from '@/components/home/EmergencyCare.astro';
 import { breadcrumbJsonLd, hospitalJsonLd } from '@/lib/seo';
@@ -17,9 +20,9 @@ interface Props {
   description: string;
   /** Extra JSON-LD objects for this page. The hospital object is always included. */
   jsonLd?: object[];
-  /** Hide the sticky mobile Call · WhatsApp · Book bar (e.g. on the contact form page). */
+  /** Hide the sticky mobile Call · Book bar (e.g. on the contact form page). */
   hideActionBar?: boolean;
-  /** Phone for the mobile Call / WhatsApp bar (network pages use the LB Nagar 24×7 line). */
+  /** Phone for the mobile Call bar and the WhatsApp button (network pages use the LB Nagar 24×7 line). */
   actionPhone?: { tel: string; display: string };
   /** Leave out the emergency and acute care band above the footer (the home page shows its own near the top). */
   hideEmergencyBand?: boolean;
@@ -56,6 +59,11 @@ const schemaLogo = await getImage({ src: logoImage, format: 'png' });
 // The Banjara Hills Hospital node only where the page is about the hospital itself: home, contact, doctors and
 // services (site audit 2026-12-01). Other pages (legal, articles, news, other centres) don't repeat it.
 const path = Astro.url.pathname;
+// Call-back pop-up (owner, 2026-12-15): on every page but contact, which has the form. The corner card also stays off
+// the home page (form in the hero), the internship page (its own form) and the legal and 404 pages.
+const hasDialog = path !== routes.contact;
+const noCard: string[] = [routes.home, routes.internship, routes.privacy, routes.terms, routes.refundCancellation];
+const hasCard = hasDialog && !noindex && !noCard.includes(path);
 const hospitalPage = path === routes.home || path === routes.contact || path.startsWith(routes.doctors) || path.startsWith(routes.services);
 const structured = [...(hospitalPage ? [hospitalJsonLd(siteUrl, { logo: schemaLogo.src, image: schemaCard.src })] : []), ...(breadcrumb ? [breadcrumbJsonLd(siteUrl, breadcrumb)] : []), ...jsonLd];
 ---
@@ -108,6 +116,14 @@ const structured = [...(hospitalPage ? [hospitalJsonLd(siteUrl, { logo: schemaLo
     </main>
     <Footer />
     {!hideActionBar && <MobileActionBar phone={actionPhone} />}
+    {hasCard && <CallbackCard />}
+    {/* After the bar and the card: on phones it moves out of their way (CSS peers). */}
+    <WhatsAppButton phone={actionPhone} />
+    {hasDialog && <CallbackDialog />}
     <SiteCounts />
+    {/* On every page, the contact page too: it notes when the visit began and whether a request was sent. */}
+    <script>
+      import '@/scripts/callback';
+    </script>
   </body>
 </html>

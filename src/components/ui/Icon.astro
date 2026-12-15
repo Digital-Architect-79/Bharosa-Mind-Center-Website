@@ -45,6 +45,7 @@ import IHome from '@lucide/astro/icons/house';
 import IVideo from '@lucide/astro/icons/video';
 import ISparkle from '@lucide/astro/icons/sparkle';
 import IPlay from '@lucide/astro/icons/play';
+import IPause from '@lucide/astro/icons/pause';
 
 const icons = {
   'phone': IPhone,
@@ -92,6 +93,7 @@ const icons = {
   'video': IVideo,
   'sparkle': ISparkle,
   'play': IPlay,
+  'pause': IPause,
 } as const;
 
 export type IconName = keyof typeof icons;

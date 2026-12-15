@@ -9,7 +9,9 @@ import BranchCard from '@/components/ui/BranchCard.astro';
 import type { ImageMetadata } from 'astro';
 import { bookLabel, routes } from '@/lib/site';
 import mindCenterPhoto from '@/assets/facility/lounge-sign-wall.jpg';
-import lbNagarPhoto from '@/assets/branches/lb-nagar/entrance.webp';
+// Real photo of the LB Nagar ward instead of the entrance render (client change list, 2026-12-15). Kothapet and
+// Achampet keep their labelled renders until real photos arrive (CLIENT_INPUTS.md).
+import lbNagarPhoto from '@/assets/branches/lb-nagar/ward.webp';
 import kothapetPhoto from '@/assets/branches/kothapet/building.webp';
 import achampetPhoto from '@/assets/branches/achampet/lounge.webp';
 
@@ -35,7 +37,7 @@ const branches = (await getCollection('branches')).sort((a, b) => a.data.order -
 
 const card: Record<string, { caption: string; link: string; image?: ImageMetadata }> = {
   'banjara-hills': { caption: 'Waiting lounge at Bharosa Mind Center, Banjara Hills, with the Bharosa Mind Center sign', link: bookLabel.long, image: mindCenterPhoto },
-  'lb-nagar': { caption: 'Design render of the LB Nagar hospital entrance', link: 'Visit LB Nagar', image: lbNagarPhoto },
+  'lb-nagar': { caption: 'Inpatient ward at the LB Nagar hospital', link: 'Visit LB Nagar', image: lbNagarPhoto },
   kothapet: { caption: 'Design render of the Bharosa building at Kothapet', link: 'Visit Kothapet', image: kothapetPhoto },
   achampet: { caption: 'Design render of the common lounge at Bharosa Eternal Home, Achampet', link: 'Visit Achampet', image: achampetPhoto },
 };

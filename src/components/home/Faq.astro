@@ -1,13 +1,17 @@
 ---
 /** W-01 FAQ (33:378) / M-01 FAQ (40:330). Questions come from the `faqs` collection (topic "first-visit"). */
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import FAQItem from '@/components/ui/FAQItem.astro';
 import FaqAnswer from '@/components/ui/FaqAnswer.astro';
 import Button from '@/components/ui/Button.astro';
 import { routes, site } from '@/lib/site';
 
-const faqs = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
+const firstVisit = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
+// Insurance (client change list, 2026-12-15): the approved hub answer, shown here too. A cashless answer waits on the
+// client's insurer details (CLIENT_INPUTS.md).
+const insurance = await getEntry('faqs', 'hub/does-insurance-cover-psychiatric-consultations-or-therapy');
+const faqs = insurance ? [...firstVisit, insurance] : firstVisit;
 ---
 <section class="section-y bg-linen" aria-labelledby="faq-title">
   <div class="container-page flex flex-col gap-2 lg:flex-row lg:items-start lg:gap-20">

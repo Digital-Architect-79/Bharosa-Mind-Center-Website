@@ -4,6 +4,8 @@
  * Shortened from 16 sections to 11 (C8, docs/launch-notes.md): privacy is explained once (Experience), the founder
  * section introduces the doctor while he is the only one listed, and the closing panel carries the address.
  * "Inside the centre" (photos of the Banjara Hills rooms) added after the first-visit steps (owner, 2026-12-14).
+ * Client change list (2026-12-15): emergency care moves under the hero, and new sections for assessments, home care,
+ * the Bharosa Card and rehabilitation.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/home/Hero.astro';
@@ -23,12 +25,19 @@ import Faq from '@/components/home/Faq.astro';
 import Videos from '@/components/home/Videos.astro';
 import Blog from '@/components/home/Blog.astro';
 import ClosingCta from '@/components/home/ClosingCta.astro';
-import { getCollection } from 'astro:content';
+import Assessments from '@/components/home/Assessments.astro';
+import HomeCare from '@/components/home/HomeCare.astro';
+import BharosaCard from '@/components/home/BharosaCard.astro';
+import Rehabilitation from '@/components/home/Rehabilitation.astro';
+import { getCollection, getEntry } from 'astro:content';
 import { faqPageJsonLd } from '@/lib/faq-hub';
 import { listedDoctors } from '@/lib/doctors';
 
 // FAQPage JSON-LD for medically approved answers only (D-045, D-046).
-const faqs = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
+const firstVisit = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
+// Same list as the FAQ section (Faq.astro): the first-visit questions and the insurance answer.
+const insurance = await getEntry('faqs', 'hub/does-insurance-cover-psychiatric-consultations-or-therapy');
+const faqs = insurance ? [...firstVisit, insurance] : firstVisit;
 const faqJsonLd = faqPageJsonLd(faqs);
 // While the founder is the only doctor listed, the Founder section introduces him; the doctor grid returns with a second.
 const showDoctors = (await listedDoctors()).length > 1;
@@ -40,18 +49,22 @@ const showDoctors = (await listedDoctors()).length > 1;
   description="Psychiatry, psychology, de-addiction, day care, inpatient care, and emergency and acute care on Road No. 14, Banjara Hills, Hyderabad. Open 24 hours."
 >
   <Hero />
-  <TrustStrip />
   <EmergencyCare />
+  <TrustStrip />
   <ConcernFinder />
   <Services />
+  <Assessments />
   <DayCareBand />
+  <HomeCare />
   <Experience />
   <FirstVisit />
+  <BharosaCard />
   <InsideCentre />
   <Founder />
   <Honours />
   {showDoctors && <Doctors />}
   <Network />
+  <Rehabilitation />
   <Faq />
   {/* Videos, articles, the crisis line and the closing panel share one white background. */}
   <Videos />

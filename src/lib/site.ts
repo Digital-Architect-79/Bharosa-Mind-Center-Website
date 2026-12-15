@@ -36,7 +36,9 @@ export const site = {
   },
   hours: {
     short: 'Open 24 hours, every day',
-    long: 'Open 24 hours, every day',
+    /** Shown next to every "24 hours" (client change list, 2026-12-15): who is on site when. */
+    staff: 'Consultants 9 AM to 5 PM, support staff through the night',
+    long: 'Open 24 hours, every day (consultants 9 AM to 5 PM, support staff through the night)',
     days: 'every day, 24 hours',
     /** schema.org openingHours; update together with `long`. */
     schema: ['Mo-Su 00:00-23:59'],
@@ -86,7 +88,7 @@ export const refundPolicy = {
 } as const;
 
 /** When the legal pages were last changed (shown as "Last updated"). */
-export const legalUpdatedOn = new Date('2026-12-13');
+export const legalUpdatedOn = new Date('2026-12-15');
 
 /**
  * Build-time booking switch (CLAUDE.md §10), `PUBLIC_BOOKING_MODE`:
@@ -154,6 +156,11 @@ export const routes = {
   terms: '/terms/',
   refundCancellation: '/refund-cancellation/',
   grievance: '/privacy/#grievance-officer',
+  /** Home page sections linked from the menu (client change list, 2026-12-15). */
+  emergency: '/#emergency',
+  homeCare: '/#home-care',
+  counselling: '/services/counselling-and-therapy/',
+  internship: '/internship/',
 } as const;
 
 /** Policy links shown in every footer (also what payment-gateway site checks look for). */
@@ -166,7 +173,10 @@ export const legalNav = [
 ] as const;
 
 export const mainNav = [
+  { label: 'Emergency', mobileLabel: 'Emergency care, 24 hours', href: routes.emergency, emphasis: 'danger' },
   { label: 'Services', href: routes.services },
+  { label: 'Counselling', mobileLabel: 'Counselling and therapy', href: routes.counselling },
+  { label: 'Home care', href: routes.homeCare },
   { label: 'Day care', href: routes.dayCare },
   { label: 'Doctors', href: routes.doctors },
   { label: 'Your first visit', href: routes.firstVisit },
@@ -176,15 +186,24 @@ export const mainNav = [
   { label: 'Dr. A. Uday Kiran', mobileLabel: 'Dr. A. Uday Kiran, founder', href: routes.aboutSection('founder-title') },
   { label: 'News and media', href: routes.news },
   { label: 'Gallery', href: routes.gallery },
+  { label: 'Internship', mobileLabel: 'Internships', href: routes.internship },
   { label: 'Contact', mobileLabel: 'Contact and visit', href: routes.contact },
 ] as const;
 
 /**
- * Desktop header (C8): five items instead of seven. The visitor guides sit under one "Patient guide" menu; the
+ * Desktop header (C8): the visitor guides sit under one "Patient guide" menu and the services under "Services"; the
  * mobile menu keeps the flat `mainNav` list.
  */
 export const desktopNav = [
-  { label: 'Services', href: routes.services },
+  { label: 'Emergency', href: routes.emergency, emphasis: 'danger' },
+  {
+    label: 'Services',
+    children: [
+      { label: 'All services', note: 'Every condition and service we treat', href: routes.services },
+      { label: 'Counselling', note: 'Counselling, therapy and assessments', href: routes.counselling },
+      { label: 'Home care', note: 'Treatment support at home', href: routes.homeCare },
+    ],
+  },
   { label: 'Day care', href: routes.dayCare },
   { label: 'Doctors', href: routes.doctors },
   {
@@ -204,6 +223,7 @@ export const desktopNav = [
       { label: 'Our centres', note: 'Four centres in Telangana', href: routes.aboutSection('network-title') },
       { label: 'News and media', note: 'Events and press coverage', href: routes.news },
       { label: 'Gallery', note: 'Photos from our centres and events', href: routes.gallery },
+      { label: 'Internship', note: 'Train with our clinical team', href: routes.internship },
     ],
   },
   { label: 'Contact', href: routes.contact },
@@ -230,6 +250,7 @@ export const footerHelp = [
   { label: 'Guides and articles', href: routes.blog },
   { label: 'News and events', href: routes.news },
   { label: 'Gallery', href: routes.gallery },
+  { label: 'Internship', href: routes.internship },
   { label: 'About Bharosa', href: routes.about },
 ] as const;
 

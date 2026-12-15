@@ -1,0 +1,38 @@
+---
+/**
+ * Home: rehabilitation and Eternal Home (client change list, 2026-12-15). Copy as supplied by the client. No photo: the
+ * Kothapet and Achampet images on file are design renders; real photos are listed in CLIENT_INPUTS.md.
+ */
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+import { routes } from '@/lib/site';
+
+const points: { icon: IconName; text: string }[] = [
+  { icon: 'repeat', text: 'Structured recovery programme' },
+  { icon: 'home', text: 'Comfortable rooms' },
+  { icon: 'users', text: 'Family involvement' },
+  { icon: 'file-text', text: 'Personalised care plan' },
+];
+---
+<section class="section-y bg-blueberry" aria-labelledby="rehab-title">
+  <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-center lg:gap-20">
+    <div class="flex flex-col items-start gap-5">
+      <p class="flex items-center gap-2 text-eyebrow text-yellow"><Icon name="leaf" size={18} />Rehabilitation and Eternal Home</p>
+      <h2 id="rehab-title" class="text-h1 text-inverse">A safe path to recovery.</h2>
+      <p class="text-body-l text-inverse-2">
+        Our rehabilitation programmes help patients rebuild daily life, routine and confidence. Care is personal, structured and comfortable. For longer recovery, Eternal Home offers a calm residential setting.
+      </p>
+      <div class="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row">
+        <Button href={routes.kothapet} variant="accent">Explore rehabilitation</Button>
+        <Button href={routes.achampet} variant="ghost-inverse" iconAfter="arrow-right">Eternal Home, Achampet</Button>
+      </div>
+    </div>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {points.map((p) => (
+        <li class="flex items-center gap-3 rounded-xl bg-raised p-5 text-body font-semibold text-inverse">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-yellow text-ink"><Icon name={p.icon} size={18} /></span>{p.text}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

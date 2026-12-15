@@ -1,7 +1,8 @@
 ---
 /**
- * Phase 1 "Request a call back" form (CLAUDE.md §10, D-007). Shared by W-08 Contact (38:1464, variant "full")
- * and the W-01 closing CTA (33:530, variant "compact").
+ * Phase 1 "Request a call back" form (CLAUDE.md §10, D-007). Shared by W-08 Contact (38:1464, variant "full"),
+ * the W-01 closing CTA (33:530, variant "compact"), the home hero (variant "inline": name and phone side by side,
+ * then consent and the button) and the pop-up on every other page (CallbackDialog, variant "full").
  *
  * Without JS it is a normal form POST (application/x-www-form-urlencoded) to apps/patient /api/booking-requests.
  * With JS a small processed script validates inline (Web/Field error state), sends JSON with fetch
@@ -21,12 +22,16 @@ interface Props {
   /** Unique per page. The contact page uses "request" (the site-wide Book link targets #request). */
   id: string;
   source: 'contact' | 'home';
-  variant?: 'full' | 'compact';
+  variant?: 'full' | 'compact' | 'inline';
   headingLevel?: 'h2' | 'h3';
+  /** Line under the title. Defaults to the front-desk line on "full", none on the others. */
+  lead?: string;
   class?: string;
 }
 const { id, source, variant = 'full', headingLevel: H = 'h2', class: className } = Astro.props;
 const full = variant === 'full';
+const inline = variant === 'inline';
+const lead = Astro.props.lead ?? (full ? `Leave your number and the front desk will call you back, ${site.callbackTime}.` : undefined);
 
 const api = (import.meta.env.PUBLIC_BOOKING_API_URL as string | undefined)?.replace(/\/$/, '') ?? '';
 const action = `${api}/api/booking-requests`;
@@ -41,19 +46,20 @@ const titleId = `${id}-title`;
   data-request-form
 >
   <div class="flex flex-col gap-4" data-fields>
-    <div class="flex flex-col gap-2 lg:gap-4">
+    <div class:list={['flex flex-col', inline ? 'gap-0.5' : 'gap-2 lg:gap-4']}>
       <H id={titleId} class:list={[full ? 'text-h3' : 'text-h4', 'text-ink']}>Request a call back</H>
-      {full && <p class="text-small text-ink-2">Leave your number and the front desk will call you back, {site.callbackTime}.</p>}
+      {lead && <p class="text-small text-ink-2">{lead}</p>}
     </div>
 
     <input type="hidden" name="kind" value="callback" />
     <input type="hidden" name="source" value={source} />
 
+    <div class:list={[inline ? 'grid gap-4 sm:grid-cols-2' : 'contents']}>
     <Field
       id={`${id}-name`}
       name="name"
       label="Your name"
-      hint="Only your first name is fine"
+      hint={inline ? undefined : 'Only your first name is fine'}
       error="Please enter your name."
       required
       maxlength={80}
@@ -64,7 +70,7 @@ const titleId = `${id}-title`;
       name="phone"
       type="tel"
       label="Mobile number"
-      hint={`We call from ${site.phone.display}`}
+      hint={inline ? undefined : `We call from ${site.phone.display}`}
       error="Please enter a 10-digit mobile number."
       required
       inputmode="tel"
@@ -76,13 +82,15 @@ const titleId = `${id}-title`;
       <Field
         id={`${id}-best-time`}
         name="best_time"
-        label="Best time to call"
+        label="Best time to call (optional)"
         error="Please keep this under 60 characters."
         maxlength={60}
         autocomplete="off"
       />
     )}
+    </div>
 
+    <div class:list={[inline ? 'flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6' : 'contents']}>
     <div class="group flex flex-col gap-1.5" data-field>
       <label class="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-small text-ink">
         <span class="relative flex size-[22px] shrink-0">
@@ -97,7 +105,7 @@ const titleId = `${id}-title`;
           <Icon name="check" size={16} strokeWidth={2.25} class="pointer-events-none absolute inset-0 m-auto hidden text-inverse peer-checked:block" />
         </span>
         <span>
-          I agree to the <a href={routes.privacy} class="font-semibold underline underline-offset-2">privacy notice</a>. Please don't include details of your health here.
+          I agree to the <a href={routes.privacy} class="font-semibold underline underline-offset-2">privacy notice</a>.{!inline && " Please don't include details of your health here."}
         </span>
       </label>
       <p id={`${id}-consent-error`} class="hidden pl-[34px] text-small text-danger group-data-invalid:block" data-error>
@@ -105,13 +113,15 @@ const titleId = `${id}-title`;
       </p>
     </div>
 
+    {/* Inline (home hero): natural width on phones too, so the floating WhatsApp button never covers it. */}
+    <Button type="submit" block={!inline} class={inline ? 'shrink-0 self-start' : undefined} data-submit><span data-label>Call me back</span></Button>
+    </div>
+
     <!-- Honeypot: people never see or fill this; bots often do. -->
     <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
       <label for={`${id}-website`}>Website</label>
       <input id={`${id}-website`} type="text" name="website" tabindex="-1" autocomplete="off" />
     </div>
-
-    <Button type="submit" block data-submit><span data-label>Call me back</span></Button>
 
     <div id={`${id}-error`} class="hidden scroll-mt-28 items-start gap-3 rounded-md bg-danger-soft p-4 text-small text-ink" role="alert" data-error-box>
       <Icon name="info" size={20} class="text-danger" />
@@ -121,7 +131,7 @@ const titleId = `${id}-title`;
       </p>
     </div>
 
-    <p class="text-small text-ink-2">We only use your number to arrange an appointment.</p>
+    {!inline && <p class="text-small text-ink-2">We only use your number to arrange an appointment.</p>}
   </div>
 
   <div id={`${id}-sent`} class="hidden scroll-mt-28 flex-col items-start gap-3" tabindex="-1" role="status" data-success>
@@ -129,7 +139,7 @@ const titleId = `${id}-title`;
       <Icon name="check" size={22} />
     </span>
     <p class:list={[full ? 'text-h3' : 'text-h4', 'text-ink']}>Thank you. We have your request.</p>
-    <p class="text-small text-ink-2">The front desk will call you back, {site.callbackTime}, from {site.phone.display}.</p>
+    <p class="text-small text-ink-2">We will call you back, {site.callbackTime}, from {site.phone.display}.</p>
   </div>
 
 </form>
@@ -263,6 +273,8 @@ const titleId = `${id}-title`;
         if (!res.ok) throw new Error(`status ${res.status}`);
         form.reset();
         done();
+        // The pop-up script stops offering the corner card for the rest of this visit. Carries no field values.
+        form.dispatchEvent(new CustomEvent('callback:sent', { bubbles: true }));
       } catch {
         errorBox?.classList.remove('hidden');
         errorBox?.classList.add('flex');

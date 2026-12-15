@@ -6,7 +6,8 @@ const year = new Date().getFullYear();
 const linkCls = 'py-1.5 text-small text-inverse-2 hover:text-inverse';
 const headCls = 'text-eyebrow text-yellow';
 ---
-<footer class="bg-blueberry pt-12 pb-[115px] text-inverse-2 md:pb-10 lg:pt-20">
+{/* Bottom padding clears the phone action bar and the floating WhatsApp button, which would otherwise cover the last links. */}
+<footer class="bg-blueberry pt-12 pb-[165px] text-inverse-2 md:pb-24 lg:pt-20 xl:pb-10">
   <div class="container-page flex flex-col gap-12">
     <div class="flex flex-col gap-10 xl:flex-row xl:gap-16">
       <div class="flex flex-col gap-3 xl:w-[280px] xl:shrink-0">
@@ -30,6 +31,7 @@ const headCls = 'text-eyebrow text-yellow';
             <a class={linkCls} href={site.mapsUrl} rel="noopener" target="_blank">{site.address.street}, {site.address.area}</a>
             <span class="text-small">{site.address.city} {site.address.postalCode}</span>
             <span class="text-small">{site.hours.short}</span>
+            <span class="text-small">{site.hours.staff}</span>
             <a class={linkCls} href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
             {/* Breaks only after the @, never inside the domain (site review 2026-12-13). */}
             <a class={linkCls} href={`mailto:${site.email}`}>{site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}</a>

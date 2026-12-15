@@ -1,0 +1,30 @@
+---
+/**
+ * The corner call-back card (owner, 2026-12-15): slides in once per visit, about 45 seconds after it began, and opens
+ * the pop-up form. Never a full-screen pop-up: it covers no text the visitor is reading, takes no focus and closes
+ * with one tap. Not on the home and contact pages (they have the form) or the legal pages (BaseLayout decides).
+ * Hidden until src/scripts/callback.ts shows it, so without JavaScript it never appears.
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes, site } from '@/lib/site';
+---
+<section
+  hidden
+  data-callback-card
+  data-nosnippet
+  aria-labelledby="callback-card-title"
+  class="peer/card fixed bottom-[calc(69px+max(20px,env(safe-area-inset-bottom)))] z-30 translate-y-4 rounded-xl border border-line bg-surface p-5 opacity-0 shadow-card transition-[opacity,translate] duration-300 ease-out data-shown:translate-y-0 data-shown:opacity-100 max-md:inset-x-4 motion-reduce:transition-none md:right-6 md:bottom-24 md:w-[320px] print:hidden"
+>
+  <button
+    type="button"
+    data-callback-card-close
+    aria-label="Close"
+    class="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-pill text-ink-2 transition-colors hover:bg-subtle hover:text-ink"
+  >
+    <Icon name="x" size={20} />
+  </button>
+  <h2 id="callback-card-title" class="pr-10 text-h4 text-ink">Would you like a call back?</h2>
+  <p class="mt-1 mb-4 text-small text-ink-2">Leave your number and we call you, {site.callbackTime}.</p>
+  <Button href={routes.requestCallback} size="md" class="w-full">Request a call back</Button>
+</section>

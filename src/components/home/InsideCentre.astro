@@ -3,11 +3,14 @@
  * Home: "Inside the centre" (owner, 2026-12-14). Five real photos of Bharosa Mind Center, one per kind of room, from
  * the reception to day care, with a link to the full walk-through on the Gallery page. Each photo opens larger in the
  * photo viewer. The waiting lounge is left out here: the hero already shows it.
+ * The large tile is a slideshow of every Banjara Hills photo; the heading and the small tiles stay put (client change
+ * list, 2026-12-15).
  */
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Lightbox from '@/components/ui/Lightbox.astro';
 import LightboxPhoto from '@/components/ui/LightboxPhoto.astro';
+import PhotoSlideshow from '@/components/ui/PhotoSlideshow.astro';
 import { routes, site } from '@/lib/site';
 import { keepName } from '@/lib/text';
 import consultationSitting from '@/assets/facility/consultation-room-sitting-area.jpg';
@@ -15,6 +18,20 @@ import reception from '@/assets/facility/reception.jpg';
 import therapyRoom from '@/assets/facility/therapy-room.jpg';
 import therapyCorner from '@/assets/facility/therapy-corner.jpg';
 import patientRoom from '@/assets/facility/patient-room.jpg';
+import loungeSignWall from '@/assets/facility/lounge-sign-wall.jpg';
+import loungeSeating from '@/assets/facility/lounge-seating.jpg';
+import loungeSofa from '@/assets/facility/lounge-sofa.jpg';
+import receptionDesk from '@/assets/facility/reception-desk.jpg';
+import waitingArea from '@/assets/facility/waiting-area.jpg';
+import corridorSeating from '@/assets/facility/corridor-seating.jpg';
+import consultationRoom from '@/assets/facility/consultation-room.jpg';
+import consultationSitting2 from '@/assets/facility/consultation-room-sitting-area-2.jpg';
+import consultationRoom2 from '@/assets/facility/consultation-room-2.jpg';
+import counsellingRoom from '@/assets/facility/counselling-room.jpg';
+import counsellingRoom2 from '@/assets/facility/counselling-room-2.jpg';
+import patientRoom2 from '@/assets/facility/patient-room-2.jpg';
+import treatmentRoom from '@/assets/facility/treatment-room.jpg';
+import treatmentRoom2 from '@/assets/facility/treatment-room-2.jpg';
 
 const mc = `${site.name}, ${site.branch}`;
 const photos = [
@@ -23,6 +40,24 @@ const photos = [
   { src: therapyRoom, alt: `Therapy room at ${mc}`, caption: 'Therapy room' },
   { src: therapyCorner, alt: `Therapy corner with an armchair at ${mc}`, caption: 'Therapy corner' },
   { src: patientRoom, alt: `Patient room at ${mc}`, caption: 'Patient room' },
+];
+// Slideshow: the consultation room first (the old large tile), then the rest of the centre, room by room.
+const slides = [
+  { src: consultationSitting, alt: `Consultation room at ${mc} with a desk and a sitting area with sofas`, caption: 'Consultation room' },
+  { src: loungeSignWall, alt: `Waiting lounge at ${mc}, in front of the lit ${site.name} sign`, caption: 'Waiting lounge' },
+  { src: loungeSeating, alt: `Sofas and a row of chairs in the waiting lounge at ${mc}`, caption: 'Waiting lounge' },
+  { src: loungeSofa, alt: `Sofa and coffee tables in front of the ${site.name} sign`, caption: 'Lounge seating' },
+  { src: receptionDesk, alt: `Reception desk at ${mc}`, caption: 'Reception desk' },
+  { src: corridorSeating, alt: `View from the waiting lounge to the seating outside the consultation rooms at ${mc}`, caption: 'Outside the consultation rooms' },
+  { src: waitingArea, alt: `Seating outside the consultation rooms at ${mc}`, caption: 'Seating outside the consultation rooms' },
+  { src: consultationRoom, alt: `Consultation room at ${mc}`, caption: 'Consultation room' },
+  { src: consultationSitting2, alt: `Sofas in the sitting area of a consultation room at ${mc}, below the Bharosa logo`, caption: 'Consultation room sitting area' },
+  { src: consultationRoom2, alt: `Second consultation room at ${mc}`, caption: 'Consultation room' },
+  { src: counsellingRoom, alt: `Counselling room at ${mc}`, caption: 'Counselling room' },
+  { src: counsellingRoom2, alt: `Second counselling room at ${mc}`, caption: 'Counselling room' },
+  { src: patientRoom2, alt: `Patient room at ${mc} with a bed and a chair`, caption: 'Patient room' },
+  { src: treatmentRoom, alt: `Treatment room at ${mc}`, caption: 'Treatment room' },
+  { src: treatmentRoom2, alt: `Treatment room at ${mc} with a hospital bed and a drip stand`, caption: 'Treatment room' },
 ];
 const galleryHref = `${routes.gallery}#banjara-hills`;
 const link = 'inline-flex items-center gap-1.5 text-body font-semibold text-ink underline underline-offset-4 hover:no-underline';
@@ -40,25 +75,23 @@ const link = 'inline-flex items-center gap-1.5 text-body font-semibold text-ink 
     </div>
 
     <ul class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:grid-rows-2 lg:gap-6">
-      {photos.map((p, i) => {
-        const feature = i === 0;
-        return (
-          <li class:list={['relative', feature ? 'col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto' : 'aspect-square']}>
-            <LightboxPhoto
-              src={p.src}
-              alt={p.alt}
-              caption={p.caption}
-              fill
-              widths={feature ? [480, 960, 1200] : [320, 640]}
-              sizes={feature ? '(min-width: 1024px) 588px, 100vw' : '(min-width: 1024px) 282px, 50vw'}
-              class={feature ? 'lg:absolute lg:inset-0' : undefined}
-            />
-            <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 rounded-pill bg-surface/90 px-3 py-1 text-small font-medium text-ink">
-              {p.caption}
-            </span>
-          </li>
-        );
-      })}
+      <li class="relative col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto">
+        <PhotoSlideshow
+          photos={slides}
+          label={`Photos of ${mc}`}
+          widths={[480, 960, 1200]}
+          sizes="(min-width: 1024px) 588px, 100vw"
+          class="size-full rounded-xl lg:absolute lg:inset-0"
+        />
+      </li>
+      {photos.slice(1).map((p) => (
+        <li class="relative aspect-square">
+          <LightboxPhoto src={p.src} alt={p.alt} caption={p.caption} fill widths={[320, 640]} sizes="(min-width: 1024px) 282px, 50vw" />
+          <span aria-hidden="true" class="pointer-events-none absolute bottom-2.5 left-2.5 rounded-pill bg-surface/90 px-3 py-1 text-small font-medium text-ink">
+            {p.caption}
+          </span>
+        </li>
+      ))}
     </ul>
 
     <a href={galleryHref} class:list={[link, 'self-start lg:hidden']}>See all photos of the centre<Icon name="arrow-right" size={16} /></a>

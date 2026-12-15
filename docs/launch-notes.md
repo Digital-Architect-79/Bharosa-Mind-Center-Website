@@ -58,7 +58,7 @@ Dr. A. Uday Kiran, specifically:
   certificate is on the way. **Open:** register the MD with the council as an additional qualification, and correct
   the profile's journey years (MBBS 2008–2014, residency 2014–2016), which do not match the certificate.
 - [x] languages: English, Telugu, Hindi
-- [x] Banjara Hills consulting hours: every day, 10:00 am – 6:00 pm (owner, 2026-11-24)
+- [x] Banjara Hills consulting hours: every day, 9:00 am – 5:00 pm (owner, 2026-12-15; was 10:00 am – 6:00 pm)
 - [x] portrait photo: real photo with his book (owner update list, 2026-12-12; also set in Sanity)
 - [ ] signature image (for prescriptions, OP system)
 
