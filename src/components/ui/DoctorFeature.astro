@@ -71,7 +71,7 @@ const facts: { icon: IconName; label: string; text: string }[] = [
     </dl>
 
     <div class="mt-auto flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row">
-      {d.bookable && <Button href={routes.book} aria-label={`Book with ${d.name}`}>Book with {firstName}</Button>}
+      {d.bookable && <Button href={routes.bookDoctor(doctor.id)} aria-label={`Book with ${d.name}`}>Book with {firstName}</Button>}
       <Button href={routes.doctor(doctor.id)} variant="secondary" iconAfter="arrow-right">View full profile</Button>
     </div>
     {note && <p class="text-small text-ink-2">{note}</p>}

@@ -31,6 +31,7 @@ To see the current list: `ALLOW_PLACEHOLDERS=1 node scripts/check-placeholders.m
 | Fee amounts for online booking | **set per doctor (D-051):** each doctor enters their own new-consultation and review fee on *My booking page* in the staff app (admin: *Online booking*). The desk charges the same fee. **Needed before booking opens:** each doctor's fees, hours and listing | staff app → My booking page / Online booking |
 | Free review window (days) | **done (D-051):** no free review; a review is a paid visit (window 0) | `settings.review.free_window_days` |
 | Pay at booking, or pay at the hospital? | **done:** pay online at booking (D-042, D-043) | — |
+| Turning online booking on | **built (D-092), off until the owner launches it:** set `PUBLIC_BOOKING_MODE: live` in `.github/workflows/website.yml`. Each doctor's page then shows their next free times and books with that doctor; until then every button opens the request form. **Before switching:** the doctor's *link name* in the staff app (admin: *Online booking*) must be the same as the last part of their page address here, e.g. `dr-a-uday-kiran`, `bela-monica-murmu` | `lib/site.ts` → `routes.bookDoctor`, `components/doctors/NextTimes.astro` |
 | Online / phone consultations, insurance, referrals | **done (D-049):** all offered; FAQ answers updated | `lib/site.ts` → `serviceFacts` |
 
 ### A2b. Service-model facts used by the FAQ hub (D-047)
