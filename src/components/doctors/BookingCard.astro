@@ -5,11 +5,10 @@
  * WhatsApp. `live` mode: this doctor's next free times (NextTimes) and booking with this doctor chosen (D-092).
  */
 import Button from '@/components/ui/Button.astro';
-import { bookLabel, routes, site } from '@/lib/site';
+import { bookLabelFor, booksOnline, routes, site } from '@/lib/site';
 import NextTimes from './NextTimes.astro';
 
 // Live booking (D-051): Book goes to the booking site, where each doctor's own fee is shown before paying.
-const live = bookLabel.live;
 
 interface Props {
   /** e.g. "Psychiatry consultation. We confirm the fee when we call you back." Request mode only: it is about the call back. */
@@ -22,6 +21,7 @@ interface Props {
 }
 
 const { consultLine, doctorName, slug, class: className } = Astro.props;
+const live = booksOnline(slug);
 ---
 <aside
   class:list={['flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 shadow-card lg:p-7', className]}
@@ -38,7 +38,7 @@ const { consultLine, doctorName, slug, class: className } = Astro.props;
   </p>
   {live && <NextTimes slug={slug} doctorName={doctorName} />}
   <Button href={routes.bookDoctor(slug)} block aria-label={live ? `Book an appointment with ${doctorName}` : `Request an appointment with ${doctorName}`}>
-    {live ? 'Book an appointment' : 'Request an appointment'}
+    {bookLabelFor(slug).long}
   </Button>
   <div class="flex gap-2">
     <Button href={`tel:${site.phone.tel}`} variant="secondary" size="md" icon="phone" class="flex-1">Call</Button>

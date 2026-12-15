@@ -7,7 +7,7 @@
  * buttons it appears straight away. Hidden, it is `inert`, so its buttons cannot be reached by keyboard.
  */
 import Button from './Button.astro';
-import { bookLabel, routes, site } from '@/lib/site';
+import { bookLabelOn, routes, site } from '@/lib/site';
 
 interface Props {
   /** Number for Call. Defaults to the Banjara Hills line. */
@@ -21,7 +21,7 @@ const { phone = site.phone } = Astro.props;
   class="peer/bar fixed inset-x-0 bottom-0 z-30 flex translate-y-full gap-2 border-t border-line bg-surface px-4 pt-3 pb-[max(20px,env(safe-area-inset-bottom))] transition-transform duration-300 ease-out data-shown:translate-y-0 motion-reduce:transition-none md:hidden"
 >
   <Button href={`tel:${phone.tel}`} variant="secondary" size="md" class="flex-1">Call</Button>
-  <Button href={routes.bookFrom(Astro.url.pathname)} size="md" class="flex-1">{bookLabel.short}</Button>
+  <Button href={routes.bookFrom(Astro.url.pathname)} size="md" class="flex-1">{bookLabelOn(Astro.url.pathname).short}</Button>
 </div>
 
 <script>

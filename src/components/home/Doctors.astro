@@ -48,6 +48,7 @@ const single = doctors.length === 1 ? doctors[0] : undefined;
               photoAlt={d.data.photoAlt}
               photoCaption={`Portrait: ${d.data.name}`}
               profileHref={routes.doctor(d.id)}
+              slug={d.id}
               bookHref={d.data.bookable ? routes.bookDoctorOnHome(d.id) : undefined}
             />
           </li>
