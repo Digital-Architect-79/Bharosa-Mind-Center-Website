@@ -1,0 +1,96 @@
+---
+/**
+ * Photos that change on their own every few seconds while the text around them stays put (client change list,
+ * 2026-12-15). A cross-fade in CSS, driven by a small bundled script; a pause button stops it (WCAG 2.2.2), and it does
+ * not move at all for visitors who ask for reduced motion. Without JavaScript the first photo shows.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  photos: { src: ImageMetadata; alt: string; caption?: string }[];
+  label: string;
+  widths: number[];
+  sizes: string;
+  /** Load the first photo eagerly (above the fold). */
+  eager?: boolean;
+  /** Seconds per photo. */
+  interval?: number;
+  class?: string;
+}
+const { photos, label, widths, sizes, eager = false, interval = 5, class: className } = Astro.props;
+---
+<div
+  class:list={['relative overflow-hidden', className]}
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={label}
+  data-slideshow
+  data-interval={interval * 1000}
+>
+  {photos.map((p, i) => (
+    <figure
+      class="absolute inset-0 m-0 opacity-0 transition-opacity duration-1000 ease-in-out data-active:opacity-100 motion-reduce:transition-none"
+      data-slide
+      data-active={i === 0 ? '' : undefined}
+      aria-hidden={i === 0 ? undefined : 'true'}
+    >
+      <Image
+        src={p.src}
+        alt={p.alt}
+        widths={widths}
+        sizes={sizes}
+        loading={eager && i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={eager && i === 0 ? 'high' : undefined}
+        class="size-full object-cover"
+      />
+      {p.caption && (
+        <figcaption class="pointer-events-none absolute bottom-3 left-3 rounded-pill bg-surface/90 px-3 py-1 text-small font-medium text-ink">{p.caption}</figcaption>
+      )}
+    </figure>
+  ))}
+  {photos.length > 1 && (
+    <button
+      type="button"
+      class="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-pill bg-surface/90 text-ink hover:bg-surface"
+      aria-label="Pause the slideshow"
+      data-slideshow-toggle
+    >
+      <span data-icon-pause><Icon name="pause" size={16} /></span>
+      <span data-icon-play class="hidden"><Icon name="play" size={16} /></span>
+    </button>
+  )}
+</div>
+
+<script>
+  for (const show of document.querySelectorAll<HTMLElement>('[data-slideshow]')) {
+    const slides = Array.from(show.querySelectorAll<HTMLElement>('[data-slide]'));
+    const toggle = show.querySelector<HTMLButtonElement>('[data-slideshow-toggle]');
+    if (slides.length < 2) continue;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let timer = 0;
+    let paused = reduce;
+
+    const show_ = (next: number) => {
+      slides[index]?.removeAttribute('data-active');
+      slides[index]?.setAttribute('aria-hidden', 'true');
+      index = (next + slides.length) % slides.length;
+      slides[index]?.setAttribute('data-active', '');
+      slides[index]?.removeAttribute('aria-hidden');
+      // Load the photo after this one early, so it is ready when it fades in.
+      slides[(index + 1) % slides.length]?.querySelector('img')?.setAttribute('loading', 'eager');
+    };
+    const start = () => { window.clearInterval(timer); if (!paused) timer = window.setInterval(() => show_(index + 1), Number(show.dataset.interval) || 5000); };
+    const render = () => {
+      toggle?.setAttribute('aria-label', paused ? 'Play the slideshow' : 'Pause the slideshow');
+      toggle?.querySelector('[data-icon-pause]')?.classList.toggle('hidden', paused);
+      toggle?.querySelector('[data-icon-play]')?.classList.toggle('hidden', !paused);
+    };
+    toggle?.addEventListener('click', () => { paused = !paused; render(); start(); });
+    // Do not run while the slideshow is off screen.
+    new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) start(); else window.clearInterval(timer); }).observe(show);
+    render();
+  }
+</script>

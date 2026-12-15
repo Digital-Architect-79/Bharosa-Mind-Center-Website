@@ -1,0 +1,116 @@
+---
+/**
+ * /internship/: internships with the Bharosa clinical team (client change list, 2026-12-15). Linked from the menu
+ * (About) and the footer (Help).
+ * The site has no backend for applications, so the form sends nothing itself: on submit it opens WhatsApp with the
+ * application written out, to the Mind Center's number, and the student sends it from their own phone. Without
+ * JavaScript, the same details can be sent by email (the link under the form).
+ * Duration, eligibility, fees or stipend and certificates are open facts and are not shown (CLIENT_INPUTS.md).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Field from '@/components/contact/Field.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import { routes, site } from '@/lib/site';
+
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Internship', href: routes.internship },
+];
+const areas = ['Clinical psychology', 'Counselling', 'Psychiatric social work', 'Psychiatric nursing', 'Hospital administration', 'Other'];
+const what: { icon: IconName; title: string; body: string }[] = [
+  { icon: 'users', title: 'Learn with a clinical team', body: 'Work alongside psychiatrists, psychologists and nurses across the Bharosa network.' },
+  { icon: 'shield-check', title: 'Confidential by design', body: 'Interns follow the same patient-privacy rules as our staff.' },
+];
+const whatsappNumber = site.whatsapp.display.replace(/\D/g, '');
+const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Internship application')}`;
+---
+<BaseLayout
+  title="Internships in psychology and mental health · Bharosa"
+  description="Apply for an internship with the clinical team at Bharosa Mind Center, Banjara Hills, a unit of Bharosa Neuro Psychiatry Hospital, Hyderabad."
+  breadcrumb={crumbs}
+>
+  <section class="bg-linen pt-8 pb-10 lg:pt-16 lg:pb-16" aria-labelledby="internship-title">
+    <div class="container-page flex max-w-[860px] flex-col gap-5">
+      <p class="flex items-center gap-2 text-eyebrow text-ink-2"><Icon name="award" size={18} />Internship</p>
+      <h1 id="internship-title" class="text-display text-ink">Train with the Bharosa clinical team</h1>
+      <p class="text-body-l text-ink-2">
+        Internships for students and graduates in psychology and related fields. Send your application and our team will contact you.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-y bg-surface" aria-labelledby="apply-title">
+    <div class="container-page grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+      <ul class="flex flex-col gap-6">
+        {what.map((w) => (
+          <li class="flex items-start gap-4">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-yellow-soft text-ink"><Icon name={w.icon} size={20} /></span>
+            <div class="flex flex-col gap-1">
+              <h2 class="text-h4 text-ink">{w.title}</h2>
+              <p class="text-body text-ink-2">{w.body}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <form class="flex flex-col gap-5 rounded-xl border border-line bg-linen p-6 lg:p-8" data-internship-form data-whatsapp={whatsappNumber} novalidate>
+        <h2 id="apply-title" class="text-h3 text-ink">Apply for an internship</h2>
+        <Field id="in-name" name="name" label="Full name *" error="Please enter your name." autocomplete="name" required />
+        <Field id="in-phone" name="phone" type="tel" label="Mobile number *" error="Please enter a 10-digit mobile number." autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" required />
+        <Field id="in-email" name="email" type="email" label="Email" error="Please check your email address." autocomplete="email" />
+        <Field id="in-college" name="college" label="College or university *" error="Please enter your college or university." required />
+        <Field id="in-course" name="course" label="Course and year *" hint="For example: M.A. Psychology, second year" error="Please enter your course and year." required />
+        <div class="flex flex-col gap-1.5">
+          <label for="in-area" class="text-small font-semibold text-ink">Area of interest</label>
+          <select id="in-area" name="area" class="h-[52px] w-full rounded-md border border-line-strong bg-surface px-4 text-body text-ink focus:border-blueberry focus:ring-1 focus:ring-blueberry focus:ring-inset focus-visible:outline-none">
+            {areas.map((a) => <option value={a}>{a}</option>)}
+          </select>
+        </div>
+        <Field id="in-start" name="start" label="When would you like to start?" hint="A month is enough, for example: June 2027" error="" />
+        <div class="flex flex-col gap-1.5">
+          <label for="in-note" class="text-small font-semibold text-ink">Anything else we should know</label>
+          <textarea id="in-note" name="note" rows="4" class="w-full rounded-md border border-line-strong bg-surface px-4 py-3 text-body text-ink focus:border-blueberry focus:ring-1 focus:ring-blueberry focus:ring-inset focus-visible:outline-none"></textarea>
+        </div>
+        <Button type="submit" icon="chat" block>Send application on WhatsApp</Button>
+        <p class="text-small text-ink-2">
+          This opens WhatsApp with your application written out, ready to send to {site.whatsapp.display}. Nothing is sent until you press send.
+          No WhatsApp? <a href={mailHref} class="font-semibold text-ink underline underline-offset-2">Email your application</a> instead.
+        </p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-internship-form]')) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let firstBad: HTMLInputElement | null = null;
+      for (const input of form.querySelectorAll<HTMLInputElement>('input')) {
+        const bad = !input.checkValidity();
+        input.closest('[data-field]')?.toggleAttribute('data-invalid', bad);
+        input.setAttribute('aria-invalid', String(bad));
+        if (bad && !firstBad) firstBad = input;
+      }
+      if (firstBad) { firstBad.focus(); return; }
+      const data = new FormData(form);
+      const line = (label: string, key: string) => {
+        const v = String(data.get(key) ?? '').trim();
+        return v ? `${label}: ${v}` : '';
+      };
+      const text = [
+        'Internship application (website)',
+        line('Name', 'name'),
+        line('Mobile', 'phone'),
+        line('Email', 'email'),
+        line('College', 'college'),
+        line('Course and year', 'course'),
+        line('Area of interest', 'area'),
+        line('Start', 'start'),
+        line('Note', 'note'),
+      ].filter(Boolean).join('\n');
+      window.location.href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
+    });
+  }
+</script>

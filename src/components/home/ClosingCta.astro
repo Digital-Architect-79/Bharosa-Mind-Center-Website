@@ -42,13 +42,20 @@ const link = 'group inline-flex items-center gap-1.5 text-body font-semibold tex
         </div>
       </div>
 
-      <RequestForm
-        id="callback"
-        source="home"
-        variant="compact"
-        headingLevel="h3"
-        class="w-full self-start rounded-xl bg-surface p-6 shadow-card lg:p-7"
-      />
+      <div class="flex w-full flex-col gap-4 self-start">
+        {/* Emergency line above the form: brought back by the owner's client change list (2026-12-15), replacing D-068 here. */}
+        <p class="flex items-center gap-3 rounded-xl border-2 border-danger bg-danger-soft px-5 py-4 text-body font-semibold text-ink">
+          <Icon name="phone" size={22} class="shrink-0 text-danger" />
+          <span>In an emergency, call <a href={`tel:${site.phone.tel}`} class="whitespace-nowrap text-danger underline underline-offset-4">{site.phone.display}</a> now.</span>
+        </p>
+        <RequestForm
+          id="callback"
+          source="home"
+          variant="compact"
+          headingLevel="h3"
+          class="w-full rounded-xl bg-surface p-6 shadow-card lg:p-7"
+        />
+      </div>
     </div>
   </div>
 </section>

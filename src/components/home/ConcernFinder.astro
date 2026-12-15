@@ -18,6 +18,10 @@ const concerns = [
   { id: 'child', label: 'A child or teenager', services: ['child-and-adolescent'] },
   { id: 'substance', label: 'Alcohol or substance use', services: ['alcohol-and-drugs'] },
   { id: 'stress', label: 'Stress at work or home', services: ['stress-and-burnout', 'anxiety'] },
+  // Other audiences (client change list, 2026-12-15).
+  { id: 'nri', label: 'NRI families', services: ['psychiatry-consultation', 'second-opinion'] },
+  { id: 'corporate', label: 'Corporate wellness', services: ['stress-and-burnout', 'counselling-and-therapy'] },
+  { id: 'senior', label: 'Senior care', services: ['memory-clinic', 'sleep'] },
   { id: 'other', label: 'Something else', services: [] },
 ];
 const MAX = 3;
@@ -72,6 +76,9 @@ const MAX = 3;
     'child-and-adolescent': 'Child and teen',
     'alcohol-and-drugs': 'Alcohol and drugs',
     'stress-and-burnout': 'Stress and burnout',
+    'psychiatry-consultation': 'Psychiatry consultation, in person or by video',
+    'second-opinion': 'Second opinion',
+    'counselling-and-therapy': 'Counselling and therapy',
   };
 
   document.querySelectorAll<HTMLFormElement>('[data-concern-finder]').forEach((form) => {
