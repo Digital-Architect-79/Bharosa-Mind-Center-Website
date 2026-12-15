@@ -3,8 +3,9 @@
  * /internship/: internships with the Bharosa clinical team (client change list, 2026-12-15). Linked from the menu
  * (About) and the footer (Help).
  * The site has no backend for applications, so the form sends nothing itself: on submit it opens WhatsApp with the
- * application written out, to the Mind Center's number, and the student sends it from their own phone. Without
- * JavaScript, the same details can be sent by email (the link under the form).
+ * application written out, to the Mind Center's number, and the student sends it from their own phone.
+ * `method="dialog"`: without JavaScript a press does nothing. A plain form would reload the page with the name and
+ * phone number in the address, and so in the server logs. A note then offers email instead.
  * Duration, eligibility, fees or stipend and certificates are open facts and are not shown (CLIENT_INPUTS.md).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -54,7 +55,7 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Internship 
         ))}
       </ul>
 
-      <form class="flex flex-col gap-5 rounded-xl border border-line bg-linen p-6 lg:p-8" data-internship-form data-whatsapp={whatsappNumber} novalidate>
+      <form class="flex flex-col gap-5 rounded-xl border border-line bg-linen p-6 lg:p-8" method="dialog" data-internship-form data-whatsapp={whatsappNumber} novalidate>
         <h2 id="apply-title" class="text-h3 text-ink">Apply for an internship</h2>
         <Field id="in-name" name="name" label="Full name *" error="Please enter your name." autocomplete="name" required />
         <Field id="in-phone" name="phone" type="tel" label="Mobile number *" error="Please enter a 10-digit mobile number." autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" required />
@@ -72,7 +73,22 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Internship 
           <label for="in-note" class="text-small font-semibold text-ink">Anything else we should know</label>
           <textarea id="in-note" name="note" rows="4" class="w-full rounded-md border border-line-strong bg-surface px-4 py-3 text-body text-ink focus:border-blueberry focus:ring-1 focus:ring-blueberry focus:ring-inset focus-visible:outline-none"></textarea>
         </div>
+        <div class="group flex flex-col gap-1.5" data-field>
+          <label class="flex min-h-11 cursor-pointer items-start gap-3 py-1 text-small text-ink">
+            <input
+              id="in-consent"
+              type="checkbox"
+              name="consent"
+              value="yes"
+              required
+              class="mt-px size-[22px] shrink-0 cursor-pointer accent-blueberry group-data-invalid:outline-2 group-data-invalid:outline-offset-2 group-data-invalid:outline-danger"
+            />
+            <span>I agree to the <a href={routes.privacy} class="font-semibold underline underline-offset-2">privacy notice</a>.</span>
+          </label>
+          <p class="hidden text-small text-danger group-data-invalid:block" data-error>Please tick the box to agree to the privacy notice.</p>
+        </div>
         <Button type="submit" icon="chat" block>Send application on WhatsApp</Button>
+        <noscript><p class="text-small font-semibold text-ink">This form needs JavaScript. Please email your application to {site.email}.</p></noscript>
         <p class="text-small text-ink-2">
           This opens WhatsApp with your application written out, ready to send to {site.whatsapp.display}. Nothing is sent until you press send.
           No WhatsApp? <a href={mailHref} class="font-semibold text-ink underline underline-offset-2">Email your application</a> instead.

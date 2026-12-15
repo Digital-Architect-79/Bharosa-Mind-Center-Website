@@ -80,9 +80,10 @@ decisions log, which the owner holds. The rules that apply here are all in this 
    - Doctor pages list facts only: degrees, registration, languages and availability.
 5. **No crisis-line boxes and no visible breadcrumbs** (owner, 2026-12-01, platform D-068). The Tele-MANAS banner,
    the article and contact-page emergency boxes and the request-form line were removed on the owner's decision; do not
-   add them back without a new decision. Exception (owner, 2026-12-15, client change list): the home page call-back form
-   shows "In an emergency, call …" with the Mind Center's own number above it. Page headers show no breadcrumb and no label that only repeats the page name;
+   add them back without a new decision. Page headers show no breadcrumb and no label that only repeats the page name;
    breadcrumb JSON-LD stays for search engines.
+   - Exceptions, on the home page only (owner, 2026-12-15, client change list): "In an emergency, call …" with the Mind
+     Center's own number above the call-back form, and "If a life is in immediate danger, call 112." in the emergency section.
 6. **Medical text** (services, FAQs, articles) is approved by Dr. A. Uday Kiran.
    - Do not change its meaning, even when rewording.
    - Articles need `medicallyReviewedBy` and `reviewedOn`.

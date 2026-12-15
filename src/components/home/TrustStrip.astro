@@ -21,13 +21,13 @@ const items: { icon: IconName; parts: string[]; sep?: string }[] = [
 
 /**
  * Counters (client change list, 2026-12-15). Patients: confirmed by the owner (2026-12-15). Years count from 2018, when
- * Bharosa opened in LB Nagar. Centres and doctors are counted from the site's own lists, so they stay true.
+ * Bharosa opened in LB Nagar. Centres and doctors are counted from the site's own lists, so they stay true. "Doctors"
+ * counts medical doctors only, not the psychologists on the same lists.
  * No success rates or outcome figures (CLAUDE.md rule 4).
  */
-const doctorNames = new Set([
-  ...(await listedDoctors()).map((d) => d.data.name),
-  ...lbNagarTeam.map((m) => m.name).filter((n) => n.startsWith('Dr.')),
-]);
+const doctorNames = new Set(
+  [...(await listedDoctors()).map((d) => d.data.name), ...lbNagarTeam.map((m) => m.name)].filter((n) => n.startsWith('Dr.')),
+);
 const counters = [
   { value: '10,000+', label: 'Patients cared for' },
   { value: `${new Date().getFullYear() - 2018}+`, label: 'Years of care, since 2018' },

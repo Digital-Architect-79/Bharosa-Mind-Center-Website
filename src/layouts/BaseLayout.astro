@@ -60,9 +60,9 @@ const schemaLogo = await getImage({ src: logoImage, format: 'png' });
 // services (site audit 2026-12-01). Other pages (legal, articles, news, other centres) don't repeat it.
 const path = Astro.url.pathname;
 // Call-back pop-up (owner, 2026-12-15): on every page but contact, which has the form. The corner card also stays off
-// the home page (form in the hero) and the legal and 404 pages.
+// the home page (form in the hero), the internship page (its own form) and the legal and 404 pages.
 const hasDialog = path !== routes.contact;
-const noCard: string[] = [routes.home, routes.privacy, routes.terms, routes.refundCancellation];
+const noCard: string[] = [routes.home, routes.internship, routes.privacy, routes.terms, routes.refundCancellation];
 const hasCard = hasDialog && !noindex && !noCard.includes(path);
 const hospitalPage = path === routes.home || path === routes.contact || path.startsWith(routes.doctors) || path.startsWith(routes.services);
 const structured = [...(hospitalPage ? [hospitalJsonLd(siteUrl, { logo: schemaLogo.src, image: schemaCard.src })] : []), ...(breadcrumb ? [breadcrumbJsonLd(siteUrl, breadcrumb)] : []), ...jsonLd];
