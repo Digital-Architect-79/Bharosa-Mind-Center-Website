@@ -73,6 +73,8 @@ export const site = {
     designation: 'Grievance Officer',
     email: 'grievance@bharosamindcenter.com',
     phone: '+91 93918 51459',
+    /** When the grievance officer can be reached (owner, 2026-12-17). */
+    hours: '10 am to 6 pm',
   },
 } as const;
 
@@ -88,7 +90,7 @@ export const refundPolicy = {
 } as const;
 
 /** When the legal pages were last changed (shown as "Last updated"). */
-export const legalUpdatedOn = new Date('2026-12-15');
+export const legalUpdatedOn = new Date('2026-12-17');
 
 /**
  * Build-time booking switch (CLAUDE.md §10), `PUBLIC_BOOKING_MODE`:

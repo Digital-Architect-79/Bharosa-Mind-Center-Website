@@ -21,7 +21,7 @@ const hasBooks = books.length > 0;
     <div class="container-page flex flex-col gap-12 lg:grid lg:grid-cols-[minmax(0,520fr)_minmax(0,560fr)] lg:gap-20">
       {hasRecognition && (
         <div class="flex flex-col gap-4">
-          <h2 id="recognition-title" class="text-eyebrow text-ink-2">Recognition</h2>
+          <h2 id="recognition-title" class="text-h3 text-ink">Recognition</h2>
           {recognition.length > 0 && (
             <ul class="flex flex-col" aria-labelledby="recognition-title">
               {recognition.map((r) => (
@@ -38,7 +38,7 @@ const hasBooks = books.length > 0;
 
       {hasBooks && (
         <div class="flex flex-col gap-4">
-          <h2 id="books-title" class="text-eyebrow text-ink-2">Books</h2>
+          <h2 id="books-title" class="text-h3 text-ink">Books</h2>
           <ul class="grid grid-cols-2 gap-4 lg:gap-6" aria-labelledby="books-title">
             {books.map((b) => (
               <li class="flex flex-col gap-3">

@@ -182,7 +182,6 @@ const crumbs = [
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <Heading
         id="story-title"
-        eyebrow="Our story"
         title="From one hospital in LB Nagar to four centres"
         lead="Dr. Uday Kiran founded Bharosa after years in psychiatry and addiction care, to give families in Hyderabad ethical, evidence-based treatment close to home."
       />
@@ -203,7 +202,7 @@ const crumbs = [
             class="aspect-[4/5] w-full rounded-xl object-cover shadow-card lg:sticky lg:top-28"
           />
           <div class="flex flex-col items-start gap-6">
-            <Heading id="founder-title" eyebrow="Our founder" title={keepName(founder.data.name)} lead="Founder & CEO, Bharosa Neuro Psychiatry Hospital. MBBS, MD (Psychiatry)" />
+            <Heading id="founder-title" title={keepName(founder.data.name)} lead="Founder & CEO, Bharosa Neuro Psychiatry Hospital. MBBS, MD (Psychiatry)" />
             <div class="flex max-w-[680px] flex-col gap-4">
               {founderStory.map((p) => <p class="text-body-l text-ink">{p}</p>)}
             </div>
@@ -221,7 +220,7 @@ const crumbs = [
 
   <section class="section-y bg-linen" aria-labelledby="books-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading id="books-title" eyebrow="Published works" title="Books by Dr. Uday Kiran" />
+      <Heading id="books-title" title="Books by Dr. Uday Kiran" />
       <ul class="grid gap-6 lg:grid-cols-2">
         {books.map((b) => (
           <li class="flex flex-col gap-6 rounded-xl bg-surface p-6 sm:flex-row sm:items-start lg:p-8">
@@ -267,7 +266,7 @@ const crumbs = [
   <section class="section-y bg-page" aria-labelledby="values-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <figure class="flex max-w-[760px] flex-col items-start gap-3 lg:gap-3.5">
-        <h2 id="values-title" class="text-eyebrow text-ink-2">What we stand for</h2>
+        <h2 id="values-title" class="sr-only">What we stand for</h2>
         <blockquote class="text-h1 text-ink">
           <p>“Mental health care is not a privilege, it is a basic human necessity.”</p>
         </blockquote>
@@ -286,7 +285,7 @@ const crumbs = [
 
   <section class="section-y bg-linen" aria-labelledby="leadership-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading id="leadership-title" eyebrow="Leadership" title="The people who run Bharosa" />
+      <Heading id="leadership-title" title="The people who run Bharosa" />
       <ul class="grid max-w-[894px] grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-3 lg:gap-6">
         {leadership.map((p) => (
           <li class="flex flex-col gap-3">
@@ -311,7 +310,7 @@ const crumbs = [
   <section class="section-y bg-page" aria-labelledby="media-title" data-lightbox-group>
     <div class="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_520px] lg:items-center lg:gap-16">
       <div class="flex flex-col gap-8 lg:gap-12">
-        <Heading id="media-title" eyebrow="In the media" title="Bharosa in the news" />
+        <Heading id="media-title" title="Bharosa in the news" />
         <ul class="flex flex-wrap gap-x-10 gap-y-3 lg:gap-x-14">
           {outlets.map((o) => <li class="text-h3 text-ink-2">{o}</li>)}
         </ul>

@@ -1,9 +1,0 @@
----
-/** Yellow 20×2 rule + eyebrow label (Figma "Eyebrow"). */
-interface Props { class?: string; tone?: 'default' | 'inverse'; as?: 'p' | 'span' }
-const { class: className, tone = 'default', as: Tag = 'p' } = Astro.props;
----
-<Tag class:list={['flex items-center gap-2 text-eyebrow', tone === 'inverse' ? 'text-inverse-2' : 'text-ink-2', className]}>
-  <span class="h-0.5 w-5 shrink-0 bg-yellow" aria-hidden="true"></span>
-  <slot />
-</Tag>

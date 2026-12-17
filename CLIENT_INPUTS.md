@@ -26,31 +26,31 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 11 | Profiles for every doctor and psychologist who consults at Banjara Hills (name, role, degrees, registration, languages, conditions, photo) | Doctors directory and "Who you will see" on service pages |
 | 12 | ~~Photos of the Banjara Hills centre: reception, consult rooms, day care room, therapy room~~ (37 received 2026-12-14; 21 are on the Gallery page, room by room). Still missing: the building and its entrance from the street, and full-size originals (the 2026-12-14 set are WhatsApp copies, 1280–1600 px) | Gallery, home, contact page, service pages |
 | 13 | Nearest metro station, landmarks and parking details | Contact page |
-| 14 | Grievance officer: response time (name and email are set, D-050) | A short "we reply within …" line on the grievance block |
-| 15 | Whether Telugu and Hindi versions are wanted | Language switcher |
-| 16 | Medical sign-off on the new text for 10 service pages | `docs/review-thin-service-pages-2026-12-01.md`; the text waits as Sanity drafts |
+| 14 | ~~Grievance officer: response time~~ (done, owner, 2026-12-17: reachable 10 am to 6 pm, shown on the privacy notice) | — |
+| 15 | Telugu and Hindi versions of the site: **wanted** (owner, 2026-12-17). Needs a plan: who translates, and Dr. Uday Kiran's approval of the translated medical text | A language switcher and translated pages |
+| 16 | ~~Medical sign-off on the new text for 10 service pages~~ (approved by Dr. Uday Kiran, published 2026-12-17) | — |
 | 17 | Medical council registration numbers for Dr. Raghuteja and Dr. J. Anil Reddy (Duty Medical Officer); for Dr. Anil Reddy also his years of experience (the hospital gave 3 years; his CV shows about 1 year 3 months since his 2025 degree) and how his degree should read (his CV: Doctor of Medicine, Bishkek International Medical Institute; the hospital gave MBBS) | LB Nagar team cards on `/lb-nagar/` and `/doctors/` (`src/lib/lb-nagar-team.ts`). Doctor listings show registration (rule 4); Dr. Raj Kumar's and Dr. B. Nikitha Reddy's are shown. Dr. Priyanka, Dr. Madhu Vamsi Ganduri, Dr. Pavan Chandanam and Dr. Rajesh Kumar R were removed from the site (owner, 2026-12-14); Dr. B. Nikitha Reddy was added back the same day |
 | 18 | ~~A current, real photo of Dr. Raj Kumar~~ (received and on the site, 2026-12-14). Still: a real photo of Dr. J. Anil Reddy, and matching portraits of the LB Nagar team (one backdrop, one crop) | Dr. J. Anil Reddy's photo (shown on the site until 2026-12-14 as "Anil Kumar") carries a Google Gemini watermark, cropped out of the card |
 | 19 | Real photos of the LB Nagar entrance, reception and patient bays, and of the Kothapet rooms and shared spaces | These LB Nagar images are renders, now labelled "Design render". Kothapet "Rooms and shared spaces" is hidden until photos arrive |
-| 20 | Dr. Uday Kiran's approval of the revised FAQ answer "How can I contact the centre about appointments?" | The published answer says the centre is not an emergency service, which contradicts the emergency band on every page. The revised answer waits in Sanity as a draft marked pending; publish it with Medical review set to Approved after he signs off |
-| 21 | Dr. Uday Kiran's confirmation of the 28 Nov 2026 review date on the newer service pages (ECT, ketamine therapy, snake venom and others), and reviewer lines for the core service pages that show none (anxiety, bipolar, schizophrenia, sleep, trauma, day care, memory and ageing …) | Service pages: the reviewer line appears only with `reviewedBy` and `reviewedOn` set in Sanity |
+| 20 | ~~Dr. Uday Kiran's approval of the revised FAQ answer "How can I contact the centre about appointments?"~~ (approved, published 2026-12-17) | — |
+| 21 | ~~Review dates and reviewer lines on the service pages~~ (done 2026-12-17: every service page shows "Reviewed by Dr. A. Uday Kiran", 17 Dec 2026) | — |
 | 22 | Council registration of Dr. Uday Kiran's MD (Psychiatry), and the correct years for his MBBS and residency | The site shows "MD (Psychiatry)" on the home page, his profile and every reviewer line; the certificate on file lists MBBS only (launch notes A3). His profile timeline still shows MBBS 2008–2014 and residency 2014–2016 |
-| 23 | Dr. Uday Kiran's approval of the page-specific text for 37 service pages (short facts, treatment cards, plans, signs, FAQs and "Who you will see") | `docs/review-service-pages-2026-12-14.md`. The text waits in Sanity as unpublished drafts without a review date; on approval set "Reviewed on" and "Reviewed by" on each page, then publish |
-| 24 | Role, degrees and registration number for Dr. Akhil Manne and Dr. Prathima (both on the site with name and photo, owner 2026-12-14), and a real photo of Dr. B. Nikitha Reddy (her corridor portrait looks AI-made: the stethoscope does not make physical sense) | LB Nagar team (`src/lib/lb-nagar-team.ts`); a missing field renders as nothing |
+| 23 | ~~Dr. Uday Kiran's approval of the page-specific text for 37 service pages~~ (approved, published 2026-12-17 with the owner's answers below applied) | — |
+| 24 | Degrees and registration number for Dr. Akhil Manne (role: Duty Medical Officer, owner, 2026-12-17); degrees and registration number for Prathima (Psychologist, not a doctor, owner, 2026-12-17); a real photo of Dr. B. Nikitha Reddy (her corridor portrait looks AI-made) | LB Nagar team (`src/lib/lb-nagar-team.ts`); a missing field renders as nothing |
 | 25 | Bela Monica Murmu (W-14, `/doctors/bela-monica-murmu/`): a consented portrait (her initials show until then), and Dr. Uday Kiran's approval of her areas of focus, therapies, assessments and questions | `docs/review-bela-monica-murmu-2026-12-15.md`. Those four sections wait in her Sanity draft; on approval publish the draft. Her facts, about text, hours, timeline and quote are published |
 | 26 | Licence, NABH certificate and registration numbers (client change list 2026-12-15, items 5 and 15) | Home founder section "Licences and accreditation" strip (`src/components/home/Founder.astro`) and the footer. Only "NABH-accredited hospital in LB Nagar" and the legal line show until the numbers arrive |
-| 27 | Emergency admission steps (item 2) | Home emergency section (`src/components/home/EmergencyCare.astro`). Pickup areas Banjara Hills, Miyapur and Madhapur are shown; the steps are not |
-| 28 | Cashless treatment: which insurers or TPAs, and for which care (item 12) | Home FAQ. The approved insurance answer shows; a cashless answer is added once these details arrive |
-| 29 | Bharosa Card: how to get one, any fee, and where the button should go (item 4) | Home "Bharosa Card" section. The button opens WhatsApp for now |
+| 27 | ~~Emergency admission steps~~ (done, owner, 2026-12-17: call either 24-hour line; both numbers are on the home emergency section) | — |
+| 28 | Insurance: the owner thinks no insurance or cashless treatment is offered (owner, 2026-12-17). **Confirm**, because the site's FAQ answers today say many policies are accepted (`src/lib/site.ts` → `serviceFacts.insurance`) | FAQ answers about insurance |
+| 29 | ~~Bharosa Card: how to get one~~ (done, owner, 2026-12-17: given at the front desk at the first visit). Still open: any fee | Home "Bharosa Card" section |
 | 30 | Real photos of Kothapet and Eternal Home, Achampet, and of day care group sessions and activity areas (items 10 and Day Care) | Home network cards keep the labelled renders; the day care hero slideshow uses Banjara Hills room photos |
-| 31 | Internship details: who can apply, duration, any fee or stipend, certificate, and who reviews applications (item 18) | `/internship/`. Applications go to the Mind Center WhatsApp number |
+| 31 | Internship details: who can apply, duration, any fee or stipend, certificate (the hospital replies to applicants by email, owner, 2026-12-17; the form now requires an email address) | `/internship/` |
 | 32 | ~~Dr. A. Uday Kiran's approval of the three new assessment lines: IQ assessment, Personality assessment, Personality development (item 7)~~ (approved, confirmed by the owner 2026-12-15) | Home "Counselling and assessments" (`src/components/home/Assessments.astro`) |
 
-## Facts the service page drafts rely on (please confirm with Dr. Uday Kiran)
+## Facts the service pages rely on (answered by the owner, 2026-12-17)
 
-1. CBT for insomnia, trauma-focused CBT, sex therapy and play therapy: which run at Banjara Hills?
-2. Admission and day care for bipolar disorder and schizophrenia at Banjara Hills.
-3. Memory and ageing care: are brain scans and blood tests done on site or arranged elsewhere?
-4. Is there a child psychiatrist, and is there an age range for the child and teen service?
-5. "No referral needed" and "Confidential" as hero facts on all 10 pages.
-6. Alcohol and drugs FAQ "Can someone come at night?": can the centre take people for psychiatric or addiction care at night?
+1. CBT for insomnia, trauma-focused CBT, sex therapy and play therapy all run at Banjara Hills.
+2. Admission and day care for bipolar disorder and schizophrenia are available at Banjara Hills.
+3. Brain scans and blood tests are available.
+4. Children and teens of any age are seen.
+5. "No referral needed" is no longer shown as a headline fact; "Confidential" stays.
+6. The centre takes people at night too.
