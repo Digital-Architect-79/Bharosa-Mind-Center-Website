@@ -18,7 +18,7 @@ related:
 keyPoints:
   - "A first consultation usually takes about 45 minutes. The psychiatrist listens, asks questions and explains what they think is going on."
   - "Bring earlier prescriptions, test reports and the medicines you take now, in their strips or bottles."
-  - "You do not need a referral. A family member or friend is welcome to come with you."
+  - "A family member or friend is welcome to come with you."
   - "You leave with a plan you have agreed together. Starting treatment is your decision."
 references:
   - "Government of India. The Mental Healthcare Act, 2017."
@@ -33,7 +33,7 @@ Many people put off this first visit because they do not know what it involves. 
 
 ### Booking
 
-At Bharosa Mind Center in Banjara Hills, you can book by calling or sending a WhatsApp message to +91 93918 51459, or by filling in the request form on our contact page. You do not need a referral from another doctor. If you are booking for a family member, tell the front desk; they will ask whether the person knows about the appointment and agrees to come.
+At Bharosa Mind Center in Banjara Hills, you can book by calling or sending a WhatsApp message to +91 93918 51459, or by filling in the request form on our contact page. If you are booking for a family member, tell the front desk; they will ask whether the person knows about the appointment and agrees to come.
 
 ### What to bring
 
