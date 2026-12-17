@@ -12,7 +12,7 @@ interface Props {
   doctor: CollectionEntry<'doctors'>;
 }
 
-const { recognition, featuredIn, books } = Astro.props.doctor.data;
+const { recognition, featuredIn, books, booksTitle } = Astro.props.doctor.data;
 const hasRecognition = recognition.length > 0 || Boolean(featuredIn);
 const hasBooks = books.length > 0;
 ---
@@ -38,7 +38,7 @@ const hasBooks = books.length > 0;
 
       {hasBooks && (
         <div class="flex flex-col gap-4">
-          <h2 id="books-title" class="text-h3 text-ink">Books</h2>
+          <h2 id="books-title" class="text-h3 text-ink">{booksTitle ?? 'Books'}</h2>
           <ul class="grid grid-cols-2 gap-4 lg:gap-6" aria-labelledby="books-title">
             {books.map((b) => (
               <li class="flex flex-col gap-3">

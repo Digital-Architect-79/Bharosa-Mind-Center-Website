@@ -45,6 +45,7 @@ brackets (site audit, 2026-12-01). The build fails if a bracketed placeholder ev
 | 30 | Real photos of Kothapet and Eternal Home, Achampet, and of day care group sessions and activity areas (items 10 and Day Care) | Home network cards keep the labelled renders; the day care hero slideshow uses Banjara Hills room photos |
 | 31 | Internship details: who can apply, duration, any fee or stipend, certificate (the hospital replies to applicants by email, owner, 2026-12-17; the form now requires an email address) | `/internship/` |
 | 32 | ~~Dr. A. Uday Kiran's approval of the three new assessment lines: IQ assessment, Personality assessment, Personality development (item 7)~~ (approved, confirmed by the owner 2026-12-15) | Home "Counselling and assessments" (`src/components/home/Assessments.astro`) |
+| 33 | Dr. Rahul Patley (W-15, 2026-12-18): his Telangana State Medical Council registration number, his consulting days and hours at Banjara Hills, a consented portrait and the two book covers. The conditions he treats ("What Dr. Patley treats") are in the Sanity draft until approved | `/doctors/dr-rahul-patley/`; a missing fact renders as nothing, the covers show the visible placeholder |
 
 ## Facts the service pages rely on (answered by the owner, 2026-12-17)
 
