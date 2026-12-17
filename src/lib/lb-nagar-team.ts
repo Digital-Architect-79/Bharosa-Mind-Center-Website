@@ -12,7 +12,7 @@ import raghutejaPhoto from '@/assets/team/dr-raghuteja.webp';
 import yaminiPhoto from '@/assets/team/ballepu-yamini.webp';
 import akhilMannePhoto from '@/assets/team/dr-akhil-manne.webp';
 import nikithaPhoto from '@/assets/team/dr-b-nikitha-reddy.webp';
-import prathimaPhoto from '@/assets/team/dr-prathima.webp';
+import prathimaPhoto from '@/assets/team/prathima.webp';
 // Dr. Raj Kumar's photo is his current one (owner, 2026-12-14). Missing details render as nothing (CLIENT_INPUTS 24).
 
 export interface TeamMember {
@@ -42,7 +42,8 @@ export const lbNagarTeam: TeamMember[] = [
   { name: 'Dr. J. Anil Reddy', photo: anilReddyPhoto, role: 'Duty Medical Officer', quals: 'MBBS', experience: 'ICU and HDU experience; trained in ACLS and BLS' },
   // Name and photo from the owner (2026-12-14); role, degrees and registration to come (CLIENT_INPUTS 24).
   { name: 'Dr. Akhil Manne', photo: akhilMannePhoto, role: 'Duty Medical Officer', quals: '' },
-  { name: 'Dr. Prathima', photo: prathimaPhoto, role: '', quals: '' },
+  // A psychologist, not a doctor (owner, 2026-12-17); degrees and registration to come (CLIENT_INPUTS 24).
+  { name: 'Prathima', photo: prathimaPhoto, role: 'Psychologist', quals: '' },
   { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
   { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
 ];
