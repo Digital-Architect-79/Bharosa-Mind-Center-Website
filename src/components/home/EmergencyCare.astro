@@ -39,13 +39,10 @@ const pickupAreas = ['Banjara Hills', 'Miyapur', 'Madhapur'];
   </section>
 ) : (
 // Home: a full section on the first screen, right under the hero (client change list, 2026-12-15).
-// Admission steps are not shown until the client confirms them (CLIENT_INPUTS.md).
+// How to get help: call either of Bharosa's 24-hour lines (owner, 2026-12-17).
 <section id="emergency" class="scroll-mt-20 border-y border-yellow bg-yellow-soft py-10 nav:scroll-mt-24 lg:py-14" aria-labelledby="emergency-title">
   <div class="container-page grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
     <div class="flex flex-col gap-3">
-      <p class="flex items-center gap-2 text-eyebrow text-danger">
-        <Icon name="life-buoy" size={18} />Emergency and acute care
-      </p>
       <h2 id="emergency-title" class="text-h2 text-ink">Psychiatric emergency care, day and night</h2>
       <p class="text-body-l text-ink-2 lg:max-w-[640px]">
         {site.hours.short}. Walk in or call us at any time. Acute care also runs at our <a href={routes.lbNagar} class="underline underline-offset-4 hover:text-ink">LB&nbsp;Nagar hospital</a>.
@@ -60,12 +57,13 @@ const pickupAreas = ['Banjara Hills', 'Miyapur', 'Madhapur'];
             </li>
           ))}
         </ul>
-        <p class="text-small text-ink-2">Call us to arrange a pickup.</p>
+        <p class="text-small text-ink-2">Call us to arrange a pickup. Both our lines answer 24 hours a day.</p>
       </div>
     </div>
     <div class="flex flex-col gap-3 rounded-xl bg-surface p-6 shadow-card lg:p-8">
       <p class="text-h4 text-ink">Call now, any time</p>
       <Button href={`tel:${phone.tel}`} icon="phone" block>Call {phone.display}</Button>
+      <Button href={`tel:${site.lbNagarEmergency.tel}`} variant="secondary" icon="phone" block>Call LB Nagar {site.lbNagarEmergency.display}</Button>
       <Button href={site.whatsapp.href} variant="secondary" block>WhatsApp us</Button>
       <p class="text-small text-ink-2">If a life is in immediate danger, call 112.</p>
     </div>

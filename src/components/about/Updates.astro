@@ -19,7 +19,7 @@ const items = (await getCollection('updates', (u) => u.data.show))
 {items.length > 0 && (
   <section class="section-y bg-linen" aria-labelledby="updates-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading id="updates-title" eyebrow="Across Bharosa" title="News and updates" />
+      <Heading id="updates-title" title="News and updates" />
       <ul class="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-12">
         {items.map((u) => (
           <li><NewsCard item={u} summary /></li>

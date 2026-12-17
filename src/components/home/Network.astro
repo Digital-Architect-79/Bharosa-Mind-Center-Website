@@ -46,7 +46,6 @@ const card: Record<string, { caption: string; link: string; image?: ImageMetadat
   <div class="container-page flex flex-col gap-5 lg:gap-12">
     <SectionHeader
       id="network-title"
-      eyebrow={/bharosa network/i.test(title) ? undefined : 'The Bharosa network'}
       title={title}
       lead={lead || undefined}
       size={size}

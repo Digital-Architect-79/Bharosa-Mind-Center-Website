@@ -41,7 +41,7 @@ export const lbNagarTeam: TeamMember[] = [
   // claims). Years of experience and registration number to be confirmed (CLIENT_INPUTS 17).
   { name: 'Dr. J. Anil Reddy', photo: anilReddyPhoto, role: 'Duty Medical Officer', quals: 'MBBS', experience: 'ICU and HDU experience; trained in ACLS and BLS' },
   // Name and photo from the owner (2026-12-14); role, degrees and registration to come (CLIENT_INPUTS 24).
-  { name: 'Dr. Akhil Manne', photo: akhilMannePhoto, role: '', quals: '' },
+  { name: 'Dr. Akhil Manne', photo: akhilMannePhoto, role: 'Duty Medical Officer', quals: '' },
   { name: 'Dr. Prathima', photo: prathimaPhoto, role: '', quals: '' },
   { name: 'Ballepu Yamini', photo: yaminiPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },
   { name: 'Rapulu Gayathri', photo: gayathriPhoto, role: 'Psychologist (Counsellor)', quals: 'M.A. Psychology', experience: '2 years at Bharosa', paper: visualProcessingPaper },

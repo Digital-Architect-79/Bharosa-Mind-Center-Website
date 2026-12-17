@@ -25,7 +25,7 @@ const aboutName = d.shortName ?? d.name;
     <div class="container-page flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,736fr)_minmax(0,400fr)] lg:items-start lg:gap-16">
       {hasArticle && (
         <div class="flex flex-col items-start gap-5">
-          <h2 id="about-title" class="text-eyebrow text-ink-2">About {aboutName}</h2>
+          <h2 id="about-title" class="sr-only">About {aboutName}</h2>
           {d.aboutLead && <p class="max-w-[720px] text-h2 text-ink">{d.aboutLead}</p>}
           {Content && (
             <div class="flex max-w-[720px] flex-col gap-5 text-body-l text-ink">

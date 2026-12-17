@@ -141,6 +141,7 @@ const sections: LegalSection[] = [
         list: [
           `<strong>Email:</strong> ${link(`mailto:${g.email}`, g.email)}`,
           `<strong>Phone:</strong> ${link(`tel:${g.phone.replace(/\s/g, '')}`, g.phone)}`,
+          `<strong>Hours:</strong> ${g.hours}`,
           `<strong>Address:</strong> ${site.name}, ${fullAddress()}`,
         ],
       },

@@ -1,7 +1,7 @@
 ---
 /**
  * Network page hero (W-09 72:1592, W-10 72:1849, W-11 72:2130, W-12 76:2322).
- * Blueberry band: yellow eyebrow, display H1, lead, optional actions (default slot), fact strip, photo slot.
+ * Blueberry band: display H1, lead, optional actions (default slot), fact strip, photo slot.
  * A `media` slot replaces the photo with custom content (About: building and brand panel).
  * No mobile frame in Figma: copy stacks above the photo, like the home hero.
  */
@@ -14,7 +14,6 @@ import { isRender } from '@/lib/text';
 interface Props {
   /** Home › … › this page. The page passes the same trail to BaseLayout for the BreadcrumbList JSON-LD. */
   breadcrumb?: { name: string; href: string }[];
-  eyebrow?: string;
   title: string;
   lead: string;
   /** Short facts under the actions, e.g. { value: '2018', label: 'Founded in LB Nagar' }. */
@@ -27,12 +26,11 @@ interface Props {
   photoTall?: boolean;
 }
 
-const { eyebrow, title, lead, facts = [], photoCaption, photo, photoTall = false } = Astro.props;
+const { title, lead, facts = [], photoCaption, photo, photoTall = false } = Astro.props;
 ---
 <section class="section-y bg-blueberry" aria-labelledby="hero-title">
   <div class="container-page flex flex-col gap-10 lg:grid lg:grid-cols-[minmax(0,580px)_minmax(0,480px)] lg:items-center lg:gap-x-20">
     <div class="flex flex-col items-start gap-5 lg:gap-6">
-      {eyebrow && <p class="text-eyebrow whitespace-pre-wrap text-yellow">{eyebrow}</p>}
       <h1 id="hero-title" class="text-display text-inverse lg:text-wrap">{title}</h1>
       <p class="text-body-l text-inverse lg:max-w-[540px]">{lead}</p>
       {Astro.slots.has('default') && (

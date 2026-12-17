@@ -13,7 +13,7 @@ import cardFront from '@/assets/card/bharosa-card-front.png';
 import cardBack from '@/assets/card/bharosa-card-back-sample.png';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
-import { site } from '@/lib/site';
+import { bookLabel, routes } from '@/lib/site';
 
 const points: { icon: IconName; text: string }[] = [
   { icon: 'pill', text: 'Digital prescriptions' },
@@ -21,13 +21,11 @@ const points: { icon: IconName; text: string }[] = [
   { icon: 'file-text', text: 'Digital patient records' },
   { icon: 'clock', text: 'Faster check-in' },
 ];
-const askHref = `https://wa.me/${site.whatsapp.display.replace(/\D/g, '')}?text=${encodeURIComponent("Hi, I'd like to know about the Bharosa Card (website)")}`;
 ---
 <section id="bharosa-card" class="scroll-mt-20 bg-surface pb-12 nav:scroll-mt-24 lg:pb-24" aria-labelledby="bharosa-card-title">
   <div class="container-page">
   <div class="grid gap-10 rounded-xl bg-linen p-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-20 lg:rounded-2xl lg:p-16">
     <div class="flex flex-col items-start gap-5">
-      <p class="flex items-center gap-2 text-eyebrow text-ink-2"><Icon name="credit-card" size={18} />The Bharosa Card</p>
       <h2 id="bharosa-card-title" class="text-h1 text-ink lg:max-w-[600px]">Spend more time with your doctor, not waiting in queues.</h2>
       <p class="text-body-l text-ink-2">The Bharosa Card makes every visit simple and paperless.</p>
       <ul class="grid w-full gap-3 sm:grid-cols-2">
@@ -37,7 +35,9 @@ const askHref = `https://wa.me/${site.whatsapp.display.replace(/\D/g, '')}?text=
           </li>
         ))}
       </ul>
-      <Button href={askHref} class="mt-1 w-full sm:w-auto">Get your Bharosa Card</Button>
+      {/* You get the card at the front desk on your first visit (owner, 2026-12-17): the button books that visit. */}
+      <p class="text-body text-ink">You get your Bharosa Card at the front desk on your first visit.</p>
+      <Button href={routes.bookOnHome} class="w-full sm:w-auto">{bookLabel.long}</Button>
     </div>
     {/* Back tilted behind, front on top. The panel gives the ivory card an edge to stand out from. */}
     <div class="mx-auto flex w-full max-w-[440px] items-center justify-center overflow-hidden rounded-2xl bg-blueberry px-4 py-10 sm:px-6 lg:py-12">

@@ -15,7 +15,6 @@ const { therapies, pronoun } = Astro.props.doctor.data;
   <section class="section-y bg-page" aria-labelledby="therapies-title">
     <div class="container-page flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,360fr)_minmax(0,760fr)] lg:gap-20">
       <div class="flex flex-col items-start gap-4">
-        <p class="text-eyebrow text-ink-2">Psychotherapy</p>
         <h2 id="therapies-title" class="text-h2 text-ink">{pronoun ? `Therapies ${pronoun} offers` : 'Therapies offered'}</h2>
         <p class="text-body text-ink-2">Each plan is built around your goals and reviewed as therapy progresses.</p>
       </div>

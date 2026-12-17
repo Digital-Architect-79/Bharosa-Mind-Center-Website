@@ -18,7 +18,6 @@ const { focusAreas, focusLead, pronoun, shortName, name } = Astro.props.doctor.d
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <SectionHeader
         id="focus-title"
-        eyebrow="Areas of focus"
         title={`What ${pronoun ?? shortName ?? name} helps with`}
         lead={focusLead}
       />
