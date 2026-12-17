@@ -2,7 +2,7 @@
  * Doctors and psychologists at the LB Nagar hospital. Shown on /lb-nagar/ and /doctors/.
  * Roles and qualifications as listed on bharosahospitals.com (owner, 2026-12-13). An empty field renders as nothing.
  * Dr. Priyanka, Dr. Madhu Vamsi Ganduri, Dr. Pavan Chandanam and Dr. Rajesh Kumar R were removed from the site
- * (owner, 2026-12-14). Dr. B. Nikitha Reddy was removed and added back the same day, with her earlier details.
+ * (owner, 2026-12-14). Dr. B. Nikitha Reddy was removed and added back the same day, then removed again (owner, 2026-12-17).
  */
 import type { ImageMetadata } from 'astro';
 import rajKumarPhoto from '@/assets/team/dr-raj-kumar.webp';
@@ -11,7 +11,6 @@ import gayathriPhoto from '@/assets/team/rapulu-gayathri.webp';
 import raghutejaPhoto from '@/assets/team/dr-raghuteja.webp';
 import yaminiPhoto from '@/assets/team/ballepu-yamini.webp';
 import akhilMannePhoto from '@/assets/team/dr-akhil-manne.webp';
-import nikithaPhoto from '@/assets/team/dr-b-nikitha-reddy.webp';
 import prathimaPhoto from '@/assets/team/dr-prathima.webp';
 // Dr. Raj Kumar's photo is his current one (owner, 2026-12-14). Missing details render as nothing (CLIENT_INPUTS 24).
 
@@ -33,8 +32,6 @@ const visualProcessingPaper = {
 };
 
 export const lbNagarTeam: TeamMember[] = [
-  // Added back with her earlier details (owner, 2026-12-14); a real photo is still wanted (CLIENT_INPUTS 24).
-  { name: 'Dr. B. Nikitha Reddy', photo: nikithaPhoto, role: 'Chief Psychiatrist', quals: 'MBBS, MD (Psychiatry), IMH Visakhapatnam, TSMC Reg. No. 12065' },
   { name: 'Dr. Raghuteja', photo: raghutejaPhoto, role: 'Consultant General and Minimally Invasive Surgeon', quals: 'MBBS, DNB, FMAS' },
   { name: 'Dr. Raj Kumar', photo: rajKumarPhoto, role: 'Psychiatrist', quals: 'MBBS, MD (Psychiatry), TSMC Reg. No. TSMC/FMR/15622' },
   // Details from the hospital and Dr. Anil Reddy (2026-12-14). His "expert" wording is stated as plain facts (NMC: no
