@@ -26,8 +26,9 @@ export type Honour = {
 
 export const honours: Honour[] = [
   {
-    title: 'The Times of India health awards, Telangana & AP 2026',
-    by: 'Recognition in neuropsychiatry, Park Hyatt, Hyderabad',
+    // Official name as on bharosahospitals.com (owner, 2026-12-17: "fetch from main website").
+    title: 'Times Health Excellence Award 2026',
+    by: 'Excellence in Neuro Psychiatry, The Times of India, Telangana & AP, Park Hyatt, Hyderabad',
     when: 'Nov 2026',
     who: 'Bharosa',
     image: timesHealthAward,

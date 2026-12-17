@@ -1,6 +1,6 @@
 ---
 /**
- * Location card (D-044, design change C4): address, landmark, hours and parking, with plain links to
+ * Location card (D-044, design change C4): address, landmarks, metro, hours and parking, with plain links to
  * Google Maps. Replaces the map slot. No map embed, map script or map image: a live embed would load a
  * third-party script (CLAUDE.md §4 rule 12), and we do not draw a map of our own.
  */
@@ -17,7 +17,8 @@ const { headingLevel: H = 'h3', title = 'Find us', class: className } = Astro.pr
 const a = site.address;
 
 const rows: { icon: IconName; label: string; lines: string[] }[] = [
-  { icon: 'navigation', label: 'Area', lines: [`${a.locality}, ${a.area}`] },
+  { icon: 'navigation', label: 'Area', lines: [`${a.locality}, ${a.area}.`, site.gettingHere.landmarks] },
+  { icon: 'train', label: 'Metro', lines: [site.gettingHere.metro] },
   { icon: 'clock', label: 'Hours', lines: [site.hours.long] },
   { icon: 'parking', label: 'Parking', lines: [site.parking] },
 ];
