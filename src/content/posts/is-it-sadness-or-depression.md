@@ -55,7 +55,7 @@ If you have thoughts of ending your life, please do not wait for an appointment.
 
 **Talk to someone you trust.** Saying it out loud to a family member or friend is a first step, and they can help you find care.
 
-**See a doctor.** Your family doctor or a psychiatrist can assess you. A psychiatrist is a medical doctor who specialises in mental health. You do not need a referral to book.
+**See a doctor.** Your family doctor or a psychiatrist can assess you. A psychiatrist is a medical doctor who specialises in mental health.
 
 **Know what to expect.** At the first visit, the psychiatrist asks about your mood, sleep, appetite, energy and daily life, checks for physical causes such as thyroid problems or anaemia, and may ask you to fill in a short questionnaire. Then you agree a plan together.
 

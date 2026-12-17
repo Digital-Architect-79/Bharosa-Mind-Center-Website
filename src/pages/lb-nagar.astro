@@ -19,7 +19,7 @@ import MapCard from '@/components/network/MapCard.astro';
 import Network from '@/components/home/Network.astro';
 import { routes, site } from '@/lib/site';
 import entrance from '@/assets/branches/lb-nagar/entrance.webp';
-import reception from '@/assets/branches/lb-nagar/reception.webp';
+import waitingHall from '@/assets/branches/lb-nagar/waiting-hall.webp';
 import ward from '@/assets/branches/lb-nagar/ward.webp';
 import patientBays from '@/assets/branches/lb-nagar/patient-bays.webp';
 import consultationRoom from '@/assets/branches/lb-nagar/consultation-room.webp';
@@ -107,12 +107,12 @@ const crumbs = [
         cols={4}
         label="Photos of the LB Nagar hospital"
         captions={[
-          'Design render of the reception at the LB Nagar hospital',
+          'Waiting hall with the pharmacy and diagnostics counters at the LB Nagar hospital',
           'Inpatient ward at the LB Nagar hospital',
           'Design render of the curtained patient bays at the LB Nagar hospital',
           'Consultation room at the LB Nagar hospital',
         ]}
-        photos={[reception, ward, patientBays, consultationRoom]}
+        photos={[waitingHall, ward, patientBays, consultationRoom]}
       />
     </div>
   </section>

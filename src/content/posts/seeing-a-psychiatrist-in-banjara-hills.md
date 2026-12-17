@@ -33,7 +33,7 @@ seo:
   title: "Psychiatrist in Banjara Hills: 6 tips"
   description: "When to see a psychiatrist in Banjara Hills, what they do, and six things to check before you book, so you can choose care with confidence."
 ---
-If low mood, worry, poor sleep, drinking or unusual experiences have lasted more than two weeks, or are affecting your work, studies or family life, it is a good time to see a psychiatrist in Banjara Hills or wherever you live. A psychiatrist is a medical doctor who specialises in mental health. You do not need a referral, and you do not have to wait until things are severe.
+If low mood, worry, poor sleep, drinking or unusual experiences have lasted more than two weeks, or are affecting your work, studies or family life, it is a good time to see a psychiatrist in Banjara Hills or wherever you live. A psychiatrist is a medical doctor who specialises in mental health. You do not have to wait until things are severe.
 
 **If you are thinking about ending your life or harming yourself, do not wait for an appointment. Call 112, or go to the nearest hospital emergency department.**
 
@@ -82,7 +82,6 @@ Fees are a fair question too. You should be told the consultation fee before you
 
 ## Before your visit
 
-- **No referral needed.** You can book directly, for yourself or for a family member.
 - **In person, by video or by phone.** Many people start in person. Video or phone can suit follow-ups.
 - **What to bring.** Earlier prescriptions, test reports, and the medicines you take now in their strips or bottles.
 - **Family is welcome.** A relative or friend can come with you. The doctor may also spend part of the visit with you alone, so you can speak freely.

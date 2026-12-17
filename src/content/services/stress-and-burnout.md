@@ -10,7 +10,6 @@ order: 310
 eyebrow: "Concern"
 facts:
   - { icon: map-pin, text: "In person at Banjara Hills" }
-  - { icon: check, text: "No referral needed" }
 signsLead: "Stress is part of life. It is worth talking to someone when it does not ease, even after a break, or when it starts to show in your body and relationships."
 signs:
   - "Feeling exhausted most days, even after rest"
@@ -27,6 +26,6 @@ treatments:
   - { icon: sun, title: "A practical plan", text: "Sleep, activity, breaks and workload changes you can keep, reviewed with you." }
 related: [anxiety, sleep, depression, counselling-and-therapy]
 seoTitle: "Stress and burnout help, Banjara Hills"
-seoDescription: "Help for work and life stress and burnout at Bharosa Mind Center, Banjara Hills, Hyderabad: an assessment, counselling and a practical plan. No referral needed."
+seoDescription: "Help for work and life stress and burnout at Bharosa Mind Center, Banjara Hills, Hyderabad: an assessment, counselling and a practical plan."
 reviewedOn: 2026-11-13
 ---

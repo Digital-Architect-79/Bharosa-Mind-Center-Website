@@ -45,6 +45,20 @@ export const site = {
   },
   parking: 'Parking is available at the centre.',
   /**
+   * Nearest metro and landmarks, from OpenStreetMap (2026-12-17, owner: "check from Google Maps"). Distances are in a straight
+   * line, so the text says "about"; the walk or drive is longer.
+   */
+  /** The patient app, "Bharosa: Talk to a Clinician" (store links from bharosaconnect.com, owner 2026-12-17). */
+  app: {
+    name: 'Bharosa: Talk to a Clinician',
+    playStore: 'https://play.google.com/store/apps/details?id=com.bharosaconnect.app',
+    appStore: 'https://apps.apple.com/in/app/id6823255403',
+  },
+  gettingHere: {
+    metro: 'Nearest metro: Road No. 5 Jubilee Hills station on the Blue Line, about 1.6 km away.',
+    landmarks: 'Near Asha Hospital, the Nandi Nagar bus stop and Banjara Hills Police Station.',
+  },
+  /**
    * Fees are not printed on the website (owner, 2026-11-13): online booking shows the fee before payment, and the
    * front desk tells callers and walk-ins. The amounts live in the database settings (booking.appointment_types).
    */

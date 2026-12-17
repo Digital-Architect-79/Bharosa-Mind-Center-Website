@@ -27,7 +27,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     `- Email: ${site.email}`,
     `- Address: ${fullAddress()}, ${site.address.region}, India`,
     `- Hours: ${site.hours.long}`,
-    `- Booking: by phone, WhatsApp or the request form at ${url(routes.requestCallback)}. No referral is needed.`,
+    `- Booking: by phone, WhatsApp or the request form at ${url(routes.requestCallback)}.`,
     '',
     'Website content is general information, not a diagnosis or medical advice. FAQ answers and articles are published after review by a psychiatrist. The site lists facts only: no ratings, testimonials or outcome claims.',
     '',

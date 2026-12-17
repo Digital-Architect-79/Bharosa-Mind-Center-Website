@@ -4,7 +4,7 @@
 title: "Psychiatry consultation"
 h1: "Psychiatry consultation in Banjara Hills"
 summary: "An unhurried assessment with a psychiatrist, a written plan, and follow-up visits."
-lead: "For adults, teenagers with a parent, and families worried about someone. At Bharosa Mind Center, Banjara Hills, you talk with a psychiatrist about what is happening, hear what they think is going on, and leave with a written plan. Book by phone, WhatsApp or the request form. No referral is needed."
+lead: "For adults, teenagers with a parent, and families worried about someone. At Bharosa Mind Center, Banjara Hills, you talk with a psychiatrist about what is happening, hear what they think is going on, and leave with a written plan. Book by phone, WhatsApp or the request form."
 icon: user
 department: psychiatry
 order: 5
@@ -40,6 +40,6 @@ related: [second-opinion, counselling-and-therapy, depression, anxiety]
 doctors: [dr-a-uday-kiran]
 doctorsTitle: "Your psychiatrist"
 seoTitle: "Psychiatry consultation, Banjara Hills"
-seoDescription: "A psychiatry consultation at Bharosa Mind Center, Banjara Hills, Hyderabad: an unhurried assessment, a written plan and follow-up visits. No referral needed."
+seoDescription: "A psychiatry consultation at Bharosa Mind Center, Banjara Hills, Hyderabad: an unhurried assessment, a written plan and follow-up visits."
 reviewedOn: 2026-11-13
 ---

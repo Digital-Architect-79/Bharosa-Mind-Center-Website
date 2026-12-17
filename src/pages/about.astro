@@ -64,7 +64,18 @@ const leadership = leaders.map((p) => {
 });
 
 // In the media (72:1772). The clipping is the Bharosa article only, cropped from the page (owner, 2026-12-14).
-const outlets = ['Suman TV', 'Prime9', 'Signature Studios', 'Vaartha', 'Udyama Bharat', 'Andhra Prabha'];
+// Press and TV, with the interview where one is online (links from bharosahospitals.com, owner 2026-12-17). Plain links
+// to YouTube: no embed, no script (CLAUDE.md §10).
+const outlets: { name: string; href?: string }[] = [
+  { name: 'Suman TV', href: 'https://www.youtube.com/watch?v=Y1y-s13sZcQ' },
+  { name: 'Prime9' },
+  { name: 'Signature Studios', href: 'https://www.youtube.com/watch?v=1xBw4gLNI3U' },
+  { name: 'LS360 TV', href: 'https://www.youtube.com/watch?v=UNku4buoNg0' },
+  { name: 'Poora Local TV', href: 'https://www.youtube.com/watch?v=VC6XVFouhZY' },
+  { name: 'Vaartha' },
+  { name: 'Udyama Bharat' },
+  { name: 'Andhra Prabha' },
+];
 const clipping = {
   src: timesProfilingClip,
   alt: 'Newspaper article titled "Mental Health is as Important as Physical Health: Bharosa’s Focus on Awareness and Care", with a photo of Dr. A. Uday Kiran',
@@ -312,7 +323,17 @@ const crumbs = [
       <div class="flex flex-col gap-8 lg:gap-12">
         <Heading id="media-title" title="Bharosa in the news" />
         <ul class="flex flex-wrap gap-x-10 gap-y-3 lg:gap-x-14">
-          {outlets.map((o) => <li class="text-h3 text-ink-2">{o}</li>)}
+          {outlets.map((o) => (
+            <li class="text-h3 text-ink-2">
+              {o.href ? (
+                <a href={o.href} rel="noopener" target="_blank" class="underline decoration-line-strong underline-offset-4 hover:text-ink hover:decoration-2">
+                  {o.name}<span class="sr-only"> interview on YouTube (opens in a new tab)</span>
+                </a>
+              ) : (
+                o.name
+              )}
+            </li>
+          ))}
         </ul>
       </div>
       <figure class="flex flex-col gap-3">

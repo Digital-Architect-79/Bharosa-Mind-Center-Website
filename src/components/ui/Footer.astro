@@ -14,6 +14,12 @@ const headCls = 'text-eyebrow text-yellow';
         <Logo tone="onDark" size="footer" class="w-[218px]" />
         <p class="text-small font-semibold text-yellow">{site.legalLine}</p>
         <p class="text-small">{footerDescriptor}</p>
+        <p class="text-small">
+          Get the Bharosa app on{' '}
+          <a class="text-inverse underline underline-offset-2 hover:text-yellow" href={site.app.playStore} rel="noopener" target="_blank">Google Play</a>
+          {' or the '}
+          <a class="text-inverse underline underline-offset-2 hover:text-yellow" href={site.app.appStore} rel="noopener" target="_blank">App Store</a>.
+        </p>
       </div>
       <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-10 xl:flex-1">
         <nav aria-labelledby="f-care" class="flex flex-col gap-3">
