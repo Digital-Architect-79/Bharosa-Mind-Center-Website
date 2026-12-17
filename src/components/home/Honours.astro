@@ -52,7 +52,7 @@ import { routes } from '@/lib/site';
               </div>
               <div class="flex flex-1 flex-col gap-2 border-t border-line p-5 lg:p-6">
                 <p class="flex items-center gap-2 text-eyebrow uppercase text-ink-2">
-                  <Icon name="award" size={16} class="text-yellow" />
+                  <Icon name={h.icon ?? 'award'} size={16} class="text-yellow" />
                   {h.who}{h.when && <> · {h.when}</>}
                 </p>
                 <h3 class="text-h4 text-ink">
