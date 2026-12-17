@@ -7,6 +7,6 @@ icon: heart
 department: sexual-health
 order: 110
 featured: true
-seoDescription: "Sexual and marital care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
+seoDescription: "Sexual and marital care at Bharosa Mind Center, Nandi Nagar Road, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---

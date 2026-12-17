@@ -17,8 +17,8 @@ To see the current list: `ALLOW_PLACEHOLDERS=1 node scripts/check-placeholders.m
 ### A1. Branch facts (shown on every page)
 | Item | Shown as now | Where to change it |
 |---|---|---|
-| Address | **done (D-049, D-051):** 82-120/120/31, Road No. 14, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad 500034. Door number as on the GPS-stamped site photo, used as is by the owner's decision | `src/lib/site.ts` → `address` |
-| Exact map pin | **done:** 17.419961, 78.433759 (maps and directions links use it) | `lib/site.ts` → `mapsUrl` |
+| Address | **done (owner, 2026-12-17, as on the Google Business Profile):** 82-120/120/3, 2nd floor, Nandi Nagar Road, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad, Telangana 500034; pin 17.4199508, 78.4337035. Was (D-049, D-051): 82-120/120/31, Road No. 14, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad 500034. Door number as on the GPS-stamped site photo, used as is by the owner's decision | `src/lib/site.ts` → `address` |
+| Exact map pin | **done:** 17.4199508, 78.4337035, the Google Business Profile pin (owner, 2026-12-17); "Open in Google Maps" opens the profile itself | `lib/site.ts` → `mapsUrl`, `directionsUrl` |
 | Opening hours | **done:** open 24 hours, every day | `lib/site.ts` → `hours` |
 | Parking | **done:** parking available at the centre | `lib/site.ts` → `parking` |
 | Services at Banjara Hills | **done:** all services in the catalogue | `components/services/catalogue.ts` |

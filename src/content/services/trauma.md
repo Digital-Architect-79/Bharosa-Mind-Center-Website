@@ -7,6 +7,6 @@ icon: life-buoy
 department: psychology
 order: 120
 featured: true
-seoDescription: "Trauma and PTSD care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
+seoDescription: "Trauma and PTSD care at Bharosa Mind Center, Nandi Nagar Road, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---

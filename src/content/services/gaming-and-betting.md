@@ -7,6 +7,6 @@ icon: sparkle
 department: de-addiction
 order: 70
 featured: true
-seoDescription: "Gaming and betting care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
+seoDescription: "Gaming and betting care at Bharosa Mind Center, Nandi Nagar Road, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---

@@ -22,17 +22,21 @@ export const site = {
   /** Call-back promise on the request form (owner, 2026-11-28). The centre is open 24 hours. */
   callbackTime: 'usually within 2 hours',
   lbNagarEmergency: { display: '+91 95050 58886', tel: '+919505058886' },
+  /**
+   * As on the Google Business Profile (owner, 2026-12-17): 82-120/120/3, 2nd floor, Nandi Nagar Rd, GS Nagar, Nandi Nagar,
+   * Banjara Hills, Hyderabad, Telangana 500034. It replaces the door number and "Road No. 14" read from a site photo (D-049).
+   */
   address: {
-    building: '82-120/120/31',
+    building: '82-120/120/3, 2nd floor',
     locality: 'GS Nagar, Nandi Nagar',
-    street: 'Road No. 14',
+    street: 'Nandi Nagar Road',
     area: 'Banjara Hills',
     city: 'Hyderabad',
     region: 'Telangana',
     postalCode: '500034',
     country: 'IN',
-    /** Exact pin, from the owner's site photo (2026-11-13). */
-    geo: { lat: 17.419961, lng: 78.433759 },
+    /** The pin of the Google Business Profile (owner, 2026-12-17). */
+    geo: { lat: 17.4199508, lng: 78.4337035 },
   },
   hours: {
     short: 'Open 24 hours, every day',
@@ -71,9 +75,12 @@ export const site = {
     insurance: 'many health insurance policies are accepted; the front desk can check yours before your visit',
     referral: 'your psychiatrist refers you directly, and the Bharosa team arranges the admission or stay with you and your family',
   },
-  /** Plain links only: no map embed or map script on the site (CLAUDE.md §4 rule 12). Update both with the exact pin. */
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=17.419961%2C78.433759',
-  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=17.419961%2C78.433759',
+  /**
+   * Plain links only: no map embed or map script on the site (CLAUDE.md §4 rule 12). `mapsUrl` opens the hospital's Google
+   * Business Profile (its listing ID, from the owner's Maps link of 2026-12-17); directions go to the same pin.
+   */
+  mapsUrl: 'https://maps.google.com/?cid=11323773061178554587',
+  directionsUrl: 'https://www.google.com/maps/dir/?api=1&destination=17.4199508%2C78.4337035',
   patientPortalUrl: null as string | null, // Phase 3
   /** The network's own profiles, as linked from bharosahospitals.com (owner, 2026-11-13; D-051). */
   social: [

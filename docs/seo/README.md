@@ -7,7 +7,7 @@ Plan* (90 days), adopted in decision **D-046** (`docs/decisions.md`).
 - The website is built but is still a hidden preview. `bharosamindcenter.com` still points at a parking
   page.
 - The hospital building is under construction.
-- Confirmed 2026-11-13 (D-049): the address (82-120/120/31, Road No. 14, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad 500034), map pin, 24-hour opening
+- Confirmed 2026-11-13 (D-049), address corrected 2026-12-17 to match the Google Business Profile (82-120/120/3, 2nd floor, Nandi Nagar Road, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad, Telangana 500034): the address, map pin, 24-hour opening
   every day, parking, and that all services run here. Fees are not published (shown at online booking). Still
   open: the opening date and the doctor list (only Dr. A. Uday Kiran is confirmed). The Citation master sheet in
   `seo-trackers.xlsx` still shows the old "to confirm" values; use the facts above.
