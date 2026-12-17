@@ -74,6 +74,11 @@ export const doctor = defineType({
       ]}],
     }),
     defineField({name: 'quote', title: 'Quote', group: 'profile', type: 'object', fields: [{name: 'text', type: 'text', rows: 3}, {name: 'attribution', type: 'string'}]}),
+    defineField({
+      name: 'research', title: 'Research band', description: 'W-15: one line about published work, and its caption. Facts only.',
+      group: 'profile', type: 'object', fields: [{name: 'text', type: 'text', rows: 2}, {name: 'caption', type: 'string'}],
+    }),
+    defineField({name: 'booksTitle', title: 'Books: title', description: 'Default "Books"; for example "Books edited"', type: 'string', group: 'profile'}),
     defineField({name: 'journeyTitle', title: 'Journey: title', description: 'Default "Training and milestones"', type: 'string', group: 'profile'}),
     defineField({
       name: 'pronoun', title: 'Pronoun for section titles', description: '"What she helps with". Leave empty for titles without a pronoun.',
@@ -90,6 +95,9 @@ export const doctor = defineType({
       ], preview: {select: {title: 'title', subtitle: 'text'}}}],
     }),
     defineField({name: 'focusLead', title: 'Areas of focus: lead', type: 'text', rows: 2, group: 'care'}),
+    defineField({name: 'focusTitle', title: 'Areas of focus: title', description: 'Default "What she helps with"; W-15 "What Dr. Patley treats"', type: 'string', group: 'care'}),
+    defineField({name: 'focusColumns', title: 'Areas of focus: cards per row', type: 'number', options: {list: [3, 4]}, initialValue: 3, group: 'care'}),
+    defineField({name: 'focusAfterAbout', title: 'Areas of focus right after About (W-15)', type: 'boolean', initialValue: false, group: 'care'}),
     defineField({
       name: 'therapies', title: 'Therapies offered', group: 'care', type: 'array',
       of: [{type: 'object', fields: [

@@ -115,6 +115,9 @@ const doctors = defineCollection({
         .array(z.object({ title: z.string(), text: z.string(), cover: image().optional(), coverAlt: z.string().optional() }))
         .default([]),
       quote: z.object({ text: z.string(), attribution: z.string() }).optional(),
+      /** W-15 Research band (Figma 293:2771): a count of published work and its caption. */
+      research: z.object({ text: z.string(), caption: z.string() }).optional(),
+      booksTitle: z.string().optional(), // default "Books"; W-15 uses "Books edited"
       journeyTitle: z.string().optional(), // default "Training and milestones"; W-14 uses "Training and experience"
       /** Section titles: "What she helps with", "Therapies she offers". Without it the titles use no pronoun. */
       pronoun: z.enum(['she', 'he']).optional(),
@@ -124,6 +127,9 @@ const doctors = defineCollection({
         .array(z.object({ icon: z.enum(PROFILE_ICONS), title: z.string(), text: z.string() }))
         .default([]),
       focusLead: z.string().optional(), // one line under "What she helps with"
+      focusTitle: z.string().optional(), // W-15: "What Dr. Patley treats"; default "What she helps with"
+      focusColumns: z.union([z.literal(3), z.literal(4)]).default(3), // cards per row on desktop (W-15: 4)
+      focusAfterAbout: z.boolean().default(false), // W-15 order: the cards come right after About
       therapies: z.array(z.object({ name: z.string(), text: z.string() })).default([]),
       /** Assessments offered, without prices: fees are shown in the booking flow only (owner, 2026-12-15). */
       assessments: z.array(z.object({ name: z.string(), tools: z.string().optional() })).default([]),

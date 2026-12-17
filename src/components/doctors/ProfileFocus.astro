@@ -1,6 +1,7 @@
 ---
 /**
- * W-14 Areas of focus (Figma 247:2567): section header + equal cards, three per row on desktop.
+ * W-14 Areas of focus (Figma 247:2567): section header + equal cards, three per row on desktop. W-15 Conditions
+ * (Figma 294:2775) uses the same section with its own title and four cards per row (`focusTitle`, `focusColumns`).
  * From `focusAreas`. Renders nothing when empty. Medical text: published only after review (rule 6).
  */
 import type { CollectionEntry } from 'astro:content';
@@ -11,17 +12,17 @@ interface Props {
   doctor: CollectionEntry<'doctors'>;
 }
 
-const { focusAreas, focusLead, pronoun, shortName, name } = Astro.props.doctor.data;
+const { focusAreas, focusLead, focusTitle, focusColumns, pronoun, shortName, name } = Astro.props.doctor.data;
 ---
 {focusAreas.length > 0 && (
   <section class="section-y bg-surface" aria-labelledby="focus-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
       <SectionHeader
         id="focus-title"
-        title={`What ${pronoun ?? shortName ?? name} helps with`}
+        title={focusTitle ?? `What ${pronoun ?? shortName ?? name} helps with`}
         lead={focusLead}
       />
-      <ul class="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+      <ul class:list={['grid gap-4 md:grid-cols-2 md:gap-6', focusColumns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
         {focusAreas.map((f) => (
           <li class="flex">
             <ServiceCard icon={f.icon} title={f.title} description={f.text} class="w-full" />

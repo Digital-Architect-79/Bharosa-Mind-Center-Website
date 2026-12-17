@@ -1,0 +1,63 @@
+---
+# W-15 Psychiatrist profile (Figma 293:2657), 2026-12-18. Facts only (NMC 2026), as on the design from his CV.
+# Not yet known, so left out (a missing fact renders as nothing): his Telangana registration number, his consulting days
+# and hours at Banjara Hills, a consented photo and the book covers (CLIENT_INPUTS.md).
+# The conditions he treats ("What Dr. Patley treats") are medical text: they stay in the Sanity draft until approved
+# (rule 6), so they are not in this fallback file.
+name: "Dr. Rahul Patley"
+shortName: "Dr. Patley"
+role: "Consultant Psychiatrist"
+headline: "Consultant Psychiatrist · Addiction, community and digital psychiatry"
+degrees:
+  - "MBBS"
+  - "MD (Psychiatry)"
+qualifications: "MBBS, Osmania Medical College · MD (Psychiatry), NIMHANS, Bengaluru"
+highlight: "Post-doctoral Fellowship, NIMHANS"
+languages:
+  - "English"
+  - "Hindi"
+  - "Telugu"
+  - "Kannada"
+focus:
+  - "Addiction"
+  - "Depression & anxiety"
+  - "Bipolar & psychosis"
+  - "Older adults"
+specialties:
+  - psychiatry
+  - addiction
+branch: banjara-hills
+order: 1.5
+bookable: true
+listed: true
+pronoun: he
+consultLine: "Psychiatry, in person or online"
+aboutLead: "Psychiatric care built on training at NIMHANS and work across India and Australia."
+schedule:
+  - { day: "Mode", time: "In person or online" }
+  - { day: "Languages", time: "English, Hindi, Telugu, Kannada" }
+scheduleConfirmed: true
+scheduleNote: "Call the front desk for his consulting days and times."
+journeyTitle: "Training and career"
+journey:
+  - { when: "MBBS", title: "Bachelor of Medicine and Surgery", text: "Osmania Medical College, Hyderabad" }
+  - { when: "MD", title: "MD (Psychiatry), NIMHANS, Bengaluru" }
+  - { when: "Fellowship", title: "Post-doctoral Fellowship, Community Mental Health", text: "NIMHANS, Bengaluru" }
+  - { when: "Australia", title: "Psychiatrist, Mental Health Unit", text: "Monash Health, Victoria" }
+  - { when: "Faculty", title: "Assistant Professor of Psychiatry", text: "NIMHANS, Bengaluru" }
+  - { when: "Course", title: "Leadership Management Course for Psychiatrists", text: "Royal Australian and New Zealand College of Psychiatrists" }
+recognition:
+  - { title: "T.S. Srinivasan Bursary, 2018", text: "International Neuropsychiatry Association" }
+  - { title: "SERWICE programme recognition", text: "NIMHANS, for work in 2016–2019" }
+featuredIn: "Andhra Pradesh State Pratibha Award (2003). National delegate, Y20 Consultation Summit (2023). Trainer in WHO-SEARO programmes for health workers from Bhutan."
+booksTitle: "Books edited"
+books:
+  - { title: "Primary Care Psychiatry", text: "A Clinician’s Companion. NIMHANS Publication No. 257, 2024." }
+  - { title: "Handbook for Lay Counsellors", text: "NIMHANS Publication No. 243, 2023." }
+research:
+  text: "41 research articles, 35 book and manual chapters, and 2 books for doctors and counsellors."
+  caption: "Research and publications by Dr. Rahul Patley"
+---
+Dr. Rahul Patley completed his MBBS at Osmania Medical College, Hyderabad, then his MD in Psychiatry and a post-doctoral fellowship in Community Mental Health at NIMHANS, Bengaluru. He has worked as a psychiatrist with Monash Health in Melbourne and as Assistant Professor of Psychiatry at NIMHANS.
+
+His clinical work covers adult and child psychiatry, addiction, psychiatric emergencies, older adults and consultation-liaison care. At Banjara Hills he sees patients in person and online, and plans care with the centre’s psychologists.
