@@ -8,6 +8,6 @@ department: child-and-teen
 order: 90
 featured: true
 seoTitle: "Child psychiatry in Banjara Hills"
-seoDescription: "Child and teen care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
+seoDescription: "Child and teen care at Bharosa Mind Center, Nandi Nagar Road, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---

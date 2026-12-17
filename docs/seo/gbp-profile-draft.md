@@ -39,7 +39,7 @@ The same facts go into every other listing; the master copy is the **Citation ma
 | Primary category | Psychiatric hospital | To confirm (check the exact name in Google's category list) |
 | Secondary categories | Psychiatrist; Mental health service | To confirm |
 | Secondary, only if true at Banjara Hills | Psychologist (clinical psychologists on staff); Addiction treatment center (outpatient de-addiction); Child psychiatrist (a child psychiatrist on staff); Counselor; Marriage counselor | Add each only when confirmed |
-| Address | 82-120/120/31, Road No. 14, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad, Telangana 500034 (pin 17.419961, 78.433759) | Approved |
+| Address | 82-120/120/3, 2nd floor, Nandi Nagar Rd, GS Nagar, Nandi Nagar, Banjara Hills, Hyderabad, Telangana 500034 (pin 17.4199508, 78.4337035), as on the live profile: https://maps.google.com/?cid=11323773061178554587 (owner, 2026-12-17) | Approved |
 | Service area | Leave empty (patients visit the hospital) | — |
 | Phone | +91 93918 51459 | Approved |
 | Website | `https://bharosamindcenter.com/` (form to confirm at launch) | After launch |

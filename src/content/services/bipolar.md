@@ -7,6 +7,6 @@ icon: sun
 department: psychiatry
 order: 40
 featured: true
-seoDescription: "Bipolar disorder care at Bharosa Mind Center, Road No. 14, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
+seoDescription: "Bipolar disorder care at Bharosa Mind Center, Nandi Nagar Road, Banjara Hills, Hyderabad. Psychiatrists and psychologists from Bharosa Neuro Psychiatry Hospital."
 reviewedOn: 2026-11-13
 ---

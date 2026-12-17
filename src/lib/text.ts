@@ -2,7 +2,7 @@
  * Small text helpers for headings and short labels (site review 2026-12-13).
  *
  * `keepName` glues titles and initials to the name that follows ("Dr. A. Uday Kiran" never breaks as "Dr. A." /
- * "Uday Kiran") and keeps short place names whole ("LB Nagar", "Road No. 14"). It inserts no-break spaces
+ * "Uday Kiran") and keeps short place names whole ("LB Nagar", "Road No. 5"). It inserts no-break spaces
  * (U+00A0), so use it only for visible text, never for structured data, URLs or attributes that are compared.
  */
 const NBSP = ' ';
