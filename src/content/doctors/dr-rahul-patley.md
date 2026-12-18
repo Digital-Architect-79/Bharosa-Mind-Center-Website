@@ -2,8 +2,7 @@
 # W-15 Psychiatrist profile (Figma 293:2657), 2026-12-18. Facts only (NMC 2026), as on the design from his CV.
 # Not yet known, so left out (a missing fact renders as nothing): his Telangana registration number, his consulting days
 # and hours at Banjara Hills, a consented photo and the book covers (CLIENT_INPUTS.md).
-# The conditions he treats ("What Dr. Patley treats") are medical text: they stay in the Sanity draft until approved
-# (rule 6), so they are not in this fallback file.
+# The conditions he treats ("What Dr. Patley treats") are medical text, approved by the owner on 2026-12-18 (rule 6).
 name: "Dr. Rahul Patley"
 shortName: "Dr. Patley"
 role: "Consultant Psychiatrist"
@@ -54,6 +53,19 @@ booksTitle: "Books edited"
 books:
   - { title: "Primary Care Psychiatry", text: "A Clinician’s Companion. NIMHANS Publication No. 257, 2024." }
   - { title: "Handbook for Lay Counsellors", text: "NIMHANS Publication No. 243, 2023." }
+focusTitle: "What Dr. Patley treats"
+focusColumns: 4
+focusAfterAbout: true
+focusLead: "Outpatient psychiatric care for adults, children and older adults, with addiction as a particular focus."
+focusAreas:
+  - { icon: life-buoy, title: "Alcohol and drug use", text: "Alcohol, cannabis, opioids and nicotine, with safe withdrawal." }
+  - { icon: cloud-rain, title: "Depression", text: "Low mood, loss of interest and energy lasting weeks." }
+  - { icon: activity, title: "Anxiety and panic", text: "Constant worry, panic attacks and physical anxiety." }
+  - { icon: sun, title: "Bipolar disorder", text: "Highs and lows in mood, and care to prevent relapse." }
+  - { icon: lightbulb, title: "Psychosis", text: "Hearing voices, unusual beliefs and long-term recovery." }
+  - { icon: repeat, title: "OCD", text: "Intrusive thoughts and repeated checking or cleaning." }
+  - { icon: smile, title: "Child and adolescent", text: "Behaviour, attention, mood and school difficulties." }
+  - { icon: users, title: "Older adults", text: "Memory problems, late-life depression and behaviour." }
 research:
   text: "41 research articles, 35 book and manual chapters, and 2 books for doctors and counsellors."
   caption: "Research and publications by Dr. Rahul Patley"
