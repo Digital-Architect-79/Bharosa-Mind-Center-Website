@@ -1,13 +1,14 @@
 ---
 /**
  * W-01 Services (32:150) / M-01 Services (40:115). Rows come from the `services` collection.
- * An editorial list rather than a grid of icon cards (C8): name, one line, an arrow. Three columns on desktop,
- * one on phones. The department links under the heading jump to the groups on /services/.
+ * One illustrated card per condition (owner, 2026-12-18, like the doctors' own sites; before that a text list, C8):
+ * four per row on desktop, compact rows with a thumbnail on phones. The department links under the cards jump to the
+ * groups on /services/.
  */
 import { getCollection } from 'astro:content';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Button from '@/components/ui/Button.astro';
-import Icon from '@/components/ui/Icon.astro';
+import ArtCard from '@/components/ui/ArtCard.astro';
 import { routes } from '@/lib/site';
 import { departments } from '@/lib/departments';
 
@@ -25,16 +26,10 @@ const featured = all.filter((s) => s.data.featured).sort((a, b) => a.data.order 
       <Button href={routes.services} variant="secondary" iconAfter="arrow-right" class="hidden lg:inline-flex">All {all.length} services</Button>
     </div>
 
-    <ul class="grid border-b border-line md:grid-cols-2 md:gap-x-10 lg:grid-cols-3 lg:gap-x-14" aria-label="Conditions">
+    <ul class="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-4 lg:gap-6" aria-label="Conditions">
       {featured.map((s) => (
-        <li class="border-t border-line">
-          <a href={routes.service(s.id)} class="group flex items-start gap-4 py-5 lg:py-6">
-            <span class="flex min-w-0 flex-1 flex-col gap-1">
-              <span class="text-h4 text-ink decoration-yellow decoration-2 underline-offset-4 group-hover:underline">{s.data.title}</span>
-              <span class="text-small text-ink-2 max-md:hidden">{s.data.summary}</span>
-            </span>
-            <Icon name="arrow-right" size={20} class="mt-1 shrink-0 text-ink-2 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink" />
-          </a>
+        <li class="flex">
+          <ArtCard art={s.id} title={s.data.title} text={s.data.summary} href={routes.service(s.id)} shortOnPhone class="w-full" />
         </li>
       ))}
     </ul>

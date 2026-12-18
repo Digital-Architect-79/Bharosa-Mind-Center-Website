@@ -9,6 +9,7 @@
 import DoctorCard from '@/components/ui/DoctorCard.astro';
 import DoctorFeature from '@/components/ui/DoctorFeature.astro';
 import Icon from '@/components/ui/Icon.astro';
+import Art from '@/components/ui/Art.astro';
 import { routes } from '@/lib/site';
 import { listedDoctors } from '@/lib/doctors';
 
@@ -31,10 +32,15 @@ const filters: { value: 'all' | Specialty; label: string }[] = [
 ---
 <section class="doctor-directory bg-linen" aria-labelledby="doctors-title">
   <div class="container-page flex flex-col items-start gap-5 pt-8 pb-8 lg:pt-12 lg:pb-10">
-    <h1 id="doctors-title" class="text-h1 text-ink">Doctors at Bharosa Mind Center</h1>
-    <p class="max-w-[720px] text-body-l text-ink-2">
-      Every doctor here also works with the wider Bharosa team, so your care continues if you ever need our hospital in LB Nagar.
-    </p>
+    <div class="grid w-full items-center gap-5 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16">
+      <div class="flex flex-col items-start gap-5">
+        <h1 id="doctors-title" class="text-h1 text-ink">Doctors at Bharosa Mind Center</h1>
+        <p class="max-w-[720px] text-body-l text-ink-2">
+          Every doctor here also works with the wider Bharosa team, so your care continues if you ever need our hospital in LB Nagar.
+        </p>
+      </div>
+      <Art name="doctors-team" width={440} live class="hidden w-full lg:block" />
+    </div>
     {showFilter && (
       <fieldset class="w-full">
         <legend class="sr-only">Show doctors by area</legend>

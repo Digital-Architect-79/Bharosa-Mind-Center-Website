@@ -7,6 +7,7 @@
  */
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
+import Art from '@/components/ui/Art.astro';
 import RequestForm from '@/components/contact/RequestForm.astro';
 import { bookingMode, routes, site } from '@/lib/site';
 
@@ -16,8 +17,8 @@ const link = 'group inline-flex items-center gap-1.5 text-body font-semibold tex
 ---
 <section id="visit" class="bg-surface pb-12 lg:pb-24" aria-labelledby="cta-title">
   <div class="container-page">
-    <div class="grid gap-10 rounded-2xl bg-yellow p-7 md:p-10 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16 lg:p-14">
-      <div class="flex flex-col items-start gap-8">
+    <div class="relative grid gap-10 overflow-hidden rounded-2xl bg-yellow p-7 md:p-10 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16 lg:p-14">
+      <div class="flex flex-col items-start gap-8 lg:pb-[250px]">
         <div class="flex flex-col items-start gap-4">
           <h2 id="cta-title" class="text-h1 text-ink">Take the first step, at your own pace</h2>
           <p class="text-body-l text-ink lg:max-w-[520px]">
@@ -40,6 +41,8 @@ const link = 'group inline-flex items-center gap-1.5 text-body font-semibold tex
             </a>
           </div>
         </div>
+        {/* Large screens: the doorway stands on the bottom edge of the panel, under the text. */}
+        <Art name="first-step" width={560} live class="pointer-events-none absolute bottom-0 left-0 hidden w-[min(560px,46%)] rounded-none lg:block" />
       </div>
 
       <div class="flex w-full flex-col gap-4 self-start">

@@ -7,6 +7,7 @@
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
+import Art from '@/components/ui/Art.astro';
 import { bookLabel, routes } from '@/lib/site';
 
 const concerns = [
@@ -26,7 +27,7 @@ const concerns = [
 ];
 const MAX = 3;
 ---
-<section class="section-y bg-linen" aria-labelledby="concern-title">
+<section class="overflow-hidden bg-linen pt-(--section-y)" aria-labelledby="concern-title">
   <div class="container-page flex flex-col items-center gap-6 lg:gap-10">
     <SectionHeader
       id="concern-title"
@@ -62,6 +63,8 @@ const MAX = 3;
       </div>
     </form>
   </div>
+  {/* Many paths, one door: the full width of the page. Phones show the middle of it, with the centre. */}
+  <Art name="panorama" width={1440} class="mt-2 aspect-auto h-[170px] w-full rounded-none object-bottom md:h-[230px] lg:mt-0 lg:h-[300px]" />
 </section>
 
 <script>

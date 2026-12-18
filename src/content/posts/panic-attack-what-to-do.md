@@ -3,8 +3,8 @@ title: "Panic attack or something else? What to do during one and afterwards"
 excerpt: "What a panic attack feels like, why chest pain or breathlessness needs a medical check first, what to do during an attack and when to get help."
 lead: "A panic attack is frightening but passes. The first step is making sure it is not a medical emergency."
 category: "Anxiety"
-cover: "../../assets/blog/panic-attack-what-to-do.svg"
-coverAlt: "Illustration of breathing circles and a calm wave"
+cover: "../../assets/art/care-breathing.svg"
+coverAlt: "Illustration of a person sitting on a hillside, breathing slowly"
 publishedOn: 2026-11-12
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran

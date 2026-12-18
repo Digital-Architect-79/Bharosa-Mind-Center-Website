@@ -1,0 +1,58 @@
+---
+/**
+ * Card with an illustration (Figma page "22 Web · Illustrations", Web/ArtCard): drawing on top, title, one or two lines.
+ * Phones: a compact row with a square thumbnail, so a long list stays quick to scan. With `href` the whole card is the
+ * link. Used for conditions, services, treatments, areas of focus, therapies and assessments.
+ */
+import Art from './Art.astro';
+import Icon from './Icon.astro';
+import type { ArtName } from '@/lib/art';
+
+interface Props {
+  art: ArtName | undefined;
+  title: string;
+  text?: string;
+  href?: string;
+  /** Heading level of the title; `p` where the list is not a set of headings. */
+  as?: 'h3' | 'p' | 'dt';
+  /** Hide the text on phones (long lists). */
+  shortOnPhone?: boolean;
+  /** Text link shown at the bottom, for cards that lead to WhatsApp or another page. */
+  linkLabel?: string;
+  /** Twice as wide from md up: the whole 2:1 drawing instead of the 3:2 crop. */
+  wide?: boolean;
+  class?: string;
+}
+const { art, title, text, href, as: H = 'h3', shortOnPhone = false, linkLabel, wide = false, class: className } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag
+  href={href}
+  class:list={[
+    'group grid grid-cols-[96px_minmax(0,1fr)] overflow-hidden max-md:items-center rounded-xl border border-line bg-surface text-ink md:flex md:flex-col',
+    href && 'transition-[border-color,box-shadow] duration-200 hover:border-line-strong hover:shadow-card',
+    className,
+  ]}
+>
+  <div class:list={['relative m-2 mr-0 aspect-square self-start overflow-hidden rounded-lg bg-linen-deep md:m-0 md:shrink-0 md:self-stretch md:rounded-none', wide ? 'md:aspect-[2/1]' : 'md:aspect-[3/2]']}>
+    <Art
+      name={art}
+      width={wide ? 640 : 480}
+      crop="card"
+      class:list={['absolute inset-0 h-full w-full rounded-none', href && 'transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]']}
+    />
+  </div>
+  <div class="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 md:items-stretch md:p-5">
+    <div class="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
+      <H class:list={['text-h4 text-ink', href && !linkLabel && 'decoration-yellow decoration-2 underline-offset-4 group-hover:underline']}>{title}</H>
+      {text && <p class:list={['text-small text-ink-2', shortOnPhone && 'max-md:hidden']}>{text}</p>}
+      {linkLabel && (
+        <span class="mt-auto inline-flex items-center gap-1.5 pt-1 text-small font-semibold text-ink md:pt-2 md:text-body">
+          <span class="decoration-yellow decoration-2 underline-offset-4 group-hover:underline">{linkLabel}</span>
+          <Icon name="arrow-right" size={18} class="transition-transform duration-200 group-hover:translate-x-1" />
+        </span>
+      )}
+    </div>
+    {href && !linkLabel && <Icon name="arrow-right" size={18} class="shrink-0 text-ink-2 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink md:mt-1" />}
+  </div>
+</Tag>

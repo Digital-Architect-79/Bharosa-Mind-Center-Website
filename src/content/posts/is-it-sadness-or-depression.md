@@ -3,8 +3,8 @@ title: "Is it sadness or depression? Five signs it is time to see someone"
 excerpt: "Feeling low is part of life. This guide sets out how psychiatrists tell ordinary sadness apart from depression, and what to do next."
 lead: "Feeling low is part of life. Depression is different: it lasts, it spreads into everything, and it is treatable."
 category: "Depression"
-cover: "../../assets/blog/is-it-sadness-or-depression.svg"
-coverAlt: "Illustration of a rain cloud with the sun behind it"
+cover: "../../assets/art/rain-and-sun.svg"
+coverAlt: "Illustration of a person on a park bench, with a rain cloud on one side and the sun on the other"
 publishedOn: 2026-11-11
 readingMinutes: 6
 medicallyReviewedBy: dr-a-uday-kiran
