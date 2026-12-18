@@ -1,17 +1,21 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/ui/Button.astro';
+import Art from '@/components/ui/Art.astro';
 import { routes, site } from '@/lib/site';
 ---
 <BaseLayout title="Page not found" description="This page does not exist." noindex>
   <section class="section-y bg-linen">
-    <div class="container-page flex max-w-[720px] flex-col gap-5">
-      <h1 class="text-h1 text-ink">We could not find that page</h1>
-      <p class="text-body-l text-ink-2">The link may be old or mistyped. You can go to the home page, or call us on {site.phone.display}.</p>
-      <div class="flex flex-col gap-3 sm:flex-row">
-        <Button href={routes.home}>Go to the home page</Button>
-        <Button href={routes.contact} variant="secondary">Contact us</Button>
+    <div class="container-page grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-16">
+      <div class="flex max-w-[720px] flex-col gap-5">
+        <h1 class="text-h1 text-ink">We could not find that page</h1>
+        <p class="text-body-l text-ink-2">The link may be old or mistyped. You can go to the home page, or call us on {site.phone.display}.</p>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <Button href={routes.home}>Go to the home page</Button>
+          <Button href={routes.contact} variant="secondary">Contact us</Button>
+        </div>
       </div>
+      <Art name="not-found" width={480} eager class="w-full max-w-[480px]" />
     </div>
   </section>
 </BaseLayout>

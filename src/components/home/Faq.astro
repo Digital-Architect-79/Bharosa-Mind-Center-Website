@@ -5,6 +5,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
 import FAQItem from '@/components/ui/FAQItem.astro';
 import FaqAnswer from '@/components/ui/FaqAnswer.astro';
 import Button from '@/components/ui/Button.astro';
+import Art from '@/components/ui/Art.astro';
 import { routes, site } from '@/lib/site';
 
 const firstVisit = (await getCollection('faqs', (f) => f.data.topic === 'first-visit')).sort((a, b) => a.data.order - b.data.order);
@@ -25,6 +26,7 @@ const faqs = insurance ? [...firstVisit, insurance] : firstVisit;
         <Button href={site.whatsapp.href} variant="secondary">Chat on WhatsApp</Button>
         <Button href={routes.faqs} variant="secondary">All 100 questions</Button>
       </div>
+      <Art name="faqs" width={400} class="hidden w-full lg:block" />
     </div>
     <div class="flex-1">
       {faqs.map((entry, i) => (

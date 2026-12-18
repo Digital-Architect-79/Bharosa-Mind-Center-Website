@@ -20,6 +20,7 @@ import therapyRoom from '@/assets/facility/therapy-room.jpg';
 import patientRoom from '@/assets/facility/patient-room.jpg';
 import treatmentRoom from '@/assets/facility/treatment-room.jpg';
 import Icon from '@/components/ui/Icon.astro';
+import Art from '@/components/ui/Art.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { bookingMode, routes, site } from '@/lib/site';
 
@@ -54,11 +55,14 @@ const beforeVisit = [
   hideActionBar
 >
   <section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="contact-title" data-hero-cta>
-    <div class="container-page flex flex-col items-start gap-4">
-      <h1 id="contact-title" class="text-h1 text-ink">Contact and visit</h1>
-      <p class="max-w-[720px] text-body-l text-ink-2">
-        Talk to the front desk by phone or WhatsApp, or visit us on {site.address.street}. We reply {site.callbackTime}.
-      </p>
+    <div class="container-page grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+      <div class="flex flex-col items-start gap-4">
+        <h1 id="contact-title" class="text-h1 text-ink">Contact and visit</h1>
+        <p class="max-w-[720px] text-body-l text-ink-2">
+          Talk to the front desk by phone or WhatsApp, or visit us on {site.address.street}. We reply {site.callbackTime}.
+        </p>
+      </div>
+      <Art name="contact-hero" width={340} eager class="hidden w-full lg:block" />
     </div>
   </section>
 
@@ -70,6 +74,7 @@ const beforeVisit = [
         <h2 id="visit-title" class="sr-only">Find us</h2>
         <LocationCard title={`${site.name}, ${site.branch}`} />
         <section class="flex flex-col gap-5 rounded-2xl border border-line p-6 md:p-8" aria-labelledby="before-title">
+          <Art name="first-visit-bag" width={560} class="hidden w-full md:block" />
           <h3 id="before-title" class="text-h3 text-ink">Before your first visit</h3>
           <ul class="flex flex-col gap-3.5">
             {beforeVisit.map((item) => (

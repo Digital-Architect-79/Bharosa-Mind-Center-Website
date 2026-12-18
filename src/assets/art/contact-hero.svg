@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" width="2000" height="1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="2000" height="1000" fill="#FAF0DC"/>
+<circle cx="1000" cy="500" r="420" fill="#FFF3CF"/>
+<circle cx="300" cy="180" r="140" fill="#F3E4C4"/>
+<circle cx="1720" cy="820" r="180" fill="#F3E4C4"/>
+<circle cx="1640" cy="220" r="18" fill="#FFC933"/><circle cx="380" cy="800" r="12" fill="#172A3F" opacity=".25"/>
+<circle cx="1500" cy="140" r="8" fill="#172A3F" opacity=".25"/><circle cx="520" cy="420" r="10" fill="#FFC933"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="1000" cy="712" rx="120" ry="22" fill="#F3E4C4"/>
+<path d="M1000 300 C1080 300 1140 360 1140 440 C1140 540 1000 680 1000 680 C1000 680 860 540 860 440 C860 360 920 300 1000 300 Z" fill="#FFC933" stroke="#172A3F" stroke-width="14"/><circle cx="1000" cy="440" r="46" fill="#FFFAF0" stroke="#172A3F" stroke-width="14"/>
+<g transform="rotate(-10 760 520)"><rect x="700" y="420" width="120" height="210" rx="24" fill="#FFFAF0" stroke="#172A3F" stroke-width="14"/><line x1="740" y1="446" x2="780" y2="446" stroke="#172A3F" stroke-width="10"/></g>
+<path d="M1180 380 H1320 C1340 380 1354 394 1354 414 V490 C1354 510 1340 524 1320 524 H1230 L1196 560 V524 H1180 C1160 524 1146 510 1146 490 V414 C1146 394 1160 380 1180 380 Z" fill="#FFFAF0" stroke="#172A3F" stroke-width="14"/>
+<circle cx="1206" cy="452" r="11" fill="#172A3F"/><circle cx="1250" cy="452" r="11" fill="#172A3F"/><circle cx="1294" cy="452" r="11" fill="#172A3F"/></g>
+</svg>

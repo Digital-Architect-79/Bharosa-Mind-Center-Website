@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1000" width="2000" height="1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="2000" height="1000" fill="#FAF0DC"/>
+<circle cx="1000" cy="500" r="420" fill="#FFF3CF"/>
+<circle cx="300" cy="180" r="140" fill="#F3E4C4"/>
+<circle cx="1720" cy="820" r="180" fill="#F3E4C4"/>
+<circle cx="1640" cy="220" r="18" fill="#FFC933"/><circle cx="380" cy="800" r="12" fill="#172A3F" opacity=".25"/>
+<circle cx="1500" cy="140" r="8" fill="#172A3F" opacity=".25"/><circle cx="520" cy="420" r="10" fill="#FFC933"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M760 320 H980 C1004 320 1020 336 1020 360 V490 C1020 514 1004 530 980 530 H850 L800 580 V530 H760 C736 530 720 514 720 490 V360 C720 336 736 320 760 320 Z" fill="#FFFAF0" stroke="#172A3F" stroke-width="14"/>
+<path d="M830 390 c0 -44 80 -44 80 0 c0 32 -40 36 -40 68" fill="none" stroke="#172A3F" stroke-width="14"/><circle cx="870" cy="494" r="10" fill="#172A3F"/>
+<path d="M1240 450 H1060 C1036 450 1020 466 1020 490 V620 C1020 644 1036 660 1060 660 H1180 L1230 710 V660 H1240 C1264 660 1280 644 1280 620 V490 C1280 466 1264 450 1240 450 Z" fill="#FFC933" stroke="#172A3F" stroke-width="14"/>
+<path d="M1100 556 l30 30 56 -60" fill="none" stroke="#172A3F" stroke-width="14"/></g>
+</svg>

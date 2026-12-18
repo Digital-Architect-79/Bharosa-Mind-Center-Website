@@ -5,6 +5,7 @@
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NewsCard from '@/components/news/NewsCard.astro';
+import Art from '@/components/ui/Art.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { routes, site } from '@/lib/site';
 import { getNews, isoDay, newsSlug } from '@/lib/news';
@@ -37,11 +38,14 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <header class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-14">
-    <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
-      <h1 class="text-h1 text-ink">News and media</h1>
-      <p class="max-w-[720px] text-body-l text-ink-2">
-        Events, press coverage and recognitions from across the Bharosa network.
-      </p>
+    <div class="container-page grid items-center gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+      <div class="flex flex-col items-start gap-4 lg:gap-5">
+        <h1 class="text-h1 text-ink">News and media</h1>
+        <p class="max-w-[720px] text-body-l text-ink-2">
+          Events, press coverage and recognitions from across the Bharosa network.
+        </p>
+      </div>
+      <Art name="news" width={340} eager class="hidden w-full lg:block" />
     </div>
   </header>
 

@@ -10,6 +10,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FAQItem from '@/components/ui/FAQItem.astro';
 import FaqAnswer from '@/components/ui/FaqAnswer.astro';
+import Art from '@/components/ui/Art.astro';
 import Icon from '@/components/ui/Icon.astro';
 import ServiceCta from '@/components/services/ServiceCta.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
@@ -40,6 +41,8 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
 >
   <section class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-12" aria-labelledby="faq-hub-title">
     <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
+      <div class="grid w-full items-center gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+      <div class="flex flex-col items-start gap-4 lg:gap-5">
       <h1 id="faq-hub-title" class="scroll-mt-28 text-h1 text-ink">Mental health questions and answers</h1>
       <p class="max-w-[760px] text-body-l text-ink-2">
         Short answers to {faqs.length} questions people ask {site.name} in {site.branch}, Hyderabad: booking and first visits,
@@ -47,6 +50,9 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
         not a diagnosis. Each answer links to the page with more detail.
       </p>
       {reviewed && <p class="text-small font-semibold text-ink-2">{reviewed}</p>}
+      </div>
+      <Art name="faqs" width={340} eager class="hidden w-full lg:block" />
+      </div>
       {/* Search: shown only once the script runs (without JavaScript, find-in-page still works on <details>). */}
       <div class="w-full max-w-[760px]" data-faq-search hidden>
         <label for="faq-search" class="sr-only">Search the questions</label>

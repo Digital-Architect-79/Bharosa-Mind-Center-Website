@@ -5,6 +5,7 @@
  */
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
+import Art from '@/components/ui/Art.astro';
 import { routes } from '@/lib/site';
 
 const points: { icon: IconName; text: string }[] = [
@@ -26,12 +27,15 @@ const points: { icon: IconName; text: string }[] = [
         <Button href={routes.achampet} variant="ghost-inverse" iconAfter="arrow-right">Eternal Home, Achampet</Button>
       </div>
     </div>
-    <ul class="grid gap-3 sm:grid-cols-2">
+    <div class="flex flex-col gap-5">
+      <Art name="alcohol-and-drugs" width={560} class="hidden w-full lg:block" />
+      <ul class="grid gap-3 sm:grid-cols-2">
       {points.map((p) => (
         <li class="flex items-center gap-3 rounded-xl bg-raised p-5 text-body font-semibold text-inverse">
           <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-yellow text-ink"><Icon name={p.icon} size={18} /></span>{p.text}
         </li>
       ))}
-    </ul>
+      </ul>
+    </div>
   </div>
 </section>

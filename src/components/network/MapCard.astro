@@ -5,9 +5,12 @@
  * so the card now shows only what is real: the pin, the name, the address and the link.
  */
 import Icon from '@/components/ui/Icon.astro';
+import Art from '@/components/ui/Art.astro';
+import type { ArtName } from '@/lib/art';
 
-interface Props { title: string; address: string; href: string; class?: string }
-const { title, address, href, class: className } = Astro.props;
+/** `art`: an illustration in place of the pin (owner approved 2026-12-18). It is a drawing, not a map. */
+interface Props { title: string; address: string; href: string; art?: ArtName; class?: string }
+const { title, address, href, art, class: className } = Astro.props;
 ---
 <a
   href={href}
@@ -15,9 +18,11 @@ const { title, address, href, class: className } = Astro.props;
   rel="noopener"
   class:list={['group flex flex-col justify-between gap-6 rounded-xl border border-line bg-linen-deep p-6 text-ink transition-colors hover:border-line-strong focus-visible:outline-2 focus-visible:outline-blueberry lg:p-8', className]}
 >
-  <span class="flex size-14 items-center justify-center rounded-full bg-blueberry text-yellow shadow-card" aria-hidden="true">
-    <Icon name="map-pin" size={28} />
-  </span>
+  {art ? <Art name={art} width={560} class="w-full" /> : (
+    <span class="flex size-14 items-center justify-center rounded-full bg-blueberry text-yellow shadow-card" aria-hidden="true">
+      <Icon name="map-pin" size={28} />
+    </span>
+  )}
   <span class="flex flex-col gap-2">
     <span class="text-h3">{title}</span>
     <span class="text-body text-ink-2">{address}</span>

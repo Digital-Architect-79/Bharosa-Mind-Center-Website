@@ -1,15 +1,21 @@
 ---
 /** W-13 Intro (82:2294): breadcrumb, H1, lead and the department jump links (scroll sideways on mobile). */
+import Art from '@/components/ui/Art.astro';
 import { catalogue } from './catalogue';
 
 interface Props { breadcrumb: { name: string; href: string }[] }
 ---
 <section class="bg-linen pt-6 pb-10 lg:py-16" aria-labelledby="services-title">
   <div class="container-page flex flex-col items-start gap-4">
+    <div class="grid w-full items-center gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-16">
+      <div class="flex flex-col items-start gap-4">
     <h1 id="services-title" class="text-h1 text-ink lg:max-w-[820px]">Services at Bharosa Mind Center</h1>
     <p class="text-body-l text-ink-2 lg:max-w-[760px]">
       Every department of Bharosa Neuro Psychiatry Hospital is offered on Nandi Nagar Road, Banjara Hills, including admission for detox and acute care.
     </p>
+      </div>
+      <Art name="services-hub" width={360} eager class="hidden w-full lg:block" />
+    </div>
     {/* Phones: the departments wrap as chips, so none is hidden off-screen (site review 2026-12-13). Desktop: one
         segmented bar, as in Figma. */}
     <nav aria-label="Departments" class="mt-2 w-full lg:overflow-hidden lg:rounded-lg lg:border lg:border-line">

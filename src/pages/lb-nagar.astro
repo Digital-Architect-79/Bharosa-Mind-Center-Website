@@ -119,7 +119,7 @@ const crumbs = [
 
   <section class="section-y bg-page" aria-labelledby="services-title">
     <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading id="services-title" title="Inpatient and emergency psychiatry" />
+      <Heading id="services-title" title="Inpatient and emergency psychiatry" art="emergency-psychiatry" />
       <Rows rows={services} />
     </div>
   </section>
@@ -139,7 +139,8 @@ const crumbs = [
           title="Bharosa Neuro Psychiatry Hospital"
           address="Karmanghat, LB Nagar, Hyderabad 500079"
           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Bharosa Neuro Psychiatry Hospital, Karmanghat, LB Nagar, Hyderabad 500079')}`}
-          class="h-[260px] w-full lg:h-[360px]"
+          art="location"
+          class="w-full"
         />
         <dl class="flex flex-col gap-5">
           {visit.map((v) => (

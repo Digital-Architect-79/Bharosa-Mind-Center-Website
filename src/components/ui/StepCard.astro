@@ -2,9 +2,12 @@
 /**
  * Figma Web/StepCard: yellow number disc, H4 title, small body.
  * `compactOnPhone`: below md the disc sits beside the text as one short row (D-044, C1).
+ * `art`: an illustration above the step from md up (owner approved 2026-12-18); phones keep the short row.
  */
-interface Props { number: number | string; title: string; body: string; compactOnPhone?: boolean; class?: string }
-const { number, title, body, compactOnPhone = false, class: className } = Astro.props;
+import Art from './Art.astro';
+import type { ArtName } from '@/lib/art';
+interface Props { number: number | string; title: string; body: string; compactOnPhone?: boolean; art?: ArtName; class?: string }
+const { number, title, body, compactOnPhone = false, art, class: className } = Astro.props;
 ---
 <li
   class:list={[
@@ -12,6 +15,7 @@ const { number, title, body, compactOnPhone = false, class: className } = Astro.
     className,
   ]}
 >
+  {art && <Art name={art} width={300} class="mb-1 hidden w-full md:block" />}
   <span
     class:list={[
       'flex items-center justify-center rounded-pill bg-yellow text-ink',

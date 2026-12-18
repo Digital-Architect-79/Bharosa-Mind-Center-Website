@@ -4,6 +4,8 @@
  * Chips are plain links to static category pages (no JS); only categories that have published posts are shown.
  */
 import Icon from '@/components/ui/Icon.astro';
+import Art from '@/components/ui/Art.astro';
+import type { ArtName } from '@/lib/art';
 import { routes } from '@/lib/site';
 import { categoryHref } from './posts';
 
@@ -16,8 +18,10 @@ interface Props {
   lead?: string;
   /** Related service page for the category. */
   service?: { label: string; href: string };
+  /** Illustration beside the intro on large screens (category pages). */
+  art?: ArtName;
 }
-const { title, categories, current, lead, service } = Astro.props;
+const { title, categories, current, lead, service, art } = Astro.props;
 const chips = [
   { label: 'All', href: routes.blog, selected: !current },
   ...categories.map((c) => ({ label: c, href: categoryHref(c), selected: c === current })),
@@ -25,6 +29,8 @@ const chips = [
 ---
 <section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="blog-intro-title">
   <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
+    <div class:list={['grid w-full items-center gap-4', art && 'lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16']}>
+    <div class="flex flex-col items-start gap-4 lg:gap-5">
     <h1 id="blog-intro-title" class="text-h1 text-ink">{title}</h1>
     {lead && <p class="max-w-[720px] text-body-l text-ink">{lead}</p>}
     {/* Category pages have their own lead; the general note shows on /blog/ only (site audit 2026-12-01). */}
@@ -38,6 +44,9 @@ const chips = [
         Related care: <a href={service.href} class="font-semibold text-ink underline underline-offset-4 hover:no-underline">{service.label}</a>
       </p>
     )}
+    </div>
+    {art && <Art name={art} width={340} eager class="hidden w-full lg:block" />}
+    </div>
     {categories.length > 1 && (
       <nav aria-label="Article categories" class="w-full">
         <ul class="flex flex-wrap gap-2.5 lg:gap-3">

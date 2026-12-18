@@ -2,6 +2,7 @@
 /** Home: home healthcare, after day care (client change list, 2026-12-15). Copy as supplied by the client. */
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
+import Art from '@/components/ui/Art.astro';
 import { site } from '@/lib/site';
 
 const points: { icon: IconName; text: string }[] = [
@@ -19,6 +20,7 @@ const askHref = `https://wa.me/${site.whatsapp.display.replace(/\D/g, '')}?text=
         <h2 id="home-care-title" class="text-h2 text-ink">Care that reaches your home.</h2>
         <p class="text-body-l text-ink-2">Stay connected with your doctor without travelling.</p>
         <Button href={askHref} class="mt-1 w-full sm:w-auto">Ask about home care</Button>
+        <Art name="home-care" width={440} class="mt-4 hidden w-full max-w-[440px] lg:block" />
       </div>
       <ul class="grid gap-3 sm:grid-cols-2">
         {points.map((p) => (
