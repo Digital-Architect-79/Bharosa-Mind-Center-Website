@@ -1,11 +1,13 @@
 ---
 /**
- * Location card (D-044, design change C4): address, landmarks, metro, hours and parking, with plain links to
- * Google Maps. Replaces the map slot. No map embed, map script or map image: a live embed would load a
- * third-party script (CLAUDE.md §4 rule 12), and we do not draw a map of our own.
+ * Location card (D-044, design change C4): address, landmarks, metro, hours and parking, with links to Google Maps.
+ * The map (owner, 2026-12-18, platform D-107): the location drawing and a "Show the map" link. Tapping it creates
+ * Google's map of the Mind Center's listing; nothing loads from Google before that. Without JavaScript the link
+ * opens the listing in Google Maps. The CSP allows only this frame (frame-src https://www.google.com).
  */
 import Icon, { type IconName } from './Icon.astro';
 import Button from './Button.astro';
+import Art from './Art.astro';
 import { site } from '@/lib/site';
 
 interface Props {
@@ -15,6 +17,8 @@ interface Props {
 }
 const { headingLevel: H = 'h3', title = 'Find us', class: className } = Astro.props;
 const a = site.address;
+// The listing's name and address with its pin (D-103): Google shows the Business Profile's own marker.
+const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(`${site.name}, ${a.building}, ${a.street}, ${a.locality}, ${a.area}, ${a.city} ${a.postalCode}`)}&ll=${a.geo.lat},${a.geo.lng}&z=17&output=embed`;
 
 const rows: { icon: IconName; label: string; lines: string[] }[] = [
   { icon: 'navigation', label: 'Area', lines: [`${a.locality}, ${a.area}.`, site.gettingHere.landmarks] },
@@ -36,6 +40,25 @@ const rows: { icon: IconName; label: string; lines: string[] }[] = [
     </div>
   </div>
 
+  <div class="flex flex-col gap-2">
+    <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-linen sm:aspect-[2/1]" data-map-frame>
+      <Art name="location" width={640} class="absolute inset-0 h-full w-full rounded-none" />
+      <a
+        href={site.mapsUrl}
+        target="_blank"
+        rel="noopener"
+        data-map-show={mapEmbed}
+        data-map-title={`Map: ${site.name}, ${a.street}, ${a.area}`}
+        class="group absolute inset-0 flex items-end justify-center p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blueberry"
+      >
+        <span class="inline-flex items-center gap-2 rounded-pill bg-blueberry px-5 py-3 text-small font-semibold text-inverse shadow-card transition-transform group-hover:-translate-y-0.5">
+          <Icon name="map-pin" size={18} />Show the map
+        </span>
+      </a>
+    </div>
+    <p class="text-small text-ink-2" data-map-note>The map loads from Google Maps when you tap it.</p>
+  </div>
+
   <dl class="flex flex-col gap-4 border-t border-line-strong/60 pt-6 lg:pt-8">
     {rows.map((r) => (
       <div class="flex items-start gap-3">
@@ -50,3 +73,25 @@ const rows: { icon: IconName; label: string; lines: string[] }[] = [
     <Button href={site.mapsUrl} variant="secondary" aria-label="Open our location in Google Maps (opens in a new tab)">Open in Google Maps</Button>
   </div>
 </div>
+
+<script>
+  // Tap to show: swap the drawing for Google's map of the listing (D-107). Modified clicks still open Google Maps.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-map-show]')) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      const frame = link.closest<HTMLElement>('[data-map-frame]');
+      const src = link.dataset.mapShow;
+      if (!frame || !src) return;
+      event.preventDefault();
+      const map = document.createElement('iframe');
+      map.src = src;
+      map.title = link.dataset.mapTitle ?? 'Map';
+      map.referrerPolicy = 'strict-origin-when-cross-origin';
+      map.allowFullscreen = true;
+      map.className = 'absolute inset-0 h-full w-full border-0';
+      frame.replaceChildren(map);
+      frame.parentElement?.querySelector('[data-map-note]')?.remove();
+      map.focus();
+    });
+  }
+</script>

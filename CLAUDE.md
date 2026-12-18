@@ -58,13 +58,16 @@ decisions log, which the owner holds. The rules that apply here are all in this 
 1. **No third-party scripts, trackers, pixels, chat widgets, embeds or iframes.** This rules out Google Analytics,
    Tag Manager, Meta pixel, Hotjar, map and YouTube embeds, and font or icon CDNs.
    - The CDN's Content Security Policy blocks them anyway: `script-src 'self'; style-src 'self';
-     img-src 'self' data:; font-src 'self'`, and frames are blocked except one.
+     img-src 'self' data:; font-src 'self'`, and frames are blocked except two.
    - **The one exception (owner, 2026-11-16, platform D-057):** the home page video cards
      (`src/components/home/Videos.astro`) create YouTube's privacy-enhanced player (`youtube-nocookie.com`) only
      when a visitor taps play. The CSP allows only that frame (`frame-src https://www.youtube-nocookie.com`). It does
      not allow any other embed, YouTube on any other page, or YouTube's own thumbnails (use `pnpm videos:frames`).
+   - **The second exception (owner, 2026-12-18, platform D-107):** the contact page's address card
+     (`src/components/ui/LocationCard.astro`) creates the Google map of the Mind Center only when a visitor taps
+     "Show the map" (`frame-src https://www.google.com`). No Google script, image or style on our pages.
    - Everything must be bundled from this repo.
-   - Maps are plain links (`site.mapsUrl`).
+   - Other maps are plain links (`site.mapsUrl`).
    - The site counts its own visits without cookies (`SiteCounts.astro`). Do not add any other analytics.
 2. **No inline `<script>` or `<style>`, and no `style="…"` attributes.** The CSP refuses them, so they work in
    `pnpm dev` and then break on the live site. Use Tailwind classes, `global.css` or a bundled script.
