@@ -1,11 +1,13 @@
 ---
 /**
- * W-14 Assessments (Figma 247:2694): title on the left, one row per assessment with the tests used.
+ * W-14 Assessments (Figma 247:2694): one illustrated card per assessment with the tests used (owner, 2026-12-18).
  * From `assessments`. Renders nothing when empty. Medical text: published only after review (rule 6).
  * No prices on the website (owner, 2026-12-15): like other hospitals' sites, fees appear only when booking, so the
  * Figma fee column and the consultation-fee note are left out.
  */
 import type { CollectionEntry } from 'astro:content';
+import ArtCard from '@/components/ui/ArtCard.astro';
+import { assessmentArt } from '@/lib/art';
 
 interface Props {
   doctor: CollectionEntry<'doctors'>;
@@ -15,23 +17,20 @@ const { assessments } = Astro.props.doctor.data;
 ---
 {assessments.length > 0 && (
   <section class="section-y bg-linen" aria-labelledby="assessments-title">
-    <div class="container-page flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,360fr)_minmax(0,760fr)] lg:gap-20">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
       <div class="flex flex-col items-start gap-4">
         <h2 id="assessments-title" class="text-h2 text-ink">Assessments</h2>
-        <p class="text-body text-ink-2">
+        <p class="max-w-[720px] text-body text-ink-2">
           Clinical interviews and standardised tools, with a written report discussed with you. The exact tests are agreed at the first consultation.
         </p>
       </div>
-      <div class="flex flex-col">
-        <ul class="flex flex-col">
+      <div class="flex flex-col gap-6">
+        <ul class="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-4 lg:gap-6">
           {assessments.map((a) => (
-            <li class="flex flex-col gap-1 border-t border-line py-5">
-              <p class="text-body font-semibold text-ink">{a.name}</p>
-              {a.tools && <p class="text-small text-muted">{a.tools}</p>}
-            </li>
+            <li class="flex"><ArtCard art={assessmentArt(a.name)} title={a.name} text={a.tools} as="p" class="w-full" /></li>
           ))}
         </ul>
-        <p class="border-t border-line pt-5 text-small text-muted">
+        <p class="text-small text-ink-2">
           The fee depends on the tests agreed with you, and is confirmed before the assessment.
         </p>
       </div>

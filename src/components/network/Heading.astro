@@ -24,7 +24,7 @@ const { title, lead, id, art, class: className } = Astro.props;
       {lead && <p class="max-w-[680px] text-body-l text-ink-2">{lead}</p>}
       <slot />
     </div>
-    <Art name={art} width={360} class="hidden w-[360px] shrink-0 lg:block" />
+    <Art name={art} width={440} live class="w-full shrink-0 lg:w-[440px]" />
   </div>
 ) : (
   <div class:list={['flex max-w-[760px] flex-col items-start gap-3 lg:gap-3.5', className]}>

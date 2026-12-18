@@ -3,8 +3,8 @@ title: "How to talk to someone you love about seeing a psychiatrist"
 excerpt: "Worried about a family member but unsure how to bring it up? Practical ways to start the conversation, and what to do if they say no."
 lead: "Starting the conversation is often the hardest part. A calm, caring approach makes it easier for both of you."
 category: "Families"
-cover: "../../assets/blog/talking-to-someone-you-love-about-a-psychiatrist.svg"
-coverAlt: "Illustration of two speech bubbles, one with a heart"
+cover: "../../assets/art/talk-with-love.svg"
+coverAlt: "Illustration of two people talking over tea on a balcony at sunset"
 publishedOn: 2026-11-11
 readingMinutes: 7
 medicallyReviewedBy: dr-a-uday-kiran

@@ -9,6 +9,7 @@
  */
 import Icon from '@/components/ui/Icon.astro';
 import Button from '@/components/ui/Button.astro';
+import Art from '@/components/ui/Art.astro';
 import { routes, site } from '@/lib/site';
 
 interface Props {
@@ -60,7 +61,9 @@ const pickupAreas = ['Banjara Hills', 'Miyapur', 'Madhapur'];
         <p class="text-small text-ink-2">Call us to arrange a pickup. Both our lines answer 24 hours a day.</p>
       </div>
     </div>
-    <div class="flex flex-col gap-3 rounded-xl bg-surface p-6 shadow-card lg:p-8">
+    <div class="flex flex-col gap-3 overflow-hidden rounded-xl bg-surface p-6 shadow-card lg:p-8 lg:pt-0">
+      {/* Phones leave the drawing out, so the call buttons stay on the first screen. */}
+      <Art name="emergency-psychiatry" width={520} live class="-mx-8 mb-3 hidden aspect-[5/2] w-[calc(100%+4rem)] max-w-none rounded-none lg:block" />
       <p class="text-h4 text-ink">Call now, any time</p>
       <Button href={`tel:${phone.tel}`} icon="phone" block>Call {phone.display}</Button>
       <Button href={`tel:${site.lbNagarEmergency.tel}`} variant="secondary" icon="phone" block>Call LB Nagar {site.lbNagarEmergency.display}</Button>

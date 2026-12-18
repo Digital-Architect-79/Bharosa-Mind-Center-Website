@@ -2,8 +2,8 @@
 title: "Looking for a rehabilitation centre in Banjara Hills? What families should know first"
 excerpt: "Looking for a rehabilitation centre in Banjara Hills? How detox and rehab differ, which level of care fits, and what to ask before you choose a centre."
 lead: "The right rehab starts with the right assessment, not with a bed."
-cover: "../../assets/blog/rehabilitation-centre-in-banjara-hills.svg"
-coverAlt: "Illustration of steps rising towards the sun"
+cover: "../../assets/art/alcohol-and-drugs.svg"
+coverAlt: "Illustration of a person walking along stepping stones towards the sun"
 category: "Families"
 publishedOn: 2026-11-19
 readingMinutes: 6

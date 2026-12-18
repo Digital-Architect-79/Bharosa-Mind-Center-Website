@@ -26,7 +26,7 @@ const faqs = insurance ? [...firstVisit, insurance] : firstVisit;
         <Button href={site.whatsapp.href} variant="secondary">Chat on WhatsApp</Button>
         <Button href={routes.faqs} variant="secondary">All 100 questions</Button>
       </div>
-      <Art name="faqs" width={400} class="hidden w-full lg:block" />
+      <Art name="faqs" width={400} live class="hidden w-full lg:block" />
     </div>
     <div class="flex-1">
       {faqs.map((entry, i) => (

@@ -1,11 +1,16 @@
 ---
 /** Figma Web/Footer · Desktop / Mobile. Columns: brand + descriptor, Care, Help, Visit (NAP), Our network. */
 import Logo from './Logo.astro';
+import Art from './Art.astro';
 import { footerCare, footerDescriptor, footerHelp, legalNav, network, site } from '@/lib/site';
 const year = new Date().getFullYear();
 const linkCls = 'py-1.5 text-small text-inverse-2 hover:text-inverse';
 const headCls = 'text-eyebrow text-yellow';
 ---
+{/* Hyderabad in Blue Berry, standing on the footer. Phones show the middle: Charminar and the centre. */}
+<div class="overflow-hidden bg-yellow-soft pt-6 lg:pt-8" aria-hidden="true">
+  <Art name="skyline" width={1440} class="mx-auto -mb-px aspect-[144/19] h-[110px] w-full rounded-none object-bottom md:h-[150px] lg:h-[190px] min-[1440px]:h-auto" />
+</div>
 {/* Bottom padding clears the phone action bar and the floating WhatsApp button, which would otherwise cover the last links. */}
 <footer class="bg-blueberry pt-12 pb-[165px] text-inverse-2 md:pb-24 lg:pt-20 xl:pb-10">
   <div class="container-page flex flex-col gap-12">

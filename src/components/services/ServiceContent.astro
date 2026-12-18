@@ -7,8 +7,10 @@
 import type { CollectionEntry } from 'astro:content';
 import { getEntries } from 'astro:content';
 import { Image } from 'astro:assets';
-import Icon, { type IconName } from '@/components/ui/Icon.astro';
+import Icon from '@/components/ui/Icon.astro';
+import ArtCard from '@/components/ui/ArtCard.astro';
 import Art from '@/components/ui/Art.astro';
+import { treatmentArt } from '@/lib/art';
 import { routes } from '@/lib/site';
 import { serviceNoun } from './closing';
 
@@ -22,10 +24,11 @@ const doctors = (d.doctors.length ? await getEntries(d.doctors) : []).filter((do
 const noun = serviceNoun(d.title);
 const hasArticle = d.signs.length > 0 || d.treatments.length > 0 || d.plan.length > 0 || related.length > 0;
 const h2 = 'text-h2 text-ink';
+const pictures = treatmentArt(d.treatments, service.id);
 ---
 <section class="bg-surface py-12 lg:py-20" aria-label={`About ${noun}`}>
   <div class:list={['container-page flex flex-col gap-10 lg:flex-row lg:items-start', hasArticle ? 'lg:gap-16' : 'lg:gap-6']}>
-    {/* The page's illustration (owner approved 2026-12-18): first on phones, under the doctors card on desktop. */}
+    {/* The page's illustration: first on phones, at the top of the sidebar on desktop. */}
     <Art name={service.id} width={640} class="w-full lg:hidden" />
     {hasArticle && (
       <div class="flex min-w-0 flex-col gap-10 lg:flex-1 lg:gap-12">
@@ -47,16 +50,8 @@ const h2 = 'text-h2 text-ink';
             {d.treatmentsLead && <p class="text-body-l text-ink-2">{d.treatmentsLead}</p>}
             {/* Two columns for 2 or 4 cards, three otherwise, so no card sits alone on a row. */}
             <ul class:list={['grid gap-4', d.treatments.length % 2 === 0 && d.treatments.length <= 4 ? 'md:grid-cols-2' : 'md:grid-cols-3']}>
-              {d.treatments.map((t) => (
-                <li class="flex items-center gap-3.5 rounded-xl bg-linen p-4 md:flex-col md:items-start md:gap-3 md:p-6">
-                  <span class="flex size-10 shrink-0 items-center justify-center rounded-pill bg-surface text-ink md:size-11">
-                    <Icon name={t.icon as IconName} size={20} />
-                  </span>
-                  <div class="flex flex-col gap-0.5 md:gap-3">
-                    <h3 class="text-h4 text-ink">{t.title}</h3>
-                    <p class="text-small text-ink-2">{t.text}</p>
-                  </div>
-                </li>
+              {d.treatments.map((t, i) => (
+                <li class="flex"><ArtCard art={pictures[i]} title={t.title} text={t.text} class="w-full" /></li>
               ))}
             </ul>
           </section>
@@ -106,6 +101,7 @@ const h2 = 'text-h2 text-ink';
 
     {/* The sidebar stays in view while the article scrolls (C8), so booking is always one tap away. */}
     <div class:list={['flex flex-col gap-6', hasArticle ? 'lg:sticky lg:top-28 lg:w-[400px] lg:shrink-0 lg:self-start' : 'lg:flex-row lg:items-stretch [&>*]:lg:max-w-[400px] [&>*]:lg:flex-1']}>
+      <Art name={service.id} width={400} live class="hidden w-full shrink-0 lg:block" />
       {doctors.length === 0 && (
         <section class="flex flex-col gap-3 rounded-xl bg-linen p-6" aria-labelledby="doctors-title">
           <h2 id="doctors-title" class="text-h4 text-ink">Who you will see</h2>
@@ -136,7 +132,6 @@ const h2 = 'text-h2 text-ink';
           </ul>
         </section>
       )}
-      <Art name={service.id} width={400} class="hidden w-full lg:block" />
     </div>
   </div>
 </section>

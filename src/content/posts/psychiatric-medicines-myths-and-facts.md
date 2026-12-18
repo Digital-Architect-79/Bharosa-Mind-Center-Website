@@ -3,8 +3,8 @@ title: "Myths and facts about psychiatric medicines"
 excerpt: "Common beliefs about psychiatric medicines, from addiction to personality change, set against the facts, and what to ask the doctor who prescribes them."
 lead: "Worries about medicines keep many people from getting help. Most of them have clear answers."
 category: "Treatment"
-cover: "../../assets/blog/psychiatric-medicines-myths-and-facts.svg"
-coverAlt: "Illustration of a capsule, a tablet and a check mark"
+cover: "../../assets/art/care-safe-medicine.svg"
+coverAlt: "Illustration of a psychiatrist explaining a medicine to a patient across a table"
 publishedOn: 2026-11-12
 readingMinutes: 5
 medicallyReviewedBy: dr-a-uday-kiran

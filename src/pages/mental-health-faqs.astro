@@ -11,6 +11,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import FAQItem from '@/components/ui/FAQItem.astro';
 import FaqAnswer from '@/components/ui/FaqAnswer.astro';
 import Art from '@/components/ui/Art.astro';
+import { faqTopicArt } from '@/lib/art';
 import Icon from '@/components/ui/Icon.astro';
 import ServiceCta from '@/components/services/ServiceCta.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
@@ -41,7 +42,7 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
 >
   <section class="bg-linen pt-8 pb-10 lg:pt-12 lg:pb-12" aria-labelledby="faq-hub-title">
     <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
-      <div class="grid w-full items-center gap-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
+      <div class="grid w-full items-center gap-4 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16">
       <div class="flex flex-col items-start gap-4 lg:gap-5">
       <h1 id="faq-hub-title" class="scroll-mt-28 text-h1 text-ink">Mental health questions and answers</h1>
       <p class="max-w-[760px] text-body-l text-ink-2">
@@ -51,7 +52,7 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
       </p>
       {reviewed && <p class="text-small font-semibold text-ink-2">{reviewed}</p>}
       </div>
-      <Art name="faqs" width={340} eager class="hidden w-full lg:block" />
+      <Art name="faqs" width={440} live class="hidden w-full lg:block" />
       </div>
       {/* Search: shown only once the script runs (without JavaScript, find-in-page still works on <details>). */}
       <div class="w-full max-w-[760px]" data-faq-search hidden>
@@ -101,8 +102,13 @@ const chip = 'flex w-full items-center gap-2 rounded-lg border border-line-stron
       <div class="flex min-w-0 flex-col gap-14 lg:gap-16">
         {groups.map((g, gi) => (
           <section id={g.id} class="flex scroll-mt-24 flex-col gap-2 nav:scroll-mt-28" aria-labelledby={`${g.id}-title`}>
-            <h2 id={`${g.id}-title`} class="text-h2 text-ink">{g.title}</h2>
-            <p class="text-body-l text-ink-2">{g.intro}</p>
+            <div class="flex items-center gap-4 md:gap-8">
+              <div class="flex min-w-0 flex-1 flex-col gap-2">
+                <h2 id={`${g.id}-title`} class="text-h2 text-ink">{g.title}</h2>
+                <p class="text-body-l text-ink-2">{g.intro}</p>
+              </div>
+              <Art name={faqTopicArt[g.id]} width={240} class="hidden w-[240px] shrink-0 md:block" />
+            </div>
             <div class="border-t border-line lg:mt-2">
               {g.items.map((f, i) => (
                 <FAQItem id={f.anchor} question={f.question} open={gi === 0 && i === 0} class="scroll-mt-24 nav:scroll-mt-28">

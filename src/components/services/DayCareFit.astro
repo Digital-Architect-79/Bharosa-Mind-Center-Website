@@ -2,6 +2,7 @@
 /** W-03 Who it is for (35:696): "Good fit" and "Better elsewhere" cards. */
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Icon from '@/components/ui/Icon.astro';
+import Art from '@/components/ui/Art.astro';
 
 const goodFit = [
   'Symptoms are making work, study or home life hard',
@@ -18,12 +19,14 @@ const card = 'flex flex-1 flex-col gap-3.5 rounded-xl border border-line bg-surf
 ---
 <section class="section-y bg-linen" aria-labelledby="fit-title">
   <div class="container-page flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
-    <SectionHeader
-      id="fit-title"
-      title="Day care may help if…"
-      lead="Your psychiatrist will tell you honestly whether day care, weekly visits or a hospital stay fits best."
-      class="lg:w-[480px] lg:shrink-0"
-    />
+    <div class="flex flex-col gap-6 lg:w-[480px] lg:shrink-0">
+      <SectionHeader
+        id="fit-title"
+        title="Day care may help if…"
+        lead="Your psychiatrist will tell you honestly whether day care, weekly visits or a hospital stay fits best."
+      />
+      <Art name="day-care" width={480} live class="w-full" />
+    </div>
     <div class="flex flex-col gap-4 md:flex-row md:items-start lg:flex-1 lg:gap-6">
       <div class={card}>
         <h3 class="text-h4 text-ink">Good fit</h3>

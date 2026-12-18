@@ -1,9 +1,11 @@
 ---
 /**
- * W-14 Therapies (Figma 247:2658): title on the left, one row per therapy on the right.
+ * W-14 Therapies (Figma 247:2658): one illustrated card per therapy, five per row on large screens (owner, 2026-12-18).
  * From `therapies`. Renders nothing when empty. Medical text: published only after review (rule 6).
  */
 import type { CollectionEntry } from 'astro:content';
+import ArtCard from '@/components/ui/ArtCard.astro';
+import { therapyArt } from '@/lib/art';
 
 interface Props {
   doctor: CollectionEntry<'doctors'>;
@@ -13,19 +15,16 @@ const { therapies, pronoun } = Astro.props.doctor.data;
 ---
 {therapies.length > 0 && (
   <section class="section-y bg-page" aria-labelledby="therapies-title">
-    <div class="container-page flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,360fr)_minmax(0,760fr)] lg:gap-20">
+    <div class="container-page flex flex-col gap-8 lg:gap-12">
       <div class="flex flex-col items-start gap-4">
         <h2 id="therapies-title" class="text-h2 text-ink">{pronoun ? `Therapies ${pronoun} offers` : 'Therapies offered'}</h2>
         <p class="text-body text-ink-2">Each plan is built around your goals and reviewed as therapy progresses.</p>
       </div>
-      <dl class="flex flex-col">
+      <ul class:list={['grid gap-3 md:grid-cols-2 md:gap-5', therapies.length % 5 === 0 ? 'lg:grid-cols-5' : 'lg:grid-cols-4']}>
         {therapies.map((t) => (
-          <div class="flex flex-col gap-1 border-t border-line py-5 md:grid md:grid-cols-[280px_minmax(0,1fr)] md:gap-10">
-            <dt class="text-body font-semibold text-ink">{t.name}</dt>
-            <dd class="text-body text-ink-2">{t.text}</dd>
-          </div>
+          <li class="flex"><ArtCard art={therapyArt(t.name)} title={t.name} text={t.text} class="w-full" /></li>
         ))}
-      </dl>
+      </ul>
     </div>
   </section>
 )}

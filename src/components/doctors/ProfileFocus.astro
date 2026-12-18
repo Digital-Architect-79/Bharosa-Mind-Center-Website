@@ -2,11 +2,14 @@
 /**
  * W-14 Areas of focus (Figma 247:2567): section header + equal cards, three per row on desktop. W-15 Conditions
  * (Figma 294:2775) uses the same section with its own title and four cards per row (`focusTitle`, `focusColumns`).
+ * Each card shows the drawing of the matching service, or its icon when none matches.
  * From `focusAreas`. Renders nothing when empty. Medical text: published only after review (rule 6).
  */
 import type { CollectionEntry } from 'astro:content';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import ServiceCard from '@/components/ui/ServiceCard.astro';
+import ArtCard from '@/components/ui/ArtCard.astro';
+import { focusArt } from '@/lib/art';
 
 interface Props {
   doctor: CollectionEntry<'doctors'>;
@@ -22,10 +25,14 @@ const { focusAreas, focusLead, focusTitle, focusColumns, pronoun, shortName, nam
         title={focusTitle ?? `What ${pronoun ?? shortName ?? name} helps with`}
         lead={focusLead}
       />
-      <ul class:list={['grid gap-4 md:grid-cols-2 md:gap-6', focusColumns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
+      <ul class:list={['grid gap-3 md:grid-cols-2 md:gap-6', focusColumns === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']}>
         {focusAreas.map((f) => (
           <li class="flex">
-            <ServiceCard icon={f.icon} title={f.title} description={f.text} class="w-full" />
+            {focusArt(f.title) ? (
+              <ArtCard art={focusArt(f.title)} title={f.title} text={f.text} class="w-full" />
+            ) : (
+              <ServiceCard icon={f.icon} title={f.title} description={f.text} class="w-full" />
+            )}
           </li>
         ))}
       </ul>

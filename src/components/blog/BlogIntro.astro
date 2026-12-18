@@ -29,7 +29,7 @@ const chips = [
 ---
 <section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="blog-intro-title">
   <div class="container-page flex flex-col items-start gap-4 lg:gap-5">
-    <div class:list={['grid w-full items-center gap-4', art && 'lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16']}>
+    <div class:list={['grid w-full items-center gap-4', art && 'lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16']}>
     <div class="flex flex-col items-start gap-4 lg:gap-5">
     <h1 id="blog-intro-title" class="text-h1 text-ink">{title}</h1>
     {lead && <p class="max-w-[720px] text-body-l text-ink">{lead}</p>}
@@ -45,7 +45,7 @@ const chips = [
       </p>
     )}
     </div>
-    {art && <Art name={art} width={340} eager class="hidden w-full lg:block" />}
+    {art && <Art name={art} width={420} live class="hidden w-full lg:block" />}
     </div>
     {categories.length > 1 && (
       <nav aria-label="Article categories" class="w-full">

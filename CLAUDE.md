@@ -48,7 +48,7 @@ decisions log, which the owner holds. The rules that apply here are all in this 
 | `studio/` | Sanity Studio (own `package.json`), schemas in `studio/schemaTypes/`, Markdown import in `studio/scripts/` |
 | `src/assets/` | Photos, logos and graphics, processed by Astro at build time |
 | `public/` | Files served as they are: favicons, `robots.txt`. Keep it small. |
-| `scripts/` | `check-seo.mjs` (runs after every build), `check-placeholders.mjs`, `site-paths.mjs`, `seo-score.mjs` (score an article draft), `deploy-web.sh` and `indexnow.mjs` (CI only) |
+| `scripts/` | `check-seo.mjs` (runs after every build), `check-placeholders.mjs`, `site-paths.mjs`, `seo-score.mjs` (score an article draft), `art/` (the illustrations, `pnpm art`), `deploy-web.sh` and `indexnow.mjs` (CI only) |
 | `docs/sanity.md` | How content flows from Sanity, editing rules, rebuild webhook |
 | `docs/launch-notes.md` | Facts still waiting on the client, plus design changes in progress |
 | `docs/seo/` | Hand-over for the SEO team |
@@ -76,7 +76,11 @@ decisions log, which the owner holds. The rules that apply here are all in this 
    - No images from Figma page 15.
    - A missing photo stays as the visible placeholder (`ImagePlaceholder.astro`) until the owner sends the real one. One exception (owner, 2026-12-18): a news card without a photo shows the news drawing.
    - Neutral graphics and icons are fine: SVG illustrations and Lucide icons through `Icon.astro`.
-   - Illustrations (owner approved 2026-12-18; Figma page "22 Web · Illustrations") live in `src/assets/art/` and are placed with `ui/Art.astro`. Same style and 2000×1000 grid as the article covers. Objects and nature only: no people, faces or hands. A service's drawing is named after its slug; a new service needs a new drawing (`test/art.test.mjs` checks it).
+   - Illustrations (owner, 2026-12-18, second set, modelled on the doctors' own sites; Figma page "22 Web · Illustrations") are drawn in code: `scripts/art/*.mjs` → `pnpm art` → `src/assets/art/*.svg`. Edit the scene, never the SVG. Place them with `ui/Art.astro` (`live` for the large ones that move; they load as plain images and cost the first load nothing) and `ui/ArtCard.astro` (cards).
+     - 800×400 scenes with the subject in the middle square, Bharosa colours, the logo's butterfly unchanged.
+     - People are simple and faceless, in everyday clothes. This replaces the earlier "no people" rule. Never a real person's likeness, and never symptoms, distress, drug use, pills being taken, test pages or a chart that rises (that reads as an outcome promise).
+     - A service's drawing is named after its slug, and the same one is used on its card, page and share image. A new service needs a new scene. Treatment, therapy, assessment and focus cards get theirs from the maps in `src/lib/art.ts`. `test/art.test.mjs` checks all of this.
+     - Movement plays once, under 5 seconds, and is off with "reduce motion".
 4. **Medical advertising rules (NMC):**
    - No "best", "top", "leading", "No. 1", "world-class" or similar claims.
    - No testimonials, ratings, reviews or star widgets.
