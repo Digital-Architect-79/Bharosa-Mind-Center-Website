@@ -1,7 +1,7 @@
 ---
 /** News card (home "News and events" row and the /news/ grid): image, date, title; the whole card links to the item. */
 import { Image } from 'astro:assets';
-import ImagePlaceholder from '@/components/ui/ImagePlaceholder.astro';
+import Art from '@/components/ui/Art.astro';
 import { routes } from '@/lib/site';
 import { cardImage, isoDay, newsDate, newsSlug, type NewsItem } from '@/lib/news';
 
@@ -26,7 +26,7 @@ const img = cardImage(item);
         class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       />
     ) : (
-      <ImagePlaceholder caption={`Photo to come: ${d.title}`} class="h-full w-full" />
+      <Art name="news" width={640} class="h-full w-full rounded-none" />
     )}
   </div>
   <p class="text-eyebrow uppercase text-ink-2">

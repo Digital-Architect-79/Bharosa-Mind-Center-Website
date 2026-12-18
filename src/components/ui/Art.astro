@@ -1,0 +1,35 @@
+---
+/**
+ * An illustration from src/assets/art (Figma page "22 Web · Illustrations", owner approved 2026-12-18).
+ * Always decorative: the heading beside it carries the meaning, so it has empty alt text and is hidden from screen
+ * readers. Width and height are always set, so nothing moves while the page loads; lazy-loaded unless `eager`.
+ * `crop="square"` shows only the centre circle (the SVG is drawn to crop cleanly there).
+ */
+import { Image } from 'astro:assets';
+import { artImage, type ArtName } from '@/lib/art';
+
+interface Props {
+  name: ArtName | undefined | null;
+  /** Largest width it is shown at, in CSS pixels. */
+  width?: number;
+  crop?: 'wide' | 'square';
+  eager?: boolean;
+  class?: string;
+}
+
+const { name, width = 640, crop = 'wide', eager = false, class: className } = Astro.props;
+const src = artImage(name);
+const height = crop === 'square' ? width : Math.round(width / 2);
+---
+{src && (
+  <Image
+    src={src}
+    alt=""
+    aria-hidden="true"
+    width={width}
+    height={height}
+    loading={eager ? 'eager' : 'lazy'}
+    data-art={name}
+    class:list={['rounded-xl object-cover', crop === 'square' ? 'aspect-square' : 'aspect-[2/1]', className]}
+  />
+)}

@@ -3,17 +3,33 @@
  * Section heading used on the network pages (W-09..W-12): Web/H1 title, optional lead. These frames set the
  * section title in Web/H1 (44) rather than the home page's H2, so this is not the shared SectionHeader.
  * No small label above the title (owner, 2026-12-17).
+ * `art`: an illustration beside the heading on large screens (owner approved 2026-12-18).
  */
+import Art from '@/components/ui/Art.astro';
+import type { ArtName } from '@/lib/art';
+
 interface Props {
   title: string;
   lead?: string;
   id: string;
+  art?: ArtName;
   class?: string;
 }
-const { title, lead, id, class: className } = Astro.props;
+const { title, lead, id, art, class: className } = Astro.props;
 ---
-<div class:list={['flex max-w-[760px] flex-col items-start gap-3 lg:gap-3.5', className]}>
-  <h2 id={id} class="text-h1 text-ink lg:text-wrap">{title}</h2>
-  {lead && <p class="max-w-[680px] text-body-l text-ink-2">{lead}</p>}
-  <slot />
-</div>
+{art ? (
+  <div class="flex w-full flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+    <div class:list={['flex max-w-[760px] flex-col items-start gap-3 lg:gap-3.5', className]}>
+      <h2 id={id} class="text-h1 text-ink lg:text-wrap">{title}</h2>
+      {lead && <p class="max-w-[680px] text-body-l text-ink-2">{lead}</p>}
+      <slot />
+    </div>
+    <Art name={art} width={360} class="hidden w-[360px] shrink-0 lg:block" />
+  </div>
+) : (
+  <div class:list={['flex max-w-[760px] flex-col items-start gap-3 lg:gap-3.5', className]}>
+    <h2 id={id} class="text-h1 text-ink lg:text-wrap">{title}</h2>
+    {lead && <p class="max-w-[680px] text-body-l text-ink-2">{lead}</p>}
+    <slot />
+  </div>
+)}

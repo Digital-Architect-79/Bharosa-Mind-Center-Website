@@ -4,6 +4,8 @@
  * Static route, so [slug].astro skips the `day-care` services entry. SEO copy comes from that entry.
  */
 import { getCollection, getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { artImage } from '@/lib/art';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FAQItem from '@/components/ui/FAQItem.astro';
 import FaqAnswer from '@/components/ui/FaqAnswer.astro';
@@ -20,6 +22,10 @@ import { routes, site } from '@/lib/site';
 
 const entry = await getEntry('services', 'day-care');
 if (!entry) throw new Error('services/day-care.md is missing');
+const art = artImage('day-care');
+// Share image: the page's illustration as a 1200 × 600 JPEG, as the article covers do (owner approved 2026-12-18).
+const og = art ? await getImage({ src: art, width: 1200, format: 'jpeg', quality: 85 }) : undefined;
+const ogSize = og && { width: Number(og.attributes.width), height: Number(og.attributes.height) };
 
 const faqs = (await getCollection('faqs', (f) => f.data.topic === 'day-care')).sort((a, b) => a.data.order - b.data.order);
 
@@ -33,6 +39,9 @@ const crumbs = [
 <BaseLayout
   title={entry.data.seoTitle ?? `${entry.data.h1} · ${site.name}`}
   description={entry.data.seoDescription}
+  ogImage={og?.src}
+  ogImageSize={ogSize}
+  ogImageAlt={og && `Illustration for ${entry.data.title} at ${site.name}`}
   jsonLd={[breadcrumbJsonLd(siteUrl, crumbs), ...faqPageJsonLd(faqs)]}
 >
   <DayCareHero breadcrumb={crumbs} image={entry.data.heroImage} imageAlt={entry.data.heroImageAlt} />

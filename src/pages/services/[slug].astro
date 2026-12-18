@@ -7,6 +7,8 @@
 import type { GetStaticPaths } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { artImage } from '@/lib/art';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FAQItem from '@/components/ui/FAQItem.astro';
 import ServiceHero from '@/components/services/ServiceHero.astro';
@@ -50,11 +52,18 @@ const hubCategory: Record<CollectionEntry<'services'>['data']['department'], Hub
 const href = routes.service(service.id);
 // FAQPage JSON-LD only once the page is medically reviewed (D-045).
 const structuredFaqs = d.reviewedOn ? faqJsonLd(d.faqs) : [];
+const art = artImage(service.id);
+// Share image: the page's illustration as a 1200 × 600 JPEG, as the article covers do (owner approved 2026-12-18).
+const og = art ? await getImage({ src: art, width: 1200, format: 'jpeg', quality: 85 }) : undefined;
+const ogSize = og && { width: Number(og.attributes.width), height: Number(og.attributes.height) };
 ---
 <BaseLayout
   title={d.seoTitle ?? `${d.h1} · ${site.name}`}
   description={d.seoDescription}
   jsonLd={[breadcrumbJsonLd(siteUrl, crumbs), ...structuredFaqs]}
+  ogImage={og?.src}
+  ogImageSize={ogSize}
+  ogImageAlt={og && `Illustration for ${d.title} at ${site.name}`}
 >
   <ServiceHero service={service} breadcrumb={crumbs} urgent={URGENT_SERVICES.has(service.id)} />
   <ServiceContent service={service} />

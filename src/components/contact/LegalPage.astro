@@ -8,6 +8,8 @@
 import { formatDate } from '@/lib/dates';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/ui/Icon.astro';
+import Art from '@/components/ui/Art.astro';
+import type { ArtName } from '@/lib/art';
 import { legalNav, legalUpdatedOn, routes, site } from '@/lib/site';
 
 export type LegalBlock = string | { list: string[] } | { note: string; tone?: 'info' | 'danger' };
@@ -19,8 +21,10 @@ interface Props {
   /** One or two plain sentences under the title. */
   intro?: string;
   sections: LegalSection[];
+  /** Illustration beside the title on large screens (owner approved 2026-12-18). */
+  art?: ArtName;
 }
-const { title, description, intro, sections } = Astro.props;
+const { title, description, intro, sections, art } = Astro.props;
 const updated = formatDate(legalUpdatedOn);
 const path = Astro.url.pathname;
 const others = legalNav.filter((l) => l.href !== path && !l.href.includes('#'));
@@ -28,9 +32,14 @@ const others = legalNav.filter((l) => l.href !== path && !l.href.includes('#'));
 <BaseLayout title={title} description={description} breadcrumb={[{ name: 'Home', href: routes.home }, { name: title, href: path }]}>
   <section class="bg-linen pt-8 pb-8 lg:pt-12 lg:pb-10" aria-labelledby="legal-title">
     <div class="container-page flex flex-col items-start gap-4">
-      <h1 id="legal-title" class="text-h1 text-ink">{title}</h1>
-      {intro && <p class="max-w-[720px] text-body-l text-ink-2">{intro}</p>}
-      <p class="text-small text-ink-2">{site.name} · {site.legalLine} · Last updated {updated}</p>
+      <div class:list={['grid w-full items-center gap-4', art && 'lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16']}>
+        <div class="flex flex-col items-start gap-4">
+          <h1 id="legal-title" class="text-h1 text-ink">{title}</h1>
+          {intro && <p class="max-w-[720px] text-body-l text-ink-2">{intro}</p>}
+          <p class="text-small text-ink-2">{site.name} · {site.legalLine} · Last updated {updated}</p>
+        </div>
+        {art && <Art name={art} width={320} eager class="hidden w-full lg:block" />}
+      </div>
       <slot name="summary" />
     </div>
   </section>

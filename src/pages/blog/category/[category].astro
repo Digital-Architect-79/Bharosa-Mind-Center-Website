@@ -12,6 +12,7 @@ import BlogIntro from '@/components/blog/BlogIntro.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { routes } from '@/lib/site';
+import { categoryArt } from '@/lib/art';
 import { categoriesOf, categoryHref, categoryInfo, categorySlug, getPublishedPosts, type Post } from '@/components/blog/posts';
 
 export const getStaticPaths = (async () => {
@@ -26,6 +27,7 @@ interface Props { category: string; categories: string[]; posts: Post[] }
 const { category, categories, posts } = Astro.props;
 
 const info = categoryInfo[category];
+const art = categoryArt[categorySlug(category)];
 const service = info?.service ? { label: info.service.label, href: routes.service(info.service.slug) } : undefined;
 
 const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
@@ -48,6 +50,7 @@ const jsonLd = [
     current={category}
     lead={info?.lead}
     service={service}
+    art={art}
   />
   <section class="bg-surface pt-12 pb-16 lg:pt-16 lg:pb-24" aria-label={`${category} articles`}>
     <div class="container-page">

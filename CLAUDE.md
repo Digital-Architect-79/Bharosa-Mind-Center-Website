@@ -71,8 +71,9 @@ decisions log, which the owner holds. The rules that apply here are all in this 
 3. **Images: real, consented photos only.**
    - No AI-generated or stock images of the facility, staff, doctors or patients.
    - No images from Figma page 15.
-   - A missing photo stays as the visible placeholder (`ImagePlaceholder.astro`) until the owner sends the real one.
+   - A missing photo stays as the visible placeholder (`ImagePlaceholder.astro`) until the owner sends the real one. One exception (owner, 2026-12-18): a news card without a photo shows the news drawing.
    - Neutral graphics and icons are fine: SVG illustrations and Lucide icons through `Icon.astro`.
+   - Illustrations (owner approved 2026-12-18; Figma page "22 Web · Illustrations") live in `src/assets/art/` and are placed with `ui/Art.astro`. Same style and 2000×1000 grid as the article covers. Objects and nature only: no people, faces or hands. A service's drawing is named after its slug; a new service needs a new drawing (`test/art.test.mjs` checks it).
 4. **Medical advertising rules (NMC):**
    - No "best", "top", "leading", "No. 1", "world-class" or similar claims.
    - No testimonials, ratings, reviews or star widgets.

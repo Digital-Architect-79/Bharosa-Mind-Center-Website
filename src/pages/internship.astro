@@ -9,6 +9,7 @@
  * Duration, eligibility, fees or stipend and certificates are open facts and are not shown (CLIENT_INPUTS.md).
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Art from '@/components/ui/Art.astro';
 import Field from '@/components/contact/Field.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon, { type IconName } from '@/components/ui/Icon.astro';
@@ -32,11 +33,14 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Internship 
   breadcrumb={crumbs}
 >
   <section class="bg-linen pt-8 pb-10 lg:pt-16 lg:pb-16" aria-labelledby="internship-title">
-    <div class="container-page flex max-w-[860px] flex-col gap-5">
-      <h1 id="internship-title" class="text-display text-ink">Train with the Bharosa clinical team</h1>
-      <p class="text-body-l text-ink-2">
-        Internships for students and graduates in psychology and related fields. Send your application and our team will contact you.
-      </p>
+    <div class="container-page grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
+      <div class="flex max-w-[760px] flex-col gap-5">
+        <h1 id="internship-title" class="text-display text-ink">Train with the Bharosa clinical team</h1>
+        <p class="text-body-l text-ink-2">
+          Internships for students and graduates in psychology and related fields. Send your application and our team will contact you.
+        </p>
+      </div>
+      <Art name="internship" width={420} eager class="hidden w-full lg:block" />
     </div>
   </section>
 

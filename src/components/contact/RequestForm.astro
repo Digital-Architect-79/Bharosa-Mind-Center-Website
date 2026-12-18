@@ -16,6 +16,7 @@
 import Field from './Field.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
+import Art from '@/components/ui/Art.astro';
 import { routes, site } from '@/lib/site';
 
 interface Props {
@@ -135,9 +136,7 @@ const titleId = `${id}-title`;
   </div>
 
   <div id={`${id}-sent`} class="hidden scroll-mt-28 flex-col items-start gap-3" tabindex="-1" role="status" data-success>
-    <span class="flex size-11 items-center justify-center rounded-pill bg-yellow-soft text-ink">
-      <Icon name="check" size={22} />
-    </span>
+    <Art name="success" width={240} class="w-[240px]" />
     <p class:list={[full ? 'text-h3' : 'text-h4', 'text-ink']}>Thank you. We have your request.</p>
     <p class="text-small text-ink-2">We will call you back, {site.callbackTime}, from {site.phone.display}.</p>
   </div>
