@@ -4,8 +4,10 @@
 # no prices on the website (fees show in the booking flow only).
 # Areas of focus, therapies, assessments and questions are medical text: they stay in the Sanity draft until
 # Dr. A. Uday Kiran approves them (rule 6), so they are not in this fallback file.
-# "Dr." is not used: she holds an M.Phil., not a doctorate. No consented photo yet (CLIENT_INPUTS.md).
+# "Dr." is not used: she holds an M.Phil., not a doctorate. Photo sent by the owner, 2026-12-20.
 name: "Bela Monica Murmu"
+photo: "../../assets/doctors/bela-monica-murmu.jpg"
+photoAlt: "Bela Monica Murmu, clinical psychologist, smiling in glasses and a maroon striped shirt"
 role: "Clinical Psychologist"
 headline: "Consultant – Clinical Psychology · RCI-registered Clinical Psychologist"
 degrees:
