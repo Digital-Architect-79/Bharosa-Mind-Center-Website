@@ -12,11 +12,11 @@ export const site = {
   branch: 'Banjara Hills',
   legalLine: 'A unit of Bharosa Neuro Psychiatry Hospital',
   legalEntity: 'Bharosa Neuro Psychiatry Hospital',
-  phone: { display: '+91 93918 51459', tel: '+919391851459' },
+  phone: { display: '+91 63010 47730', tel: '+916301047730' },
   /** Pre-filled message so the visitor need not type, and the desk sees the chat came from the website. */
   whatsapp: {
-    display: '+91 93918 51459',
-    href: `https://wa.me/919391851459?text=${encodeURIComponent("Hi, I'd like to book a consultation at Bharosa Mind Center (website)")}`,
+    display: '+91 63010 47730',
+    href: `https://wa.me/916301047730?text=${encodeURIComponent("Hi, I'd like to book a consultation at Bharosa Mind Center (website)")}`,
   },
   email: 'hello@bharosamindcenter.com',
   /** Call-back promise on the request form (owner, 2026-11-28). The centre is open 24 hours. */
@@ -93,7 +93,7 @@ export const site = {
   grievanceOfficer: {
     designation: 'Grievance Officer',
     email: 'grievance@bharosamindcenter.com',
-    phone: '+91 93918 51459',
+    phone: '+91 63010 47730',
     /** When the grievance officer can be reached (owner, 2026-12-17). */
     hours: '10 am to 6 pm',
   },
