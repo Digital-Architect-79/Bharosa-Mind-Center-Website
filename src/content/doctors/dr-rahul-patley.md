@@ -1,9 +1,11 @@
 ---
 # W-15 Psychiatrist profile (Figma 293:2657), 2026-12-18. Facts only (NMC 2026), as on the design from his CV.
 # Not yet known, so left out (a missing fact renders as nothing): his Telangana registration number, his consulting days
-# and hours at Banjara Hills, a consented photo and the book covers (CLIENT_INPUTS.md).
+# and hours at Banjara Hills, and the book covers (CLIENT_INPUTS.md). Photo from the owner’s Figma file, 2026-12-21.
 # The conditions he treats ("What Dr. Patley treats") are medical text, approved by the owner on 2026-12-18 (rule 6).
 name: "Dr. Rahul Patley"
+photo: "../../assets/doctors/dr-rahul-patley.jpg"
+photoAlt: "Dr. Rahul Patley, consultant psychiatrist, smiling in a grey suit and a navy shirt"
 shortName: "Dr. Patley"
 role: "Consultant Psychiatrist"
 headline: "Consultant Psychiatrist · Addiction, community and digital psychiatry"
