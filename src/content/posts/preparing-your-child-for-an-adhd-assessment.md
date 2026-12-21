@@ -28,7 +28,7 @@ references:
 ---
 An ADHD assessment is a careful look at how your child pays attention, manages activity and impulses, learns, and gets on with others, at home and at school. It is done by a trained specialist through conversations with you and your child, information from teachers, and observation; there is no single blood test or scan for ADHD. You can prepare by gathering school reports and records, noting specific examples of what worries you, and explaining the visit to your child in simple, reassuring words.
 
-If you are thinking about an assessment at Bharosa Mind Center, please call or WhatsApp the front desk on +91 93918 51459 first to check which child assessments are available at Banjara Hills.
+If you are thinking about an assessment at Bharosa Mind Center, please call or WhatsApp the front desk on +91 63010 47730 first to check which child assessments are available at Banjara Hills.
 
 ## What ADHD is
 

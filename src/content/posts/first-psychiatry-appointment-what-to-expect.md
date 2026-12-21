@@ -33,7 +33,7 @@ Many people put off this first visit because they do not know what it involves. 
 
 ### Booking
 
-At Bharosa Mind Center in Banjara Hills, you can book by calling or sending a WhatsApp message to +91 93918 51459, or by filling in the request form on our contact page. If you are booking for a family member, tell the front desk; they will ask whether the person knows about the appointment and agrees to come.
+At Bharosa Mind Center in Banjara Hills, you can book by calling or sending a WhatsApp message to +91 63010 47730, or by filling in the request form on our contact page. If you are booking for a family member, tell the front desk; they will ask whether the person knows about the appointment and agrees to come.
 
 ### What to bring
 
