@@ -18,8 +18,6 @@ interface Props {
 }
 const { placement = 'home', phone = site.phone } = Astro.props;
 const home = placement === 'home';
-/** Areas the emergency team picks patients up from (client change list, 2026-12-15). */
-const pickupAreas = ['Banjara Hills', 'Miyapur', 'Madhapur'];
 ---
 {!home ? (
   // Every other page: a slim strip just above the footer. As a second rounded box it stacked under each page's own
@@ -49,16 +47,14 @@ const pickupAreas = ['Banjara Hills', 'Miyapur', 'Madhapur'];
         {site.hours.short}. Walk in or call us at any time. Acute care also runs at our <a href={routes.lbNagar} class="underline underline-offset-4 hover:text-ink">LB&nbsp;Nagar hospital</a>.
       </p>
       <p class="flex items-start gap-2 text-small text-ink-2"><Icon name="clock" size={16} class="mt-0.5 shrink-0" />{site.hours.staff}.</p>
+      {/* Pickup and services from anywhere in India, no single areas named (owner, 2026-12-22; replaced the
+          Banjara Hills, Miyapur and Madhapur list of 2026-12-15). */}
       <div class="mt-2 flex flex-col gap-3">
-        <p class="text-body font-semibold text-ink">Emergency pickup from</p>
-        <ul class="flex flex-wrap gap-2" aria-label="Emergency pickup areas">
-          {pickupAreas.map((area) => (
-            <li class="inline-flex items-center gap-1.5 rounded-pill border border-line-strong bg-surface px-4 py-2 text-small font-semibold text-ink">
-              <Icon name="map-pin" size={16} />{area}
-            </li>
-          ))}
-        </ul>
-        <p class="text-small text-ink-2">Call us to arrange a pickup. Both our lines answer 24 hours a day.</p>
+        <p class="text-body font-semibold text-ink">Emergency pickup and services</p>
+        <p class="inline-flex items-center gap-1.5 self-start rounded-pill border border-line-strong bg-surface px-4 py-2 text-small font-semibold text-ink">
+          <Icon name="map-pin" size={16} />Anywhere in India
+        </p>
+        <p class="text-small text-ink-2">Call us to arrange a pickup from any city or town. Both our lines answer 24 hours a day.</p>
       </div>
     </div>
     <div class="flex flex-col gap-3 overflow-hidden rounded-xl bg-surface p-6 shadow-card lg:p-8 lg:pt-0">
