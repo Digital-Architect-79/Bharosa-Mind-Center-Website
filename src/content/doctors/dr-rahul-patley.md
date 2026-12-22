@@ -5,10 +5,11 @@
 # The conditions he treats ("What Dr. Patley treats") are medical text, approved by the owner on 2026-12-18 (rule 6).
 name: "Dr. Rahul Patley"
 photo: "../../assets/doctors/dr-rahul-patley.jpg"
-photoAlt: "Dr. Rahul Patley, consultant psychiatrist, smiling in a grey suit and a navy shirt"
+photoAlt: "Dr. Rahul Patley, chief consultant psychiatrist, smiling in a grey suit and a navy shirt"
 shortName: "Dr. Patley"
-role: "Consultant Psychiatrist"
-headline: "Consultant Psychiatrist · Addiction, community and digital psychiatry"
+# Chief Consultant Psychiatrist, and Chief Medical Head for all Bharosa branches (owner, 2026-12-22).
+role: "Chief Consultant Psychiatrist"
+headline: "Chief Consultant Psychiatrist and Chief Medical Head, all Bharosa branches"
 degrees:
   - "MBBS"
   - "MD (Psychiatry)"
