@@ -1,0 +1,51 @@
+---
+/** W-17 A day in the programme: an example timetable from waking to lights out, with morning and night drawings. */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Art from '@/components/ui/Art.astro';
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+
+const day: { time: string; icon: IconName; title: string; text: string }[] = [
+  { time: '6:30 am', icon: 'sun', title: 'Wake up and morning walk', text: 'Fresh air and light exercise' },
+  { time: '7:30 am', icon: 'leaf', title: 'Yoga and meditation', text: 'To calm the mind and ease anxiety' },
+  { time: '8:30 am', icon: 'home', title: 'Breakfast', text: 'Meals are made at the hospital' },
+  { time: '10:30 am', icon: 'pill', title: "Doctor's rounds and medicines", text: 'Check-up and vitals with your psychiatrist' },
+  { time: '11:00 am', icon: 'users', title: 'Group therapy', text: 'Learning about the illness, together' },
+  { time: '1:00 pm', icon: 'home', title: 'Lunch and rest', text: 'Time for the body to recover' },
+  { time: '3:30 pm', icon: 'heart', title: 'Individual counselling', text: 'One to one with your psychologist (CBT, DBT)' },
+  { time: '5:00 pm', icon: 'activity', title: 'Gym, sports or a walk', text: 'Movement for body and mood' },
+  { time: '6:30 pm', icon: 'sparkle', title: 'Art, music or reading', text: 'Expressive therapy and quiet time' },
+  { time: '7:30 pm', icon: 'chat', title: 'NA / AA meeting', text: '12-step group, for addiction care' },
+  { time: '8:30 pm', icon: 'home', title: 'Dinner', text: 'A light meal before bed' },
+  { time: '10:00 pm', icon: 'moon', title: 'Lights out', text: "A full night's sleep" },
+];
+const pill = 'pointer-events-none absolute bottom-4 left-4 rounded-pill bg-surface/90 px-3 py-1 text-small font-medium text-ink';
+---
+<section class="section-y bg-surface" aria-labelledby="day-title">
+  <div class="container-page flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
+    <div class="flex flex-col gap-6 lg:sticky lg:top-28 lg:w-[480px] lg:shrink-0">
+      <SectionHeader
+        id="day-title"
+        title="A steady routine, from morning to night"
+        lead="Times are an example. Your plan is built with you and reviewed by your team as you go."
+      />
+      <div class="hidden flex-col gap-4 lg:flex">
+        <div class="relative"><Art name="routine" width={480} class="aspect-[480/260] w-full" /><span class={pill}>Morning</span></div>
+        <div class="relative"><Art name="care-sleep" width={480} class="aspect-[480/260] w-full" /><span class={pill}>Lights out at 10</span></div>
+      </div>
+    </div>
+    <ol class="flex flex-col lg:flex-1">
+      {day.map((s) => (
+        <li class="flex items-center gap-4 border-b border-line py-4 lg:gap-6 lg:py-5">
+          <p class="w-[72px] shrink-0 text-small font-semibold text-ink lg:w-[100px] lg:text-body lg:font-semibold">{s.time}</p>
+          <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-yellow-soft text-ink" aria-hidden="true">
+            <Icon name={s.icon} size={20} />
+          </span>
+          <div class="flex min-w-0 flex-col gap-0.5">
+            <h3 class="text-h4 text-ink">{s.title}</h3>
+            <p class="text-small text-ink-2">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

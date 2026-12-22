@@ -1,0 +1,21 @@
+---
+/** W-17 CTA: yellow band with the open-door drawing; ask for an assessment, or call. */
+import Art from '@/components/ui/Art.astro';
+import Button from '@/components/ui/Button.astro';
+import { bookLabel, routes, site } from '@/lib/site';
+---
+<section class="bg-surface pb-12 lg:pb-24" aria-labelledby="programme-cta-title">
+  <div class="container-page">
+    <div class="flex flex-col gap-6 rounded-xl bg-yellow p-7 lg:flex-row lg:items-center lg:gap-10 lg:rounded-2xl lg:px-14 lg:py-12">
+      <Art name="first-step" width={240} class="hidden aspect-[2/1] w-[220px] shrink-0 rounded-none lg:block" />
+      <div class="flex flex-col gap-2 text-ink lg:flex-1">
+        <h2 id="programme-cta-title" class="text-h2">Talk to us about the <span class="whitespace-nowrap">90-day</span> programme</h2>
+        <p class="text-body-l">Ask for an assessment, or call <span class="whitespace-nowrap">{site.phone.display}</span> at any time.</p>
+      </div>
+      <div class="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+        <Button href={routes.bookType('new_consultation')}>{bookLabel.assessment}</Button>
+        <Button href={`tel:${site.phone.tel}`} variant="secondary" icon="phone">Call {site.phone.display}</Button>
+      </div>
+    </div>
+  </div>
+</section>

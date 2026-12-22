@@ -1,0 +1,45 @@
+---
+/**
+ * W-17 Conditions: the programme is for every condition the Mind Center treats (owner, 2026-12-22). Twelve common ones,
+ * each linking to its own page, then a link to all of them.
+ */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import ArtCard from '@/components/ui/ArtCard.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/lib/site';
+
+const conditions: { slug: string; group: 'Addiction' | 'Mental illness'; title: string }[] = [
+  { slug: 'alcohol-addiction', group: 'Addiction', title: 'Alcohol' },
+  { slug: 'heroin-and-opioid-addiction', group: 'Addiction', title: 'Heroin and opioids' },
+  { slug: 'cannabis-addiction', group: 'Addiction', title: 'Cannabis' },
+  { slug: 'gaming-and-betting', group: 'Addiction', title: 'Gaming and betting' },
+  { slug: 'mobile-phone-addiction', group: 'Addiction', title: 'Phone and social media' },
+  { slug: 'depression', group: 'Mental illness', title: 'Depression' },
+  { slug: 'anxiety', group: 'Mental illness', title: 'Anxiety and panic' },
+  { slug: 'bipolar', group: 'Mental illness', title: 'Bipolar disorder' },
+  { slug: 'schizophrenia', group: 'Mental illness', title: 'Schizophrenia' },
+  { slug: 'ocd', group: 'Mental illness', title: 'OCD' },
+  { slug: 'personality-disorders', group: 'Mental illness', title: 'Personality disorders' },
+  { slug: 'trauma', group: 'Mental illness', title: 'Trauma and PTSD' },
+];
+---
+<section class="section-y bg-surface" aria-labelledby="conditions-title">
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <SectionHeader
+      id="conditions-title"
+      title="One programme, for every condition we treat"
+      lead="Addiction or mental illness, the 90 days are planned around the person. Your psychiatrist decides with you whether a stay is the right step, or whether day care or weekly visits fit better."
+    />
+    <ul class="grid gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4 lg:gap-6">
+      {conditions.map((c) => (
+        <li class="flex"><ArtCard art={c.slug} kicker={c.group} title={c.title} href={routes.service(c.slug)} class="w-full" /></li>
+      ))}
+    </ul>
+    <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-8">
+      <a href={routes.services} class="inline-flex items-center gap-1.5 self-start text-body font-semibold text-ink decoration-yellow decoration-2 underline-offset-4 hover:underline">
+        See every condition we treat<Icon name="arrow-right" size={18} />
+      </a>
+      <p class="text-small text-ink-2">In a medical emergency, call 112 or go to the nearest emergency department.</p>
+    </div>
+  </div>
+</section>

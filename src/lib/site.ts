@@ -177,6 +177,8 @@ export const routes = {
   services: `${BRANCH_BASE}/services/`,
   service: (slug: string) => `${BRANCH_BASE}/services/${slug}/`,
   dayCare: `${BRANCH_BASE}/services/day-care/`,
+  /** The 90-day residential programme (Figma W-17, platform D-130). */
+  ninetyDay: `${BRANCH_BASE}/services/90-day-programme/`,
   doctors: `${BRANCH_BASE}/doctors/`,
   doctor: (slug: string) => `${BRANCH_BASE}/doctors/${slug}/`,
   firstVisit: `${BRANCH_BASE}/#first-visit`,
@@ -241,6 +243,7 @@ export const mainNav = [
   { label: 'Counselling', mobileLabel: 'Counselling and therapy', href: routes.counselling },
   { label: 'Home care', href: routes.homeCare },
   { label: 'Day care', href: routes.dayCare },
+  { label: '90-day programme', mobileLabel: '90-day residential programme', href: routes.ninetyDay },
   { label: 'Doctors', href: routes.doctors },
   { label: 'Your first visit', href: routes.firstVisit },
   { label: 'FAQs', mobileLabel: 'Mental health FAQs', href: routes.faqs },
@@ -265,6 +268,7 @@ export const desktopNav = [
       { label: 'All services', note: 'Every condition and service we treat', href: routes.services },
       { label: 'Counselling', note: 'Counselling, therapy and assessments', href: routes.counselling },
       { label: 'Home care', note: 'Treatment support at home', href: routes.homeCare },
+      { label: '90-day programme', note: 'A stay in our private rooms, for every condition', href: routes.ninetyDay },
     ],
   },
   { label: 'Day care', href: routes.dayCare },
@@ -301,6 +305,7 @@ export const footerCare = [
   { label: 'Counselling and therapy', href: routes.service('counselling-and-therapy') },
   { label: 'Child and adolescent', href: routes.service('child-and-adolescent') },
   { label: 'Psychiatric day care', href: routes.dayCare },
+  { label: '90-day programme', href: routes.ninetyDay },
   { label: 'All services', href: routes.services },
 ] as const;
 

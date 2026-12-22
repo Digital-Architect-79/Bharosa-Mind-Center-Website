@@ -38,15 +38,15 @@ const href = (slug: string) => (slug === 'day-care' ? routes.dayCare : routes.se
         </div>
         <div class="flex min-w-0 flex-1 flex-col gap-4">
           <ul class="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-            {g.items.filter((it) => it.slug).map((it, _, linkedItems) => (
+            {g.items.filter((it) => it.slug || it.href).map((it, _, linkedItems) => (
               <li class:list={['flex', linkedItems.length === 1 && 'md:col-span-2']}>
-                <ArtCard art={it.slug} title={it.label} text={it.note} href={href(it.slug!)} wide={linkedItems.length === 1} class="w-full" />
+                <ArtCard art={it.art ?? it.slug} title={it.label} text={it.note} href={it.href ?? href(it.slug!)} wide={linkedItems.length === 1} class="w-full" />
               </li>
             ))}
           </ul>
-          {g.items.some((it) => !it.slug) && (
+          {g.items.some((it) => !it.slug && !it.href) && (
             <p class="pt-1 text-small text-ink-2">
-              Also offered, ask us for details: {g.items.filter((it) => !it.slug).map((it) => it.label).join(', ')}.
+              Also offered, ask us for details: {g.items.filter((it) => !it.slug && !it.href).map((it) => it.label).join(', ')}.
             </p>
           )}
         </div>

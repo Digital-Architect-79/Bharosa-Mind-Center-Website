@@ -4,18 +4,23 @@
  * Put <FAQItem> elements in the default slot. Mobile (M-02) shows the title left-aligned without the lead.
  */
 import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Art from '@/components/ui/Art.astro';
+import type { ArtName } from '@/lib/art';
 
 interface Props {
   title: string;
   lead?: string;
   id?: string;
   tone?: 'linen' | 'surface';
+  /** A drawing above the heading, from md up (the 90-day programme page, W-17). */
+  art?: ArtName;
 }
 
-const { title, lead, id = 'faq-title', tone = 'linen' } = Astro.props;
+const { title, lead, id = 'faq-title', tone = 'linen', art } = Astro.props;
 ---
 <section class:list={['section-y', tone === 'linen' ? 'bg-linen' : 'bg-surface']} aria-labelledby={id}>
   <div class="container-page flex flex-col gap-2 lg:items-center lg:gap-8">
+    {art && <Art name={art} width={360} class="mb-2 hidden w-[360px] md:block" />}
     <SectionHeader id={id} title={title} lead={lead} align="center" class="max-lg:mx-0 max-lg:items-start max-lg:text-left" />
     <div class="w-full lg:max-w-[760px]">
       <slot />

@@ -1,0 +1,45 @@
+---
+/** W-17 Care team (Figma "Care team"): the team by day and through the night, beside who does what. */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Art from '@/components/ui/Art.astro';
+
+const tiles = [
+  { art: 'doctors-team', caption: 'By day' },
+  { art: 'emergency-psychiatry', caption: 'Through the night' },
+];
+const team = [
+  { when: '24×7', title: 'Nursing care', text: 'Nurses on the floor through the day and night' },
+  { when: 'Daily', title: 'Psychiatrist rounds', text: 'Your psychiatrist reviews you, your medicines and your plan' },
+  { when: 'On site', title: 'Duty medical officer (DMO)', text: 'A doctor at the hospital for medical needs' },
+  { when: 'Body and mind', title: 'General physician', text: 'Checks and care for physical health alongside the psychiatric care' },
+  { when: 'Therapy', title: 'Psychologists', text: 'Individual counselling (CBT, DBT), group and family therapy, and therapy classes' },
+  { when: 'Day to day', title: 'Floor in-charge', text: 'Looks after the running of your stay' },
+  { when: 'Daily', title: 'Housekeeping and laundry', text: 'Rooms cleaned and clothes washed' },
+];
+---
+<section class="section-y bg-subtle" aria-labelledby="team-title">
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <SectionHeader id="team-title" title="People with you, day and night" />
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
+      <ul class="grid gap-3 sm:grid-cols-2 lg:w-[480px] lg:shrink-0 lg:grid-cols-1 lg:gap-4">
+        {tiles.map((t) => (
+          <li class="relative">
+            <Art name={t.art} width={480} class="aspect-[2/1] w-full lg:aspect-[480/260]" />
+            <span class="pointer-events-none absolute bottom-2.5 left-2.5 rounded-pill bg-surface/90 px-3 py-1 text-small font-medium text-ink lg:bottom-4 lg:left-4">{t.caption}</span>
+          </li>
+        ))}
+      </ul>
+      <dl class="flex flex-col border-t border-line lg:flex-1">
+        {team.map((m) => (
+          <div class="grid grid-cols-[104px_minmax(0,1fr)] gap-4 border-b border-line py-4 md:grid-cols-[180px_minmax(0,1fr)] lg:py-5">
+            <dt class="text-body font-semibold text-ink md:text-h4">{m.when}</dt>
+            <dd class="flex flex-col gap-0.5">
+              <span class="text-body font-semibold text-ink">{m.title}</span>
+              <span class="text-small text-ink-2">{m.text}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

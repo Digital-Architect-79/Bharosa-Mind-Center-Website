@@ -1,0 +1,69 @@
+---
+/**
+ * W-17 90-day programme · /services/90-day-programme/ (Figma 367:3013; platform D-130, owner 2026-12-22).
+ * A residential programme in the Mind Center's private rooms, for every condition it treats: LB Nagar's long programme,
+ * fitted to 90 days. Not a `services` entry, so the copy lives here and in components/programme; /services/ links it
+ * from the "Programmes" group (catalogue.ts). No mobile frame: sections stack.
+ * Facts still to confirm with the hospital are listed in Figma, under W-17 ("To confirm before building").
+ */
+import { getImage } from 'astro:assets';
+import { artImage } from '@/lib/art';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FAQItem from '@/components/ui/FAQItem.astro';
+import FaqSection from '@/components/services/FaqSection.astro';
+import ProgrammeHero from '@/components/programme/ProgrammeHero.astro';
+import ProgrammeJourney from '@/components/programme/ProgrammeJourney.astro';
+import ProgrammeConditions from '@/components/programme/ProgrammeConditions.astro';
+import ProgrammeTeam from '@/components/programme/ProgrammeTeam.astro';
+import ProgrammeIncluded from '@/components/programme/ProgrammeIncluded.astro';
+import ProgrammeDay from '@/components/programme/ProgrammeDay.astro';
+import ProgrammeJoin from '@/components/programme/ProgrammeJoin.astro';
+import ProgrammeCta from '@/components/programme/ProgrammeCta.astro';
+import { breadcrumbJsonLd } from '@/lib/seo';
+import { routes, site } from '@/lib/site';
+
+const name = '90-day programme';
+const art = artImage('ninety-days');
+const og = art ? await getImage({ src: art, width: 1200, format: 'jpeg', quality: 85 }) : undefined;
+const ogSize = og && { width: Number(og.attributes.width), height: Number(og.attributes.height) };
+
+const faqs = [
+  { id: 'family-visits', q: 'Can family visit?', a: 'Yes, on planned days. Family sessions are part of the programme, and the team explains visiting times at admission.' },
+  { id: 'leaving-early', q: 'What if the patient wants to leave early?', a: 'Talk to the psychiatrist first. The team works with the patient and the family to finish the programme, and the choice is discussed openly.' },
+  { id: 'what-to-bring', q: 'What should we bring?', a: 'Clothes for a few days, personal items, any past medical records, an ID proof and current medicines.' },
+  { id: 'only-addiction', q: 'Is the programme only for addiction?', a: 'No. It is for every condition we treat: addiction, depression, anxiety, bipolar disorder, schizophrenia, OCD, personality disorders, trauma and more.' },
+  { id: 'right-for-everyone', q: 'Is a 90-day stay right for everyone?', a: 'Not always. Many people do well with weekly visits or day care, and a medical emergency needs an emergency department (call 112). Your psychiatrist will tell you honestly.' },
+];
+
+const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
+const crumbs = [
+  { name: 'Home', href: routes.home },
+  { name: 'Services', href: routes.services },
+  { name, href: routes.ninetyDay },
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<BaseLayout
+  title={`90-day residential programme in ${site.branch}`}
+  description={`A 90-day stay at ${site.name}, ${site.branch}, for addiction and mental illness: private rooms, 24×7 nursing, daily psychiatrist rounds and therapy.`}
+  ogImage={og?.src}
+  ogImageSize={ogSize}
+  ogImageAlt={og && `Illustration for the ${name} at ${site.name}`}
+  jsonLd={[breadcrumbJsonLd(siteUrl, crumbs), faqJsonLd]}
+>
+  <ProgrammeHero />
+  <ProgrammeJourney />
+  <ProgrammeConditions />
+  <ProgrammeTeam />
+  <ProgrammeIncluded />
+  <ProgrammeDay />
+  <ProgrammeJoin />
+  <FaqSection title="Questions about the 90-day programme" lead="Fees depend on the plan; we explain them before admission." tone="surface" art="faqs">
+    {faqs.map((f, i) => <FAQItem id={`faq-${f.id}`} question={f.q} open={i === 0}>{f.a}</FAQItem>)}
+  </FaqSection>
+  <ProgrammeCta />
+</BaseLayout>

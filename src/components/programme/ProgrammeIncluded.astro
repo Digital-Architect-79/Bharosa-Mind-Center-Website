@@ -1,0 +1,54 @@
+---
+/**
+ * W-17 What the stay includes: what is part of the stay, then real photos of the Mind Center (they open larger) and two
+ * drawings for what has no photo yet (meals, yoga). Swap a drawing for a photo once the client sends one.
+ */
+import type { ImageMetadata } from 'astro';
+import patientRoom from '@/assets/facility/patient-room.jpg';
+import therapyRoom from '@/assets/facility/therapy-room.jpg';
+import loungeSofa from '@/assets/facility/lounge-sofa.jpg';
+import counsellingRoom from '@/assets/facility/counselling-room.jpg';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Art from '@/components/ui/Art.astro';
+import LightboxPhoto from '@/components/ui/LightboxPhoto.astro';
+import Lightbox from '@/components/ui/Lightbox.astro';
+import { site } from '@/lib/site';
+
+const included = ['Meals through the day', 'Yoga and meditation', 'Gym and sports', 'Art and music', 'Group sessions and NA/AA meetings', 'Housekeeping and laundry', 'Toiletries and daily needs'];
+const mc = `${site.name}, ${site.branch}`;
+const tiles: ({ photo: ImageMetadata; alt: string; caption: string } | { art: string; caption: string })[] = [
+  { photo: patientRoom, alt: `A private patient room at ${mc}`, caption: 'Private room' },
+  { photo: therapyRoom, alt: `Therapy room with a sofa and armchair at ${mc}`, caption: 'Therapy room' },
+  { photo: loungeSofa, alt: `The lounge at ${mc}`, caption: 'Lounge' },
+  { photo: counsellingRoom, alt: `Counselling room at ${mc}`, caption: 'Counselling room' },
+  { art: 'shared-meal', caption: 'Meals together' },
+  { art: 'morning-yoga', caption: 'Morning yoga' },
+];
+const pill = 'pointer-events-none absolute bottom-2.5 left-2.5 rounded-pill bg-surface/90 px-3 py-1 text-small font-medium text-ink lg:bottom-4 lg:left-4';
+---
+<section class="section-y bg-linen" aria-labelledby="included-title" data-lightbox-group>
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <SectionHeader
+      id="included-title"
+      title="Everything is taken care of"
+      lead="Meals, therapy, activities and daily needs are part of the stay. You don't need to bring food from home or stay as an attendant."
+    >
+      <ul class="mt-2 flex flex-wrap gap-2" aria-label="Included in the stay">
+        {included.map((i) => <li class="rounded-pill border border-line-strong bg-surface px-4 py-2 text-small font-semibold text-ink">{i}</li>)}
+      </ul>
+    </SectionHeader>
+    <ul class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 lg:gap-6">
+      {tiles.map((t) => (
+        <li class="relative aspect-[4/3]">
+          {'photo' in t ? (
+            <LightboxPhoto src={t.photo} alt={t.alt} caption={t.caption} fill widths={[320, 640, 800]} sizes="(min-width: 1024px) 384px, 50vw" />
+          ) : (
+            <Art name={t.art} width={640} crop="card" class="absolute inset-0 h-full w-full bg-linen-deep" />
+          )}
+          <span aria-hidden={'photo' in t ? 'true' : undefined} class={pill}>{t.caption}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <Lightbox />
+</section>
