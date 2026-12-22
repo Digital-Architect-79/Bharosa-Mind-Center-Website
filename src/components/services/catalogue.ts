@@ -6,8 +6,10 @@
  * "programmes" is the extra W-13 group.
  */
 import { departments, type DepartmentId } from '@/lib/departments';
+import { routes } from '@/lib/site';
 
-export type CatalogueItem = { label: string; slug?: string; note?: string };
+/** `slug`: a `services` entry. `href` + `art`: a page of its own that is not a services entry (the 90-day programme). */
+export type CatalogueItem = { label: string; slug?: string; href?: string; art?: string; note?: string };
 export type CatalogueGroup = { id: string; jumpLabel: string; title: string; about: string; items: CatalogueItem[] };
 
 const label = (id: DepartmentId) => departments.find((d) => d.id === id)?.label ?? id;
@@ -119,7 +121,7 @@ export const catalogue: CatalogueGroup[] = [
     about: 'Longer, structured care for recovery that needs more than appointments.',
     items: [
       { label: 'Psychiatric day care', slug: 'day-care' },
-      { label: '100-day programme' },
+      { label: '90-day programme', href: routes.ninetyDay, art: 'ninety-days', note: 'A stay in our private rooms, for every condition' },
       { label: 'Online consultation' },
     ],
   },

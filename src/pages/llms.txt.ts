@@ -34,6 +34,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '## Services',
     '',
     ...services.map((s) => `- [${s.data.title}](${url(s.id === 'day-care' ? routes.dayCare : routes.service(s.id))}): ${s.data.summary}`),
+    `- [90-day residential programme](${url(routes.ninetyDay)}): a stay in private rooms at the Mind Center, for addiction and every mental health condition`,
     `- [All services](${url(routes.services)})`,
     '',
     '## Doctors',

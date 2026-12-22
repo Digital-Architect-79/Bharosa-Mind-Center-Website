@@ -1,0 +1,24 @@
+---
+/** W-17 How to join: four illustrated steps (Web/StepCard with art, as on the day care page). */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import StepCard from '@/components/ui/StepCard.astro';
+
+const steps = [
+  { art: 'psychiatry-consultation', title: 'Assessment', body: 'Meet a psychiatrist. We tell you honestly whether the 90-day programme is right.' },
+  { art: 'admission', title: 'Plan and admission', body: 'We agree the plan, the fees and the day of admission. The front desk explains every charge.' },
+  { art: 'private-room', title: 'Ninety days', body: 'Four phases with your care team. Family sessions are planned with you.' },
+  { art: 'care-family', title: 'Home, with follow-up', body: 'A relapse prevention plan, and follow-up visits at the Mind Center.' },
+];
+---
+<section class="section-y bg-linen" aria-labelledby="join-title">
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <SectionHeader
+      id="join-title"
+      title="How to join the programme"
+      lead="Start with an assessment. If the programme fits, we plan the admission with you and your family."
+    />
+    <ol class="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-4 lg:gap-10">
+      {steps.map((s, i) => <StepCard number={i + 1} art={s.art} title={s.title} body={s.body} />)}
+    </ol>
+  </div>
+</section>

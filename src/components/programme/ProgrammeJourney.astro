@@ -1,0 +1,42 @@
+---
+/**
+ * W-17 Journey (Figma "Journey"): the road from the Mind Center to home, a bar that shows how long each phase is
+ * (15, 30, 30 and 15 days), and a card for each phase. Days 46–75 and 76–90 are LB Nagar's 100-day plan shortened to
+ * 90 days (platform D-130).
+ */
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Art from '@/components/ui/Art.astro';
+import ArtCard from '@/components/ui/ArtCard.astro';
+
+const phases = [
+  { art: 'detox', days: 'Days 1–15', title: 'Settle', text: 'Medical care through withdrawal. Sleep and appetite come back. Medicines are started or adjusted.', bar: 'bg-blueberry' },
+  { art: 'counselling-and-therapy', days: 'Days 16–45', title: 'Understand', text: 'Intensive therapy to find what keeps the illness going: stress, trauma, family patterns.', bar: 'bg-raised' },
+  { art: 'personality-development', days: 'Days 46–75', title: 'Rebuild', text: 'Skills for anger, talking things through and solving problems. Work on confidence and daily routine.', bar: 'bg-yellow/55' },
+  { art: 'recovery', days: 'Days 76–90', title: 'Go home', text: 'A relapse prevention plan, family sessions and a plan for work or study.', bar: 'bg-yellow' },
+];
+---
+<section class="section-y bg-linen" aria-labelledby="journey-title">
+  <div class="container-page flex flex-col gap-8 lg:gap-12">
+    <SectionHeader
+      id="journey-title"
+      title="Four phases, one step at a time"
+      lead="Long-standing illness changes sleep, habits and the way a person copes. Changing them back takes steady care over months, not days. Each phase builds on the one before."
+    />
+    <div class="flex flex-col gap-4 lg:gap-5">
+      <Art name="ninety-days" width={1200} live class="aspect-[2/1] w-full rounded-xl md:aspect-[3/1] md:object-[50%_72%] lg:rounded-2xl" />
+      <div class="grid grid-cols-[1fr_2fr_2fr_1fr] gap-1" aria-hidden="true">
+        {phases.map((p) => (
+          <div class="flex min-w-0 flex-col gap-2">
+            <span class:list={['h-2.5 rounded-pill lg:h-3', p.bar]} />
+            <span class="truncate text-small font-semibold text-ink max-sm:text-[12px]">{p.title}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <ul class="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-4 lg:gap-6">
+      {phases.map((p) => (
+        <li class="flex"><ArtCard art={p.art} kicker={p.days} title={p.title} text={p.text} class="w-full" /></li>
+      ))}
+    </ul>
+  </div>
+</section>

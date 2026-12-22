@@ -21,9 +21,11 @@ interface Props {
   linkLabel?: string;
   /** Twice as wide from md up: the whole 2:1 drawing instead of the 3:2 crop. */
   wide?: boolean;
+  /** A short line above the title, e.g. "Days 1–15" or "Addiction". */
+  kicker?: string;
   class?: string;
 }
-const { art, title, text, href, as: H = 'h3', shortOnPhone = false, linkLabel, wide = false, class: className } = Astro.props;
+const { art, title, text, href, as: H = 'h3', shortOnPhone = false, linkLabel, wide = false, kicker, class: className } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
 <Tag
@@ -44,6 +46,7 @@ const Tag = href ? 'a' : 'div';
   </div>
   <div class="flex min-w-0 flex-1 items-center gap-3 px-4 py-3 md:items-stretch md:p-5">
     <div class="flex min-w-0 flex-1 flex-col gap-1 md:gap-2">
+      {kicker && <p class="text-small font-semibold text-ink-2 max-md:-mb-0.5">{kicker}</p>}
       <H class:list={['text-h4 text-ink', href && !linkLabel && 'decoration-yellow decoration-2 underline-offset-4 group-hover:underline']}>{title}</H>
       {text && <p class:list={['text-small text-ink-2', shortOnPhone && 'max-md:hidden']}>{text}</p>}
       {linkLabel && (

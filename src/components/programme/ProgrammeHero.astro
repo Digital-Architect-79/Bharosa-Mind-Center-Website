@@ -1,0 +1,58 @@
+---
+/**
+ * W-17 Hero (Figma 367:3203): blueberry band, the programme's name, H1, lead, two actions, three facts, and a real
+ * photo of a patient room at the Mind Center with a small card on it.
+ */
+import { Image } from 'astro:assets';
+import patientRoom from '@/assets/facility/patient-room-2.jpg';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { bookLabel, routes, site } from '@/lib/site';
+
+const facts = [
+  { value: '90 days', label: 'in four phases' },
+  { value: '24×7', label: 'nursing care' },
+  { value: 'Private', label: 'air-conditioned rooms' },
+];
+---
+<section class="bg-blueberry pt-6 pb-12 lg:pt-16 lg:pb-20" aria-labelledby="programme-title">
+  <div class="container-page flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-16">
+    <div class="flex flex-col items-start gap-4 lg:w-[600px] lg:shrink-0 lg:gap-5">
+      <p class="text-small font-semibold text-yellow">90-day residential programme · {site.branch}</p>
+      <h1 id="programme-title" class="text-display text-inverse">Ninety days of steady care, in your own room</h1>
+      <p class="text-body-l text-inverse-2 lg:max-w-[560px]">
+        For addiction and every mental health condition we treat. You stay in a private room at {site.name}, with nurses on the floor day and night and your doctors and therapists through the day.
+      </p>
+      <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+        <Button data-hero-cta href={routes.bookType('new_consultation')} variant="accent" class="w-full sm:w-auto">{bookLabel.assessment}</Button>
+        <Button href={`tel:${site.phone.tel}`} variant="ghost-inverse" icon="phone" class="w-full sm:w-auto">Call {site.phone.display}</Button>
+      </div>
+      <dl class="mt-4 grid w-full grid-cols-3 gap-4 border-t border-white/15 pt-6 lg:mt-6">
+        {facts.map((f) => (
+          <div class="flex flex-col-reverse justify-end gap-1">
+            <dt class="text-small text-inverse-2">{f.label}</dt>
+            <dd class="text-h4 text-inverse">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="relative w-full lg:min-w-0 lg:flex-1">
+      <Image
+        src={patientRoom}
+        alt={`A private patient room at ${site.name}, ${site.branch}: a single bed, a chair and an air conditioner`}
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 480px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-[320px] w-full rounded-xl object-cover sm:h-[420px] lg:h-[560px]"
+      />
+      <div class="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-lg bg-surface p-4 shadow-card sm:right-auto lg:bottom-6 lg:left-6">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-pill bg-yellow-soft text-ink" aria-hidden="true"><Icon name="home" size={20} /></span>
+        <p class="flex flex-col">
+          <span class="text-small font-semibold text-ink">Your own room</span>
+          <span class="text-small text-ink-2">Private and air-conditioned, at {site.branch}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
