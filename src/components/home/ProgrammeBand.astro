@@ -1,0 +1,39 @@
+---
+/**
+ * Home: the 90-day residential programme (owner, 2026-12-22; platform D-130). Between the day care band and home care:
+ * a day programme, then a stay, then care at home. Pale yellow so the three boxes alternate (navy, yellow, linen).
+ */
+import Art from '@/components/ui/Art.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { routes } from '@/lib/site';
+
+const points = [
+  'A private, air-conditioned room',
+  'Nurses on the floor day and night',
+  'Daily psychiatrist rounds and therapy',
+  'Meals, yoga and activities included',
+];
+---
+<section class="bg-surface pb-12 lg:pb-24" aria-labelledby="programme-band-title">
+  <div class="container-page">
+    <div class="grid gap-8 rounded-xl bg-yellow-soft p-7 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16 lg:rounded-2xl lg:p-16">
+      <Art name="ninety-days" width={640} live class="w-full" />
+      <div class="flex flex-col items-start gap-4 lg:gap-5">
+        <p class="text-small font-semibold text-ink-2">90-day residential programme</p>
+        <h2 id="programme-band-title" class="text-h2 text-ink">Ninety days of steady care, in your own room</h2>
+        <p class="text-body-l text-ink-2">
+          For addiction and every mental health condition we treat. Four phases, from settling in to going home, with your care team at the Mind Center day and night.
+        </p>
+        <ul class="flex flex-col gap-3">
+          {points.map((p) => (
+            <li class="flex items-center gap-2.5 text-body text-ink">
+              <span class="flex size-6 shrink-0 items-center justify-center rounded-pill bg-surface" aria-hidden="true"><Icon name="check" size={14} /></span>{p}
+            </li>
+          ))}
+        </ul>
+        <Button href={routes.ninetyDay} class="mt-1 w-full sm:w-auto">Explore the 90-day programme</Button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -14,6 +14,7 @@ import EmergencyCare from '@/components/home/EmergencyCare.astro';
 import ConcernFinder from '@/components/home/ConcernFinder.astro';
 import Services from '@/components/home/Services.astro';
 import DayCareBand from '@/components/home/DayCareBand.astro';
+import ProgrammeBand from '@/components/home/ProgrammeBand.astro';
 import Experience from '@/components/home/Experience.astro';
 import FirstVisit from '@/components/home/FirstVisit.astro';
 import InsideCentre from '@/components/home/InsideCentre.astro';
@@ -55,6 +56,7 @@ const showDoctors = (await listedDoctors()).length > 1;
   <Services />
   <Assessments />
   <DayCareBand />
+  <ProgrammeBand />
   <HomeCare />
   <Experience />
   <FirstVisit />
