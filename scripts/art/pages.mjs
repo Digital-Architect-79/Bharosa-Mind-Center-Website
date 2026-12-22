@@ -2,12 +2,15 @@
 import {
   C, FLOOR, E, L, O, P, R, archPath, armchair, beam, bed, bench, bird, board, bob, bubble, center, chair, child,
   clipboard, clock, cloud, country, cup, desk, dotted, draw, fly, frame, glow, grass, heart, house, lamp, lines, move,
-  nightRoom, plant, poplar, question, room, rug, shadow, shelf, sideTable, signpost, sit, sofa, sparkle, stand, svg,
+  lotus, nightRoom, plant, poplar, question, room, rug, shadow, shelf, sideTable, signpost, sit, sofa, sparkle, stand, svg,
   tick, tree, win,
 } from './kit.mjs';
 
 const B = FLOOR + 16;
 const H = 356;
+/** The 90-day program page (W-17): the road from the Mind Center to home, with a flag for each phase. */
+const road = 'M140 362C250 388 330 334 430 346S600 374 700 348';
+const flag = (x, y, k, c) => L(`M${x} ${y}V${y - 44 - k * 9}`, C.ink, 3) + P(`M${x + 1} ${y - 44 - k * 9}L${x + 32} ${y - 35 - k * 9} ${x + 1} ${y - 26 - k * 9}Z`, c) + O(x, y, 4, C.ink);
 /** Reception counter with the butterfly on the front. */
 const counter = (x, w = 190, h = 92) => shadow(x, B + 4, w / 2 + 6, 6) + R(x - w / 2, B + 4 - h, w, h, 8, C.ink) + R(x - w / 2 - 8, B - h - 4, w + 16, 11, 5, C.white) + fly(x, B - h / 2 + 8, 0.8, { rot: 0 });
 const sheet = (x, y, w, h, rot, body = '') => move(x, y, R(-w / 2, -h / 2, w, h, 6, C.white) + body, { rot });
@@ -161,6 +164,35 @@ export const pages = {
   'personality-development': () => room(
     R(440, 336, 150, 18, 5, C.slate) + stand({ x: 506, base: 336, f: -1, hair: 'short', wear: 'kurta', top: C.yellow, bottom: C.ink, front: [[26, -114], [48, -126]], back: [[-22, -112], [-42, -118]] }) + bubble(368, 96, 96, 62, C.ink, 'r', sparkle(392, 127, 9) + sparkle(416, 127, 11) + sparkle(440, 127, 9)) +
     [[210, 'braid', C.white, C.yellow], [290, 'short', C.ink, null], [370, 'bun', C.slate, null]].map(([x, h, t, s]) => R(x - 22, 304, 44, 8, 4, C.ink) + L(`M${x - 14} 312L${x - 18} 352M${x + 14} 312L${x + 18} 352`, C.ink, 3.5) + sit({ x, seat: 303, drop: 50, s: 0.92, hair: h, top: t, bottom: C.slate, scarf: s, wear: s ? 'kurta' : 'tee' })).join('') + plant(652, 352, 1.15, { kind: 'tall' })),
+
+  // The 90-day program page (Figma W-17, 22 Dec 2026).
+  'ninety-days': () => country(
+    L(road, C.white, 16) + dotted(road, C.stone, 3, 12) + center(150, 344, 0.74) + house(706, 338, 78, { lit: true }) + tree(770, 348, 0.8) + poplar(626, 336, 46) + poplar(250, 330, 40) +
+    flag(262, 372, 1, C.slate) + flag(346, 354, 2, C.ink) + flag(514, 358, 3, C.honey) + flag(592, 364, 4, C.yellow) +
+    stand({ x: 424, base: 349, s: 0.6, stride: 9, hair: 'bun', wear: 'saree', top: C.yellow, scarf: C.ink, front: [[22, -104], [34, -92]] }) + stand({ x: 452, base: 350, s: 0.6, stride: 9, hair: 'short', wear: 'kurta', top: C.white, bottom: C.slate }) +
+    cloud(270, 90, 0.85) + bird(340, 118) + bird(366, 132, 0.8) + fly(560, 200, 0.8), { sun: [640, 128, 44] }),
+
+  'private-room': () => room(
+    win(232, 200, 104, 128) + beam(180, 208, 104, 56, 120) + R(300, 84, 116, 30, 9, C.white) + R(308, 104, 100, 3, 1.5, C.mist) + O(400, 94, 3, C.honey) +
+    bed(352, B, { w: 230, blanket: C.yellow, sleeper: false }) + plant(122, 352, 1.15, { kind: 'tall', pot: C.white }) +
+    armchair(612, B, { flip: true }) + sit({ x: 612, seat: 300, drop: 52, f: -1, hair: 'short', wear: 'kurta', top: C.slate, bottom: C.ink, front: [[16, -44], [30, -52]] }) +
+    stand({ x: 506, hair: 'bun', wear: 'coat', top: C.yellow, front: [[22, -104], [36, -98]], held: move(-36, -102, clipboard(0, 0, 0.5, 6)) }) +
+    sparkle(520, 120, 7) + fly(440, 150, 0.6), { arch: 400 }),
+
+  'morning-yoga': () => country(
+    [[250, C.slate], [400, C.honey], [550, C.ink]].map(([x, c]) => R(x - 60, 352, 120, 9, 4.5, c, { opacity: 0.9 })).join('') +
+    lotus({ x: 250, base: 354, s: 0.9, hair: 'short', top: C.white, bottom: C.slate }) +
+    lotus({ x: 400, base: 354, s: 0.9, hair: 'bun', top: C.yellow, bottom: C.ink, back: [[-24, -84], [-12, -114]], front: [[24, -84], [12, -114]] }) +
+    lotus({ x: 550, base: 354, s: 0.9, hair: 'braid', top: C.ink, bottom: C.slate, skin: C.skin2 }) +
+    poplar(110, 336, 52) + poplar(140, 340, 38) + tree(712, 346, 0.85) + bird(560, 96) + bird(588, 110, 0.8) + cloud(190, 86, 0.75) + fly(330, 170, 0.7), { sun: [400, 150, 48] }),
+
+  'shared-meal': () => room(
+    win(400, 196, 104, 120) + plant(132, 352, 1.15, { kind: 'round' }) + plant(676, 352, 1.2, { kind: 'tall', pot: C.yellow }) +
+    stand({ x: 400, base: 346, hair: 'short', wear: 'tee', top: C.yellow, bottom: C.ink, front: [[24, -110], [44, -118]], held: move(46, -124, P('M-15 0H15Q13 11 0 11Q-13 11 -15 0Z', C.white)) }) +
+    R(244, 304, 46, 9, 4, C.ink) + R(510, 304, 46, 9, 4, C.ink) + L('M252 312L247 352M282 312L287 352M518 312L513 352M548 312L553 352', C.ink, 4) +
+    shadow(400, 356, 110, 6) + L('M318 292V354M482 292V354', C.ink, 5) + R(296, 286, 208, 9, 4.5, C.honey) + R(296, 281, 208, 8, 4, C.yellow) +
+    P('M326 281a17 10 0 0 0 34 0Z', C.white) + P('M440 281a17 10 0 0 0 34 0Z', C.white) + R(384, 262, 32, 20, 6, C.slate) + R(380, 260, 40, 5, 2.5, C.ink) + L('M392 250q4 -6 0 -12M408 250q4 -6 0 -12', C.haze, 2.5) + cup(486, 280, 0.55, C.white, false) +
+    sit({ x: 268, seat: 303, drop: 50, hair: 'short', hairColor: C.grey, wear: 'kurta', top: C.white, bottom: C.ink }) + sit({ x: 532, seat: 303, drop: 50, f: -1, hair: 'long', top: C.slate, bottom: C.ink }) + fly(560, 120, 0.6)),
 };
 
 function leaf3(x, y, c) { return L(`M${x} ${y}V${y - 16}`, c, 3) + P(`M${x} ${y - 14}q-14 -2 -14 -14 13 0 14 14ZM${x} ${y - 14}q14 -2 14 -14 -13 0 -14 14Z`, c); }
