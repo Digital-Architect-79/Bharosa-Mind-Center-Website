@@ -135,6 +135,9 @@ decisions log, which the owner holds. The rules that apply here are all in this 
    in `public/` for photos.
 3. Every photo needs meaningful `alt` text (the schemas require `coverAlt` and `photoAlt`).
 4. Only use photos the owner has supplied and confirmed as consented.
+5. On `/doctors/` people stand at the windows without the background of their photo. That is a cut-out: a transparent
+   WebP with the photo's name in `cutouts/` next to it, and the photo's SHA-1 in `src/lib/cutouts-from.ts`. Only the
+   background may go, nothing about the person changes. Without a cut-out the window shows the photo as it is.
 
 ## Workflow
 

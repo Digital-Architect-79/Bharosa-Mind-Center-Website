@@ -1,0 +1,58 @@
+---
+/**
+ * W-04, second half: the LB Nagar hospital at night, lights on, because its emergency team is on call day and night.
+ * The same windows as House.astro, eight of them, each lit as it comes into view. Names, roles and papers as listed in
+ * lib/lb-nagar-team.ts (also on /lb-nagar/). No bars and no panes across anyone.
+ */
+import Art from '@/components/ui/Art.astro';
+import Button from '@/components/ui/Button.astro';
+import Window from './Window.astro';
+import './house.css';
+import { cutoutOf } from '@/lib/cutouts';
+import { lbNagarTeam } from '@/lib/lb-nagar-team';
+import { routes } from '@/lib/site';
+import { keepName } from '@/lib/text';
+---
+<section class="house-scene night" aria-labelledby="lb-nagar-team-title">
+  <span class="stars" aria-hidden="true"></span>
+  <div class="container-page">
+    <div class="night-head">
+      <div class="flex max-w-[760px] flex-col items-start gap-4">
+        <h2 id="lb-nagar-team-title" class="text-h1 text-inverse">{keepName('Doctors and psychologists at our LB Nagar hospital')}</h2>
+        <p class="max-w-[660px] text-body-l text-inverse-2">
+          Bharosa's inpatient hospital, with a psychiatric emergency team on call day and night. If you ever need admission, your care continues with them.
+        </p>
+        <Button href={routes.lbNagar} variant="ghost-inverse" class="mt-1">{keepName('About the LB Nagar hospital')}</Button>
+      </div>
+      <svg class="moon" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M49 8A46 46 0 1 0 112 70A39.6 39.6 0 0 1 49 8Z" fill="currentColor" /></svg>
+    </div>
+
+    <div class="house">
+      <div class="roof" aria-hidden="true"></div>
+      <ul class="lit" aria-label="Doctors and psychologists at LB Nagar">
+        {lbNagarTeam.map((p) => (
+          <li>
+            <Window
+              name={p.name}
+              cut={cutoutOf(p.photo)}
+              photo={p.photo}
+              alt={`Portrait of ${p.name}`}
+              widths={[140, 210, 280, 350, 400, 450]}
+              sizes="(min-width: 1440px) 209px, (min-width: 1024px) 14.6vw, (min-width: 640px) 17vw, 34vw"
+            />
+            <h3 class="text-h4 text-inverse">{keepName(p.name)}</h3>
+            {p.role && <p class="text-small text-inverse">{p.role}</p>}
+            {p.quals && <p class="text-small text-inverse-2">{p.quals}</p>}
+            {p.experience && <p class="text-small text-inverse-2">{p.experience}</p>}
+            {p.paper && (
+              <a href={p.paper.href} target="_blank" rel="noopener" class="text-small text-inverse underline underline-offset-4 hover:no-underline">
+                {p.paper.label}<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <Art name="doctors-night" width={1440} class="ground aspect-auto rounded-none" />
+</section>
