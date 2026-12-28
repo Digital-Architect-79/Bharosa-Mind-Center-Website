@@ -10,7 +10,7 @@ const files = readdirSync(dir).filter((f) => f.endsWith('.svg'));
 const names = new Set(files.map((f) => f.slice(0, -4)));
 const read = (rel) => readFileSync(new URL(rel, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 /** Full-width artworks have their own size; everything else is on the 800 × 400 grid, so any crop of it works. */
-const WIDE = new Set(['panorama', 'skyline']);
+const WIDE = new Set(['panorama', 'skyline', 'doctors-day', 'doctors-dusk', 'doctors-night']);
 
 describe('illustrations', () => {
   it('match their scenes in scripts/art (run `pnpm art` after editing a scene; never edit the SVG)', () => {

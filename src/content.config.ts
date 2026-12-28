@@ -100,7 +100,7 @@ const doctors = defineCollection({
       headline: z.string().optional(), // profile subtitle; falls back to `role`
       qualifications: z.string().optional(), // degrees with institutions; falls back to `degrees`
       highlight: z.string().optional(), // one verifiable fact, e.g. "Founded Bharosa in 2018"
-      /** W-04 filter chips. A chip is shown only when at least one doctor carries it. */
+      /** Broad areas. Not shown since the 2026-12-23 doctors page, which reads focus, areas, therapies and assessments (lib/concerns.ts). */
       specialties: z.array(z.enum(['psychiatry', 'child-and-adolescent', 'clinical-psychology', 'addiction'])).default([]),
       consultLine: z.string().optional(), // booking card sub-line, e.g. "Psychiatry · 30 minutes · ₹[FEE]"
       aboutLead: z.string().optional(), // large lead line above the markdown body

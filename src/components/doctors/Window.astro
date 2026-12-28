@@ -1,0 +1,38 @@
+---
+/**
+ * One window of the building on /doctors/ (W-04): an arch, the sun behind, a person at the sill. No bars and no panes
+ * across anyone: the window is open. The size comes from the building around it (--w wide, --h high).
+ * With a cut-out the head comes a little out of the frame; with an ordinary photo it stays inside; with no photo the
+ * person's initials show.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Monogram from '@/components/ui/Monogram.astro';
+
+interface Props {
+  name: string;
+  cut?: ImageMetadata;
+  photo?: ImageMetadata;
+  alt: string;
+  /** Widths of the files to make, and how wide the window is on screen. */
+  widths: number[];
+  sizes: string;
+  /** The largest thing on a phone's first screen: it loads before everything else, and the others wait for the layout. */
+  first?: boolean;
+  class?: string;
+}
+const { name, cut, photo, alt, widths, sizes, first = false, class: className } = Astro.props;
+const load = first ? ({ loading: 'eager', fetchpriority: 'high' } as const) : ({ loading: 'lazy' } as const);
+---
+<div class:list={['window', className]}>
+  <span class="pane" aria-hidden="true"><span class="sun"></span></span>
+  {cut ? (
+    <Image src={cut} alt={alt} widths={widths} sizes={sizes} quality={72} class="who" {...load} />
+  ) : photo ? (
+    <Image src={photo} alt={alt} widths={widths} sizes={sizes} quality={72} class="who framed" {...load} />
+  ) : (
+    <div class="who framed"><Monogram name={name} class="h-full w-full" /></div>
+  )}
+  <span class="sill" aria-hidden="true"></span>
+  <slot />
+</div>

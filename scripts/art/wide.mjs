@@ -4,10 +4,12 @@
  *   first-step  home, closing panel (yellow, no background of its own)
  *   panorama    home, under "What brings you here today?": many paths, one door (1440 × 300)
  *   skyline     above the footer on every page: Hyderabad in Blue Berry, standing on the footer (1440 × 190)
+ *   doctors-day, doctors-dusk, doctors-night   /doctors/: what stands behind and between the two buildings. The
+ *               buildings themselves are the page (components/doctors/house.css), so the middle stays plain
  */
 import {
   C, E, G, L, O, P, R, archPath, bird, center, child, cloud, dotted, fly, glow, grass, house, move, plant, poplar,
-  stand, stars, svg, tree,
+  shadow, stand, stars, svg, tree,
 } from './kit.mjs';
 
 const tower = (x, base, w, h, fill, lit = C.yellow, o = 0.75, seed = 1) => R(x, base - h, w, h, 2, fill) + [...Array(Math.floor(h / 22))].map((_, r) => [...Array(Math.floor(w / 13))].map((_, c) => ((r * 5 + c * 3 + seed) % 4 === 0 ? R(x + 5 + c * 13, base - h + 10 + r * 22, 5, 8, 1, lit, { opacity: o }) : '')).join('')).join('');
@@ -48,4 +50,19 @@ export const wide = {
     G([[20, 60, 70], [92, 44, 96], [150, 56, 58], [380, 50, 92], [436, 40, 120], [484, 60, 74], [640, 48, 88], [900, 44, 80], [1180, 52, 90], [1240, 44, 118], [1300, 64, 72], [1376, 50, 96]].map(([x, w, h]) => R(x, 190 - h, w, h, 2, C.wheat)).join(''), { opacity: 0.7 }) + golconda(250, 190, 0.95, C.wheat) +
     tower(0, 190, 46, 62, C.ink, C.yellow, 0.8, 2) + tower(52, 190, 34, 92, C.ink, C.yellow, 0.8, 1) + P('M92 190V96Q116 84 140 96V190Z', C.ink) + [0, 1, 2, 3].map((i) => R(98, 106 + i * 18, 36, 4, 1, C.slate)).join('') + tower(310, 190, 44, 74, C.ink, C.yellow, 0.8, 3) + tower(360, 190, 30, 104, C.ink, C.yellow, 0.8, 0) + tower(396, 190, 52, 56, C.ink, C.yellow, 0.8, 1) +
     charminar(540, 190, 0.94, C.ink, C.butter) + [174, 196, 218, 462, 620, 642, 872, 1100, 1122, 1420].map((x, i) => O(x, 176 - (i % 3) * 4, 13 + (i % 2) * 4, C.ink)).join('') + center(752, 190, 0.8, { wall: C.ink, trim: C.ink, pane: C.butter, door: C.yellow }) + cableBridge(880, 190, 330, C.ink) + tower(1218, 190, 38, 98, C.ink, C.yellow, 0.8, 2) + tower(1262, 190, 50, 70, C.ink, C.yellow, 0.8, 0) + tower(1318, 190, 32, 116, C.ink, C.yellow, 0.8, 3) + tower(1356, 190, 48, 64, C.ink, C.yellow, 0.8, 1) + fly(690, 60, 0.75) + R(0, 187, 1440, 3, 0, C.ink), { w: 1440, h: 190, scale: 1 }),
+
+  'doctors-day': () => svg(
+    P('M0 128C120 74 260 70 400 108S760 168 980 118 1290 46 1440 92V340H0Z', C.sand) + P('M0 214C150 166 330 178 520 206S930 226 1120 188 1330 150 1440 176V340H0Z', C.wheat, { opacity: 0.8 }) +
+    house(214, 262, 74, { roof: C.slate }) + house(1212, 256, 78) + poplar(150, 276, 92) + poplar(272, 270, 66) + poplar(1146, 268, 70) + poplar(1290, 268, 96) + P('M0 290C180 258 420 270 720 282S1250 276 1440 260V340H0Z', C.butter) +
+    tree(58, 318, 1.5) + poplar(112, 306, 74) + poplar(1334, 302, 70) + tree(1392, 316, 1.42) + [[24, 330], [96, 334], [176, 326], [1352, 330], [1424, 328], [1262, 324]].map(([x, y]) => grass(x, y)).join(''), { w: 1440, h: 340, scale: 1 }),
+
+  'doctors-dusk': () => svg(
+    P('M0 96C170 40 380 34 610 78S1130 118 1440 26V200H0Z', C.butter) + [[930, 100, 40], [956, 102, 30], [330, 60, 34]].map(([x, y, h]) => poplar(x, y, h, C.honey)).join('') + P('M0 132C220 82 470 90 760 118S1220 112 1440 74V200H0Z', C.haze) +
+    [[176, 104, 58], [206, 102, 42], [1180, 108, 62], [1214, 106, 44], [1240, 106, 54]].map(([x, y, h]) => poplar(x, y, h, C.slate)).join('') + P('M0 158C260 118 540 130 820 146S1260 146 1440 112V200H0Z', C.slate) +
+    [[62, 152, 66], [98, 148, 46], [640, 142, 56], [668, 143, 40], [1372, 130, 70], [1404, 126, 48]].map(([x, y, h]) => poplar(x, y, h, C.ink)).join('') + P('M0 184C300 156 620 164 900 172S1290 172 1440 152V200H0Z', C.ink), { w: 1440, h: 200, scale: 1 }),
+
+  'doctors-night': () => svg(
+    P('M0 130C140 74 300 78 470 112S800 160 1010 118 1300 44 1440 82V320H0Z', C.slate, { opacity: 0.45 }) + P('M0 206C160 160 360 172 560 196S980 212 1180 180 1360 148 1440 164V320H0Z', C.slate, { opacity: 0.6 }) +
+    poplar(72, 252, 104, C.raised) + poplar(114, 250, 72, C.raised) + poplar(196, 246, 86, C.raised) + poplar(1222, 240, 92, C.raised) + poplar(1268, 238, 66, C.raised) + P('M0 268C200 240 460 250 740 258S1260 254 1440 238V320H0Z', C.ink) +
+    move(1378, 300, shadow(0, 0, 56, 5, 0.4) + P('M-56 -58H22C34 -58 42 -48 50 -34L58 -28V-8H-56Z', C.white) + P('M14 -50H24C32 -50 37 -42 41 -33H14Z', C.slate) + R(-56, -26, 114, 7, 0, C.yellow) + R(-30, -66, 18, 8, 3, C.yellow) + O(-32, -6, 11, C.haze) + O(34, -6, 11, C.haze) + O(-32, -6, 5, C.ink) + O(34, -6, 5, C.ink), { s: 0.92 }), { w: 1440, h: 320, scale: 1 }),
 };

@@ -1,0 +1,158 @@
+---
+/**
+ * W-04 Doctors: the Mind Center as the building the site draws everywhere (white wall, navy roof, arched windows, yellow
+ * door), with our people at its windows. The page title stands on the roof like a hospital's rooftop sign (it has no
+ * letter that hangs below the line). Under each window is the same nameplate as on their consulting-room door.
+ *
+ * "What would you like help with?" lights the windows of the people whose own profile names it (lib/concerns.ts) and
+ * a butterfly lands on them. Native radio buttons and CSS :has(), no JavaScript (D-003). On a phone the building is a
+ * storey per person and the others step back, so the answer is right under the question.
+ *
+ * The last bay is the door, open on the real lounge: for anyone who is not sure who to see. New doctors from Sanity
+ * get a window by themselves; without a cut-out (lib/cutouts.ts) it shows their photo.
+ */
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import lounge from '@/assets/facility/lobby.jpg';
+import Art from '@/components/ui/Art.astro';
+import Button from '@/components/ui/Button.astro';
+import Butterfly from '@/components/ui/Butterfly.astro';
+import { serviceNoun } from '@/components/services/closing';
+import Window from './Window.astro';
+import './house.css';
+import { concerns, nameList, worksWith } from '@/lib/concerns';
+import { cutoutOf } from '@/lib/cutouts';
+import { listedDoctors } from '@/lib/doctors';
+import { greetings } from '@/lib/greetings';
+import { bookLabelFor, routes, site } from '@/lib/site';
+import { keepName } from '@/lib/text';
+
+const doctors = await listedDoctors();
+const services = await getCollection('services');
+const hellos = greetings(doctors.map((d) => d.data.languages));
+const people = doctors.map((d, i) => ({
+  id: d.id,
+  d: d.data,
+  works: worksWith(d, new Set(services.filter((s) => s.data.doctors.some((r) => r.id === d.id)).map((s) => s.id))),
+  hello: hellos[i] ?? [],
+}));
+const offered = concerns
+  .map((c) => ({ ...c, who: people.filter((p) => p.works.includes(c.id)).map((p) => p.d.name) }))
+  .filter((c) => c.who.length > 0);
+const titles = new Map(services.map((s) => [s.id, s.data.title]));
+/** Set hours only ("Every day", "Days", "Hours"); rows such as "Mode" or "Languages" have their own line. */
+const hours = (rows: { day: string; time: string }[]) => {
+  const short = (t: string) => t.replace(/:00(?=\s?[ap]m)/gi, '').replace(/ /g, '\u00a0'); // "9 am – 5 pm", never split over two lines
+  const at = (k: string) => rows.find((r) => r.day.toLowerCase() === k)?.time;
+  if (at('days') && at('hours')) return `${at('days')}, ${short(at('hours')!)}`;
+  const plain = rows.filter((r) => !/^(mode|languages|days|hours)$/i.test(r.day));
+  return plain.length ? plain.map((r) => `${r.day}, ${short(r.time)}`).join('; ') : undefined;
+};
+/** "Depression, addiction and de-addiction, sleep problems": a line of text, not a row of labels. OCD and ADHD keep their capitals. */
+const asSentence = (items: string[]) =>
+  items.map((t, i) => t.replace(/\s*&\s*/g, ' and ').replace(/^[A-Z](?=[a-z])/, (c) => (i ? c.toLowerCase() : c))).join(', ');
+/** Splits a line so that words with a hyphen ("de-addiction") sit at the odd places, to be kept on one line. */
+const unbroken = (t: string) => t.split(/([^\s,]+-[^\s,]+)/);
+const online = (rows: { day: string; time: string }[]) => rows.find((r) => /^mode$/i.test(r.day))?.time;
+/** The people and the door. More than five make a taller building: three or four to a floor, whichever fills it better. */
+const bays = people.length + 1;
+const perFloor = bays > 5 ? (bays % 3 === 0 && bays < 10 ? 3 : 4) : undefined;
+---
+<section class="house-scene day" aria-labelledby="doctors-title">
+  <div class="container-page">
+    <div class="house">
+      <span class="sky-sun" aria-hidden="true"></span>
+      <h1 id="doctors-title" class="sign"><span>Doctors at Bharosa</span> <span>Mind Center</span></h1>
+      <div class="roof" aria-hidden="true"></div>
+
+      <div class="notice">
+        <fieldset>
+          <legend class="text-h3 text-ink">What would you like help with?</legend>
+          <div class="picks">
+            {[{ id: 'any', label: 'Everyone' }, ...offered].map((c) => (
+              <label class="pick">
+                <input type="radio" name="help" value={c.id} checked={c.id === 'any'} class="sr-only" />
+                <span>{c.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="answer text-body text-ink-2" role="status">
+          <p data-for="any">Choose one to see who works with it.</p>
+          {offered.map((c) => (
+            <p data-for={c.id}>
+              <span class="font-semibold text-ink">{keepName(nameList(c.who))}</span> {c.who.length > 1 ? 'work' : 'works'} with {c.noun}.{' '}
+              {titles.has(c.service) && <a href={routes.service(c.service)} class="text-ink underline underline-offset-4 hover:no-underline">More about {c.more ?? serviceNoun(titles.get(c.service)!)}</a>}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      <ul class="bays" data-bays={bays} data-tall={perFloor} aria-label={`Doctors at ${site.name}`}>
+        {people.map((p, i) => (
+          <li class="bay" data-works={p.works.join(' ')} aria-labelledby={`at-${p.id}`}>
+              <div class="front">
+                <Window
+                  name={p.d.name}
+                  cut={cutoutOf(p.d.photo)}
+                  photo={p.d.photo}
+                  alt={p.d.photoAlt ?? `Portrait of ${p.d.name}`}
+                  widths={[132, 198, 264, 336, 396, 480, 720]}
+                  sizes="(min-width: 1440px) 236px, (min-width: 1024px) 16.5vw, (min-width: 640px) 168px, 132px"
+                  first={i === 0}
+                >
+                  <span class="lands" aria-hidden="true"><Butterfly class="wings" /></span>
+                  {p.hello.length > 0 && (
+                    <span class="hello" aria-hidden="true" data-nosnippet data-n={p.hello.length}>
+                      {p.hello.map((g) => <span lang={g.lang}>{g.text}</span>)}
+                    </span>
+                  )}
+                </Window>
+                <div class="plate">
+                  <Butterfly class="plate-mark" />
+                  <div class="min-w-0">
+                    <h2 id={`at-${p.id}`} class="plate-name"><a href={routes.doctor(p.id)}>{keepName(p.d.name)}</a></h2>
+                    <p class="plate-role">{p.d.headline ?? p.d.role}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="facts">
+                {p.d.focus.length > 0 && <p class="areas">{unbroken(asSentence(p.d.focus)).map((t, n) => (n % 2 ? <span class="whitespace-nowrap">{t}</span> : t))}</p>}
+                <dl class="fact-list">
+                  <div><dt>Qualified</dt><dd>{keepName(p.d.degrees.join(', '))}</dd></div>
+                  {p.d.registration && <div><dt>Registered</dt><dd class="break-words">{p.d.registration}</dd></div>}
+                  {p.d.languages.length > 0 && <div><dt>Speaks</dt><dd>{p.d.languages.join(', ')}</dd></div>}
+                  {hours(p.d.schedule) && <div><dt>Here</dt><dd>{hours(p.d.schedule)}</dd></div>}
+                  {online(p.d.schedule) && <div><dt>Sees you</dt><dd>{online(p.d.schedule)}</dd></div>}
+                </dl>
+                <div class="actions mt-auto flex flex-wrap gap-2 pt-1">
+                  {p.d.bookable && (
+                    <Button href={routes.bookDoctor(p.id)} size="md" class="flex-1" aria-label={`${bookLabelFor(p.id).long} with ${p.d.name}`}>{bookLabelFor(p.id).short}</Button>
+                  )}
+                  <Button href={routes.doctor(p.id)} variant="secondary" size="md" class="flex-1" aria-label={`Profile of ${p.d.name}`}>Profile</Button>
+                </div>
+              </div>
+          </li>
+        ))}
+
+        <li class="bay entrance">
+          <div class="front">
+            <div class="doorway">
+              <Image src={lounge} alt={`The lounge at ${site.name}: a lit yellow wall with the Bharosa butterfly, grey sofas and plants`} width={480} height={840} widths={[108, 216, 324, 480]} sizes="(min-width: 1440px) 203px, (min-width: 1024px) 14.2vw, (min-width: 640px) 136px, 108px" quality={70} loading="lazy" class="lounge" />
+              <span class="leaf left" aria-hidden="true"></span>
+              <span class="leaf right" aria-hidden="true"></span>
+            </div>
+            <span class="step" aria-hidden="true"></span>
+          </div>
+          <div class="facts">
+            <h2 class="text-h4 text-ink">Not sure who to see first?</h2>
+            <p class="text-body text-ink-2">If symptoms are severe, long-lasting or affect daily life, or you are unsure, start with a psychiatrist.</p>
+            <a href={routes.post('psychiatrist-psychologist-or-counsellor')} class="text-body font-semibold text-ink underline underline-offset-4 hover:no-underline">How to decide</a>
+            <div class="actions mt-auto flex pt-1"><Button href={routes.requestCallback} size="md" variant="accent" class="flex-1">Request a call back</Button></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <Art name="doctors-dusk" width={1440} class="dusk aspect-auto rounded-none" />
+</section>

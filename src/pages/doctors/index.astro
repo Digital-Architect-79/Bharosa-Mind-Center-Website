@@ -1,10 +1,11 @@
 ---
-/** W-04 Doctors · /doctors/ (Figma 36:789). No dedicated mobile frame: single column at 390. */
+/**
+ * W-04 Doctors · /doctors/ (Figma 418:5598; phone M-07, 418:6253). The Mind Center as the building the site draws
+ * everywhere, by day, with our people at its windows; then the LB Nagar hospital at night, lights on.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import DoctorDirectory from '@/components/doctors/DoctorDirectory.astro';
-import Heading from '@/components/network/Heading.astro';
-import TeamGrid from '@/components/network/TeamGrid.astro';
-import { lbNagarTeam } from '@/lib/lb-nagar-team';
+import House from '@/components/doctors/House.astro';
+import Night from '@/components/doctors/Night.astro';
 import { breadcrumbJsonLd } from '@/lib/seo';
 import { routes } from '@/lib/site';
 
@@ -15,18 +16,7 @@ const siteUrl = Astro.site ?? new URL('https://www.bharosamindcenter.com');
   description="Doctors at Bharosa Mind Center, Nandi Nagar Road, Banjara Hills, Hyderabad: qualifications, registration, languages and consulting hours."
   jsonLd={[breadcrumbJsonLd(siteUrl, [{ name: 'Home', href: routes.home }, { name: 'Doctors', href: routes.doctors }])]}
 >
-  <DoctorDirectory />
+  <House />
 
-  <section class="section-y bg-page" aria-labelledby="lb-nagar-team-title">
-    <div class="container-page flex flex-col gap-8 lg:gap-12">
-      <Heading
-        id="lb-nagar-team-title"
-        title="Doctors and psychologists at our LB Nagar hospital"
-        lead="Bharosa's inpatient hospital, with a psychiatric emergency team on call day and night. If you ever need admission, your care continues with them."
-      >
-        <a href={routes.lbNagar} class="text-body font-semibold text-ink underline underline-offset-4 hover:no-underline">About the LB Nagar hospital</a>
-      </Heading>
-      <TeamGrid team={lbNagarTeam} label="Doctors and psychologists at LB Nagar" />
-    </div>
-  </section>
+  <Night />
 </BaseLayout>

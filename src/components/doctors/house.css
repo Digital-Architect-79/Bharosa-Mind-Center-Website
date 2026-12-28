@@ -1,0 +1,382 @@
+/* Lets the site's CSS build flatten the nesting below, which older iPhones cannot read. Adds nothing to the page. */
+@reference "../../styles/global.css";
+
+/* The building on /doctors/ (W-04): House.astro, Window.astro and Night.astro. Everything is nested, so nothing here
+   reaches another page. Sizes come from the building's own width (--b), so it keeps its shape at every screen.
+   Colours are the tokens in global.css. No bars or panes ever cross a person: the windows are open. */
+
+.house-scene {
+  --sill: 10px;
+  --frame: 5px;
+  --pane: var(--color-yellow-soft);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  .house { --b: calc(min(100vw, 1440px) - 2 * var(--gutter)); position: relative; } /* the width of container-page inside its margins */
+
+  /* ---- one window ---- */
+  .window { position: relative; width: var(--w); height: calc(var(--h) + var(--sill)); flex-shrink: 0; }
+  .pane {
+    position: absolute; isolation: isolate; inset: 0 0 var(--sill); overflow: hidden; background: var(--pane);
+    border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 0 0;
+    box-shadow: 0 0 0 var(--frame) var(--color-surface), 0 0 0 calc(var(--frame) + 1px) var(--color-line);
+    /* The light in the room: full on at the windows that answer (--lit), off at the others (--dim). */
+    &::before, &::after { content: ''; position: absolute; inset: 0; transition: opacity 0.45s ease-out; }
+    &::before { background: var(--color-page); opacity: var(--dim, 0); }
+    &::after { z-index: -1; background: var(--color-yellow); opacity: var(--lit, 0); }
+  }
+  .sun {
+    position: absolute; left: 50%; top: 14%; width: 76%; aspect-ratio: 1; border-radius: 50%; background: var(--color-yellow);
+    opacity: calc(1 - var(--dim, 0)); transform: translateX(-50%) translateY(calc(var(--dim, 0) * 70%));
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s;
+    &::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--color-yellow-soft); opacity: calc(var(--lit, 0) * 0.62); transition: opacity 0.45s; }
+  }
+  .who {
+    position: absolute; left: 0; bottom: var(--sill); width: 100%; height: auto;
+  }
+  .who.framed { height: var(--h); overflow: hidden; object-fit: cover; object-position: 50% 15%; border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 0 0; }
+  .sill {
+    position: absolute; inset: auto calc(var(--frame) * -1 - 7px) 0; height: var(--sill); border-radius: 4px;
+    background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-line), 0 10px 14px -8px rgb(23 42 63 / 0.35);
+  }
+
+  /* ---- hello, in a language the person speaks: beside the head, never over a face ---- */
+  .hello {
+    position: absolute; z-index: 2; left: 70%; top: -14px; display: grid; padding: 4px 11px 5px;
+    border-radius: 14px 14px 14px 3px; background: var(--color-surface); color: var(--color-ink);
+    font-size: 13px; line-height: 20px; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 14px rgb(23 42 63 / 0.18);
+    > span { grid-area: 1 / 1; text-align: center; opacity: 0; }
+    > span:first-child { opacity: 1; }
+  }
+
+  /* ---- rooftop sign: the letters stand on a rail, the rail on the roof ---- */
+  .sign {
+    position: relative; z-index: 1; font-family: var(--font-heading); font-weight: 600; color: var(--color-ink);
+    font-size: calc(var(--b) * 0.101); line-height: 1.06; letter-spacing: -0.02em; padding-inline: 2px;
+    margin-bottom: calc(-0.18em + 3px); /* Poppins: the line box goes 0.18em below the letters; 3 px of daylight above the rail */
+    > span { display: block; white-space: nowrap; }
+  }
+  .roof {
+    position: relative; height: 26px; margin-inline: -8px;
+    &::before {
+      content: ''; position: absolute; inset: 0 12px auto; height: 12px; border-top: 3px solid var(--color-ink);
+      background: repeating-linear-gradient(to right, var(--color-ink) 0 3px, transparent 3px 44px);
+    }
+    &::after { content: ''; position: absolute; inset: 12px 0 0; border-radius: 5px; background: var(--color-blueberry); }
+  }
+
+  /* ---- the question, on the wall ---- */
+  .notice { position: relative; background: var(--color-surface); padding: 20px 16px 0; > fieldset { min-width: 0; } }
+  .picks {
+    display: flex; gap: 8px; margin: 12px -16px 0; padding: 2px 16px; overflow-x: auto; scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+  .pick {
+    position: relative; flex-shrink: 0; cursor: pointer;
+    > span {
+      display: block; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); padding: 9px 16px;
+      font-size: 14px; line-height: 22px; font-weight: 600; white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+    &:hover > span { border-color: var(--color-ink); }
+    input:checked + span { background: var(--color-blueberry); border-color: var(--color-blueberry); color: var(--color-inverse); }
+    input:focus-visible + span { outline: 2px solid var(--color-info); outline-offset: 2px; }
+  }
+  .answer { margin-top: 12px; min-height: 52px; > p { display: none; } }
+  .house:not(:has(.picks :checked)) .answer > [data-for='any'] { display: block; }
+
+  /* ---- bays: a storey each on a phone ---- */
+  .bays { position: relative; background: var(--color-surface); }
+  .bay {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px 20px; padding: 26px 16px 22px;
+    & + .bay { border-top: 1px solid var(--color-line); }
+  }
+  .front, .facts { display: contents; }
+  .bay .window, .doorway { grid-row: 1 / span 2; margin: 8px 4px 0; }
+  .facts > * { grid-column: 1 / -1; }
+  .entrance .facts > h2, .entrance .facts > h2 + p { grid-column: 2; }
+
+  /* The nameplate on their consulting-room door (Figma page 24): name, yellow bar, role. */
+  .plate { display: flex; flex-direction: column; gap: 6px; padding-top: 22px; }
+  .plate-mark { display: none; }
+  .plate-name {
+    font-family: var(--font-heading); font-weight: 600; font-size: 19px; line-height: 25px;
+    &::after { content: ''; display: block; width: 34px; height: 3px; margin: 7px 0 1px; border-radius: 2px; background: var(--color-yellow); }
+  }
+  .plate-role { font-size: 14px; line-height: 20px; color: var(--color-ink-2); }
+  .areas { font-size: 15px; line-height: 23px; color: var(--color-ink); }
+  .fact-list {
+    display: grid; gap: 4px; font-size: 14px; line-height: 21px;
+    > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; }
+    dt { color: var(--color-ink-2); }
+  }
+
+  /* ---- the door: a fixed arch above two straight leaves, swung open towards you ---- */
+  .doorway { position: relative; width: 108px; height: calc(var(--h) + 22px); perspective: 700px; }
+  .lounge {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 58%;
+    border-radius: 999px 999px 0 0;
+    box-shadow: 0 0 0 var(--frame) var(--color-surface), 0 0 0 calc(var(--frame) + 1px) var(--color-line);
+  }
+  .leaf {
+    position: absolute; top: 34%; bottom: 0; width: 50%; background: var(--color-yellow);
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    &::before { content: ''; position: absolute; inset: 9% 16% 12%; border: 2px solid rgb(23 42 63 / 0.14); border-radius: 3px; }
+    &.left { left: calc(var(--frame) * -1); transform-origin: left; transform: rotateY(-101deg); }
+    &.right { right: calc(var(--frame) * -1); transform-origin: right; transform: rotateY(101deg); }
+  }
+  .entrance:is(:hover, :focus-within) .leaf {
+    &.left { transform: rotateY(-113deg); }
+    &.right { transform: rotateY(113deg); }
+  }
+  .bay .doorway { margin-inline: 16px; }
+  .step { display: none; }
+  .plate-name a:hover { text-decoration: underline; text-decoration-color: var(--color-yellow); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+}
+
+/* ---- the Mind Center by day, then dusk ---- */
+.house-scene.day {
+  background: linear-gradient(to bottom, var(--color-linen), var(--color-yellow-soft) 460px);
+  padding-top: clamp(28px, 3.4vw, 60px);
+
+  .house { --w: 132px; --h: 165px; }
+  .dusk { display: block; width: 100%; height: clamp(110px, 13.9vw, 260px); margin-top: 28px; object-position: 50% 100%; }
+  .sky-sun {
+    position: absolute; right: 4%; top: -8px; width: 150px; aspect-ratio: 1; border-radius: 50%; background: var(--color-yellow);
+    box-shadow: 0 0 90px 40px rgb(255 201 51 / 0.35);
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .house { --w: 168px; --h: 210px; }
+    .sign { font-size: calc(var(--b) * 0.074); }
+    .notice { padding-inline: 24px; }
+    .picks { flex-wrap: wrap; margin-inline: 0; padding: 0; overflow: visible; }
+    .answer { min-height: 28px; }
+    .bay { grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; padding: 32px 24px 28px; }
+    .facts > * { grid-column: 2; }
+    .bay .window, .doorway { grid-row: 1 / span 5; }
+    .entrance { grid-template-rows: auto auto auto 1fr; }
+    .doorway { width: 136px; }
+    .plate-name { font-size: 22px; line-height: 28px; }
+    .bay .window .hello { left: 72%; }
+  }
+
+  /* From 1024 px: the whole front at once, one bay per person, the facts on the pavement below. */
+  @media (min-width: 1024px) {
+    --sill: 13px;
+    --frame: 8px;
+
+    .house { --w: calc(var(--b) * 0.196); --h: calc(var(--b) * 0.246); }
+    .sign {
+      font-size: calc(var(--b) * 0.063); line-height: 1; margin-bottom: calc(-0.15em + 5px); padding-inline: 0.02em; white-space: nowrap;
+      > span { display: inline; }
+    }
+    .roof {
+      height: 36px; margin-inline: -14px;
+      &::before { inset: 0 14px auto; height: 16px; border-top-width: 4px; background: repeating-linear-gradient(to right, var(--color-ink) 0 4px, transparent 4px 60px); }
+      &::after { inset: 16px 0 0; border-radius: 6px; }
+    }
+    .sky-sun { right: 9%; top: -34px; width: 210px; }
+
+    .notice { padding: 26px 34px 0; }
+    .picks { flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; overflow: visible; }
+    .answer { min-height: 28px; margin-top: 14px; }
+
+    /* Hills and trees stand behind the building: the picture's foot is the ground line under the fronts. */
+    .bays { display: grid; grid-template-rows: auto 1fr; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: none; }
+    .bays::before {
+      content: ''; position: absolute; z-index: -1; grid-row: 1 / 2; bottom: 0; left: calc(50% - 50vw); width: 100vw; aspect-ratio: 1440 / 340;
+      background: url('../../assets/art/doctors-day.svg') 50% 100% / cover no-repeat;
+    }
+    .bay { display: grid; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); padding: 0; gap: 0; & + .bay { border: 0; } }
+    .front {
+      position: relative; display: flex; flex-direction: column; align-items: center; /* windows in one line; a long title makes every plate taller */
+      background: var(--color-surface); padding: 34px 0 34px;
+    }
+    .bay .window, .doorway { margin: 0; }
+    .plate {
+      width: calc(var(--w) + 34px); flex: 1; min-height: 92px; margin-top: 18px; padding: 12px 14px; flex-direction: row; align-items: center; gap: 13px;
+      background: var(--color-surface); border-radius: 6px; box-shadow: 0 0 0 1px var(--color-line), 0 6px 14px -6px rgb(23 42 63 / 0.22);
+      outline: calc(var(--lit, 0) * 3px) solid var(--color-yellow); transition: outline-width 0.3s;
+    }
+    .plate-mark { width: 34px; flex-shrink: 0; color: var(--color-yellow); }
+    .plate-name { font-size: 17px; line-height: 22px; &::after { width: 26px; margin: 4px 0; } }
+    .plate-role { font-size: 13px; line-height: 17px; }
+    .facts { display: flex; flex-direction: column; gap: 14px; flex: 1; padding: 26px 14px 0; }
+    /* Narrow bays (small laptops, or five bays): no mark on the plate, and each fact runs on as one line of text. */
+    .actions > a { padding-inline: 8px; }
+    .fact-list > div { display: block; }
+    .fact-list :is(dt, dd) { display: inline; }
+    .fact-list dt { margin-right: 6px; }
+    @media (min-width: 1280px) {
+      .bays:not([data-bays='5']) {
+        .plate-mark { display: block; }
+        .plate > div { border-left: 1px solid var(--color-line); padding-left: 13px; }
+        .facts { padding-inline: 22px; }
+        .actions > a { padding-inline: 20px; }
+        .fact-list > div { display: grid; }
+        .fact-list :is(dt, dd) { display: block; }
+        .fact-list dt { margin-right: 0; }
+        .hello { padding: 6px 14px 7px; font-size: 15px; line-height: 22px; border-radius: 17px 17px 17px 4px; }
+      }
+    }
+
+    /* Doctors come from Sanity, so the building grows by itself: a fourth person narrows the windows, a fifth adds a
+       storey (data-tall: how many bays to a floor), with the facts on the wall as on a phone. */
+    .bays[data-bays='5'] { --w: calc(var(--b) * 0.152); --h: calc(var(--b) * 0.191); .plate { width: calc(var(--w) + 26px); } }
+    .bays[data-tall] {
+      grid-template: none / repeat(4, minmax(0, 1fr)); grid-auto-flow: row; background: var(--color-surface);
+      &[data-tall='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      &::before { grid-row: auto; }
+      .facts { padding-bottom: 36px; }
+      /* the floor between two storeys, as wide as the building */
+      &[data-tall='3'] .bay:nth-child(3n + 4)::before, &[data-tall='4'] .bay:nth-child(4n + 5)::before { content: ''; position: absolute; z-index: 1; inset: 0 auto auto 0; width: 300%; height: 1px; background: var(--color-line); }
+      &[data-tall='4'] .bay:nth-child(4n + 5)::before { width: 400%; }
+    }
+
+    .plate-name a::after { content: ''; position: absolute; inset: 0; } /* the whole front opens the profile */
+    .step { display: block; position: absolute; bottom: -10px; left: 50%; width: 72%; height: 11px; border-radius: 3px; background: var(--color-blueberry); transform: translateX(-50%); }
+    .bay .doorway { margin-inline: 0; }
+    .leaf { top: 27%; }
+    .doorway { width: calc(var(--w) * 0.86); height: auto; flex: 1; margin-block: 26px -34px; }
+    .hello { left: 71%; top: 1%; }
+  }
+}
+
+/* ---- LB Nagar at night: eight windows, lights on ---- */
+.house-scene.night {
+  --frame: 5px;
+  --pane: var(--color-yellow);
+  background: var(--color-blueberry);
+  margin-top: -1px; /* over the foot of the dusk picture: at 125% or 150% zoom a light line showed between the two */
+  padding-top: clamp(20px, 3vw, 44px);
+
+  .stars {
+    --star: var(--color-yellow-soft);
+    position: absolute; inset: 0 0 auto; height: 26px; /* on a phone the text fills the width: a few above it */
+    background-image: radial-gradient(circle at 12% 30%, var(--star) 0 1.4px, transparent 2px), radial-gradient(circle at 58% 62%, var(--star) 0 1.2px, transparent 1.8px), radial-gradient(circle at 88% 24%, var(--star) 0 1.6px, transparent 2.2px);
+  }
+  .night-head { position: relative; display: flex; justify-content: space-between; gap: 40px; padding-bottom: clamp(32px, 4vw, 56px); }
+  .moon { display: none; }
+
+  .house { --w: calc(var(--b) * 0.38); --h: calc(var(--b) * 0.39); }
+  .roof { height: 14px; margin-inline: -8px; &::before { content: none; } &::after { inset: 0; background: var(--color-yellow); } }
+  .lit {
+    position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; padding: 34px 12px 40px;
+    background: var(--color-raised);
+    > li { display: flex; flex-direction: column; gap: 4px; }
+    h3 { margin-top: 14px; }
+  }
+  .pane, .sill { box-shadow: none; }
+  .pane { box-shadow: 0 0 0 var(--frame) var(--color-blueberry), 0 0 44px 6px rgb(255 201 51 / 0.32); }
+  .sill { background: var(--color-inverse-2); box-shadow: 0 8px 12px -6px rgb(0 0 0 / 0.5); }
+  .sun { background: var(--color-yellow-soft); opacity: 0.55; }
+  .window { align-self: center; }
+  .ground { display: block; position: absolute; z-index: 0; left: 0; bottom: 0; width: 100%; height: clamp(120px, 22vw, 420px); object-position: 50% 100%; }
+  > .container-page { position: relative; z-index: 1; padding-bottom: 26px; }
+
+  @media (min-width: 640px) { .house { --w: calc(var(--b) * 0.2); --h: calc(var(--b) * 0.206); } .lit { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 16px; padding: 44px 20px 48px; } }
+  @media (min-width: 1024px) {
+    --frame: 7px;
+    --sill: 12px;
+    .stars {
+      left: 56%; height: 300px;
+      background-image:
+        radial-gradient(circle at 4% 22%, var(--star) 0 1.6px, transparent 2.2px), radial-gradient(circle at 15% 70%, var(--star) 0 1.2px, transparent 1.8px), radial-gradient(circle at 27% 34%, var(--star) 0 1.8px, transparent 2.4px),
+        radial-gradient(circle at 36% 88%, var(--star) 0 1.2px, transparent 1.8px), radial-gradient(circle at 47% 14%, var(--star) 0 1.5px, transparent 2.1px), radial-gradient(circle at 88% 20%, var(--star) 0 1.7px, transparent 2.3px),
+        radial-gradient(circle at 93% 66%, var(--star) 0 1.3px, transparent 1.9px), radial-gradient(circle at 98% 38%, var(--star) 0 1.6px, transparent 2.2px), radial-gradient(circle at 78% 92%, var(--star) 0 1.2px, transparent 1.8px);
+    }
+    .moon { display: block; position: relative; width: 116px; height: 116px; margin: 6px 4% 0 0; flex-shrink: 0; color: var(--color-yellow); }
+    .night-head::before { /* moonlight, centred on the lit part of the moon */
+      content: ''; position: absolute; right: calc(4% - 62px); top: -56px; width: 250px; height: 250px;
+      background: radial-gradient(closest-side, rgb(255 201 51 / 0.27), rgb(255 201 51 / 0.19) 26%, rgb(255 201 51 / 0.07) 58%, rgb(255 201 51 / 0.015) 84%, transparent);
+    }
+    .house { --w: calc(var(--b) * 0.174); --h: calc(var(--b) * 0.178); }
+    .lit { gap: 54px 0; padding: 56px 0 56px; > li { padding-inline: 34px; } }
+    .window { align-self: flex-start; }
+    .roof { height: 18px; margin-inline: -14px; }
+  }
+}
+
+/* ---- the answer ----------------------------------------------------------------------------------------------------
+   One rule per concern in lib/concerns.ts. --lit: 1 at the windows of the people who work with it, --lit: 0 at the rest.
+   Without :has() the question is hidden and everyone simply shows. */
+.house-scene {
+  .house:has([value='any']:checked) .answer > [data-for='any'],
+  .house:has([value='mood']:checked) .answer > [data-for='mood'],
+  .house:has([value='worry']:checked) .answer > [data-for='worry'],
+  .house:has([value='sleep']:checked) .answer > [data-for='sleep'],
+  .house:has([value='addiction']:checked) .answer > [data-for='addiction'],
+  .house:has([value='ocd']:checked) .answer > [data-for='ocd'],
+  .house:has([value='bipolar']:checked) .answer > [data-for='bipolar'],
+  .house:has([value='psychosis']:checked) .answer > [data-for='psychosis'],
+  .house:has([value='adhd']:checked) .answer > [data-for='adhd'],
+  .house:has([value='trauma']:checked) .answer > [data-for='trauma'],
+  .house:has([value='personality']:checked) .answer > [data-for='personality'],
+  .house:has([value='child']:checked) .answer > [data-for='child'],
+  .house:has([value='older']:checked) .answer > [data-for='older'] { display: block; }
+
+  .house:has(.picks :checked:not([value='any'])) .bay[data-works] { --lit: 1; }
+  .house:has([value='mood']:checked) .bay[data-works]:not([data-works~='mood']),
+  .house:has([value='worry']:checked) .bay[data-works]:not([data-works~='worry']),
+  .house:has([value='sleep']:checked) .bay[data-works]:not([data-works~='sleep']),
+  .house:has([value='addiction']:checked) .bay[data-works]:not([data-works~='addiction']),
+  .house:has([value='ocd']:checked) .bay[data-works]:not([data-works~='ocd']),
+  .house:has([value='bipolar']:checked) .bay[data-works]:not([data-works~='bipolar']),
+  .house:has([value='psychosis']:checked) .bay[data-works]:not([data-works~='psychosis']),
+  .house:has([value='adhd']:checked) .bay[data-works]:not([data-works~='adhd']),
+  .house:has([value='trauma']:checked) .bay[data-works]:not([data-works~='trauma']),
+  .house:has([value='personality']:checked) .bay[data-works]:not([data-works~='personality']),
+  .house:has([value='child']:checked) .bay[data-works]:not([data-works~='child']),
+  .house:has([value='older']:checked) .bay[data-works]:not([data-works~='older']) {
+    --lit: 0;
+    --dim: 1;
+    @media (max-width: 1023px) { display: none; } /* the answer is right under the question */
+  }
+
+  /* A butterfly comes in from the upper left and settles on the frame. */
+  .lands {
+    position: absolute; z-index: 2; left: -15px; top: 0; width: 34px; color: var(--color-yellow);
+    opacity: var(--lit, 0); transform: translate(calc((1 - var(--lit, 0)) * -60px), calc((1 - var(--lit, 0)) * -90px)) rotate(calc(-22deg + (1 - var(--lit, 0)) * 40deg));
+    filter: drop-shadow(0 3px 4px rgb(23 42 63 / 0.25));
+    transition: opacity 0.35s, transform 0.95s cubic-bezier(0.3, 0.9, 0.3, 1);
+    @media (min-width: 1024px) { left: -33px; top: 23%; width: 42px; } /* on the wall beside the frame, below the greeting at the next window */
+  }
+}
+@supports not selector(:has(*)) { .house-scene .notice { display: none; } }
+
+/* ---- movement ------------------------------------------------------------------------------------------------------
+   Only two things move by themselves, once and for under 5 seconds: the sun comes up behind the sign, and the lights
+   come on at LB Nagar as you reach them. Everything else answers something you did. All off with "reduce motion". */
+@keyframes house-sunrise { from { transform: translateY(120px); } }
+@keyframes house-wings { to { transform: scaleX(0.5); } }
+@keyframes house-lights { from { filter: brightness(0.28) saturate(0.4); } }
+@keyframes house-say-2 { 0%, 47% { opacity: 1; } 50%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes house-say-3 { 0%, 30.3% { opacity: 1; } 33.3%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes house-say-4 { 0%, 22% { opacity: 1; } 25%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .house-scene {
+    .sky-sun { animation: house-sunrise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .house:has(.picks :checked:not([value='any'])) .bay[data-works] .lands svg { transform-origin: center; animation: house-wings 0.16s ease-in-out 8 alternate; }
+
+    /* Hello in each language the person speaks, one after another, while you point at them. */
+    @media (hover: hover) {
+      .front:hover .hello[data-n='2'] > span { animation: house-say-2 2.6s linear infinite both; }
+      .front:hover .hello[data-n='3'] > span { animation: house-say-3 3.9s linear infinite both; }
+      .front:hover .hello[data-n='4'] > span { animation: house-say-4 5.2s linear infinite both; }
+      .front:hover .hello > span:nth-child(2) { animation-delay: 1.3s; animation-fill-mode: none; }
+      .front:hover .hello > span:nth-child(3) { animation-delay: 2.6s; animation-fill-mode: none; }
+      .front:hover .hello > span:nth-child(4) { animation-delay: 3.9s; animation-fill-mode: none; }
+      .bay[data-works]:hover .sun { transform: translateX(-50%) translateY(-7%) scale(1.06); }
+    }
+    @supports (animation-timeline: view()) {
+      &.night .window {
+        --house-lights-timeline: view();
+        animation: house-lights linear both;
+        animation-timeline: var(--house-lights-timeline);
+        animation-range: entry 35% entry 105%;
+      }
+    }
+  }
+}
