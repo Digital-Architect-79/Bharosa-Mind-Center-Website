@@ -1,19 +1,20 @@
 ---
 # W-15 Psychiatrist profile (Figma 293:2657), 2026-12-18. Facts only (NMC 2026), as on the design from his CV.
-# Not yet known, so left out (a missing fact renders as nothing): his Telangana registration number, his consulting days
-# and hours at Banjara Hills, and the book covers (CLIENT_INPUTS.md). Photo from the owner’s Figma file, 2026-12-21.
+# Not yet known, so left out (a missing fact renders as nothing): his consulting days and hours at Banjara Hills, and the
+# book covers (CLIENT_INPUTS.md). Photo from the owner’s Figma file, 2026-12-21.
 # The conditions he treats ("What Dr. Patley treats") are medical text, approved by the owner on 2026-12-18 (rule 6).
 name: "Dr. Rahul Patley"
 photo: "../../assets/doctors/dr-rahul-patley.jpg"
 photoAlt: "Dr. Rahul Patley, chief consultant psychiatrist, smiling in a grey suit and a navy shirt"
 shortName: "Dr. Patley"
-# Chief Consultant Psychiatrist, and Chief Medical Head for all Bharosa branches (owner, 2026-12-22).
+# Title and medical registration: owner, 2026-12-29 (the title replaces "Chief Medical Head, all Bharosa branches").
 role: "Chief Consultant Psychiatrist"
-headline: "Chief Consultant Psychiatrist and Chief Medical Head, all Bharosa branches"
+headline: "Chief Consultant Psychiatrist and Clinical Head, Bharosa Group"
 degrees:
   - "MBBS"
   - "MD (Psychiatry)"
 qualifications: "MBBS, Osmania Medical College · MD (Psychiatry), NIMHANS, Bengaluru"
+registration: "Andhra Pradesh Medical Council Reg. No. APMC/FMR/84122"
 highlight: "Post-doctoral Fellowship, NIMHANS"
 languages:
   - "English"
@@ -41,6 +42,8 @@ schedule:
 scheduleConfirmed: true
 scheduleNote: "Call the front desk for his consulting days and times."
 journeyTitle: "Training and career"
+# The 2025 courses and the peer reviews are from his certificates. The courses are continuing education: never "RANZCP
+# certified" or "RANZCP member". He reviews for journals: never "editorial board".
 journey:
   - { when: "MBBS", title: "Bachelor of Medicine and Surgery", text: "Osmania Medical College, Hyderabad" }
   - { when: "MD", title: "MD (Psychiatry), NIMHANS, Bengaluru" }
@@ -48,7 +51,9 @@ journey:
   - { when: "Australia", title: "Psychiatrist, Mental Health Unit", text: "Monash Health, Victoria" }
   - { when: "Faculty", title: "Assistant Professor of Psychiatry", text: "NIMHANS, Bengaluru" }
   - { when: "Course", title: "Leadership Management Course for Psychiatrists", text: "Royal Australian and New Zealand College of Psychiatrists" }
+  - { when: "2025", title: "Continuing education courses, RANZCP", text: "Addiction psychiatry, alcohol withdrawal, smoking cessation, adult ADHD, borderline personality disorder, emergency psychiatry and neuropsychiatry" }
 recognition:
+  - { title: "Peer reviewer for nine journals", text: "Including Community Mental Health Journal, BMC Psychiatry and Archives of Mental Health, 2023–2026" }
   - { title: "T.S. Srinivasan Bursary, 2018", text: "International Neuropsychiatry Association" }
   - { title: "SERWICE programme recognition", text: "NIMHANS, for work in 2016–2019" }
 featuredIn: "Andhra Pradesh State Pratibha Award (2003). National delegate, Y20 Consultation Summit (2023). Trainer in WHO-SEARO programmes for health workers from Bhutan."
