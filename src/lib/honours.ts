@@ -7,6 +7,7 @@ import vaidyaSree from '@/assets/honours/vaidya-sree-award-2026.webp';
 import governorMeeting from '@/assets/news/governor-meeting.webp';
 import timesProfilingClip from '@/assets/news/times-health-excellence-profiling-2026.jpg';
 import icmrCertificate from '@/assets/honours/icmr-nie-certification.webp';
+import sleepWebinar from '@/assets/news/sleep-webinar-2026-12-25.webp';
 
 /**
  * Honours, awards and certifications of Bharosa and its founder (home "Honours and recognition", src/components/home/Honours.astro).
@@ -22,9 +23,24 @@ export type Honour = {
   alt: string;
   fit?: 'cover' | 'contain';
   href?: string;
+  /** Card label icon: `award` (default) or `calendar` for an event. */
+  icon?: 'award' | 'calendar';
 };
 
 export const honours: Honour[] = [
+  {
+    // Upcoming event, first while it is current (owner, 2026-12-17). Text from Bharosa's own announcement and poster.
+    // Remove after 25 December 2026, or move it down the list.
+    title: "Free webinar: Why Can't I Sleep?",
+    by: 'Understanding sleep problems, with Dr. Raj Kumar, Consultant Psychiatrist. 6:00 PM to 7:00 PM IST, live on Zoom',
+    when: '25 Dec 2026',
+    who: 'Bharosa',
+    image: sleepWebinar,
+    alt: "Why Can't I Sleep? free webinar poster with Dr. Raj Kumar, Bharosa Neuro Psychiatry Hospitals, 25 December 2026",
+    fit: 'contain',
+    href: routes.newsItem('sleep-webinar-2026-12-25'),
+    icon: 'calendar',
+  },
   {
     // Official name as on bharosahospitals.com (owner, 2026-12-17: "fetch from main website").
     title: 'Times Health Excellence Award 2026',
