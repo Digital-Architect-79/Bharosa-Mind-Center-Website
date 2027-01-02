@@ -11,6 +11,10 @@ on:
   # publishes the live site with the new content.
   repository_dispatch:
     types: [sanity-publish]
+  # Every hour, looks for content published in Sanity since the last publish of the site, and rebuilds only if there is
+  # some (job `check`). It works without the webhook, which stopped when this repository moved to the organisation.
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -38,7 +42,35 @@ env:
   WEBSITE_DISTRIBUTION_ID: E11EKZ5EC3HKN9
 
 jobs:
+  # Only the hourly run is ever stopped here. Pull requests, merges, publishes and runs by hand always build.
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then echo "build=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # The last run that published the site. Hourly runs that found nothing also end in "success", so look at the deploy job.
+          last=""
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/website.yml/runs?branch=main&status=success&per_page=60" --jq '.workflow_runs[].id'); do
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '[.jobs[] | select(.name == "deploy" and .conclusion == "success") | .started_at][0] // empty')
+            [ -n "$last" ] && break
+          done
+          newest=$(curl -fsS -G "https://p5wugvm9.api.sanity.io/v2025-01-01/data/query/production" \
+            --data-urlencode 'query=*[!(_id in path("drafts.**")) && !(_id in path("_.**")) && !(_type match "system.*")] | order(_updatedAt desc)[0]._updatedAt' | jq -r '.result')
+          echo "Last publish: ${last:-none found}. Newest content: $newest."
+          # Once a day it rebuilds anyway: a deleted item leaves no newer date behind.
+          dayago=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          if [ -z "$last" ] || [[ "$newest" > "$last" ]] || [[ "$last" < "$dayago" ]]; then echo "build=true"; else echo "build=false"; fi | tee -a "$GITHUB_OUTPUT"
+
   build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
